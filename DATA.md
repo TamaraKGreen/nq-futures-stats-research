@@ -25,10 +25,9 @@ in**, how prices are adjusted, and how to load, combine and resample it.
 |---|---|---|
 | NQ 2020-2026 with order flow (buy/sell volume, delta), contract names, roll adjustment, dev/OOT split | `load()` in `research/scripts/load.py` | `research/data/nq_1min_2020_2026_{dev,oot}.parquet` |
 | Long history (NQ from 2010, ES from 2011, gold from 2013), OHLCV only | `load_15y()` in `research/scripts/build_15y.py` | `research/data/futures_1min_15y.parquet` (built from `raw_15y/`) |
-| Daily volatility indexes (VIX family, VOLI, SDEX, TDEX) | `pd.read_csv` - see [`research/data/vol_indexes/README.md`](research/data/vol_indexes/README.md) | `research/data/vol_indexes/<SYM>.csv` |
+| Daily volatility indexes (VIX family, VOLI, SDEX, TDEX) and market breadth | `pd.read_csv` - see [`research/data/vol_indexes/README.md`](research/data/vol_indexes/README.md) | `research/data/vol_indexes/<SYM>.csv` |
 | Bars other than 1 minute (5m, 15m, 1h, ...) | `resample()` in `build_15y.py` | from either dataset |
-| To run the original notebooks in `research/prior_work/notebooks/` | `python research/scripts/build_15y.py --csv` | `research/data/vol_indexes/<SYM>.csv` | Daily VIX, VIX1D, VIX9D, VIX3M, VIX6M, VXN (Cboe) and VOLI, SDEX, TDEX (Nations, via TradingView). See [its README](research/data/vol_indexes/README.md) | **dates only** (`YYYY-MM-DD`, US trading day, official close) | VIX 1990 →, Nations 2013-06-21 → 2026-11-27 | yes |
-| `research/data/<sym>_15y_1min_ET.csv` in their `Date,Time,Open,...` format |
+| To run the original notebooks in `research/prior_work/notebooks/` | `python research/scripts/build_15y.py --csv` | `research/data/<sym>_15y_1min_ET.csv` in their `Date,Time,Open,...` format |
 
 Both datasets are **1-minute bars**. Neither contains tick data. `ticks_to_1min()` will turn tick data into
 1-minute bars if you have it.
@@ -51,6 +50,7 @@ else is New York time.
 | `research/data/raw_15y/es_1min_YYYY.parquet` | 15-year ES export | **UTC**, naive `Date` + `Time` strings | 2011-12-04 → 2026-07-31 | yes |
 | `research/data/raw_15y/gc_1min_YYYY.parquet` | 15-year gold (GC) export | **UTC**, naive `Date` + `Time` strings | 2013-07-29 → 2026-07-31 | yes |
 | `research/data/futures_1min_15y.parquet` | NQ + ES + GC combined, built by `build_15y.py` | `America/New_York`, tz-aware `ts` | NQ 2010 → 2026-11-24, ES/GC → 2026-07-31 | **no** (187 MB; rebuild in ~30 s) |
+| `research/data/vol_indexes/<SYM>.csv` | Daily VIX, VIX1D, VIX9D, VIX3M, VIX6M, VXN (Cboe), VOLI, SDEX, TDEX (Nations) and S&P 500 / Nasdaq-100 breadth (S5FD, S5TW, S5FI, S5OH, S5TH, NDFD, NDFI), the last two groups via TradingView. See [its README](research/data/vol_indexes/README.md) | **dates only** (`YYYY-MM-DD`, US trading day, official close) | VIX 1990 →, Nations 2013-06-21 →, S5FD 2017-01-03 → 2026-11-27. VIX/VXN include a few holiday rows | yes |
 | `research/data/<sym>_15y_1min_ET.csv` | Optional notebook-format export, built by `build_15y.py --csv` | New York local time, naive `Date` + `Time` | as above | no |
 
 "Naive" means the timestamp has no timezone attached, so nothing in the file tells you which zone it is in. That
