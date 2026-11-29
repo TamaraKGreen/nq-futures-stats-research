@@ -13,6 +13,7 @@ python3 research/vol_signals/build_daily.py    # roll-adjusted daily NQ/ES -> da
 python3 research/vol_signals/study.py          # parts 1-2 -> results/*.csv
 python3 research/vol_signals/intraday.py       # part 3   -> results/intraday_*.csv
 python3 research/vol_signals/ib.py             # IB deep-dive -> results/ib_*.csv
+python3 research/vol_signals/charts.py         # PNG summary charts -> charts/
 ```
 
 ## Data and method
@@ -84,7 +85,7 @@ are modest and noisy.
 | | VIX | VOLI | VXN |
 |---|---|---|---|
 | ES: days beyond 1σ | 18% (too wide) | **25%** (closest) | 11% (much too wide) |
-| NQ: days beyond 1σ | 28-33% | 36-42% (**too narrow**) | **22-25%**, realised/implied ≈ 0.97 (best) |
+| NQ: days beyond 1σ | 28-33% | 36-42% (too narrow on this test) | **22-25%**, realised/implied ≈ 0.97 (best) |
 
 **Expected Volatility Pine script** (anchor = prior close, zones at k × V/√365 and k × V/16, window 18:00-15:59).
 Share of sessions that reach each zone, per side, full sample:
@@ -97,10 +98,16 @@ Share of sessions that reach each zone, per side, full sample:
 | 1.5 × V/√365 | 23-26% | 10-14% | 13-17% | 7-12% |
 | Either side reaches 1.0 × V/√365 | 77% | 52% | 58% | 46% |
 
-So on **NQ, VOLI-based zones are too tight**: the 1σ zone is reached on 42% of sessions per side. Switching the
-script's input to **NASDAQ:VXN** (or CBOE:VXN) for NQ gives zones that behave like ES's VOLI zones. On ES, VOLI is
-the better-calibrated input. Downside zones are hit slightly more often than upside ones at 1.0-1.5σ (fatter left
-tail).
+So **the same VOLI zones mean different odds on NQ than on ES**: the 1× zone is reached on 42-43% of NQ sessions
+per side vs 30-31% on ES. Switching the script's input to **NASDAQ:VXN** (or CBOE:VXN) for NQ gives NQ zones the
+same odds VOLI zones have on ES (25-28% at 1×). Downside zones are hit slightly more often than upside ones at
+1.0-1.5σ (fatter left tail).
+
+Which one is "right" depends on the yardstick. By the close-to-close test above, VOLI under-states NQ's daily moves
+(36-42% of days beyond 1σ) and VXN fits best. But against a pure random walk at the index's own volatility (which
+would reach the 1× zone on ~41% of sessions per side), NQ-with-VOLI is about on the line, and every other pairing
+sits below it, because implied vol usually carries a premium and most days are quieter than the average day (fat
+tails). So the robust, practical claim is the relative one: VXN makes NQ's zones comparable to ES's.
 
 **Stress states add information beyond the level of VIX.** Next-day range in units of VIX-implied σ:
 
