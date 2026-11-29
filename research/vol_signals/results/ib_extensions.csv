@@ -1,0 +1,21 @@
+regime,period,k,n,first_side,second_side
+calm (0-1 flags),dev,0.250,1581,73.371,15.750
+calm (0-1 flags),dev,0.500,1581,52.182,10.689
+calm (0-1 flags),dev,1.000,1581,23.087,5.503
+calm (0-1 flags),dev,1.500,1581,9.677,2.467
+calm (0-1 flags),dev,2.000,1581,4.301,1.581
+calm (0-1 flags),oot,0.250,779,74.198,13.607
+calm (0-1 flags),oot,0.500,779,53.017,8.986
+calm (0-1 flags),oot,1.000,779,22.978,5.263
+calm (0-1 flags),oot,1.500,779,11.040,2.567
+calm (0-1 flags),oot,2.000,779,3.979,1.284
+stressed (2+ flags),dev,0.250,456,79.825,24.561
+stressed (2+ flags),dev,0.500,456,59.868,15.789
+stressed (2+ flags),dev,1.000,456,29.167,8.333
+stressed (2+ flags),dev,1.500,456,14.693,3.728
+stressed (2+ flags),dev,2.000,456,6.798,2.412
+stressed (2+ flags),oot,0.250,154,75.325,19.481
+stressed (2+ flags),oot,0.500,154,58.442,12.987
+stressed (2+ flags),oot,1.000,154,25.974,6.494
+stressed (2+ flags),oot,1.500,154,13.636,3.247
+stressed (2+ flags),oot,2.000,154,8.442,1.948

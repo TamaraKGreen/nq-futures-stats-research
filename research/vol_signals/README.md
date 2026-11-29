@@ -12,6 +12,7 @@ python3 research/scripts/build_15y.py          # if futures_1min_15y.parquet is 
 python3 research/vol_signals/build_daily.py    # roll-adjusted daily NQ/ES -> daily_futures.parquet, rolls.csv
 python3 research/vol_signals/study.py          # parts 1-2 -> results/*.csv
 python3 research/vol_signals/intraday.py       # part 3   -> results/intraday_*.csv
+python3 research/vol_signals/ib.py             # IB deep-dive -> results/ib_*.csv
 ```
 
 ## Data and method
@@ -152,6 +153,47 @@ the time, 0.25-0.5σ about half, over 1σ 15-25%. On stressed days, **gap-downs*
 Direction within the day is noisy: no condition changes the share of up RTH sessions in a way that holds in both
 samples. In high-fear states much of the average next-day gain comes **overnight** (e.g. 3+ flags: +0.24%
 overnight vs +0.07% RTH; SDEX/VIX < 2: +0.63% vs +0.49%), but those averages rest on few, large days.
+
+### 3b. Initial balance deep-dive (`results/ib_*.csv`, `ib.py`)
+
+IB = 09:30-10:29. Its size is measured in implied one-day moves (IB range ÷ VXN-implied σ); terciles fitted on
+dev: **small < 0.45σ, large > 0.62σ**. "Stressed" = 2+ chart flags the evening before.
+
+**IB size is the strongest driver, and stress adds to it** (all held in dev and oot):
+
+| | Both sides of IB taken | First break extends ≥ 1× IB | Median extension of first break | Close back inside IB |
+|---|---|---|---|---|
+| Calm, large IB | 9% | 13% | 0.4× | 48% |
+| Calm, medium IB | 19% | 22% | 0.5× | 39% |
+| Calm, small IB | 31% | 32% | 0.6× | 33% |
+| Stressed, large IB | 24% | 19% | 0.5× | 34% |
+| Stressed, medium IB | 30% | 28% | 0.7× | 26% |
+| Stressed, small IB | **47%** | **49%** | **0.9×** | 27% |
+
+By IB-size quintile alone, two-sided days fall steadily from 36% (smallest) to 11% (largest).
+
+**Extension ladder** (how far the first-broken side runs beyond the IB, in IB multiples; dev / oot):
+
+| Reaches | Calm | Stressed |
+|---|---|---|
+| 0.5× IB | 52% / 53% | 60% / 58% |
+| 1.0× IB | 23% / 23% | 29% / 26% |
+| 1.5× IB | 10% / 11% | 15% / 14% |
+| 2.0× IB | 4% / 4% | 7% / 8% |
+
+The calm numbers are almost identical across the two samples, so they make reliable target odds.
+
+**Other IB facts:**
+
+- 96% of sessions break the IB at some point; the first break is up 52% / down 44%.
+- The first break goes **with the IB's own direction** (IB close vs open) 74% of the time, 80% for large IBs.
+- **Timing:** 63% (calm) to 68% (stressed) of first breaks happen in the first 30 minutes after the IB (10:30-10:59).
+- **A first break is a coin flip for the close:** the day closes beyond the first-broken side 52% of the time,
+  in every condition and at every break time. The edge is in *how far* it runs, not whether it holds.
+- **Tech stress → fewer two-sided days** (19% dev / 12% oot vs 24% / 22%).
+- The stress effect on two-sided days is strongest in dev (3+ flags: 36% vs 20%) and smaller in oot (21% vs 21%
+  for 3+, 32% vs 21% for exactly 2 flags), so for two-sidedness weight IB size over the flag count. The
+  extension effect held in both samples.
 
 ### Fixed chart lines vs rolling percentiles (`results/events.csv`, signals ending `_pct`)
 
