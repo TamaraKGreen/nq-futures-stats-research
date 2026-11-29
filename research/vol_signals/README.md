@@ -3,13 +3,15 @@
 Does the fear-gauge chart (VIX term structure, Nations SkewDex/TailDex/VolDex, VXN, breadth) tell us anything
 about **where NQ and ES go next** (direction, 1-20 days) and **how far they move** (next-day range)?
 
-Parts done here: **1. direction and swing horizons**, **2. move size** (including a test of the
-`Expected Volatility` Pine script's zones). Part 3, intraday NQ by condition, is still to come.
+Three parts: **1. direction and swing horizons** (NQ, ES), **2. move size** (including a test of the
+`Expected Volatility` Pine script's zones) and **3. intraday NQ by condition**. Plus a check of fixed chart lines
+against rolling percentiles.
 
 ```bash
 python3 research/scripts/build_15y.py          # if futures_1min_15y.parquet is missing
 python3 research/vol_signals/build_daily.py    # roll-adjusted daily NQ/ES -> daily_futures.parquet, rolls.csv
-python3 research/vol_signals/study.py          # -> results/*.csv
+python3 research/vol_signals/study.py          # parts 1-2 -> results/*.csv
+python3 research/vol_signals/intraday.py       # part 3   -> results/intraday_*.csv
 ```
 
 ## Data and method
@@ -113,6 +115,59 @@ tail).
 In these states, realised ranges run **~20-45% wider** than VIX alone implies. For stops, targets and zone widths,
 scale the expected move up by roughly that much while the state is on.
 
+### 3. Intraday NQ by condition (`results/intraday_*.csv`, `intraday.py`)
+
+4,092 full NQ sessions, 2010-06 → 2026-11-24 (half-days excluded). The condition is read from the **previous**
+day's index closes, so it is known before the session opens. Ranges are also measured in units of
+σ = VXN / √252, NQ's implied one-day move.
+
+| | Calm (0 flags) | 1 flag | 2 flags | 3+ flags |
+|---|---|---|---|---|
+| Sessions | 1,583 | 882 | 282 | 339 |
+| RTH range | 1.07% (0.93σ) | 1.46% (1.03σ) | 2.07% (1.17σ) | **2.69% (1.31σ)** |
+| Overnight range (18:00-09:29) | 0.73% | 1.01% | 1.49% | 2.08% |
+| Initial balance (first hour) share of the day's range | 63% | 61% | 58% | 55% |
+| IB broken on **both** sides | 20% | 20% | 29% | 32% |
+| First-hour direction = day's direction | 72% | 72% | 65% | 66% |
+| Low of day set in the last hour | 16% | 18% | 23% | 24% |
+| High of day set in the first hour | 38% | 37% | 33% | 32% |
+
+Held in both dev and oot:
+
+- **Stressed days are bigger *and* messier.** RTH range runs 1.2-1.4σ in stress vs ~1.0σ calm (so VXN under-states
+  the move, like VIX in part 2). Less of the range is made in the first hour, both sides of the IB get taken
+  more often, and the first hour's direction is a weaker guide to the close.
+- **Extremes move later.** In calm sessions the high or low is usually set in the first hour (29% / 35% in the
+  09:30-10:00 bucket alone). In stress the last hour matters more: lows in the final hour rise from ~16% to
+  22-28% in dev and 19-24% in oot (term inverted: 28% dev / 24% oot).
+- **Breadth washout (S5FD ≤ 10) → gaps fill.** After a washout day, 78% of opening gaps fill in RTH (76% dev,
+  83% oot) vs ~60% normally. Only 94 sessions, but the same in both samples.
+- **Tech stress (VXN/VIX ≥ 1.37) → cleaner days.** Fewer two-sided IB breaks (16% vs 23%) and the first hour's
+  direction holds more often (75% vs 70%). Range is normal.
+
+Gap fills depend mostly on gap size, not the regime (`intraday_gap_fill.csv`): gaps under 0.1σ fill 91-98% of
+the time, 0.25-0.5σ about half, over 1σ 15-25%. On stressed days, **gap-downs** fill more often at every size
+(e.g. 0.75-1σ: 36% vs 23%); gap-ups don't change.
+
+Direction within the day is noisy: no condition changes the share of up RTH sessions in a way that holds in both
+samples. In high-fear states much of the average next-day gain comes **overnight** (e.g. 3+ flags: +0.24%
+overnight vs +0.07% RTH; SDEX/VIX < 2: +0.63% vs +0.49%), but those averages rest on few, large days.
+
+### Fixed chart lines vs rolling percentiles (`results/events.csv`, signals ending `_pct`)
+
+Because SDEX/VIX and VXN/VIX drifted after 2022, each fixed line was also tested as a rolling percentile of the
+past 252 days, with a cut-off that fires about as often (SDEX/VIX ≤ 3rd pct, TDEX/SDEX ≥ 90th, VXN/VIX ≥ 92nd).
+
+| Signal | Fixed line, NQ 20d excess | Rolling percentile, NQ 20d excess |
+|---|---|---|
+| SDEX/VIX capitulation | **+4.7%** (1.2, 8.1), 5d **+2.8%** | −0.6% (−2.7, +1.5), 5d +0.2% |
+| TDEX/SDEX uncrowds | **+2.1%** (0.6, 3.6), dev +2.6 / oot +0.6 | **+1.2%** (0.1, 2.3), dev +1.3 / oot +1.1 |
+| VXN/VIX tech stress | **−2.2%** (−4.1, −0.5), dev −1.7 / oot −3.1 | −1.2% (−2.4, −0.1), dev −1.5 / oot +0.1 |
+
+**The fixed lines work better.** The capitulation edge disappears as a percentile: "SDEX/VIX < 2" only happens
+when VIX is very high, which is the point, whereas "lowest 3% of the past year" also fires in calm years.
+Only "tail hedges uncrowd" is steadier as a percentile (same size in both samples), but its effect is smaller.
+
 ## Caveats
 
 - **Small samples.** The best signal (`skew_capitulation`) has 14 episodes, 3 since 2023. NQ and ES are 93%
@@ -122,7 +177,8 @@ scale the expected move up by roughly that much while the state is on.
 - **Overlap.** 20-day windows from nearby episodes overlap; the bootstrap treats episodes as independent, so the
   intervals are somewhat too narrow.
 - **Fixed thresholds drift.** SDEX/VIX never rose above 4.5 after 2022 (it often did before), and VXN/VIX has sat
-  mostly above 1.26 since 2023. Lines like "SDEX/VIX < 2" or "VXN/VIX ≥ 1.37" mean different things in different
-  years. Rolling percentiles may be more stable; that's a follow-up test.
+  mostly above 1.26 since 2023, so VXN/VIX ≥ 1.37 fires more often now. Rolling percentiles were tested and did
+  *not* do better (see above), but keep an eye on how often each line fires.
+- **Intraday points** (`rth_range_pts_median`) mix eras with very different price levels; use the % and σ columns.
 - **Futures close at 17:00 vs settlement.** TradingView's daily futures close is the settlement (≈16:00 ES/NQ);
   this study anchors on the 17:00 session close. The difference is small but not zero.

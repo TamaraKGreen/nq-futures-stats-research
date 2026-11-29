@@ -72,6 +72,14 @@ def load_features():
     f["breadth_washout"] = flag(f["S5FD"] <= 10, "S5FD")                  # ASSUMED
     lo10 = f["S5FD"].rolling(10).min()
     f["breadth_thrust"] = flag((f["S5FD"] >= 90) & (lo10 <= 25), "S5FD")  # ASSUMED: chart says THRUST at 95
+    # Rolling-percentile versions of the three fixed lines that drift over time. Percentile = share of the prior
+    # 252 trading days below today (as IV Percentile). Cut-offs chosen to fire about as often as the fixed lines
+    # did overall (not fitted to returns): SDEX/VIX < 2 on ~3% of days, TDEX/SDEX >= 0.29 ~11%, VXN/VIX >= 1.37 ~8%.
+    for col, short in (("SDEX/VIX", "skew"), ("TDEX/SDEX", "tail"), ("VXN/VIX", "tech")):
+        _, f[f"{short}_pct"] = rolling_rank(f[col])
+    f["skew_capitulation_pct"] = flag(f["skew_pct"] <= 3, "skew_pct")
+    f["tail_crowded_pct"] = flag(f["tail_pct"] >= 90, "tail_pct")
+    f["tech_stress_pct"] = flag(f["tech_pct"] >= 92, "tech_pct")
     stress = ["term_inverted", "near_stress", "skew_stress", "tail_crowded", "tech_stress", "iv_high"]
     f["stress_count"] = f[stress].astype(float).sum(axis=1, min_count=len(stress))
     return f
@@ -96,6 +104,12 @@ SIGNALS = {
     "vix_spike": dict(kind="on", desc="VIX 30-day z-score reaches >= 2"),
     "breadth_washout": dict(kind="on", desc="S5FD falls to <= 10 (2017+)"),
     "breadth_thrust": dict(kind="on", desc="S5FD >= 90 within 10 days of <= 25 (2017+)"),
+    # rolling-percentile versions (compare with the fixed-line versions above)
+    "skew_capitulation_pct": dict(kind="on", desc="SDEX/VIX at or below its 3rd percentile of the past year"),
+    "skew_recovers_pct": dict(state="skew_capitulation_pct", kind="off", desc="SDEX/VIX back above its 3rd pct"),
+    "tail_crowded_pct": dict(kind="on", desc="TDEX/SDEX at or above its 90th percentile of the past year"),
+    "tail_uncrowds_pct": dict(state="tail_crowded_pct", kind="off", desc="TDEX/SDEX back below its 90th pct"),
+    "tech_stress_pct": dict(kind="on", desc="VXN/VIX at or above its 92nd percentile of the past year"),
 }
 
 
