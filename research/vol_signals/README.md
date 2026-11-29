@@ -1,0 +1,128 @@
+# Volatility signals → NQ / ES (the "fear gauge" chart)
+
+Does the fear-gauge chart (VIX term structure, Nations SkewDex/TailDex/VolDex, VXN, breadth) tell us anything
+about **where NQ and ES go next** (direction, 1-20 days) and **how far they move** (next-day range)?
+
+Parts done here: **1. direction and swing horizons**, **2. move size** (including a test of the
+`Expected Volatility` Pine script's zones). Part 3, intraday NQ by condition, is still to come.
+
+```bash
+python3 research/scripts/build_15y.py          # if futures_1min_15y.parquet is missing
+python3 research/vol_signals/build_daily.py    # roll-adjusted daily NQ/ES -> daily_futures.parquet, rolls.csv
+python3 research/vol_signals/study.py          # -> results/*.csv
+```
+
+## Data and method
+
+| | |
+|---|---|
+| Futures | NQ 2010-06 → 2026-11-27, ES 2011-12 → 2026-11-27. Daily bars = CME session (18:00-17:00 New York) from the 1-minute data; ES Aug-Nov 2026 and NQ Nov 25-27 from NinjaTrader daily bars (`nt_daily_topup.csv`, identical to the 1-minute data on the overlap days). NYSE trading days only. |
+| Roll adjustment | **Ratio back-adjusted**: earlier prices are scaled up by new/old at each quarterly roll, so % returns are exact and the latest contract keeps real prices. See `build_daily.py` for how each roll was found; `rolls.csv` lists all 126 with their gaps. Checks: NQ gaps match `roll_table.csv` to within ~5 points in 2020-2024 (one 27-point miss, Fed day Dec 2024); the last three ES estimates are within 1.5 points of the actual contract spreads from NinjaTrader. After adjustment, roll days look like normal days (mean return within noise, ES-NQ correlation 0.95). |
+| Indexes | `research/data/vol_indexes/`, NYSE days only (Cboe's holiday VIX rows dropped). VOLI/SDEX/TDEX from 2013-06, S5FD/NDFD from 2017. |
+| Timing | Signal on day *t* uses the index closes of *t* (~16:00-16:15). **Entry = futures session close of *t* (17:00)**, so no look-ahead. Forward *h*-day return = close[*t*+*h*] / close[*t*] − 1. |
+| Episodes | A signal fires when its state switches on after ≥ 5 days off ("switch-off" signals: after ≥ 2 days on), so one stress episode counts once. |
+| Baseline | Every result is compared with **all days** in the same period (markets drift up: NQ is up 5 days later ~59% of the time, 20 days later ~66%). "Excess" = signal mean − all-days mean. |
+| Samples | **dev** = to 2022-12-31, **oot** = 2023-01-01 on. Chart thresholds were not fitted here; quintile edges are fitted on dev and applied unchanged to oot. |
+| Confidence | 90% bootstrap interval of the mean excess (resampling episodes). |
+
+### Signal definitions
+
+Thresholds printed on the chart are used as-is. **ASSUMED** ones are my reading of a chart label; send the
+fear-gauge Pine code to replace them with the exact rules.
+
+| Signal | Fires when | Source |
+|---|---|---|
+| `term_inverted` / `term_normalises` | VIX/VIX3M rises to ≥ 1 / falls back below 1 | chart |
+| `near_stress`, `day_stress` | VIX9D/VIX, VIX1D/VIX rise above 1 | chart |
+| `back_inverted` | VIX3M/VIX6M ≥ 1 | ASSUMED threshold |
+| `skew_capitulation` / `skew_recovers` | SDEX/VIX falls below 2 / back above 2 | chart |
+| `skew_stress` | SDEX/VIX < 3 | ASSUMED (chart: "STRESS" at 2.66) |
+| `tail_crowded` / `tail_uncrowds` | TDEX/SDEX rises to ≥ 0.29 / falls back below | chart |
+| `tech_stress` | VXN/VIX ≥ 1.37 | chart |
+| `iv_high` | VOLI IV percentile (252 days) ≥ 90 | ASSUMED (chart: "IV HIGH" at 90%) |
+| `vix_spike` | VIX 30-day z-score ≥ 2 | ASSUMED |
+| `breadth_washout` | S5FD ≤ 10 | ASSUMED |
+| `breadth_thrust` | S5FD ≥ 90 within 10 days of ≤ 25 | ASSUMED (chart: "THRUST" at 95) |
+| `stress_count` | number of: term_inverted, near_stress, skew_stress, tail_crowded, tech_stress, iv_high | composite |
+
+## Results
+
+### 1. Direction and swing horizons (`results/events.csv`, `results/quintiles.csv`)
+
+Excess return vs all days, full sample (episodes; 90% interval). **Bold** = interval excludes zero **and** the
+sign is the same in dev and oot.
+
+| Signal | NQ 5d | NQ 20d | ES 5d | ES 20d | Read |
+|---|---|---|---|---|---|
+| `skew_capitulation` (n=14) | **+2.8%** (1.5, 4.1) | **+4.7%** (1.2, 8.1) | **+2.3%** | **+3.8%** | Strongest bullish signal. 12 of 14 up after 5 days. Only 14 episodes (3 since 2023), and it failed badly once (2020-02-27: −20% drawdown before the bottom). |
+| `term_normalises` (n=47) | +0.7% | **+1.7%** (0.4, 2.8) | +0.4% | **+1.9%** (1.1, 2.9) | VIX/VIX3M dropping back below 1 is a good 20-day long signal; 80% of ES cases up. |
+| `tail_uncrowds` (n=53) | +0.5% | **+2.1%** (0.6, 3.6) | +0.6% | **+1.9%** (0.7, 3.3) | When crash-hedge demand fades, the next month is strong. |
+| `tail_crowded` (n=42) | **+1.1%** (0.5, 1.8) | +0.2% | **+0.8%** (0.2, 1.4) | +0.4% | Crowded tail hedges → a short-term bounce, no edge by 20 days. |
+| `back_inverted` (n=38) | **+1.3%** (0.5, 2.1) | +0.1% | **+0.9%** (0.2, 1.5) | +0.1% | Same pattern: 5-day bounce, gone by 20 days. |
+| `tech_stress` (n=26) | +0.2% | **−2.2%** (−4.1, −0.5) | 0.0% | **−1.7%** (−3.1, −0.4) | The one consistent **bearish** signal: when VXN is ≥ 1.37× VIX, the next month underperforms in both samples. |
+| `iv_high` (n=36) | −0.5% | −1.3% (−3.0, +0.2) | −0.6% | −1.3% (−3.2, +0.3) | Leans bearish; not significant. |
+| `term_inverted` (n=61) | +0.6% | +0.3% | +0.6% | +0.7% | The inversion itself: small positive, not significant. The edge is in the *normalisation*. |
+| `breadth_washout`, `breadth_thrust`, `near_stress`, `day_stress`, `skew_stress`, `vix_spike`, `skew_recovers` | | | | | No reliable edge, or the sign flips between dev and oot. |
+
+**By level (quintiles, NQ):** the higher the fear, the higher the average forward return, but with much larger
+swings. Top VIX quintile (≥ 24.6): +3.1% (dev) / +7.6% (oot) over 20 days vs ~+1% in the middle. The same holds
+for VIX/VIX3M, SDEX/VIX, VOLI IV percentile and `stress_count`. At 5 flags (where the chart was on Nov 27), the
+average 20-day NQ return was +5.1% (dev, n=46) / +8.2% (oot, n=30), with realised volatility of 42-48%.
+High VXN/VIX is the exception: the top quintile has the *worst* 20-day returns in both samples.
+
+### 2. Move size (`results/implied_vs_actual.csv`, `results/ev_zones.csv`, `results/regime_moves.csv`)
+
+**Move size is far more predictable than direction.** Correlation of the implied daily move with the next day's
+range is 0.6-0.8 (it is 0.4-0.6 even for the absolute close-to-close move), while the direction effects above
+are modest and noisy.
+
+**Which index fits which future** (σ = index / √252; for a well-calibrated index, |move| > 1σ about 32% of days):
+
+| | VIX | VOLI | VXN |
+|---|---|---|---|
+| ES: days beyond 1σ | 18% (too wide) | **25%** (closest) | 11% (much too wide) |
+| NQ: days beyond 1σ | 28-33% | 36-42% (**too narrow**) | **22-25%**, realised/implied ≈ 0.97 (best) |
+
+**Expected Volatility Pine script** (anchor = prior close, zones at k × V/√365 and k × V/16, window 18:00-15:59).
+Share of sessions that reach each zone, per side, full sample:
+
+| Zone | NQ with VOLI | NQ with VXN | ES with VOLI | ES with VIX |
+|---|---|---|---|---|
+| 0.5 × V/√365 | 66-71% | 55-58% | 59-61% | 52-54% |
+| 1.0 × V/√365 | **42-43%** | 25-28% | **30-31%** | 23-25% |
+| 1.0 × V/16 | 34-35% | 18-22% | 22-24% | 15-19% |
+| 1.5 × V/√365 | 23-26% | 10-14% | 13-17% | 7-12% |
+| Either side reaches 1.0 × V/√365 | 77% | 52% | 58% | 46% |
+
+So on **NQ, VOLI-based zones are too tight**: the 1σ zone is reached on 42% of sessions per side. Switching the
+script's input to **NASDAQ:VXN** (or CBOE:VXN) for NQ gives zones that behave like ES's VOLI zones. On ES, VOLI is
+the better-calibrated input. Downside zones are hit slightly more often than upside ones at 1.0-1.5σ (fatter left
+tail).
+
+**Stress states add information beyond the level of VIX.** Next-day range in units of VIX-implied σ:
+
+| State | ES off → on | NQ off → on |
+|---|---|---|
+| term_inverted | 1.13 → **1.62** | 1.47 → **1.84** |
+| skew_capitulation | 1.15 → 1.62 | 1.53 → 1.82 |
+| breadth_washout | 1.14 → 1.63 | 1.58 → 1.92 |
+| iv_high | 1.11 → 1.57 | 1.51 → 1.89 |
+| near_stress | 1.07 → 1.44 | 1.44 → 1.71 |
+| tech_stress | 1.17 → 1.10 | 1.47 → **1.85** (NQ only) |
+
+In these states, realised ranges run **~20-45% wider** than VIX alone implies. For stops, targets and zone widths,
+scale the expected move up by roughly that much while the state is on.
+
+## Caveats
+
+- **Small samples.** The best signal (`skew_capitulation`) has 14 episodes, 3 since 2023. NQ and ES are 93%
+  correlated, so agreement between them is not independent confirmation.
+- **Many tests.** 15 signals × 2 symbols × 4 horizons: a few "significant" results are expected by chance. Weight
+  the ones that agree across dev and oot, horizons and both symbols (above in bold).
+- **Overlap.** 20-day windows from nearby episodes overlap; the bootstrap treats episodes as independent, so the
+  intervals are somewhat too narrow.
+- **Fixed thresholds drift.** SDEX/VIX never rose above 4.5 after 2022 (it often did before), and VXN/VIX has sat
+  mostly above 1.26 since 2023. Lines like "SDEX/VIX < 2" or "VXN/VIX ≥ 1.37" mean different things in different
+  years. Rolling percentiles may be more stable; that's a follow-up test.
+- **Futures close at 17:00 vs settlement.** TradingView's daily futures close is the settlement (≈16:00 ES/NQ);
+  this study anchors on the 17:00 session close. The difference is small but not zero.
