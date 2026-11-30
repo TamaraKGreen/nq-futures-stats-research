@@ -13,7 +13,7 @@ python3 research/vol_signals/build_daily.py    # roll-adjusted daily NQ/ES -> da
 python3 research/vol_signals/study.py          # parts 1-2 -> results/*.csv
 python3 research/vol_signals/intraday.py       # part 3   -> results/intraday_*.csv
 python3 research/vol_signals/ib.py             # IB deep-dive -> results/ib_*.csv
-python3 research/vol_signals/charts.py         # PNG summary charts -> charts/
+python3 research/vol_signals/charts.py         # 12 explained slides -> charts/*.png + charts/NOTES.md
 python3 research/vol_signals/vx_curve.py       # VIX futures curve -> results/vx_*.csv
 ```
 
