@@ -3,8 +3,8 @@
 Does the fear-gauge chart (VIX term structure, Nations SkewDex/TailDex/VolDex, VXN, breadth) tell us anything
 about **where NQ and ES go next** (direction, 1-20 days) and **how far they move** (next-day range)?
 
-Three parts: **1. direction and swing horizons** (NQ, ES), **2. move size** (including a test of the
-`Expected Volatility` Pine script's zones) and **3. intraday NQ by condition**. Plus a check of fixed chart lines
+Parts: **1. direction and swing horizons** (NQ, ES), **2. move size** (including a test of the
+`Expected Volatility` Pine script's zones), **3. intraday NQ by condition** and **4. the VIX futures curve**. Plus a check of fixed chart lines
 against rolling percentiles.
 
 ```bash
@@ -14,6 +14,7 @@ python3 research/vol_signals/study.py          # parts 1-2 -> results/*.csv
 python3 research/vol_signals/intraday.py       # part 3   -> results/intraday_*.csv
 python3 research/vol_signals/ib.py             # IB deep-dive -> results/ib_*.csv
 python3 research/vol_signals/charts.py         # PNG summary charts -> charts/
+python3 research/vol_signals/vx_curve.py       # VIX futures curve -> results/vx_*.csv
 ```
 
 ## Data and method
@@ -201,6 +202,57 @@ The calm numbers are almost identical across the two samples, so they make relia
 - The stress effect on two-sided days is strongest in dev (3+ flags: 36% vs 20%) and smaller in oot (21% vs 21%
   for 3+, 32% vs 21% for exactly 2 flags), so for two-sidedness weight IB size over the flag count. The
   extension effect held in both samples.
+
+### 4. VIX futures term structure (`vx_curve.py`, `results/vx_*.csv`)
+
+Data: every monthly VIX future's daily settlement, 2004-03-26 → 2026-11-27 (`research/data/vix_futures/`). VX1 / VX2 =
+front and second contract; CM30 = 30-day constant-maturity mix of the two. A synthetic long-VIX-futures index holds
+CM30 and re-weights daily (the construction behind VXX); its yearly returns match VXX's known profile (2008 +133%,
+2017 −72%, 2018 +64%), averaging **−46% a year, down in 18 of 23 years**.
+
+**How normal is contango?** (share of days; episode lengths in trading days)
+
+| State | Days | Episodes | Median length | Lasting ≥ 5 days | ≥ 20 days | Longest |
+|---|---|---|---|---|---|---|
+| VIX < VX1 < VX2 (full contango) | 70% | 420 | 4 | 47% | 14% | 104 |
+| VX2 > VX1 | 83% | 164 | 5.5 | 54% | 32% | 273 |
+| **VIX ≥ VX1** (spot above front) | **25%** | 453 | 2 | 16% | 1% | 68 |
+| VX1 ≥ VX2 | 17% | 165 | 2 | 27% | 7% | 63 |
+| **VIX/VIX3M ≥ 1** (2009 on) | **8%** | 104 | 2 | 15% | 2% | 43 |
+
+Spot above the front future is not rare (a quarter of days, often by a little near expiry); VIX/VIX3M ≥ 1 is the
+rare one. Most inversions are short: about half of VIX/VIX3M inversions last one day.
+
+**Roll yield is real, but spot moves usually dominate.** Synthetic index, by the prior day's curve state. "Roll
+effect" = the index return on a day VIX doesn't move (intercept of index return on VIX's % change):
+
+| Prior-day state | Days | Avg index return / month | VIX change / day | Roll effect / month |
+|---|---|---|---|---|
+| Steep contango (VX2/VX1 > +5%) | 2,922 | −5.3% | +0.9% | **−12.1%** |
+| Mild contango | 1,010 | −3.4% | +0.6% | −7.7% |
+| Flat / inverted VX1-VX2 | 295 | −8.8% | +0.2% | −8.6% |
+| Backwardation (VIX ≥ VX1) | 1,375 | −5.3% | −1.1% | **+12.9%** |
+
+So long-vol does earn the roll in backwardation (+13% a month if VIX held still), but VIX usually falls from there,
+and the index still loses on average. Short-vol collects ~12% a month of roll in steep contango and pays it back in
+backwardation, as the thread says.
+
+**Futures roll toward spot.** If VIX is unchanged, the 30-day future moves over the next month by: +2.5 pts when it
+starts 6 pts below spot, +0.4 when 1 pt below, −0.6 when 2.6 above, −1.9 when 4.5 above (`vx_rolldown.csv`).
+Convergence is partial within a month.
+
+**Which flip-back is the signal?** NQ / ES excess 20-day return vs all days (90% range; dev / oot):
+
+| Signal | NQ | ES |
+|---|---|---|
+| VIX/VIX3M back below 1 (n=47) | **+1.7%** (0.4, 2.8); +1.6 / +2.2 | **+1.9%** (1.1, 2.9); +2.0 / +1.6 |
+| VIX/VX1 back below 1 (n=146) | +0.4% (−0.3, +1.0); +0.5 / −0.1 | +0.6% (0.0, 1.2); +0.8 / +0.1 |
+| VX1/VX2 back below 1 (n=72) | −0.1% (−1.2, +1.0) | +0.3% (−0.6, +1.2) |
+| VIX/VX1 rises to ≥ 1 (n=140) | −0.7% (−1.4, −0.1) | −0.5% (−1.1, +0.1) |
+
+"Watch the flip back" holds best for **VIX/VIX3M**. The spot-vs-front version fires three times as often and is a
+weak echo of it; the VX1/VX2 flip carries no edge. Spot rising above the front future leans mildly negative for the
+next month.
 
 ### Fixed chart lines vs rolling percentiles (`results/events.csv`, signals ending `_pct`)
 
