@@ -5,7 +5,8 @@
 Writes research/vol_signals/charts/NN_name.png (1600 x 2000) and research/vol_signals/charts/NOTES.md (the same
 notes, for thread text). Each chart slide carries four notes: method, rationale, findings, application.
 Style: off-white page, white card with a hairline border, monospace type, uppercase headings, greyscale marks
-(near-black = distinguishable / emphasised, greys = context), identity by line style and direct labels.
+coloured data marks (validated light palette: blue / orange / aqua / violet, red only for "worse"), monochrome
+text and chrome; every series is directly labelled.
 """
 import sys
 import textwrap
@@ -33,6 +34,9 @@ BORDER, PANEL_BORDER = "#d6d6d6", "#e2e2e2"
 INK, INK2, INK3, GRID = "#1f1f1f", "#5f5f5f", "#8c8c8c", "#e6e6e6"
 DARK, MID, LIGHT, PALE = "#2b2b2b", "#7a7a7a", "#bdbdbd", "#e9e9e9"
 FONT = "Liberation Mono"
+# data colours (dataviz light palette, validated on white); text and chrome stay monochrome
+BLUE, AQUA, ORANGE, VIOLET, RED = "#257de0", "#00b894", "#f47230", "#6a4ce2", "#ec4647"
+NEUTRAL = "#c4c4c4"
 TOTAL = 12
 FIG = (8, 10)
 L, R = 0.085, 0.915                 # card content edges
@@ -364,15 +368,16 @@ def terms():
 def scorecard(ev):
     x = ev[(ev.symbol == "nq") & (ev.period == "all") & ev.signal.isin(NAMES)]
     fig = frame(3, "Average NQ return after each signal minus the average of all days (dot), with 90% range (bar). "
-                   "Filled: distinguishable from an ordinary day.")
+                   "Blue / red: better / worse than an ordinary day; open grey: indistinguishable.")
     order = x[x.horizon == 20].set_index("signal").excess.sort_values().index
     for i, (h, lab) in enumerate(((5, "Next 5 days"), (20, "Next 20 days"))):
         ax = fig.add_axes([0.42 + i * 0.255, CB, 0.215, CT - CB - 0.02])
         d = x[x.horizon == h].set_index("signal").reindex(order)
         y = np.arange(len(d))
         sig = (d.excess_ci5 > 0) | (d.excess_ci95 < 0)
-        ax.hlines(y, d.excess_ci5 * 100, d.excess_ci95 * 100, color=np.where(sig, DARK, LIGHT), linewidth=1.4)
-        ax.scatter(d.excess[sig] * 100, y[sig], s=26, color=DARK, zorder=3)
+        col = np.where(d.excess_ci5 > 0, BLUE, np.where(d.excess_ci95 < 0, RED, NEUTRAL))
+        ax.hlines(y, d.excess_ci5 * 100, d.excess_ci95 * 100, color=col, linewidth=1.4)
+        ax.scatter(d.excess[sig] * 100, y[sig], s=26, color=col[sig.to_numpy()], zorder=3)
         ax.scatter(d.excess[~sig] * 100, y[~sig], s=26, facecolor=CARD, edgecolor=MID, linewidth=1, zorder=3)
         ax.axvline(0, color=INK2, linewidth=0.8)
         for yy, v, hi, lo, s in zip(y, d.excess * 100, d.excess_ci95 * 100, d.excess_ci5 * 100, sig):
@@ -399,17 +404,18 @@ def paths(f, fut):
     fig = frame(4, "Average NQ return from the close on the signal day, by trading days elapsed.")
     ax = fig.add_axes([L + 0.03, CB, 0.47, CT - CB])
     base = cum.loc[cum.index >= "2013-06-21"].mean()
-    ax.plot(base.index, base.values, color=LIGHT, linewidth=2.2)
-    series = [("skew_capitulation", DARK, "-", 2.0, "SkewDex/VIX < 2"),
-              ("tail_uncrowds", DARK, (0, (5, 2)), 1.5, "TailDex/SkewDex < .29 again"),
-              ("term_normalises", MID, "-", 1.5, "VIX/VIX3M < 1 again"),
-              ("tech_stress", DARK, (0, (1, 1.5)), 1.6, "VXN/VIX >= 1.37")]
+    ax.plot(base.index, base.values, color=NEUTRAL, linewidth=2.2)
+    series = [("skew_capitulation", BLUE, "-", 2.0, "SkewDex/VIX < 2"),
+              ("tail_uncrowds", ORANGE, "-", 1.8, "TailDex/SkewDex < .29 again"),
+              ("term_normalises", AQUA, "-", 1.8, "VIX/VIX3M < 1 again"),
+              ("tech_stress", VIOLET, (0, (4, 2)), 1.8, "VXN/VIX >= 1.37")]
     ends = [[base.iloc[-1], f"All days {pct(base.iloc[-1], 1, True)}", INK3]]
     for name, c, ls, lw, lab in series:
         sub = cum.loc[cum.index.isin(events(f, name))].dropna()
         m = sub.mean()
         ax.plot(m.index, m.values, color=c, linewidth=lw, linestyle=ls)
         ends.append([m.iloc[-1], f"{lab} {pct(m.iloc[-1], 1, True)} (n={len(sub)})", INK])
+        ax.scatter([20], [m.iloc[-1]], s=22, color=c, zorder=3)
     ends.sort(key=lambda r: r[0])
     for i in range(1, len(ends)):
         ends[i][0] = max(ends[i][0], ends[i - 1][0] + 0.55)
@@ -431,12 +437,12 @@ def stress_count(f, fw):
     s = g.groupby("b").agg(n=("ret20", "size"), ret20=("ret20", "mean"), rng=("next_range", "mean"))
     fig = frame(5, "NQ grouped by the number of warning lights active at the close.")
     labels = [str(i) if i < 5 else "5-6" for i in s.index]
-    for i, (col, title, fmt) in enumerate((("rng", "Next-day range (high - low)", "{:.1f}%"),
-                                          ("ret20", "Average return, next 20 days", "{:+.1f}%"))):
+    for i, (col, title, fmt, c) in enumerate((("rng", "Next-day range (high - low)", "{:.1f}%", ORANGE),
+                                             ("ret20", "Average return, next 20 days", "{:+.1f}%", BLUE))):
         ax = fig.add_axes([L + 0.03 + i * 0.425, CB + 0.03, 0.36, CT - CB - 0.06])
         v = s[col] * 100
         ax.bar(range(len(v)), [v.max() * 1.0] * len(v), color=PALE, width=0.62)
-        ax.bar(range(len(v)), v, color=DARK, width=0.62)
+        ax.bar(range(len(v)), v, color=c, width=0.62)
         for xx, vv in enumerate(v):
             ax.text(xx, v.max() * 1.03, fmt.format(vv), ha="center", va="bottom", fontsize=7.5, color=INK)
         ax.set_xticks(range(len(v)))
@@ -460,12 +466,12 @@ def bigger_moves(rm):
     p = p.loc[[k for k in labels if k in p.index]]
     p["lift"] = p.on / p.off
     p = p.sort_values("lift")
-    fig = frame(6, "Next-day NQ range as a multiple of the VIX-implied move; light inactive (open) vs active (filled).")
+    fig = frame(6, "Next-day NQ range as a multiple of the VIX-implied move; light inactive (open grey) vs active (blue).")
     ax = fig.add_axes([0.32, CB, 0.53, CT - CB])
     y = np.arange(len(p))
-    ax.hlines(y, p.off, p.on, color=LIGHT, linewidth=2.5)
+    ax.hlines(y, p.off, p.on, color=PALE, linewidth=2.5)
     ax.scatter(p.off, y, s=40, facecolor=CARD, edgecolor=MID, linewidth=1.2, zorder=3, label="light inactive")
-    ax.scatter(p.on, y, s=40, color=DARK, zorder=3, label="light active")
+    ax.scatter(p.on, y, s=40, color=BLUE, zorder=3, label="light active")
     for yy, (a, b, lift) in enumerate(zip(p.off, p.on, p.lift)):
         ax.text(max(a, b) + 0.025, yy, f"{lift - 1:+.0%}", va="center", fontsize=7.5, color=INK)
     ax.set_yticks(y)
@@ -485,12 +491,12 @@ def ev_zones(z):
     ax = fig.add_axes([L + 0.04, CB, 0.53, CT - CB])
     ks = np.array([0.25, 0.5, 1.0, 1.5])
     ends = []
-    for sym, src, c, ls, lab in (("nq", "VOLI", DARK, "-", "NQ with VolDex"), ("nq", "VXN", DARK, (0, (5, 2)), "NQ with VXN"),
-                                 ("es", "VOLI", MID, (0, (1, 1.5)), "ES with VolDex")):
+    for sym, src, c, ls, lab in (("nq", "VOLI", ORANGE, "-", "NQ with VolDex"), ("nq", "VXN", BLUE, "-", "NQ with VXN"),
+                                 ("es", "VOLI", AQUA, "-", "ES with VolDex")):
         d = z[(z.symbol == sym) & (z.vol_source == src) & (z.period == "all") & (z.unit == "b=V/sqrt365")]
         side = ((d.hit_up + d.hit_dn) / 2 * 100).to_numpy()
-        ax.plot(d.k, side, color=c, linewidth=1.6, linestyle=ls, marker="o", markersize=4.5,
-                markerfacecolor=CARD if ls != "-" else c, markeredgecolor=c)
+        ax.plot(d.k, side, color=c, linewidth=1.8, linestyle=ls, marker="o", markersize=4.5,
+                markerfacecolor=c, markeredgecolor=CARD, markeredgewidth=0.8)
         below = src == "VXN"
         ax.text(1.04, side[2] - 3.0 if below else side[2] + 1.2, f"{side[2]:.0f}%", color=INK, fontsize=7.5,
                 ha="left", va="top" if below else "bottom")
@@ -513,13 +519,13 @@ def ev_zones(z):
 
 def extreme_times(t):
     fig = frame(8, "Share of regular sessions with the high / low in each 30-minute window. Calm = 0-1 lights "
-                   "(grey), stressed = 2+ (black).")
+                   "(grey), stressed = 2+ (blue).")
     buckets = t.bucket.unique()
     for i, ext in enumerate(("high", "low")):
         ax = fig.add_axes([L + 0.03 + i * 0.425, CB, 0.36, CT - CB - 0.04])
         w = 0.42
         vals = []
-        for j, (reg, c, lab) in enumerate((("calm (0-1 flags)", LIGHT, "calm"), ("stressed (2+ flags)", DARK, "stressed"))):
+        for j, (reg, c, lab) in enumerate((("calm (0-1 flags)", NEUTRAL, "calm"), ("stressed (2+ flags)", BLUE, "stressed"))):
             d = t[(t.extreme == ext) & (t.regime == reg)].set_index("bucket").reindex(buckets)
             ax.bar(np.arange(len(d)) + (j - 0.5) * (w + 0.02), d.pct, width=w, color=c, label=lab)
             vals.append(d.pct.to_numpy())
@@ -544,7 +550,7 @@ def ib_grid(zs):
     fig = frame(9, "First hour (09:30-10:30 ET). IB size measured against the VXN-implied daily move.")
     sizes = ["small", "medium", "large"]
     zs = zs.assign(size=zs.ib_size.str.split(" ").str[0])
-    cmap = LinearSegmentedColormap.from_list("grey", ["#f2f2f2", "#9a9a9a", "#2b2b2b"])
+    cmap = LinearSegmentedColormap.from_list("blue", ["#eaf3fe", "#84b9f3", "#2370cd", "#0e3d7e"])
     for i, (col, title) in enumerate((("both_sides", "Both IB extremes taken"),
                                       ("ext_first_ge1", "First break extends >= 1x IB"))):
         ax = fig.add_axes([0.17 + i * 0.395, CB + 0.03, 0.33, CT - CB - 0.07])
@@ -554,11 +560,11 @@ def ib_grid(zs):
         for r in range(2):
             for c in range(3):
                 v = m.values[r, c]
-                light_txt = v > 34
+                light_txt = v > 27
                 ax.text(c, r - 0.08, f"{v:.0f}%", ha="center", va="center", fontsize=13,
                         color=CARD if light_txt else INK, fontweight="bold")
                 ax.text(c, r + 0.27, f"n={int(n.values[r, c])}", ha="center", va="center", fontsize=6.5,
-                        color="#ececec" if light_txt else "#3a3a3a")
+                        color="#eaf3fe" if light_txt else "#1f3550")
         ax.set_xticks(range(3))
         ax.set_xticklabels(["small", "medium", "large"], fontsize=7.5)
         ax.set_yticks(range(2))
@@ -580,7 +586,7 @@ def ib_ladder(e):
     ax = fig.add_axes([L + 0.03, CB, R - L - 0.04, CT - CB])
     ks = sorted(e.k.unique())
     w = 0.36
-    for j, (reg, c, lab) in enumerate((("calm (0-1 flags)", LIGHT, "calm"), ("stressed (2+ flags)", DARK, "stressed"))):
+    for j, (reg, c, lab) in enumerate((("calm (0-1 flags)", NEUTRAL, "calm"), ("stressed (2+ flags)", BLUE, "stressed"))):
         dev = e[(e.regime == reg) & (e.period == "dev")].set_index("k").reindex(ks).first_side
         oot = e[(e.regime == reg) & (e.period == "oot")].set_index("k").reindex(ks).first_side
         xs = np.arange(len(ks)) + (j - 0.5) * (w + 0.03)
@@ -603,11 +609,11 @@ def ib_ladder(e):
 def gap_fill(g):
     order = ["<0.1σ", "0.1-0.25σ", "0.25-0.5σ", "0.5-0.75σ", "0.75-1σ", ">1σ"]
     fig = frame(11, "Share of NQ sessions trading back to the prior 16:00 close, by gap size in VXN-implied daily "
-                    "moves. Calm (grey) vs stressed (black).")
+                    "moves. Calm (grey) vs stressed (blue).")
     for i, dirn in enumerate(("gap down", "gap up")):
         ax = fig.add_axes([L + 0.03 + i * 0.425, CB, 0.36, CT - CB - 0.04])
         w = 0.42
-        for j, (reg, c, lab) in enumerate((("calm (0-1 flags)", LIGHT, "calm"), ("stressed (2+ flags)", DARK, "stressed"))):
+        for j, (reg, c, lab) in enumerate((("calm (0-1 flags)", NEUTRAL, "calm"), ("stressed (2+ flags)", BLUE, "stressed"))):
             d = g[(g.direction == dirn) & (g.regime == reg)].set_index("gap_size").reindex(order)
             xs = np.arange(len(order)) + (j - 0.5) * (w + 0.03)
             ax.bar(xs, d.fill_rate, width=w, color=c, label=lab)
@@ -634,7 +640,7 @@ def vx_curve(bleed, vev):
     b = bleed.set_index("state").reindex(order)
     ax = fig.add_axes([L + 0.03, CB + 0.03, 0.36, CT - CB - 0.07])
     vals = b.roll_effect_per_month.to_numpy()
-    ax.bar(range(4), vals, color=[MID if v < 0 else DARK for v in vals], width=0.6)
+    ax.bar(range(4), vals, color=[RED if v < 0 else BLUE for v in vals], width=0.6)
     for xx, v in zip(range(4), vals):
         ax.text(xx, v + (0.8 if v >= 0 else -0.8), f"{v:+.0f}%", ha="center", va="bottom" if v >= 0 else "top",
                 fontsize=8, color=INK)
@@ -652,9 +658,9 @@ def vx_curve(bleed, vev):
     for i, (s, lab) in enumerate(sigs):
         r = x.loc[s]
         sig = r.excess_ci5 > 0
-        ax2.vlines(i, r.excess_ci5 * 100, r.excess_ci95 * 100, color=DARK if sig else LIGHT, linewidth=1.6)
+        ax2.vlines(i, r.excess_ci5 * 100, r.excess_ci95 * 100, color=BLUE if sig else NEUTRAL, linewidth=1.6)
         if sig:
-            ax2.scatter([i], [r.excess * 100], s=34, color=DARK, zorder=3)
+            ax2.scatter([i], [r.excess * 100], s=34, color=BLUE, zorder=3)
         else:
             ax2.scatter([i], [r.excess * 100], s=34, facecolor=CARD, edgecolor=MID, linewidth=1.1, zorder=3)
         ax2.text(i + 0.12, r.excess * 100, f"{r.excess * 100:+.1f}%\nn={int(r.n)}", fontsize=7, color=INK, va="center")
