@@ -368,7 +368,7 @@ def terms():
 def scorecard(ev):
     x = ev[(ev.symbol == "nq") & (ev.period == "all") & ev.signal.isin(NAMES)]
     fig = frame(3, "Average NQ return after each signal minus the average of all days (dot), with 90% range (bar). "
-                   "Blue / red: better / worse than an ordinary day; open grey: indistinguishable.")
+                   "Blue / red: better / worse than an ordinary day; open grey: indistinguishable. n = signal episodes.")
     order = x[x.horizon == 20].set_index("signal").excess.sort_values().index
     for i, (h, lab) in enumerate(((5, "Next 5 days"), (20, "Next 20 days"))):
         ax = fig.add_axes([0.42 + i * 0.255, CB, 0.215, CT - CB - 0.02])
@@ -385,7 +385,8 @@ def scorecard(ev):
                 ax.text(hi + 0.25 if v > 0 else lo - 0.25, yy, pct(v, 1, True), ha="left" if v > 0 else "right",
                         va="center", fontsize=7.2, color=INK)
         ax.set_yticks(y)
-        ax.set_yticklabels([NAMES[s] for s in d.index] if i == 0 else [], fontsize=7.2)
+        n5 = x[x.horizon == 5].set_index("signal").n
+        ax.set_yticklabels([f"{NAMES[s]} n={int(n5[s])}" for s in d.index] if i == 0 else [], fontsize=7.2)
         panel_title(ax, lab)
         ax.xaxis.set_major_formatter(lambda v, _: f"{v:+.0f}%")
         ax.tick_params(axis="x", labelsize=7)
@@ -409,7 +410,8 @@ def paths(f, fut):
               ("tail_uncrowds", ORANGE, "-", 1.8, "TailDex/SkewDex < .29 again"),
               ("term_normalises", AQUA, "-", 1.8, "VIX/VIX3M < 1 again"),
               ("tech_stress", VIOLET, (0, (4, 2)), 1.8, "VXN/VIX >= 1.37")]
-    ends = [[base.iloc[-1], f"All days {pct(base.iloc[-1], 1, True)}", INK3]]
+    nb = int(cum.loc[cum.index >= "2013-06-21", 20].notna().sum())
+    ends = [[base.iloc[-1], f"All days {pct(base.iloc[-1], 1, True)} (n={nb:,})", INK3]]
     for name, c, ls, lw, lab in series:
         sub = cum.loc[cum.index.isin(events(f, name))].dropna()
         m = sub.mean()
@@ -446,7 +448,7 @@ def stress_count(f, fw):
         for xx, vv in enumerate(v):
             ax.text(xx, v.max() * 1.03, fmt.format(vv), ha="center", va="bottom", fontsize=7.5, color=INK)
         ax.set_xticks(range(len(v)))
-        ax.set_xticklabels(labels)
+        ax.set_xticklabels([f"{lb}\nn={n:,}" for lb, n in zip(labels, s.n)], fontsize=7)
         ax.set_xlabel("warning lights active", fontsize=7.5)
         panel_title(ax, title)
         ax.set_yticks([])
@@ -464,9 +466,12 @@ def bigger_moves(rm):
               "tech_stress": "VXN/VIX >= 1.37", "skew_capitulation": "SkewDex/VIX < 2", "near_stress": "VIX9D/VIX > 1",
               "skew_stress": "SkewDex/VIX < 3", "tail_crowded": "TailDex/SkewDex >= .29", "breadth_thrust": "S5FD thrust"}
     p = p.loc[[k for k in labels if k in p.index]]
+    nn = x.pivot_table(index="state", columns="value", values="n")
+    nn.columns = ["off", "on"]
+    p["n_on"] = nn.on.reindex(p.index)
     p["lift"] = p.on / p.off
     p = p.sort_values("lift")
-    fig = frame(6, "Next-day NQ range as a multiple of the VIX-implied move; light inactive (open grey) vs active (blue).")
+    fig = frame(6, "Next-day NQ range as a multiple of the VIX-implied move; light inactive (open grey) vs active (blue). n = days with the light active.")
     ax = fig.add_axes([0.32, CB, 0.53, CT - CB])
     y = np.arange(len(p))
     ax.hlines(y, p.off, p.on, color=PALE, linewidth=2.5)
@@ -475,7 +480,7 @@ def bigger_moves(rm):
     for yy, (a, b, lift) in enumerate(zip(p.off, p.on, p.lift)):
         ax.text(max(a, b) + 0.025, yy, f"{lift - 1:+.0%}", va="center", fontsize=7.5, color=INK)
     ax.set_yticks(y)
-    ax.set_yticklabels([labels[s] for s in p.index], fontsize=7.5)
+    ax.set_yticklabels([f"{labels[s]} n={int(n)}" for s, n in zip(p.index, p.n_on)], fontsize=7.2)
     ax.set_xlabel("next-day range / VIX-implied daily move", fontsize=7.5)
     ax.xaxis.set_major_formatter(lambda v, _: f"{v:.1f}x")
     ax.set_xlim(1.3, 2.05)
@@ -500,7 +505,7 @@ def ev_zones(z):
         below = src == "VXN"
         ax.text(1.04, side[2] - 3.0 if below else side[2] + 1.2, f"{side[2]:.0f}%", color=INK, fontsize=7.5,
                 ha="left", va="top" if below else "bottom")
-        ends.append([side[-1], lab])
+        ends.append([side[-1], f"{lab} (n={int(d.n.iloc[0]):,})"])
     ends.sort(key=lambda r: r[0])
     for i in range(1, len(ends)):
         ends[i][0] = max(ends[i][0], ends[i - 1][0] + 5)
@@ -527,7 +532,8 @@ def extreme_times(t):
         vals = []
         for j, (reg, c, lab) in enumerate((("calm (0-1 flags)", NEUTRAL, "calm"), ("stressed (2+ flags)", BLUE, "stressed"))):
             d = t[(t.extreme == ext) & (t.regime == reg)].set_index("bucket").reindex(buckets)
-            ax.bar(np.arange(len(d)) + (j - 0.5) * (w + 0.02), d.pct, width=w, color=c, label=lab)
+            ax.bar(np.arange(len(d)) + (j - 0.5) * (w + 0.02), d.pct, width=w, color=c,
+                   label=f"{lab} (n={int(d.n.iloc[0]):,})")
             vals.append(d.pct.to_numpy())
         vals = np.vstack(vals)
         for idx in (0, len(buckets) - 1):
@@ -582,17 +588,22 @@ def ib_grid(zs):
 
 
 def ib_ladder(e):
-    fig = frame(10, "Share of NQ sessions in which the first-broken side extends at least k x the IB range.")
+    fig = frame(10, "Share of NQ sessions in which the first-broken side extends at least k x the IB range. "
+                    "n = sessions with a first break.")
     ax = fig.add_axes([L + 0.03, CB, R - L - 0.04, CT - CB])
     ks = sorted(e.k.unique())
     w = 0.36
+    noot = []
     for j, (reg, c, lab) in enumerate((("calm (0-1 flags)", NEUTRAL, "calm"), ("stressed (2+ flags)", BLUE, "stressed"))):
         dev = e[(e.regime == reg) & (e.period == "dev")].set_index("k").reindex(ks).first_side
         oot = e[(e.regime == reg) & (e.period == "oot")].set_index("k").reindex(ks).first_side
         xs = np.arange(len(ks)) + (j - 0.5) * (w + 0.03)
-        ax.bar(xs, dev, width=w, color=c, label=f"{lab}, 2010-2022")
+        n_dev = int(e[(e.regime == reg) & (e.period == "dev")].n.iloc[0])
+        n_oot = int(e[(e.regime == reg) & (e.period == "oot")].n.iloc[0])
+        noot.append(n_oot)
+        ax.bar(xs, dev, width=w, color=c, label=f"{lab}, 2010-2022 (n={n_dev:,})")
         ax.scatter(xs, oot, s=24, facecolor=CARD, edgecolor=INK, linewidth=1.1, zorder=3,
-                   label="2023-2026" if j == 1 else None)
+                   label=f"2023-2026 (n={noot[0]}/{noot[1]})" if j == 1 else None)
         for xx, v, o in zip(xs, dev, oot):
             ax.text(xx, max(v, o) + 2.5, f"{v:.0f}%", ha="center", va="bottom", fontsize=7.5, color=INK)
     ax.set_xticks(range(len(ks)))
@@ -617,8 +628,10 @@ def gap_fill(g):
             d = g[(g.direction == dirn) & (g.regime == reg)].set_index("gap_size").reindex(order)
             xs = np.arange(len(order)) + (j - 0.5) * (w + 0.03)
             ax.bar(xs, d.fill_rate, width=w, color=c, label=lab)
-            for xx, v in zip(xs, d.fill_rate):
+            for xx, v, n in zip(xs, d.fill_rate, d.n):
                 ax.text(xx, v + 1.5, f"{v:.0f}", ha="center", va="bottom", fontsize=6.3, color=INK)
+                ax.text(xx, 1.5, f"n={int(n)}", ha="center", va="bottom", rotation=90, fontsize=5.2,
+                        color=CARD if j == 1 else INK)
         ax.set_xticks(range(len(order)))
         ax.set_xticklabels(["<.1", ".1-.25", ".25-.5", ".5-.75", ".75-1", ">1"], fontsize=6.6)
         ax.set_xlabel("gap size (sigma)", fontsize=7.5)
@@ -646,7 +659,7 @@ def vx_curve(bleed, vev):
                 fontsize=8, color=INK)
     ax.axhline(0, color=INK2, linewidth=0.8)
     ax.set_xticks(range(4))
-    ax.set_xticklabels(labs, fontsize=7)
+    ax.set_xticklabels([f"{lb}\n{int(dd):,} days" for lb, dd in zip(labs, b.days)], fontsize=6.6)
     ax.yaxis.set_major_formatter(lambda v, _: f"{v:+.0f}%")
     ax.set_ylim(-17, 17)
     panel_title(ax, "Roll effect / month")
