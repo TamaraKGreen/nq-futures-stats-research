@@ -1,158 +1,158 @@
-# Volatility study: plain-English notes for each slide
+# Volatility study: notes for each slide
 
-Same text as the slides, for the thread or a write-up.
+Same text as the slides, for thread or write-up use.
 
-## 1. What we tested
+## 1. Volatility indicators and index futures
 
-**The Question.** Traders watch 'fear gauge' readings: VIX against VIX3M, SkewDex, TailDex, breadth. Do they actually tell you where NQ and ES go next, or how far they move?
+**Research question.** Whether widely followed 'fear gauge' readings - VIX relative to VIX3M, SkewDex, TailDex, market breadth - carry information about the subsequent direction or magnitude of NQ and ES futures.
 
-**The Data.** NQ futures 2010–2026 and ES 2011–2026 at one-minute detail · VIX family indexes from Cboe (2009 on) · Nations SkewDex, TailDex and VolDex (2013 on) · S&P 500 breadth (2017 on) · every VIX futures contract since 2004.
+**Data.** NQ futures 2010-2026 and ES 2011-2026 at one-minute resolution; Cboe VIX family indexes (2009 on); Nations SkewDex, TailDex and VolDex (2013 on); S&P 500 breadth (2017 on); every VIX futures contract since 2004.
 
-**How We Tested**
+**Methodology**
 
-- Each reading was taken at the day's close and the trade assumed at the futures close that day, so nothing uses information from the future.
-- Every result is compared with an ordinary day. NQ rises in roughly two of every three months anyway, so 'up 65% of the time' only means something against that baseline.
-- Rules were fixed before testing. Patterns found in 2010–2022 were then checked on 2023–2026, data that was never used to find them.
-- Futures contract rolls were stitched out, so multi-day returns are real.
+- Each reading was taken at the daily close, with positions assumed at the futures close the same day; no information from later periods enters any result.
+- All results are measured against an unconditional baseline. NQ rose in roughly two of every three months, so a 65% positive rate is meaningful only relative to that baseline.
+- Rules were specified before testing. Patterns identified in 2010-2022 were evaluated on 2023-2026, a period not used in their construction.
+- Futures contract rolls were adjusted out, so multi-day returns reflect actual price changes.
 
-**What We Found**
+**Key findings**
 
-- Fear readings tell you HOW FAR the market is likely to move far better than WHICH WAY.
-- None of them predicts tomorrow's direction.
-- A handful carry an edge over the next 1–4 weeks (slides 3–4).
-- Stress changes the shape of the day: bigger ranges, later highs and lows, more two-sided IB days (slides 5–11).
+- Volatility readings indicate the likely magnitude of movement far more reliably than its direction.
+- None predicts the following day's direction.
+- A small number carry an edge over one to four weeks (slides 3-4).
+- Stress alters the intraday profile: wider ranges, later extremes and more two-sided IB sessions (slides 5-11).
 
-## 2. The terms
+## 2. Definitions
 
-- **VIX**: The options market's estimate of how much the S&P 500 will swing over the next 30 days, as a yearly %. Divide by 16 for a rough daily move: VIX 16 ≈ 1% a day.
+- **VIX**: The options market's estimate of S&P 500 volatility over the next 30 days, annualised. Divided by 16 it approximates the daily move: VIX 16 = about 1% a day.
 - **VIX9D / VIX3M**: The same estimate over the next 9 days and the next 3 months.
-- **VIX/VIX3M**: Near-term fear versus longer-term fear. Normally below 1. At 1 or above the curve is 'inverted': the market is more worried about now than later.
-- **VXN**: The VIX of the Nasdaq-100, the index behind NQ.
-- **VolDex (VOLI)**: Implied volatility of at-the-money SPY options: a cleaner VIX that leaves out the extra cost of crash protection.
-- **SkewDex (SDEX)**: The price of normal downside protection (puts about one standard move below the market). SkewDex/VIX under 2 means protection is cheap relative to fear: typical of panic peaks.
-- **TailDex (TDEX)**: The price of crash protection (puts three standard moves below). TailDex/SkewDex high means crash hedges are crowded.
-- **S5FD**: Share of S&P 500 stocks above their 5-day average. ≤ 10 = washout; a jump from ≤ 25 to ≥ 90 = thrust.
-- **Warning lights**: Six of the readings above, each on or off. 0–1 on = calm, 2 or more = stressed.
-- **Expected move (σ)**: The day's typical move implied by a vol index: index ÷ 16 in %. Measuring ranges and gaps in σ makes 2012 and 2025 comparable.
-- **Initial balance (IB)**: The range of the first hour of the regular session, 09:30–10:30 ET.
-- **VX1, VX2 · contango**: The front and second VIX futures. Contango: futures priced above spot VIX (normal). Backwardation: spot above futures (stress).
+- **VIX/VIX3M**: Near-term relative to longer-term implied volatility. Normally below 1; at or above 1 the curve is 'inverted', indicating greater concern about the present than the future.
+- **VXN**: The VIX equivalent for the Nasdaq-100, the index underlying NQ.
+- **VolDex (VOLI)**: Implied volatility of at-the-money SPY options: a measure of volatility excluding the premium for crash protection.
+- **SkewDex (SDEX)**: The price of standard downside protection (puts about one standard move below the market). SkewDex/VIX below 2 indicates protection is cheap relative to fear, typical of panic extremes.
+- **TailDex (TDEX)**: The price of crash protection (puts three standard moves below). A high TailDex/SkewDex indicates crowded crash hedging.
+- **S5FD**: Share of S&P 500 stocks above their 5-day average. <= 10 = washout; a rise from <= 25 to >= 90 within 10 days = thrust.
+- **Warning lights**: Six of the readings above, each active or inactive. 0-1 active = calm; 2 or more = stressed.
+- **Expected move (sigma)**: The daily move implied by a volatility index: index / 16, in %. Measuring ranges and gaps in sigma makes different years comparable.
+- **Initial balance (IB)**: The range of the first hour of the regular session, 09:30-10:30 ET.
+- **VX1, VX2; contango**: The front and second VIX futures. Contango: futures above spot VIX (the normal state). Backwardation: spot above futures (stress).
 
-## 3. Which signals moved NQ
+## 3. NQ forward returns by fear-gauge signal
 
-![Which signals moved NQ](03_signal_scorecard.png)
+![NQ forward returns by fear-gauge signal](03_signal_scorecard.png)
 
-**What we looked at.** 15 readings from the fear gauge. For each one: NQ's average return over the next 5 and 20 trading days after it appeared, minus the average return of all days. Each dot is that difference; the bar is the range it plausibly lies in (90%).
+**Method.** Fifteen fear-gauge readings were evaluated. For each, the average NQ return over the following 5 and 20 trading days was compared with the average return of all days. Dots show the difference; bars show the 90% confidence range.
 
-**Why it matters.** Plenty of traders treat a VIX spike or an inverted curve as a buy or sell signal. This checks whether that ever worked once you compare it with an ordinary day.
+**Rationale.** VIX spikes and curve inversions are widely treated as buy or sell signals. Their value can only be judged against an ordinary day's return.
 
-**What we found.** Most readings (grey) did no better than a random day. Four stood out: SkewDex/VIX below 2 (+2.8% in 5 days), VIX/VIX3M and TailDex/SkewDex falling back below their lines (+1.6% to +2.1% over 20 days), and VXN/VIX at 1.37 or higher (−2.2% over 20 days).
+**Findings.** Most readings were indistinguishable from an ordinary day. Four stood out: SkewDex/VIX below 2 (+2.8% over 5 days); VIX/VIX3M and TailDex/SkewDex falling back below their thresholds (+1.6% to +2.1% over 20 days); and VXN/VIX at or above 1.37 (-2.2% over 20 days).
 
-**How to use it.** These are swing context for days to weeks, not day-trade entries. None of them predicts tomorrow's direction. Use them to lean your bias: less keen to press shorts after capitulation, more careful with NQ longs while tech stress is on.
+**Application.** These readings are context for swing horizons of days to weeks, not intraday entry signals; none predicted the next day's direction. They are best used to weight directional bias, e.g. caution on NQ longs during tech stress.
 
-## 4. Paths after the clearest signals
+## 4. NQ path after the four distinctive signals
 
-![Paths after the clearest signals](04_paths_after_signals.png)
+![NQ path after the four distinctive signals](04_paths_after_signals.png)
 
-**What we looked at.** The day-by-day average path of NQ after the four signals that stood out, against the average path from any day (grey dashed line).
+**Method.** The average day-by-day NQ path following the four distinctive signals is compared with the average path from all days (light grey).
 
-**Why it matters.** A 20-day average hides the journey. A signal that drops 5% before it pays is hard to hold, and the path shows how the edge actually arrives.
+**Rationale.** A 20-day average conceals the route taken; a signal that first declines 5% is difficult to hold in practice.
 
-**What we found.** After capitulation NQ ran up fast in the first week and was +6.1% after 20 days, against +1.4% normally. But that is only 14 cases, the typical dip along the way was about 2.5%, and Feb 2020 fell 20% first. The curve signals ground higher steadily; tech stress drifted lower.
+**Findings.** Following capitulation, NQ rose sharply in the first week and averaged +6.1% after 20 days, versus +1.4% for all days. The sample is small (14 cases), the median interim drawdown was about 2.5%, and the February 2020 case fell 20% first. The curve signals advanced steadily; tech stress drifted lower.
 
-**How to use it.** These edges build over weeks and can fail. If you swing them, size for the drawdown, not the average, and don't expect every case to work.
+**Application.** The effects accrue over weeks and do not hold in every case. Position size should reflect the interim drawdown rather than the average outcome.
 
-## 5. Warning-light count
+## 5. Range and return by warning-light count
 
-![Warning-light count](05_stress_count.png)
+![Range and return by warning-light count](05_stress_count.png)
 
-**What we looked at.** Six warning lights from the gauge, counted every day: VIX/VIX3M ≥ 1, VIX9D/VIX > 1, SkewDex/VIX < 3, TailDex/SkewDex ≥ 0.29, VXN/VIX ≥ 1.37 and VolDex IV percentile ≥ 90. Days are grouped by how many were on at the close.
+**Method.** Six warning lights were recorded daily: VIX/VIX3M >= 1, VIX9D/VIX > 1, SkewDex/VIX < 3, TailDex/SkewDex >= 0.29, VXN/VIX >= 1.37 and VolDex IV percentile >= 90. Days are grouped by the number active at the close.
 
-**Why it matters.** One number that says what kind of market you are in, and how hard it is likely to swing tomorrow.
+**Rationale.** A single count summarises the prevailing regime and the likely scale of the next day's movement.
 
-**What we found.** The next day's range climbs from 1.3% with no lights on to 4.6% with five or six. Average 20-day returns were higher on high-stress days too, but with much bigger swings in both directions.
+**Findings.** The next-day range increases from 1.3% with no lights active to 4.6% with five or six. Average 20-day returns were also higher in high-stress regimes, accompanied by substantially larger swings in both directions.
 
-**How to use it.** Risk first. With 3+ lights on, the same dollar risk means fewer contracts and wider stops, and a daily loss limit gets hit much faster. A higher average return is not an easy trade.
+**Application.** The count is primarily a risk input. With three or more lights active, equal dollar risk implies fewer contracts and wider stops, and daily loss limits are reached sooner.
 
-## 6. Bigger moves than VIX implies
+## 6. Realised versus VIX-implied range under stress
 
-![Bigger moves than VIX implies](06_bigger_moves_in_stress.png)
+![Realised versus VIX-implied range under stress](06_bigger_moves_in_stress.png)
 
-**What we looked at.** NQ's next-day range divided by the range VIX itself predicts (VIX ÷ 16 ≈ the expected daily move in %), with each warning light on versus off.
+**Method.** The next-day NQ range is expressed as a multiple of the range implied by VIX (VIX / 16 = expected daily move in %), with each warning light active versus inactive.
 
-**Why it matters.** Most expected-move tools assume VIX already prices in the stress. If it doesn't, stops and targets built on it are too tight on exactly the days that hurt.
+**Rationale.** Expected-move tools generally assume that VIX already reflects prevailing stress. Where it does not, stops and targets derived from it are too narrow on the most volatile days.
 
-**What we found.** With the curve inverted, IV high, breadth washed out or tech under stress, NQ moved 20–26% more than VIX implied. Crowded crash hedges and breadth thrusts made little difference.
+**Findings.** With the curve inverted, implied volatility elevated, breadth washed out or tech under stress, NQ moved 20-26% more than VIX implied. Crowded crash hedging and breadth thrusts showed little effect.
 
-**How to use it.** On these days, widen stops and targets by about a fifth to a quarter, or cut size so your dollar risk stays the same. A move that looks stretched by normal standards may be ordinary in this regime.
+**Application.** In these conditions, stops and targets warrant widening by roughly 20-25%, or position size reducing to hold dollar risk constant. Moves that appear extended by normal standards may be typical of the regime.
 
-## 7. Expected-move zones
+## 7. Expected-move zone hit rates by index
 
-![Expected-move zones](07_expected_move_zones.png)
+![Expected-move zone hit rates by index](07_expected_move_zones.png)
 
-**What we looked at.** Expected-move zones as many TradingView scripts draw them: prior close ± k × (vol index ÷ √365). We counted how often each session reached each zone, per side, using different vol indexes.
+**Method.** Expected-move zones were constructed as in many TradingView scripts: prior close +/- k x (volatility index / sqrt 365). The share of sessions reaching each zone, per side, was measured for different volatility indexes.
 
-**Why it matters.** A level only helps if you know how often price gets there. Using an S&P vol index on the Nasdaq can quietly change those odds.
+**Rationale.** A level is informative only when its hit rate is known. Applying an S&P-based index to the Nasdaq alters those rates.
 
-**What we found.** The same 1× zone built from VolDex (an S&P measure) was hit on 43% of NQ sessions per side, but 30% on ES. Built from VXN (the Nasdaq's VIX), NQ came in at 27%, in line with ES. Classic zones are also hit far more on stressed days, so our updated indicator scales them by VIX/VIX3M.
+**Findings.** The 1x zone built from VolDex (an S&P measure) was reached in 43% of NQ sessions per side, against 30% for ES. Built from VXN (the Nasdaq-100 VIX), NQ recorded 27%, in line with ES. Classic zones are also reached far more often in stressed regimes; the updated indicator therefore scales them by VIX/VIX3M.
 
-**How to use it.** On NQ, build expected-move levels from VXN. Know the odds: a 1× zone is touched in roughly 1 session in 3 or 4 per side, a 1.5× zone in about 1 in 8 to 10.
+**Application.** For NQ, expected-move levels are better derived from VXN. As a guide, a 1x zone is reached in roughly one session in three to four per side, and a 1.5x zone in one in eight to ten.
 
-## 8. When the high and low print
+## 8. Timing of the session high and low
 
-![When the high and low print](08_high_low_timing.png)
+![Timing of the session high and low](08_high_low_timing.png)
 
-**What we looked at.** Which 30-minute window of the regular session (09:30–16:00 ET) set the day's high and low, split into calm days (0–1 warning lights) and stressed days (2+).
+**Method.** For each regular session (09:30-16:00 ET), the 30-minute window containing the high and the low was recorded, separately for calm days (0-1 warning lights) and stressed days (2+).
 
-**Why it matters.** Knowing when extremes usually print helps you decide when to fade a move and when to let a trade run.
+**Rationale.** The typical timing of extremes informs when a move is better faded and when a position is better held.
 
-**What we found.** The opening half hour is the most common time for the high or low either way, and the last half hour is next. On stressed days the close matters more: lows set in the final 30 minutes rise from 12% to 18% of sessions, highs from 20% to 24%.
+**Findings.** The opening half hour is the most frequent window for either extreme, followed by the final half hour. On stressed days the close gains importance: lows in the final 30 minutes rise from 12% to 18% of sessions, highs from 20% to 24%.
 
-**How to use it.** On stress days, don't assume the range is set by lunchtime; late breaks are more common. On calm days the open often marks one end of the day.
+**Application.** In stressed regimes the day's range should not be assumed complete by midday, as late breaks are more frequent. In calm regimes the open frequently marks one extreme.
 
-## 9. IB size and stress
+## 9. IB outcomes by IB size and regime
 
-![IB size and stress](09_ib_size_and_stress.png)
+![IB outcomes by IB size and regime](09_ib_size_and_stress.png)
 
-**What we looked at.** The initial balance (IB) is the first hour's range, 09:30–10:30 ET. We sized it against the day's expected move (small < 0.45σ, large > 0.62σ), then asked: how often do both the IB high and low get taken, and how often does the first break run another full IB?
+**Method.** The initial balance (IB) is the first hour's range, 09:30-10:30 ET. Its size was measured against the day's expected move (small < 0.45 sigma, large > 0.62 sigma), and two outcomes recorded: both IB extremes taken, and the first break extending a further 1x IB.
 
-**Why it matters.** IB traders choose between fading the edges and trading the breakout. Whether an IB is 'small' depends on volatility, not on a fixed number of points.
+**Rationale.** IB traders choose between fading the extremes and trading the breakout. Whether an IB is small depends on volatility rather than a fixed point value.
 
-**What we found.** A small IB on a stressed day saw both sides taken 47% of the time and the first break run 1× the IB 49% of the time. A large IB on a calm day: 9% and 13%.
+**Findings.** Small IBs on stressed days saw both sides taken in 47% of sessions and the first break extend 1x in 49%. Large IBs on calm days: 9% and 13%.
 
-**How to use it.** Small IB in a high-vol regime: expect expansion and give breakouts room. Large IB on a calm day: the range is often set, edge fades work more often, take profits sooner.
+**Application.** A small IB in a high-volatility regime points to expansion, favouring room for breakouts. A large IB on a calm day frequently marks the day's range, favouring fades of the extremes and earlier profit-taking.
 
-## 10. IB extension ladder
+## 10. Extension of the first IB break
 
-![IB extension ladder](10_ib_extension_ladder.png)
+![Extension of the first IB break](10_ib_extension_ladder.png)
 
-**What we looked at.** Once price first breaks out of the IB, how far beyond it does it travel, in multiples of the IB's own range? Bars are 2010–2022; dots are 2023–2026, data never used to build anything.
+**Method.** Following the first break of the IB, the furthest extension beyond it was measured in multiples of the IB range. Bars show 2010-2022; dots show 2023-2026, a period not used in constructing the analysis.
 
-**Why it matters.** It turns profit targets into odds instead of guesses, and it shows whether those odds held up recently.
+**Rationale.** Expressing targets as probabilities replaces guesswork, and the later period tests whether those probabilities persisted.
 
-**What we found.** Calm days: the first break reaches 0.5× the IB about 52% of the time, 1× 23%, 1.5× 10%, 2× 4%. Stressed days run further: 60%, 29%, 15%, 7%. Recent years match. Only 52% of first breaks are still beyond the IB at the close.
+**Findings.** On calm days the first break reached 0.5x the IB in about 52% of sessions, 1x in 23%, 1.5x in 10% and 2x in 4%. Stressed days extended further: 60%, 29%, 15% and 7%. Recent years are consistent. Only 52% of first breaks remained beyond the IB at the close.
 
-**How to use it.** Take partials near 0.5×. A full 1× is roughly a 1-in-4 shot on calm days, so trail runners rather than holding for it. Don't assume a breakout holds into the close.
+**Application.** Partial profits near 0.5x are supported by the data. A full 1x extension is roughly a one-in-four outcome on calm days, favouring trailing stops over fixed targets. A breakout should not be assumed to hold into the close.
 
-## 11. Gap fills
+## 11. Gap-fill rates by gap size
 
-![Gap fills](11_gap_fill.png)
+![Gap-fill rates by gap size](11_gap_fill.png)
 
-**What we looked at.** The gap is the 09:30 open versus the prior 16:00 close. A gap fills if price trades back to that close during the session. We measured gap size in expected moves and split calm from stressed days.
+**Method.** The gap is defined as the 09:30 open relative to the prior 16:00 close, and is filled if price trades back to that close during the session. Gap size was measured in expected moves (sigma), for calm and stressed days.
 
-**Why it matters.** Gap fills are a popular setup, but the odds depend almost entirely on how big the gap is relative to the day's normal movement.
+**Rationale.** Gap fills are a common setup, yet their probability depends largely on gap size relative to normal daily movement.
 
-**What we found.** Tiny gaps (under 0.1σ) filled 91–98% of the time. Gaps of 0.25–0.5σ filled about half the time, gaps over 1σ only 15–25%. On stressed days gap-downs filled more often at every size.
+**Findings.** Gaps under 0.1 sigma filled in 91-98% of sessions; gaps of 0.25-0.5 sigma in about half; gaps over 1 sigma in only 15-25%. On stressed days, gap-downs filled more often at every size.
 
-**How to use it.** Convert the gap into expected moves: gap % ÷ (VXN ÷ 16). Small gaps: the fill is the base case. Big gaps: don't assume a fill; trend days are more likely.
+**Application.** Gaps are best assessed in expected moves: gap % / (VXN / 16). For small gaps a fill is the base case; for large gaps a fill should not be assumed, as trend days are more likely.
 
-## 12. VIX futures curve
+## 12. VIX futures: roll effect and curve reversals
 
-![VIX futures curve](12_vix_futures_curve.png)
+![VIX futures: roll effect and curve reversals](12_vix_futures_curve.png)
 
-**What we looked at.** The daily price of every VIX futures contract since 2004. We rebuilt a VXX-style long-VIX-futures index, separated the roll from moves in VIX itself, and tested curve flips on NQ.
+**Method.** Daily settlement prices of every VIX futures contract since 2004 were used to reconstruct a VXX-style long-VIX-futures index. The roll effect was separated from changes in VIX itself, and curve reversals were tested against NQ.
 
-**Why it matters.** The futures curve explains why long-VIX products lose money most of the time, and its flips mark when stress is building or fading.
+**Rationale.** The futures curve explains why long-VIX products lose value most of the time, and its reversals indicate when stress is building or fading.
 
-**What we found.** Normal contango (futures above spot) on 70% of days. In steep contango the roll alone cost a long-VIX position about 12% a month; in backwardation it paid about 13% a month if VIX held still, but VIX usually fell from there. Of the flip-backs, only VIX/VIX3M carried a real edge for NQ.
+**Findings.** The curve was in contango (futures above spot) on 70% of days. In steep contango the roll alone cost a long-VIX position about 12% per month; in backwardation it contributed about 13% per month with VIX unchanged, although VIX typically declined from such levels. Of the reversal signals, only VIX/VIX3M carried a measurable edge for NQ.
 
-**How to use it.** Backwardation means a stress regime: expect bigger ranges. For timing, watch VIX/VIX3M dropping back below 1, not the moment it inverts.
+**Application.** Backwardation identifies a stress regime with wider expected ranges. For timing, VIX/VIX3M returning below 1 is more informative than the initial inversion.
