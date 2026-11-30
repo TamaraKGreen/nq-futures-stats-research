@@ -1,8 +1,8 @@
 """Slides summarising the volatility-signal study for futures traders (light, monochrome, 4:5 portrait).
 
-    python3 research/vol_signals/charts.py      # after study.py, intraday.py, ib.py and vx_curve.py
+    python3 "Vix and Volatility study/vol_signals/charts.py"      # after study.py, intraday.py, ib.py and vx_curve.py
 
-Writes research/vol_signals/charts/NN_name.png (1600 x 2000) and research/vol_signals/charts/NOTES.md (the same
+Writes Vix and Volatility study/vol_signals/charts/NN_name.png (1600 x 2000) and Vix and Volatility study/vol_signals/charts/NOTES.md (the same
 notes, for thread text). Each chart slide carries four notes: method, rationale, findings, application.
 Style: off-white page, white card with a hairline border, monospace type, uppercase headings, greyscale marks
 coloured data marks (validated light palette: blue / orange / aqua / violet, red only for "worse"), monochrome
@@ -22,12 +22,14 @@ from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 from matplotlib.patches import Rectangle  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
+STUDY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from research.vol_signals.signals import events, load_features  # noqa: E402
-from research.vol_signals.study import forward_table  # noqa: E402
+sys.path.insert(0, str(STUDY))
+from vol_signals.signals import events, load_features  # noqa: E402
+from vol_signals.study import forward_table  # noqa: E402
 
-RES = ROOT / "research" / "vol_signals" / "results"
-OUT = ROOT / "research" / "vol_signals" / "charts"
+RES = STUDY / "vol_signals" / "results"
+OUT = STUDY / "vol_signals" / "charts"
 
 PAGE, CARD, PANEL = "#f4f4f4", "#ffffff", "#f8f8f8"
 BORDER, PANEL_BORDER = "#d6d6d6", "#e2e2e2"
@@ -711,7 +713,7 @@ def main():
     for old in OUT.glob("*.png"):
         old.unlink()
     f = load_features()
-    fut = pd.read_parquet(ROOT / "research" / "vol_signals" / "daily_futures.parquet")
+    fut = pd.read_parquet(STUDY / "vol_signals" / "daily_futures.parquet")
     fw = forward_table(fut)
     fw = fw[fw.index.isin(f.index)]
     intro()

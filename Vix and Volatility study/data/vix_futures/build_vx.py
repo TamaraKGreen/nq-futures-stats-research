@@ -1,11 +1,11 @@
 """Combine Cboe VX (VIX futures) daily settlement files into one CSV.
 
-    python3 research/data/vix_futures/build_vx.py <raw_dir>
+    python3 "Vix and Volatility study/data/vix_futures/build_vx.py" <raw_dir>
 
 <raw_dir>/new/YYYY-MM-DD.csv  (cdn.cboe.com/data/us/futures/market_statistics/historical_data/VX/VX_<expiry>.csv)
 <raw_dir>/arch/<M><YY>.csv    (cdn.cboe.com/resources/futures/archive/volume-and-price/CFE_<M><YY>_VX.csv, 2004-2012)
 
-Writes research/data/vix_futures/vx_settlements.csv.gz: date, contract, expiry, settle, volume, open_interest.
+Writes Vix and Volatility study/data/vix_futures/vx_settlements.csv.gz: date, contract, expiry, settle, volume, open_interest.
 - Rows with a zero settle (listed but untraded) are dropped.
 - Before 2007-03-26 VX was quoted on 10x VIX; those settles are divided by 10.
 - expiry = final settlement date: from the file name for current-format files (VX_<expiry>.csv); for archive files

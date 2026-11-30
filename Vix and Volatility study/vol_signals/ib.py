@@ -1,7 +1,7 @@
 """Initial balance (IB, 09:30-10:29 New York) on NQ, split by the previous day's volatility condition.
 
-    python3 research/vol_signals/intraday.py   # first: builds results/intraday_sessions.parquet
-    python3 research/vol_signals/ib.py
+    python3 "Vix and Volatility study/vol_signals/intraday.py"   # first: builds results/intraday_sessions.parquet
+    python3 "Vix and Volatility study/vol_signals/ib.py"
 
 Per session (RTH 09:30-15:59, raw 1-minute prices; no roll happens inside RTH):
 - ib_sig      IB range / (prior RTH close x sigma_d), sigma_d = VXN / sqrt(252): IB size in implied one-day moves
@@ -21,10 +21,12 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
+STUDY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(STUDY))
 from research.scripts.build_15y import load_15y  # noqa: E402
 
-OUT = ROOT / "research" / "vol_signals" / "results"
+OUT = STUDY / "vol_signals" / "results"
 DEV_END = pd.Timestamp("2022-12-31")
 EXT_LEVELS = (0.25, 0.5, 1.0, 1.5, 2.0)
 

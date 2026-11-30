@@ -1,12 +1,12 @@
 """Part 3: intraday NQ behaviour by volatility condition.
 
-    python3 research/vol_signals/build_daily.py    # once
-    python3 research/vol_signals/intraday.py
+    python3 "Vix and Volatility study/vol_signals/build_daily.py"    # once
+    python3 "Vix and Volatility study/vol_signals/intraday.py"
 
 For each NQ session, the condition is read from the index closes of the **previous** trading day (known by 16:15
 the evening before), so every split here is known before the session starts.
 
-Writes to research/vol_signals/results/:
+Writes to Vix and Volatility study/vol_signals/results/:
 - intraday_sessions.parquet   one row per session with every measure below plus the conditions
 - intraday_by_condition.csv   averages per condition (state on/off, stress-count and VXN buckets), dev/oot/all
 - intraday_gap_fill.csv       gap-fill rates by gap size, calm vs stressed
@@ -30,11 +30,13 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
+STUDY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(STUDY))
 from research.scripts.build_15y import load_15y  # noqa: E402
-from research.vol_signals.signals import load_features  # noqa: E402
+from vol_signals.signals import load_features  # noqa: E402
 
-OUT = ROOT / "research" / "vol_signals" / "results"
+OUT = STUDY / "vol_signals" / "results"
 DEV_END = pd.Timestamp("2022-12-31")
 STATES = ["term_inverted", "near_stress", "skew_stress", "skew_capitulation", "tail_crowded", "tech_stress", "iv_high",
           "breadth_washout", "breadth_thrust"]
@@ -64,7 +66,7 @@ def rth_minute_stats():
 def build_sessions():
     s = rth_minute_stats()
     s = s[s.bars >= 380]
-    d = pd.read_parquet(ROOT / "research" / "vol_signals" / "daily_futures.parquet")
+    d = pd.read_parquet(STUDY / "vol_signals" / "daily_futures.parquet")
     d = d[(d.symbol == "nq") & (d.src == "1min")].set_index("date").sort_index()
     prev_close, prev_rth_close = d.close.shift(1), d.rth_close.shift(1)  # roll-adjusted
     # adjusted RTH open = raw RTH open scaled by that session's adjustment factor (adjusted / raw)

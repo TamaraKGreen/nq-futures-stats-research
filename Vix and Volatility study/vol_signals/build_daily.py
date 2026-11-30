@@ -1,8 +1,8 @@
 """Build roll-adjusted daily NQ and ES bars (plus intraday NQ session fields) for the volatility-signal study.
 
-    python3 research/vol_signals/build_daily.py
+    python3 "Vix and Volatility study/vol_signals/build_daily.py"
 
-Writes research/vol_signals/daily_futures.parquet and research/vol_signals/rolls.csv.
+Writes Vix and Volatility study/vol_signals/daily_futures.parquet and Vix and Volatility study/vol_signals/rolls.csv.
 
 Why this exists
 ---------------
@@ -33,10 +33,12 @@ import pandas as pd
 import pandas_market_calendars as mcal
 
 ROOT = Path(__file__).resolve().parents[2]
+STUDY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(STUDY))
 from research.scripts.build_15y import load_15y  # noqa: E402
 
-OUT = ROOT / "research" / "vol_signals"
+OUT = STUDY / "vol_signals"
 ROLL_TABLE = ROOT / "research" / "data" / "roll_table.csv"
 TOPUP = OUT / "nt_daily_topup.csv"
 

@@ -63,7 +63,7 @@ TradingView's history for the 5-day series (S5FD, NDFD) starts in 2017, so bread
 import pandas as pd
 
 def load_vol(sym):
-    return pd.read_csv(f"research/data/vol_indexes/{sym}.csv", parse_dates=["date"], index_col="date")
+    return pd.read_csv(f"Vix and Volatility study/data/vol_indexes/{sym}.csv", parse_dates=["date"], index_col="date")
 
 vol = pd.concat({s: load_vol(s)["close"] for s in ["VIX", "VIX3M", "VOLI", "SDEX", "TDEX"]}, axis=1)
 vol["SDEX/VIX"] = vol.SDEX / vol.VIX

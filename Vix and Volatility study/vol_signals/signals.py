@@ -1,6 +1,6 @@
-"""Daily features and signal flags built from research/data/vol_indexes (the "fear gauge" chart's inputs).
+"""Daily features and signal flags built from Vix and Volatility study/data/vol_indexes (the "fear gauge" chart's inputs).
 
-    from research.vol_signals.signals import load_features, SIGNALS
+    from vol_signals.signals import load_features, SIGNALS
     f = load_features()          # one row per NYSE trading day, index = date
 
 Every value on date t uses only index closes up to and including t (published ~16:00-16:15 New York), so a signal
@@ -16,7 +16,8 @@ import pandas as pd
 import pandas_market_calendars as mcal
 
 ROOT = Path(__file__).resolve().parents[2]
-VOL = ROOT / "research" / "data" / "vol_indexes"
+STUDY = Path(__file__).resolve().parents[1]
+VOL = STUDY / "data" / "vol_indexes"
 SYMS = ["VIX", "VIX1D", "VIX9D", "VIX3M", "VIX6M", "VXN", "VOLI", "SDEX", "TDEX", "S5FD", "NDFD", "S5TH", "S5FI"]
 
 

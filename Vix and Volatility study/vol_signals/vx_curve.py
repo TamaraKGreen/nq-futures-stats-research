@@ -1,9 +1,9 @@
 """VIX futures term structure: contango, roll yield, the long-VIX bleed, and curve signals for NQ / ES.
 
-    python3 research/data/vix_futures/build_vx.py <raw_dir>   # once (see research/data/vix_futures/README.md)
-    python3 research/vol_signals/vx_curve.py
+    python3 "Vix and Volatility study/data/vix_futures/build_vx.py" <raw_dir>   # once (see Vix and Volatility study/data/vix_futures/README.md)
+    python3 "Vix and Volatility study/vol_signals/vx_curve.py"
 
-Writes research/vol_signals/results/vx_*.csv.
+Writes Vix and Volatility study/vol_signals/results/vx_*.csv.
 
 Series (daily, NYSE trading days):
 - VX1 / VX2: front and second VIX futures (settlement prices; a contract counts until the day before expiry).
@@ -18,12 +18,14 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
+STUDY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from research.vol_signals import signals as S  # noqa: E402
-from research.vol_signals.study import event_study, forward_table  # noqa: E402
+sys.path.insert(0, str(STUDY))
+from vol_signals import signals as S  # noqa: E402
+from vol_signals.study import event_study, forward_table  # noqa: E402
 
-OUT = ROOT / "research" / "vol_signals" / "results"
-VX = ROOT / "research" / "data" / "vix_futures" / "vx_settlements.csv.gz"
+OUT = STUDY / "vol_signals" / "results"
+VX = STUDY / "data" / "vix_futures" / "vx_settlements.csv.gz"
 
 
 def curve():
@@ -134,7 +136,7 @@ def main():
     saved = dict(S.SIGNALS)
     S.SIGNALS.clear()
     S.SIGNALS.update({"term_inverted": saved["term_inverted"], "term_normalises": saved["term_normalises"], **extra})
-    fut = pd.read_parquet(ROOT / "research" / "vol_signals" / "daily_futures.parquet")
+    fut = pd.read_parquet(STUDY / "vol_signals" / "daily_futures.parquet")
     fw = forward_table(fut)
     fw = fw[fw.index.isin(f.index)]
     ev = event_study(f, fw)

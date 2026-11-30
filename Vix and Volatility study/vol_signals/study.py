@@ -1,9 +1,9 @@
 """Volatility-signal study, parts 1 (direction / swing) and 2 (move size).
 
-    python3 research/vol_signals/build_daily.py    # once: roll-adjusted daily NQ/ES
-    python3 research/vol_signals/study.py
+    python3 "Vix and Volatility study/vol_signals/build_daily.py"    # once: roll-adjusted daily NQ/ES
+    python3 "Vix and Volatility study/vol_signals/study.py"
 
-Writes CSVs to research/vol_signals/results/.
+Writes CSVs to Vix and Volatility study/vol_signals/results/.
 
 Timing: a signal on date t uses index closes of t (16:00-16:15 New York). Entry is the futures session close of t
 (17:00). Forward h-day return = close[t+h] / close[t] - 1 on the roll-adjusted series.
@@ -18,10 +18,12 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
+STUDY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from research.vol_signals.signals import SIGNALS, events, load_features  # noqa: E402
+sys.path.insert(0, str(STUDY))
+from vol_signals.signals import SIGNALS, events, load_features  # noqa: E402
 
-OUT = ROOT / "research" / "vol_signals" / "results"
+OUT = STUDY / "vol_signals" / "results"
 DEV_END = pd.Timestamp("2022-12-31")
 HORIZONS = (1, 5, 10, 20)
 RNG = np.random.default_rng(7)
@@ -181,7 +183,7 @@ def regime_moves(f, fw):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     f = load_features()
-    fut = pd.read_parquet(ROOT / "research" / "vol_signals" / "daily_futures.parquet")
+    fut = pd.read_parquet(STUDY / "vol_signals" / "daily_futures.parquet")
     fw = forward_table(fut)
     fw = fw[fw.index.isin(f.index)]
     for name, fn in (("events", event_study), ("quintiles", quintiles), ("implied_vs_actual", implied_vs_actual),

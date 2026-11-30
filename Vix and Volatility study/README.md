@@ -9,13 +9,28 @@ against rolling percentiles.
 
 ```bash
 python3 research/scripts/build_15y.py          # if futures_1min_15y.parquet is missing
-python3 research/vol_signals/build_daily.py    # roll-adjusted daily NQ/ES -> daily_futures.parquet, rolls.csv
-python3 research/vol_signals/study.py          # parts 1-2 -> results/*.csv
-python3 research/vol_signals/intraday.py       # part 3   -> results/intraday_*.csv
-python3 research/vol_signals/ib.py             # IB deep-dive -> results/ib_*.csv
-python3 research/vol_signals/charts.py         # 12 explained slides -> charts/*.png + charts/NOTES.md
-python3 research/vol_signals/vx_curve.py       # VIX futures curve -> results/vx_*.csv
+python3 "Vix and Volatility study/vol_signals/build_daily.py"    # roll-adjusted daily NQ/ES -> daily_futures.parquet, rolls.csv
+python3 "Vix and Volatility study/vol_signals/study.py"          # parts 1-2 -> results/*.csv
+python3 "Vix and Volatility study/vol_signals/intraday.py"       # part 3   -> results/intraday_*.csv
+python3 "Vix and Volatility study/vol_signals/ib.py"             # IB deep-dive -> results/ib_*.csv
+python3 "Vix and Volatility study/vol_signals/charts.py"         # 12 explained slides -> charts/*.png + charts/NOTES.md
+python3 "Vix and Volatility study/vol_signals/vx_curve.py"       # VIX futures curve -> results/vx_*.csv
 ```
+
+## Folder layout
+
+| Path | What |
+|---|---|
+| `README.md` | This write-up: method, every result, caveats |
+| `data/vol_indexes/` | Daily VIX family, VolDex/SkewDex/TailDex, breadth and SPX closes (see its README) |
+| `data/vix_futures/` | Daily settlement of every monthly VIX future since 2004, plus `build_vx.py` |
+| `vol_signals/` | Analysis code (`build_daily.py`, `signals.py`, `study.py`, `intraday.py`, `ib.py`, `vx_curve.py`, `charts.py`), roll-adjusted daily futures, `results/` (all output tables) and `charts/` (12 slides + `NOTES.md`) |
+| `spx_sequence/` | SPX after the -2.5/+2.5/-5/+5 weekly sequence (Nov 2026 X competition table) |
+
+The Pine Script indicators built from this study (Volatility Dashboard, Expected Volatility, IB Volatility Regime)
+are in the Pinescript-indicators- repo, folder `Vix and Volatility study`.
+
+Run everything from the repo root. The 1-minute futures data comes from the repo's existing `research/` loaders.
 
 ## Data and method
 
@@ -23,7 +38,7 @@ python3 research/vol_signals/vx_curve.py       # VIX futures curve -> results/vx
 |---|---|
 | Futures | NQ 2010-06 → 2026-11-27, ES 2011-12 → 2026-11-27. Daily bars = CME session (18:00-17:00 New York) from the 1-minute data; ES Aug-Nov 2026 and NQ Nov 25-27 from NinjaTrader daily bars (`nt_daily_topup.csv`, identical to the 1-minute data on the overlap days). NYSE trading days only. |
 | Roll adjustment | **Ratio back-adjusted**: earlier prices are scaled up by new/old at each quarterly roll, so % returns are exact and the latest contract keeps real prices. See `build_daily.py` for how each roll was found; `rolls.csv` lists all 126 with their gaps. Checks: NQ gaps match `roll_table.csv` to within ~5 points in 2020-2024 (one 27-point miss, Fed day Dec 2024); the last three ES estimates are within 1.5 points of the actual contract spreads from NinjaTrader. After adjustment, roll days look like normal days (mean return within noise, ES-NQ correlation 0.95). |
-| Indexes | `research/data/vol_indexes/`, NYSE days only (Cboe's holiday VIX rows dropped). VOLI/SDEX/TDEX from 2013-06, S5FD/NDFD from 2017. |
+| Indexes | `Vix and Volatility study/data/vol_indexes/`, NYSE days only (Cboe's holiday VIX rows dropped). VOLI/SDEX/TDEX from 2013-06, S5FD/NDFD from 2017. |
 | Timing | Signal on day *t* uses the index closes of *t* (~16:00-16:15). **Entry = futures session close of *t* (17:00)**, so no look-ahead. Forward *h*-day return = close[*t*+*h*] / close[*t*] − 1. |
 | Episodes | A signal fires when its state switches on after ≥ 5 days off ("switch-off" signals: after ≥ 2 days on), so one stress episode counts once. |
 | Baseline | Every result is compared with **all days** in the same period (markets drift up: NQ is up 5 days later ~59% of the time, 20 days later ~66%). "Excess" = signal mean − all-days mean. |
@@ -205,7 +220,7 @@ The calm numbers are almost identical across the two samples, so they make relia
 
 ### 4. VIX futures term structure (`vx_curve.py`, `results/vx_*.csv`)
 
-Data: every monthly VIX future's daily settlement, 2004-03-26 → 2026-11-27 (`research/data/vix_futures/`). VX1 / VX2 =
+Data: every monthly VIX future's daily settlement, 2004-03-26 → 2026-11-27 (`Vix and Volatility study/data/vix_futures/`). VX1 / VX2 =
 front and second contract; CM30 = 30-day constant-maturity mix of the two. A synthetic long-VIX-futures index holds
 CM30 and re-weights daily (the construction behind VXX); its yearly returns match VXX's known profile (2008 +133%,
 2017 −72%, 2018 +64%), averaging **−46% a year, down in 18 of 23 years**.
