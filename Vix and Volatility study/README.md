@@ -414,3 +414,19 @@ Results: `statmap_transitions.csv`, `statmap_hilo.csv`, `statmap_extension.csv`,
 - High / low order: bullish candles made their low first 89% of the time, bearish candles their high first 85-89%.
 - NQ RTH high / low timing: 28% / 33% of highs / lows in the first half hour, 26% / 18% in the last hour; stressed
   sessions put more extremes in the last hour (31% of highs, 27% of lows).
+
+### StatMap from known information only (`vol_signals/statmap_conditional.py`)
+
+Systematic view: only what is known at the decision time. dev = to 2022, oot = 2023 on; a condition counts only if
+both agree. Results: `statmap_seq.csv` (before the open), `statmap_live.csv` (at 25 / 50 / 75% of the candle).
+
+- Before the open, the prior candle / session predicts SIZE, not direction. After a two-sided-wide or a big down
+  prior candle, both dist medians are 7-12 points more likely and two-sided candles 8-13 points more likely (4H,
+  London <- Asia, RTH <- London / prior RTH). After a range or a candle that never touched a manip median, both
+  dist medians are about 12 points less likely. Direction effects are 3-6 points at most: a day closing beyond +dist
+  median -> next day's first manip touch up 59% / 57% vs 54% / 52%; a 4H opening above the prior high -> first manip
+  up 63% / 63% (n = 231).
+- While the candle runs, the deepest level reached so far says a lot about where the candle closes against its OPEN
+  (e.g. 4H halfway with +d75 reached and the downside untouched: 79% / 79% bullish), but almost nothing about the
+  move from the CURRENT price: the share of candles closing above the checkpoint price is 52-56% overall (drift) and
+  at most 58-62% in the best states (n 100-300), with average remaining moves of 0.01-0.17 dist medians.
