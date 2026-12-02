@@ -430,3 +430,12 @@ both agree. Results: `statmap_seq.csv` (before the open), `statmap_live.csv` (at
   (e.g. 4H halfway with +d75 reached and the downside untouched: 79% / 79% bullish), but almost nothing about the
   move from the CURRENT price: the share of candles closing above the checkpoint price is 52-56% overall (drift) and
   at most 58-62% in the best states (n 100-300), with average remaining moves of 0.01-0.17 dist medians.
+
+### Unhit levels from the prior candle / session (`vol_signals/statmap_unhit.py`)
+
+The prior candle's StatMap levels it never reached (and not reached before the next one opened) vs a price at the
+same distance from the next open (chance, from the next candle's own excursion distribution). Results:
+`statmap_unhit.csv`. Unhit levels are not magnets: in the next candle they are hit at chance or below (4H: 24% vs 28%
+expected, dev and oot alike; D 25% vs 26%; London <- Asia 29% vs 30%; RTH <- London 49% vs 48%; RTH <- prior RTH 18%
+vs 20%), and within three candles exactly at chance (4H 49% vs 49%). Levels in the prior candle's direction are hit
+more often (39-61%) only because they sit closer to the new open.
