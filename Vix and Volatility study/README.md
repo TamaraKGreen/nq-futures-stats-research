@@ -468,3 +468,17 @@ Results: `timing_structure.csv`. Replicates the nqstats.com Noon Curve and IB Br
 - The same patterns hold on every candle and session with Q1 as the "IB": e.g. 4H above mid + low first breaks the
   Q1 high by the halfway point 68% / 74% (low 21% / 20%); the Q2 signal on 4H: new high in H2 69% / 71% after Q2
   broke only the Q1 high. RTH sets its high or low in Q1 87% of the time; bullish candles make the low first 87-95%.
+
+### Directional bias from known information (`vol_signals/bias_study.py`)
+
+Results: `bias_study.csv` (dev / oot for every group).
+- Before the open, almost nothing shifts direction by more than 3-5 points consistently: HTF position (4H / RTH in
+  the day's levels, D in the week, W in the month), the HTF state so far, RTH open vs the prior RTH range and the
+  overnight range, gap size, overnight direction, 4H block, tech stress, VIX/VIX3M flip back below 1 and regime all
+  leave bullish / first-manip-up within a few points of the base rate (e.g. RTH bullish 54% / 54%; after a gap down of
+  1-2 manip medians 58% / 58%; RTH opening between the day's +manip median and +dist75 50% / 49%).
+- The Q2 signal (known at the halfway point) is the bias tool, and context mostly does not change it. Measured as the
+  same-side minus opposite-side extension in the second half: 4H +40 / +41 points (up) and +31 / +34 (down); RTH
+  +52-60 / +39-45; daily +21-36. Strongest: RTH when the day is one-sided up so far (+62 / +63), RTH opening above the
+  prior RTH high (+60 / +59), the 10:00 4H block (+51 / +52). Weakest: the 06:00 4H block (+24-27), whose second half
+  contains the 09:30 open and often extends both ways.
