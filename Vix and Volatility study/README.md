@@ -364,3 +364,19 @@ out-of-sample predictions with the outcome (2015-2022 / 2023-2026; 90% block-boo
 - Range: combining helps (+0.05 to +0.15), and a linear model does as well as the trees. SHAP (model to 2022): range is
   driven by the VIX level (35%), VXN/VIX (14% for NQ), HMM spike probability (9%), percentile rank and VIX9D/VIX.
   For the VIX change the spring dominates (22%), then VXN/VIX (10%); the z-score contributes 2%.
+
+## Volatility Adjusted Pivots (`vol_signals/pivots_study.py`)
+
+Same rules as the TradingView indicator (futures day, touch = high/low reached the level, hold = touched and closed
+back on the open's side). Six types x adjustment strengths 0-1, NQ and ES, 2010-2026. Baseline: placebo levels at
+every distance from the open (in implied moves); a pivot's expected hold = the placebo hold rate at its distance.
+Results: `vol_signals/results/pivots_*.csv`.
+
+- No pivot type holds better than an arbitrary level at the same distance. Touch-weighted excess hold is within
+  +/-1 point for every type and strength, dev and oot (e.g. Floor raw: NQ hold 48.2% vs 47.8% expected, ES 48.9% vs
+  48.7%). Hold rates are driven by distance and drift (supports hold ~54%, resistances ~43% because of the upward drift).
+- The volatility adjustment does not improve holds, and it makes touch rates LESS consistent between calm and stressed
+  days (mean gap rises from ~0.02 at strength 0 to ~0.07 at strength 1 for Floor): yesterday's range already carries
+  the current volatility. Raw Floor / Camarilla / Woodie are the most regime-consistent; implied-move levels the least.
+- One real level: the prior close (implied-move PP) on NQ holds 50.1% vs 46.4% expected (z = 4.6; dev 3.6, oot 3.0).
+- Floor touch rates (NQ, all days): PP 74%, R1 47% / S1 41%, R2 17% / S2 18%, R3 5% / S3 8%, R4 1% / S4 3%.
