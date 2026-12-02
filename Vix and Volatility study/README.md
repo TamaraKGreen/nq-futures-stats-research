@@ -380,3 +380,21 @@ Results: `vol_signals/results/pivots_*.csv`.
   the current volatility. Raw Floor / Camarilla / Woodie are the most regime-consistent; implied-move levels the least.
 - One real level: the prior close (implied-move PP) on NQ holds 50.1% vs 46.4% expected (z = 4.6; dev 3.6, oot 3.0).
 - Floor touch rates (NQ, all days): PP 74%, R1 47% / S1 41%, R2 17% / S2 18%, R3 5% / S3 8%, R4 1% / S4 3%.
+
+## StatMap (volatility regime) - historical statistics (`vol_signals/statmap_study.py`)
+
+Levels rebuilt walk-forward exactly as the TradingView indicator (implied-move units, last 250 candles in the same
+VIX/VIX3M regime) on 1-minute NQ / ES 2010-2026, for RTH sessions, futures days and 4H candles. Results:
+`vol_signals/results/statmap_summary.csv` (+ per-candle paths in `statmap_paths.parquet`).
+
+- Calibration: the adjusted levels hit their labels in every regime (NQ RTH median manipulation reached 49.5% calm,
+  50.4% normal, 53.8% stressed). The original unadjusted median (last 60 candles in points) is reached 46% in calm
+  regimes and 69-79% in stressed ones: too tight exactly when it matters. Stable dev vs oot.
+- The first side to touch its median manipulation level is the candle's final direction 62-67% of the time.
+- After the first "dist 75% reach" touch, price reached the same side's dist median before returning to the open 58%
+  (NQ RTH / day; 65% on stressed days), 50% on 4H.
+- Both medians of manipulation touched (two-sided candle): 46-52%, highest when stressed. Close beyond the median
+  manipulation line 69-78%; beyond the median distribution line 28-34%.
+- Mechanical level-to-level trades break even: fading the first manip-median touch (stop at manip 25% reach, target
+  the open, else exit at the close) and continuing from dist 75% reach (target dist median, stop the open) both have
+  expectancy within +/-0.07R in every candle type and regime.
