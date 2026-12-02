@@ -83,7 +83,10 @@ def features(a, d, ts):
             i = max(0, int(n * f) - 1)
             su, sd = depth_from(ch[i] - O, lv), depth_from(O - cl[i], lv)
             live.append(dict(t0=r.t0, reg=r.reg, check=f, su=min(su, 5), sd=min(sd, 5), side="above open" if c[i] >= O else "below open",
-                             bull=r.C > O, beyond_up=mv >= lv["m50"], beyond_dn=mv <= -lv["m50"], reach_up=up >= 5, reach_dn=dn >= 5))
+                             bull=r.C > O, beyond_up=mv >= lv["m50"], beyond_dn=mv <= -lv["m50"], reach_up=up >= 5, reach_dn=dn >= 5,
+                             fwd=(r.C - c[i]) / lv["d50"], fwd_up=r.C > c[i],
+                             mfe=(h[i + 1:].max() - c[i]) / lv["d50"] if i + 1 < n else 0.0,
+                             mae=(c[i] - l[i + 1:].min()) / lv["d50"] if i + 1 < n else 0.0))
     return pd.DataFrame(rows), pd.DataFrame(live)
 
 
@@ -132,7 +135,9 @@ def live_table(lv, kind):
             q = g[g.period == per]
             r[f"n_{per}"] = len(q)
             for on, col in (("finishes bullish", "bull"), ("closes beyond +manip med", "beyond_up"), ("closes beyond -manip med", "beyond_dn"),
-                            ("reaches +dist median", "reach_up"), ("reaches -dist median", "reach_dn")):
+                            ("reaches +dist median", "reach_up"), ("reaches -dist median", "reach_dn"),
+                            ("close above checkpoint price", "fwd_up"), ("avg move to close (x dist median)", "fwd"),
+                            ("avg further rise (x dist median)", "mfe"), ("avg further fall (x dist median)", "mae")):
                 r[f"{on} | {per}"] = q[col].mean() if len(q) else np.nan
         rows.append(r)
     return rows
