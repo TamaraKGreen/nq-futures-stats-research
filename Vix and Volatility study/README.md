@@ -398,3 +398,19 @@ VIX/VIX3M regime) on 1-minute NQ / ES 2010-2026, for RTH sessions, futures days 
 - Mechanical level-to-level trades break even: fading the first manip-median touch (stop at manip 25% reach, target
   the open, else exit at the close) and continuing from dist 75% reach (target dist median, stop the open) both have
   expectancy within +/-0.07R in every candle type and regime.
+
+### How price moves through the StatMap levels (`vol_signals/statmap_paths.py`)
+
+First arrival at each level, then which neighbouring level is hit next, against the chance rate for those distances
+(a driftless path from a level between neighbours a and b reaches b first with probability (level - a) / (b - a)).
+Results: `statmap_transitions.csv`, `statmap_hilo.csv`, `statmap_extension.csv`, `statmap_timing.csv`.
+
+- Next-level odds match chance within about +/-3 points at every level: the levels are good distance markers but not
+  barriers or magnets. Exception: the dist median, where price turns back 3-6 points more often than chance (up to
+  14 points in stressed RTH sessions).
+- Once a level is touched, the candle closes beyond it about 50% of the time at every level.
+- After first touching a level, the candle returns to the open: m75 86%, m50 68%, m25 45%, d75 32-36%, d50 16-18%,
+  d25 6% (NQ RTH / day). It finishes in that level's direction: 57%, 66%, 77%, 81-84%, 90-92%, 97%.
+- High / low order: bullish candles made their low first 89% of the time, bearish candles their high first 85-89%.
+- NQ RTH high / low timing: 28% / 33% of highs / lows in the first half hour, 26% / 18% in the last hour; stressed
+  sessions put more extremes in the last hour (31% of highs, 27% of lows).
