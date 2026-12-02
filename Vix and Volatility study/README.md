@@ -439,3 +439,16 @@ same distance from the next open (chance, from the next candle's own excursion d
 expected, dev and oot alike; D 25% vs 26%; London <- Asia 29% vs 30%; RTH <- London 49% vs 48%; RTH <- prior RTH 18%
 vs 20%), and within three candles exactly at chance (4H 49% vs 49%). Levels in the prior candle's direction are hit
 more often (39-61%) only because they sit closer to the new open.
+
+### When the high / low is made, and whether the current extreme holds (`vol_signals/statmap_timing.py`)
+
+Results: `timing_day_parts.csv`, `timing_rth_buckets.csv`, `timing_holds.csv` (dev / oot agree closely throughout).
+- Futures day: the high came from RTH 10:30-16:00 37% / 39%, Asia 17% / 20%, the 16-17 close 15% / 10%, RTH first
+  hour 13%, London 13% / 11%, pre-NY 5% / 7%; the low from RTH 10:30-16 36% / 34%, Asia 25%, RTH first hour 15% / 14%,
+  London 12% / 13%. Stressed days: more lows in Asia (32%) and more highs late in RTH (42%).
+- RTH: 22% of highs and 25-26% of lows in the first 15 minutes; 14-16% of highs and 10% of lows in the last 15
+  (stressed: 22% / 16%); 11:45-13:45 is quiet (1-2% per 15 minutes).
+- Whether the extreme so far holds depends mainly on how far price is from it (in dist medians) and how long ago it
+  was set. RTH at 12:45 (50% elapsed): the low holds 66%; set early in the session 79-80%, set recently 32-35%; price
+  more than 0.5 dist median away 80-85%, more than 1 away 94-98%, within 0.1 of it 9-11%. Lows hold more often than
+  highs throughout (drift). If broken, the median extension is about 0.25-0.5 dist median.
