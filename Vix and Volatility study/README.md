@@ -322,3 +322,27 @@ Features use rolling windows only; dev = to 2022, oot = 2023 on; cut-offs fitted
   ranges +20%.
 - No value: fitted half-life does not predict decay speed (rank corr ~0 dev, negative oot); energy adds nothing over
   displacement; the coil (VIX and vol-of-VIX both in their bottom 20%) gave 9 events and no effect.
+
+## Stage 1: more stretch measures (`vol_signals/stretch_stage1.py`)
+
+Common sample from June 2011 (all measures available); dev = to 2022, oot = 2023 on; top-5% cut-offs fitted on dev.
+Results in `vol_signals/results/stretch_stage1.csv`. Rank correlation with the change in log VIX over the next 20 days
+(more negative = better at flagging a stretch that unwinds; `har_pred20` is a forecast of the change, so positive):
+
+| Measure | dev | oot | NQ 20d excess after top-5% days (dev / oot) |
+|---|---|---|---|
+| Two-sided HP cycle, 63d (LOOK-AHEAD, reference only) | -0.64 | -0.57 | +3.9% / +4.3% |
+| Spring: log(VIX/VIX3M) | -0.47 | -0.42 | +3.2% / +4.3% |
+| Mahalanobis distance of curve shape (signed) | -0.43 | -0.39 | +2.3% / +2.4% |
+| HMM probability of the spike state (walk-forward) | -0.39 | -0.45 | +4.8% / +10.6% (12 days, one episode) |
+| Hamilton filter | -0.43 | -0.31 | +2.1% / +5.6% |
+| Percentile rank (1y) | -0.42 | -0.33 | +2.8% / +3.1% |
+| HAR 20d forecast (sign flipped in reading) | +0.41 | +0.35 | ~0 |
+| 30d z-score (baseline) | -0.32 | -0.25 | +1.3% / +0.8% (CI spans 0) |
+| Conditional percentile given VIX3M | -0.30 | -0.30 | +1.9% / +0.1% |
+| One-sided HP 126 / 63 / 21d | -0.21 / -0.14 / -0.05 | -0.16 / -0.14 / -0.09 | ~0-1% |
+| HAR residual, HMM displacement | ~-0.12 | ~-0.10 | ~0-3% |
+| Curve PCA slope / curvature, VRP | ~0 | ~0 | ~0 |
+
+Top-5% days overlap, so the CIs in the CSV are too narrow. HMM spike probability is also the best predictor of the
+next 5 days' range (rank corr 0.75 dev / 0.60 oot vs 0.61 / 0.61 for the spring).
