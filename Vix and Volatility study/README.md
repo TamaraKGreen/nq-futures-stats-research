@@ -346,3 +346,21 @@ Results in `vol_signals/results/stretch_stage1.csv`. Rank correlation with the c
 
 Top-5% days overlap, so the CIs in the CSV are too narrow. HMM spike probability is also the best predictor of the
 next 5 days' range (rank corr 0.75 dev / 0.60 oot vs 0.61 / 0.61 for the spring).
+
+## Stage 2: combining the measures (`vol_signals/stretch_stage2.py`)
+
+Walk-forward 2015-2026 (train on all earlier days, 20-day gap before each test year), 17 features. Rank correlation of
+out-of-sample predictions with the outcome (2015-2022 / 2023-2026; 90% block-bootstrap CIs in `stretch_stage2.csv`):
+
+| Target | Spring alone | z30 alone | Ridge, all features | LightGBM, all features |
+|---|---|---|---|---|
+| VIX change 20d | **0.47 / 0.42** | 0.31 / 0.24 | 0.36 / **0.44** | 0.37 / 0.34 |
+| NQ return 20d | **0.11 / 0.16** | -0.09 / -0.07 | 0.09 / 0.13 | 0.08 / 0.15 |
+| ES return 20d | **0.17 / 0.18** | -0.02 / 0.01 | 0.11 / 0.10 | 0.08 / 0.11 |
+| NQ avg range next 5d | 0.66 / 0.52 | 0.37 / 0.43 | **0.75** / 0.66 | 0.74 / **0.67** |
+| ES avg range next 5d | 0.67 / 0.60 | 0.33 / 0.46 | **0.72** / 0.64 | 0.72 / **0.66** |
+
+- Stretch and direction: combining does not beat log(VIX/VIX3M) alone; the trees add noise.
+- Range: combining helps (+0.05 to +0.15), and a linear model does as well as the trees. SHAP (model to 2022): range is
+  driven by the VIX level (35%), VXN/VIX (14% for NQ), HMM spike probability (9%), percentile rank and VIX9D/VIX.
+  For the VIX change the spring dominates (22%), then VXN/VIX (10%); the z-score contributes 2%.
