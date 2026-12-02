@@ -298,3 +298,27 @@ Only "tail hedges uncrowd" is steadier as a percentile (same size in both sample
 - **Intraday points** (`rth_range_pts_median`) mix eras with very different price levels; use the % and σ columns.
 - **Futures close at 17:00 vs settlement.** TradingView's daily futures close is the settlement (≈16:00 ES/NQ);
   this study anchors on the 17:00 session close. The difference is small but not zero.
+
+## Is VIX "stretched"? Spring and decomposition measures vs the z-score (`vol_signals/spring.py`)
+
+Features use rolling windows only; dev = to 2022, oot = 2023 on; cut-offs fitted on dev. Results in
+`vol_signals/results/spring_*.csv`.
+
+| Measure | Rank correlation with VIX change over 20d (dev / oot) |
+|---|---|
+| Spring: log(VIX/VIX3M) | -0.47 / -0.42 |
+| OU displacement (rolling 252d fit) | -0.36 / -0.33 |
+| Robust z: log VIX vs 252d median / MAD | -0.36 / -0.32 |
+| Baseline: 30d z-score | -0.29 / -0.25 |
+| Energy (potential + kinetic) | 0.01 / -0.18 |
+
+- Top-5% days: spring -26% VIX over 20d (83% of the time), robust z -21% (84%), z30 -15% (80%). NQ 20d excess return
+  after top-5% days: robust z +3.4% (oot +6.2%), spring +3.2% (oot +3.6%), z30 +1.1% (oot +0.8%, CI spans 0). Days
+  overlap, so these CIs are too narrow.
+- Recoil (OU-stretched and the 3-day velocity turns down, n=38 NQ): ranges over the next 20 days 6-18% smaller than
+  the prior 20; NQ 5d +0.9% excess, 71% up (CI just spans 0). Still-stretching days: ranges +28-32%, NQ 20d -1.1%.
+- Spring spike with the equilibrium (VIX3M) not moved (n=20, 1 oot): VIX -23% over 20d, NQ 20d +2.0% excess
+  (CI +0.5 to +3.3%), 85% up. Spike with the equilibrium moved (n=51): VIX still -21%, but futures excess ~0 and
+  ranges +20%.
+- No value: fitted half-life does not predict decay speed (rank corr ~0 dev, negative oot); energy adds nothing over
+  displacement; the coil (VIX and vol-of-VIX both in their bottom 20%) gave 9 events and no effect.
