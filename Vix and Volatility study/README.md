@@ -452,3 +452,19 @@ Results: `timing_day_parts.csv`, `timing_rth_buckets.csv`, `timing_holds.csv` (d
   was set. RTH at 12:45 (50% elapsed): the low holds 66%; set early in the session 79-80%, set recently 32-35%; price
   more than 0.5 dist median away 80-85%, more than 1 away 94-98%, within 0.1 of it 9-11%. Lows hold more often than
   highs throughout (drift). If broken, the median extension is about 0.25-0.5 dist median.
+
+### Session / candle structure - nqstats-style (`vol_signals/timing_structure.py`)
+
+Results: `timing_structure.csv`. Replicates the nqstats.com Noon Curve and IB Breaks on 2010-2026 data with a
+2023+ out-of-sample check, and extends both to 4H / D / W / M candles and the Asia / London / RTH / NY sessions.
+- Noon TBR 08:00-16:00: high and low in opposite halves 73% / 72% (nqstats 72.8%), both AM 22% / 24% (21.8%),
+  both PM 5%. Q2 broke the Q1 high only -> among opposite-half sessions, AM low / PM high 79% / 83% (82.1%); low only
+  -> AM high / PM low 72% / 78% (72.4%). Those are conditioned on "opposite halves", known only at the close; the
+  known-at-noon version: after Q2 breaks only the Q1 high, the PM makes a new session high 66% / 66% and a new low
+  22% / 17%; after Q2 breaks only the Q1 low, a new low 53% / 57% and a new high 23% / 19%.
+- RTH IB (09:30-10:30, nqstats rules): high broken by noon 47% / 47% (47.0%), low 40% / 40% (39.8%); by the close
+  64% / 62% and 55% / 55%; either side 96%. IB closed above mid + low first: IB high broken by noon 72% / 76%, by the
+  close 83% / 85% (nqstats 74% / 84%).
+- The same patterns hold on every candle and session with Q1 as the "IB": e.g. 4H above mid + low first breaks the
+  Q1 high by the halfway point 68% / 74% (low 21% / 20%); the Q2 signal on 4H: new high in H2 69% / 71% after Q2
+  broke only the Q1 high. RTH sets its high or low in Q1 87% of the time; bullish candles make the low first 87-95%.
