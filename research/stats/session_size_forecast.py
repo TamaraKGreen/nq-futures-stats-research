@@ -36,7 +36,7 @@ pd.set_option("display.width", 220)
 
 
 def build():
-    d = pd.read_parquet(OUT / "session_profiles_nq.parquet").sort_values(["sess", "slot"]).reset_index(drop=True)
+    d = pd.read_parquet(OUT / f"session_profiles_{SYM}.parquet").sort_values(["sess", "slot"]).reset_index(drop=True)
     d = d[d.rng_pct > 0].copy()
     d["usual"] = d.groupby("name").rng_pct.transform(lambda s: s.shift(1).rolling(20, min_periods=15).median())
     d["ratio"] = d.rng_pct / d.usual
@@ -85,7 +85,13 @@ def scores(y, yhat, q):
     return {"R2": round(r2, 3), "median abs error %": round(mae, 1), "in 50% band": round(c50, 1), "in 80% band": round(c80, 1)}
 
 
+SYM = "nq"
+
+
 def main():
+    global SYM
+    import argparse
+    ap = argparse.ArgumentParser(); ap.add_argument("--symbol", default="nq"); SYM = ap.parse_known_args()[0].symbol
     d = build()
     txt, page = [__doc__], {"targets": [], "latest": {}}
     for target in NAMES:
@@ -179,8 +185,8 @@ def main():
     last = d.groupby("name").tail(1).set_index("name")
     page["latest"] = {n: {"sess": str(last.loc[n, "sess"].date()), "usual": round(float(d[d.name == n].rng_pct.tail(20).median()), 3),
                           "atr_pct": round(float(last.loc[n, "atr_pct"]), 3)} for n in NAMES}
-    (OUT / "session_size_forecast.txt").write_text("\n".join(txt) + "\n")
-    (OUT / "session_size_forecast.json").write_text(json.dumps(page))
+    (OUT / ("session_size_forecast" + ("" if SYM == "nq" else "_" + SYM) + ".txt")).write_text("\n".join(txt) + "\n")
+    (OUT / ("session_size_forecast" + ("" if SYM == "nq" else "_" + SYM) + ".json")).write_text(json.dumps(page))
     print("\n".join(txt[1:]))
 
 

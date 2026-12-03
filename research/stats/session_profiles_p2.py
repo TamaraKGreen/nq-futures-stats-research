@@ -244,7 +244,7 @@ def levels(s, pr, out):
 
 
 # ---------------------------------------------------------------------------------------------------- candidates
-def candidates(out):
+def candidates(out, sym="nq"):
     p = out.append
     t = pd.DataFrame(TESTED)
     ok = ((t["dev n"] >= 100) & (t["dev excess"].abs() >= 5) & (np.sign(t._lo) == np.sign(t._hi))
@@ -256,7 +256,7 @@ def candidates(out):
     for sec, g in c.sort_values("abs", ascending=False).groupby("section", sort=False):
         p(f"\n[{sec}]  {len(g)} of {(t.section == sec).sum()} tested")
         p(g[["what", "dev n", "dev excess", "dev 95% CI", "hold n", "hold excess"]].round(1).to_string(index=False))
-    t.drop(columns=["_lo", "_hi"]).to_csv(OUT / "session_profiles_phase2_all_rows.csv", index=False)
+    t.drop(columns=["_lo", "_hi"]).to_csv(OUT / ("session_profiles_phase2_all_rows" + ("" if sym == "nq" else "_" + sym) + ".csv"), index=False)
 
 
 def main():
@@ -269,7 +269,7 @@ def main():
     out = [__doc__]
     transitions(pr, out)
     levels(s, pr, out)
-    candidates(out)
+    candidates(out, a.symbol)
     txt = "\n".join(out)
     (OUT / f"session_profiles_phase2_{a.symbol}.txt").write_text(txt + "\n")
     print(txt)

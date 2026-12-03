@@ -1,0 +1,175 @@
+
+Relative size: each session's range against the EARLIER sessions of the same futures day. NQ.
+
+    python3 research/stats/session_relative_size.py
+
+Pairs (later / earlier, same trading day; Asia 19-02, London 02-08, NY AM 08-12, NY PM 12-17 ET):
+    London / Asia;  NY AM / London, NY AM / Asia, NY AM / overnight (Asia + London high-low together);
+    NY PM / NY AM, NY PM / London, NY PM / Asia.
+Ratio    later range / earlier range (points; same day, so the price level is the same and % would give the same ratio).
+Shown    median and middle half of the ratio, share where the later session is bigger, the ratio in bands, and the
+         ratio split by how big the EARLIER session was (its ATR third: small / normal / big, from session_profiles.py)
+         - a small Asia is easy for London to outgrow, a big one is not.
+Also     per hour: sessions differ in length (Asia 7 h, London 6 h, NY AM 4 h, NY PM 5 h), so the ratio of range per
+         hour is given too.
+Periods  dev 2010-06 -> 2022, holdout 2023 -> 2025-07-09. The OOT window (2025-07-10 ->) is NOT used: it was looked at
+         once already (session_oot_check.py) and is not reopened for new questions.
+Output   research/output/session_relative_size.txt and .json
+
+
+SUMMARY (dev 2010-22 unless marked hold = 2023-25)
+             pair  median x dev  median x hold middle half dev  later bigger % dev  later bigger % hold  per hour x dev  median x | earlier small  median x | earlier big
+    London / Asia          1.20           1.09       0.85-1.71               63.64                56.92            1.40                      1.67                    0.83
+   NY AM / London          1.35           1.50       0.95-1.98               71.36                78.46            2.03                      1.88                    0.96
+     NY AM / Asia          1.64           1.69       1.14-2.44               81.69                78.46            2.87                      2.40                    1.14
+NY AM / overnight          1.03           1.08       0.72-1.46               51.90                55.54            3.34                      1.38                    0.74
+    NY PM / NY AM          0.53           0.49       0.37-0.78               14.51                 9.64            0.42                      0.73                    0.38
+   NY PM / London          0.75           0.75       0.52-1.10               30.48                30.17            0.90                      1.02                    0.53
+     NY PM / Asia          0.90           0.85       0.64-1.35               42.63                37.64            1.26                      1.27                    0.65
+
+==============================================================================================================
+London / Asia
+ period    n  median x  25%  75%  mean x  London bigger %  2x+ %  per hour median x
+    dev 2195      1.20 0.85 1.71    1.38            63.64  16.36               1.40
+holdout  650      1.09 0.79 1.51    1.24            56.92  12.31               1.27
+
+Ratio in bands (% of days):
+         <0.5x  0.5-0.75x  0.75-1x  1-1.5x  1.5-2x  2-3x  >3x
+dev        3.7       13.8     18.0    30.7    17.4  12.5  3.8
+holdout    5.5       16.0     20.8    32.3    13.1  10.0  2.3
+
+By how big Asia was (its ATR third):
+                  n  median   q25   q75  bigger
+esz    period                                  
+small  dev      674    1.67  1.27  2.15   91.25
+       holdout  199    1.51  1.18  2.07   86.43
+normal dev      711    1.18  0.91  1.61   65.82
+       holdout  196    1.12  0.91  1.48   66.84
+big    dev      709    0.83  0.63  1.12   32.86
+       holdout  255    0.79  0.61  1.02   26.27
+
+==============================================================================================================
+NY AM / London
+ period    n  median x  25%  75%  mean x  NY AM bigger %  2x+ %  per hour median x
+    dev 2207      1.35 0.95 1.98    1.62           71.36  24.42               2.03
+holdout  650      1.50 1.05 2.16    1.78           78.46  30.00               2.26
+
+Ratio in bands (% of days):
+         <0.5x  0.5-0.75x  0.75-1x  1-1.5x  1.5-2x  2-3x   >3x
+dev        1.8       11.2     15.2    28.5    18.8  16.3   8.1
+holdout    2.3        7.4     11.5    28.5    20.3  19.4  10.6
+
+By how big London was (its ATR third):
+                  n  median   q25   q75  bigger
+esz    period                                  
+small  dev      699    1.88  1.37  2.67   90.41
+       holdout  229    2.10  1.52  2.82   93.01
+normal dev      699    1.41  1.06  1.89   79.54
+       holdout  205    1.49  1.09  2.01   81.95
+big    dev      705    0.96  0.72  1.29   45.82
+       holdout  216    1.09  0.79  1.43   59.72
+
+==============================================================================================================
+NY AM / Asia
+ period    n  median x  25%  75%  mean x  NY AM bigger %  2x+ %  per hour median x
+    dev 2195      1.64 1.14 2.44    1.99           81.69  36.26               2.87
+holdout  650      1.69 1.07 2.55    2.01           78.46  38.62               2.95
+
+Ratio in bands (% of days):
+         <0.5x  0.5-0.75x  0.75-1x  1-1.5x  1.5-2x  2-3x   >3x
+dev        1.5        6.4     10.2    25.5    20.1  19.9  16.4
+holdout    2.2        6.5     12.8    21.8    18.2  21.2  17.4
+
+By how big Asia was (its ATR third):
+                  n  median   q25   q75  bigger
+esz    period                                  
+small  dev      674    2.40  1.70  3.44   96.44
+       holdout  199    2.58  1.76  3.56   93.97
+normal dev      712    1.66  1.28  2.26   88.34
+       holdout  196    1.76  1.31  2.44   88.27
+big    dev      708    1.14  0.83  1.54   61.16
+       holdout  255    1.09  0.82  1.59   58.82
+
+==============================================================================================================
+NY AM / overnight
+ period    n  median x  25%  75%  mean x  NY AM bigger %  2x+ %  per hour median x
+    dev 2208      1.03 0.72 1.46    1.21           51.90  11.96               3.34
+holdout  650      1.08 0.73 1.62    1.30           55.54  14.46               3.50
+
+Ratio in bands (% of days):
+         <0.5x  0.5-0.75x  0.75-1x  1-1.5x  1.5-2x  2-3x  >3x
+dev        7.4       20.4     19.7    29.2    11.3   8.9  3.0
+holdout    8.5       18.5     17.4    26.2    15.1   9.2  5.2
+
+By how big overnight was (its ATR third):
+                  n  median   q25   q75  bigger
+esz    period                                  
+small  dev      740    1.38  1.01  1.97   75.27
+       holdout  172    1.69  1.21  2.37   87.21
+normal dev      680    1.02  0.76  1.36   52.06
+       holdout  180    1.22  0.89  1.70   67.22
+big    dev      689    0.74  0.57  1.05   27.58
+       holdout  298    0.77  0.59  1.08   30.20
+
+==============================================================================================================
+NY PM / NY AM
+ period    n  median x  25%  75%  mean x  NY PM bigger %  2x+ %  per hour median x
+    dev 2144      0.53 0.37 0.78    0.68           14.51   3.17               0.42
+holdout  643      0.49 0.35 0.70    0.61            9.64   2.18               0.39
+
+Ratio in bands (% of days):
+         <0.5x  0.5-0.75x  0.75-1x  1-1.5x  1.5-2x  2-3x  >3x
+dev       45.8       27.1     12.3     8.9     2.8   2.3  0.9
+holdout   51.0       28.1     10.9     6.1     1.7   1.2  0.9
+
+By how big NY AM was (its ATR third):
+                  n  median   q25   q75  bigger
+esz    period                                  
+small  dev      652    0.73  0.54  1.11   28.83
+       holdout  231    0.66  0.50  0.90   18.61
+normal dev      693    0.53  0.40  0.74    9.38
+       holdout  213    0.49  0.37  0.61    6.10
+big    dev      700    0.38  0.28  0.53    5.57
+       holdout  199    0.34  0.25  0.46    3.02
+
+==============================================================================================================
+NY PM / London
+ period    n  median x  25%  75%  mean x  NY PM bigger %  2x+ %  per hour median x
+    dev 2139      0.75 0.52  1.1    0.95           30.48   6.64                0.9
+holdout  643      0.75 0.54  1.1    0.92           30.17   5.75                0.9
+
+Ratio in bands (% of days):
+         <0.5x  0.5-0.75x  0.75-1x  1-1.5x  1.5-2x  2-3x  >3x
+dev       23.2       26.9     18.7    18.0     6.5   4.1  2.6
+holdout   20.7       28.9     19.8    19.8     5.1   3.3  2.5
+
+By how big London was (its ATR third):
+                  n  median   q25   q75  bigger
+esz    period                                  
+small  dev      654    1.02  0.78  1.54   51.07
+       holdout  224    1.05  0.73  1.41   53.57
+normal dev      691    0.75  0.54  1.05   28.94
+       holdout  205    0.79  0.59  1.05   27.32
+big    dev      696    0.53  0.39  0.75   13.07
+       holdout  214    0.53  0.40  0.73    8.41
+
+==============================================================================================================
+NY PM / Asia
+ period    n  median x  25%  75%  mean x  NY PM bigger %  2x+ %  per hour median x
+    dev 2130      0.90 0.64 1.35    1.16           42.63  10.89               1.26
+holdout  643      0.85 0.56 1.26    1.04           37.64   8.09               1.19
+
+Ratio in bands (% of days):
+         <0.5x  0.5-0.75x  0.75-1x  1-1.5x  1.5-2x  2-3x  >3x
+dev       12.7       23.1     21.1    22.9     9.4   6.5  4.4
+holdout   20.4       22.6     19.0    21.5     8.6   5.6  2.5
+
+By how big Asia was (its ATR third):
+                  n  median   q25   q75  bigger
+esz    period                                  
+small  dev      648    1.27  0.90  1.86   68.21
+       holdout  194    1.22  0.92  1.69   68.56
+normal dev      693    0.90  0.68  1.23   39.68
+       holdout  194    0.93  0.66  1.24   40.21
+big    dev      692    0.65  0.47  0.90   20.09
+       holdout  255    0.56  0.41  0.78   12.16

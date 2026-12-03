@@ -33,8 +33,14 @@ BLAB = ["<0.5x", "0.5-0.75x", "0.75-1x", "1-1.5x", "1.5-2x", "2-3x", ">3x"]
 pd.set_option("display.width", 220)
 
 
+SYM = "nq"
+
+
 def main():
-    d = pd.read_parquet(OUT / "session_profiles_nq.parquet")
+    global SYM
+    import argparse
+    ap = argparse.ArgumentParser(); ap.add_argument("--symbol", default="nq"); SYM = ap.parse_known_args()[0].symbol
+    d = pd.read_parquet(OUT / f"session_profiles_{SYM}.parquet")
     d = d[d.period.isin(["dev", "holdout"]) & (d.rng > 0)]
     w = d.pivot(index="sess", columns="name", values="rng")
     hi = d.pivot(index="sess", columns="name", values="h"); lo = d.pivot(index="sess", columns="name", values="l")
@@ -77,8 +83,8 @@ def main():
     s = pd.DataFrame(summary)
     txt.insert(1, "\nSUMMARY (dev 2010-22 unless marked hold = 2023-25)\n" + s.round(2).to_string(index=False))
     page["summary"] = s.round(3).to_dict("records")
-    (OUT / "session_relative_size.txt").write_text("\n".join(txt) + "\n")
-    (OUT / "session_relative_size.json").write_text(json.dumps(page))
+    (OUT / ("session_relative_size" + ("" if SYM == "nq" else "_" + SYM) + ".txt")).write_text("\n".join(txt) + "\n")
+    (OUT / ("session_relative_size" + ("" if SYM == "nq" else "_" + SYM) + ".json")).write_text(json.dumps(page))
     print("\n".join(txt[1:]))
 
 

@@ -1,0 +1,186 @@
+
+Session profile study (plan: research/stats/session_profiles_PLAN.md).
+
+    python3 research/stats/session_profiles.py            # phase 1: session table, profiles, frequencies, checks
+    python3 research/stats/session_profiles.py --symbol es
+
+Sessions (New York): Asia 19:00-02:00 | London 02:00-08:00 | NY AM 08:00-12:00 | NY PM 12:00-17:00
+Chained in time: ... NY PM -> Asia -> London -> NY AM -> NY PM -> Asia ...   (17:00-19:00 is not in any session)
+Periods: dev to 2022-12-31 | holdout 2023-01-01 -> 2025-07-09 | OOT 2025-07-10 on (not looked at in phase 1).
+
+Shapes, first matching rule wins:
+  1 trend up / down   er >= 0.60                       (er = |close - open| / range)
+  2 inside            high <= prev session high and low >= prev session low
+  3 expansion         took both the prev session's high and low (outside session)
+  4 rejection up/down clv >= 0.75 and olv >= 0.50  /  clv <= 0.25 and olv <= 0.50  (clv/olv: close/open location 0-1)
+  5 rotation          everything else
+Size: small / normal / big = bottom / middle / top third of the same session's last 250 range-in-ATR values.
+ATR = 14-day mean true range of the futures day (18:00-17:00), days finished before the session starts.
+
+ES: 14,960 sessions kept, 135 dropped (< 40% of minutes with a bar, or zero range), 2011-12-12 -> 2026-07-31
+OOT sessions are built but every table below uses dev + holdout only, as the plan requires.
+
+======================================================================================================================
+0. SANITY CHECKS
+
+sessions per year (dev + holdout):
+name  Asia  London  NY AM  NY PM
+year                            
+2011    13      13     14     14
+2012   255     255    256    247
+2013   256     256    258    249
+2014   257     257    258    249
+2015   259     259    258    250
+2016   258     258    258    251
+2017   257     257    257    249
+2018   258     258    257    248
+2019   258     258    258    249
+2020   258     257    259    251
+2021   259     259    258    251
+2022   258     258    258    250
+2023   258     258    257    248
+2024   259     259    259    249
+2025   134     134    133    127
+
+median minutes with a bar, as a share of the session:
+name
+Asia      0.998
+London    1.000
+NY AM     1.000
+NY PM     0.950
+
+first bar, minutes after the session start (DST check: should be 0 summer and winter):
+dst     summer  winter
+name                  
+Asia       0.0     0.0
+London     0.0     0.0
+NY AM      0.0     0.0
+NY PM      0.0     0.0
+
+back-to-back links: 99.0% of sessions follow the previous one directly; 696 Monday Asia sessions follow Friday NY PM over a weekend
+
+======================================================================================================================
+1. TYPICAL SESSION - medians, dev + holdout
+
+        range_pts  range_pct  range_atr     er  share_up  high_first  took_prev_high  took_prev_low  inside_prev
+name                                                                                                            
+Asia        8.500      0.304      0.254  0.438     0.529       0.461           0.315          0.239        0.422
+London     11.750      0.414      0.350  0.438     0.538       0.465           0.617          0.516        0.073
+NY AM      17.625      0.667      0.565  0.471     0.521       0.497           0.635          0.586        0.043
+NY PM      17.250      0.610      0.506  0.463     0.554       0.447           0.505          0.409        0.162
+
+======================================================================================================================
+2. SHAPE SHARES (%) by session - dev | holdout
+
+
+dev:
+shape   trend up  trend down  inside  expansion  rejection up  rejection down  rotation     n
+name                                                                                         
+Asia        18.4        12.8    30.5        0.7           3.9             3.0      30.7  2846
+London      18.5        11.9     6.7       14.4           4.9             3.4      40.1  2845
+NY AM       19.9        13.7     3.9       19.3           4.8             2.2      36.2  2849
+NY PM       21.4        14.0    13.0        4.7           6.3             3.4      37.1  2758
+
+holdout:
+shape   trend up  trend down  inside  expansion  rejection up  rejection down  rotation    n
+name                                                                                        
+Asia        17.4        13.1    37.8        0.8           3.4             2.5      25.2  651
+London      17.5        13.8     2.6       19.0           7.5             2.3      37.2  651
+NY AM       20.0        14.9     1.8       24.5           5.4             3.1      30.2  649
+NY PM       19.6        12.5     9.5        7.7           6.4             2.9      41.5  624
+
+======================================================================================================================
+3. SIZE x SHAPE (%) within each session - dev
+
+
+Asia:
+shape   trend up  trend down  inside  expansion  rejection up  rejection down  rotation    n
+size                                                                                        
+small       10.6         7.4    47.5        0.1           3.1             3.0      28.2  930
+normal      17.4        11.1    29.7        0.2           4.6             4.2      32.7  906
+big         27.6        19.7    13.8        1.9           4.0             1.6      31.4  898
+
+London:
+shape   trend up  trend down  inside  expansion  rejection up  rejection down  rotation    n
+size                                                                                        
+small       12.7         4.8    12.7        9.8           6.8             4.9      48.2  965
+normal      18.5        10.5     4.9       15.5           4.9             3.5      42.2  877
+big         24.9        20.8     2.7       17.1           3.0             1.6      30.0  891
+
+NY AM:
+shape   trend up  trend down  inside  expansion  rejection up  rejection down  rotation    n
+size                                                                                        
+small       15.4         6.6     9.0       13.9           5.4             3.7      46.0  904
+normal      20.2        10.1     2.0       21.0           5.4             1.8      39.4  927
+big         25.1        24.1     0.7       23.8           2.7             0.9      22.9  905
+
+NY PM:
+shape   trend up  trend down  inside  expansion  rejection up  rejection down  rotation    n
+size                                                                                        
+small       18.4         4.5    24.2        0.9           6.1             3.5      42.5  876
+normal      22.3        12.1    10.7        4.7           7.6             4.6      38.0  885
+big         23.0        25.6     4.0        8.8           5.4             1.9      31.3  884
+
+======================================================================================================================
+4. SHAPE SHARES (%) BY YEAR - every session pooled, dev + holdout
+
+shape  trend up  trend down  inside  expansion  rejection up  rejection down  rotation
+year                                                                                  
+2011       22.2        16.7    13.0       11.1           1.9             3.7      31.5
+2012       19.2        15.3    12.2       10.2           4.5             3.4      35.2
+2013       20.1        11.8    14.7        9.9           4.2             3.3      35.9
+2014       18.6        12.9    18.4       11.6           3.1             2.6      32.7
+2015       18.3        14.3    14.4       11.0           4.8             2.8      34.3
+2016       17.1        13.1    12.6       10.2           5.8             3.0      38.2
+2017       21.6         9.8    14.9       10.7           5.6             3.9      33.5
+2018       21.1        12.8    12.7        9.5           6.6             2.4      34.9
+2019       21.0        12.5    13.3        8.7           5.2             2.5      36.8
+2020       20.7        12.7    11.3        7.5           4.7             2.9      40.2
+2021       20.3        12.5    12.0        7.9           5.5             3.4      38.6
+2022       17.0        16.0    12.2       11.0           4.8             2.6      36.3
+2023       18.4        15.3    14.3       13.6           4.4             2.6      31.3
+2024       19.0        12.4    12.6       13.4           6.8             2.8      33.0
+2025       18.2        12.7    11.2       11.4           5.9             2.5      38.3
+
+======================================================================================================================
+5. SHAPE SHARES (%) BY VIX/VIX3M REGIME at the prior close - dev + holdout
+
+
+Asia:
+shape           trend up  trend down  inside  expansion  rejection up  rejection down  rotation     n
+regime                                                                                               
+calm (<0.9)         17.2        12.8    32.3        0.5           3.6             3.5      30.1  2097
+normal (0.9-1)      18.8        12.8    32.1        1.0           3.8             2.1      29.3  1163
+stressed (>=1)      24.1        13.5    26.2        0.8           5.5             1.7      28.3   237
+
+London:
+shape           trend up  trend down  inside  expansion  rejection up  rejection down  rotation     n
+regime                                                                                               
+calm (<0.9)         17.5        12.6     6.1       16.0           6.0             2.8      39.0  2097
+normal (0.9-1)      20.1        12.0     5.3       14.4           4.5             3.6      40.0  1163
+stressed (>=1)      16.5        10.6     8.5       12.7           4.7             4.2      42.8   236
+
+NY AM:
+shape           trend up  trend down  inside  expansion  rejection up  rejection down  rotation     n
+regime                                                                                               
+calm (<0.9)         19.4        13.1     3.4       20.2           5.3             2.3      36.4  2098
+normal (0.9-1)      20.1        16.0     3.6       20.7           4.0             2.4      33.0  1162
+stressed (>=1)      23.5        10.9     3.8       19.3           5.5             2.9      34.0   238
+
+NY PM:
+shape           trend up  trend down  inside  expansion  rejection up  rejection down  rotation     n
+regime                                                                                               
+calm (<0.9)         21.5        11.9    14.1        4.9           6.9             3.3      37.3  2009
+normal (0.9-1)      20.4        15.2    10.5        6.0           5.3             3.3      39.5  1138
+stressed (>=1)      20.4        22.1     6.4        5.5           6.4             3.4      35.7   235
+
+======================================================================================================================
+6. ROBUSTNESS OF THE DEFINITIONS - shape shares (%) under the alternatives, all sessions pooled, dev
+
+                         trend up  trend down  inside  expansion  rejection up  rejection down  rotation
+main (er .60, wick .75)      19.5        13.1    13.5        9.8           5.0             3.0      36.0
+er .50                       26.3        18.8    11.6        8.0           4.9             3.0      27.4
+er .70                       11.9         8.2    15.4       11.5           5.0             3.0      45.0
+wick .67                     19.5        13.1    13.5        9.8           6.8             4.4      32.8
+wick .80                     19.5        13.1    13.5        9.8           3.9             2.2      37.9
+inside/expansion first       15.5         9.7    17.6       13.2           5.0             3.0      36.0
