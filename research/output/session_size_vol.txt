@@ -1,0 +1,243 @@
+
+Does implied volatility (VIX, VXN, VIX/VIX3M) improve the session size forecast? NQ (ES with --symbol es).
+
+    python3 research/stats/session_size_vol.py [--symbol es]
+
+Base     the full model from session_size_forecast.py: log range ~ log usual + log ATR % + log ratio of the last four
+         sessions (+ gap % and Monday for Asia). Fitted on dev (2010-06 -> 2022) only.
+Added    one block at a time, each value taken at the last official close BEFORE the session's trading day
+         (Asia starts the evening before, so even NY PM uses the prior day's close - nothing from the same day):
+           + log VIX                 30-day S&P 500 implied vol
+           + log VXN                 30-day Nasdaq-100 implied vol (the natural one for NQ)
+           + log VIX/VIX3M           term structure: >1 = inverted (stress), <0.9 = calm
+           + log VXN + log VIX/VIX3M
+           + log VXN + log VIX/VIX3M + 1-day change in log VXN   (a fresh shock that ATR has not caught yet)
+         Because ATR is in the model, log VXN works as implied vs realised: a positive coefficient means
+         "options expect more movement than recent sessions showed, and they are right".
+Scores   R2 of log range, median absolute error in % of the forecast, 80% band coverage (dev residual quantiles of that
+         model), on holdout (2023 -> 2025-07-09) and OOT (2025-07-10 -> 2026-11-24).
+         NOTE: the OOT window was already looked at once (session_oot_check.py), so it is no longer untouched;
+         holdout is the main test, OOT a second look.
+Also     dev coefficient with a 95% block bootstrap (blocks of 20 sessions); the holdout gain split by VIX/VIX3M
+         regime and by whether VXN jumped (top fifth of 1-day changes) - where implied vol should help most.
+Output   research/output/session_size_vol{_sym}.txt and .json
+
+
+SUMMARY
+session                          model  R2 dev  R2 hold  R2 OOT  MAE hold %  MAE OOT %  80% hold  80% OOT
+   Asia           base (current model)   0.580    0.425   0.420      27.220     28.094    81.731   80.925
+   Asia                          + VIX   0.591    0.441   0.394      25.888     29.440    81.571   78.324
+   Asia                          + VXN   0.597    0.438   0.460      27.086     27.731    80.929   80.347
+   Asia                    + VIX/VIX3M   0.590    0.431   0.410      27.116     28.672    81.891   80.636
+   Asia              + VXN + VIX/VIX3M   0.605    0.437   0.443      26.606     27.195    80.609   80.058
+   Asia + VXN + VIX/VIX3M + VXN change   0.608    0.436   0.450      26.667     26.825    81.250   80.925
+ London           base (current model)   0.592    0.402   0.425      27.596     25.224    82.181   78.933
+ London                          + VIX   0.607    0.437   0.435      25.933     25.423    82.181   80.899
+ London                          + VXN   0.607    0.435   0.441      27.046     24.560    82.796   79.213
+ London                    + VIX/VIX3M   0.597    0.412   0.436      26.752     26.152    82.028   81.180
+ London              + VXN + VIX/VIX3M   0.610    0.437   0.452      26.288     25.447    81.720   80.337
+ London + VXN + VIX/VIX3M + VXN change   0.612    0.441   0.457      26.389     24.949    81.874   80.337
+  NY AM           base (current model)   0.510    0.302   0.355      25.376     23.455    76.117   81.408
+  NY AM                          + VIX   0.524    0.316   0.344      26.180     23.573    75.809   80.845
+  NY AM                          + VXN   0.530    0.328   0.361      25.717     23.757    76.117   80.563
+  NY AM                    + VIX/VIX3M   0.516    0.320   0.351      25.495     23.463    76.888   81.972
+  NY AM              + VXN + VIX/VIX3M   0.534    0.338   0.359      26.309     24.266    76.579   81.127
+  NY AM + VXN + VIX/VIX3M + VXN change   0.537    0.337   0.342      26.369     24.379    76.579   80.563
+  NY PM           base (current model)   0.529    0.271   0.256      26.157     31.779    82.051   73.410
+  NY PM                          + VIX   0.539    0.280   0.275      26.380     32.023    81.250   73.121
+  NY PM                          + VXN   0.540    0.295   0.239      26.078     32.228    82.051   69.364
+  NY PM                    + VIX/VIX3M   0.534    0.286   0.272      26.440     32.451    81.571   74.277
+  NY PM              + VXN + VIX/VIX3M   0.545    0.304   0.255      26.065     31.346    81.090   70.520
+  NY PM + VXN + VIX/VIX3M + VXN change   0.545    0.304   0.256      26.184     31.590    81.250   71.098
+
+========================================================================================================================
+Asia  dev n=3093, holdout n=624, OOT n=346
+
+Scores (R2 of log range; MAE = median miss in % of the forecast; in 80% should be about 80):
+                                           R2   MAE %  in 80%       n
+base (current model)           dev      0.580  27.969  79.955  3093.0
+                               holdout  0.425  27.220  81.731   624.0
+                               oot      0.420  28.094  80.925   346.0
++ VIX                          dev      0.591  27.305  79.955  3093.0
+                               holdout  0.441  25.888  81.571   624.0
+                               oot      0.394  29.440  78.324   346.0
++ VXN                          dev      0.597  27.420  79.955  3093.0
+                               holdout  0.438  27.086  80.929   624.0
+                               oot      0.460  27.731  80.347   346.0
++ VIX/VIX3M                    dev      0.590  27.674  79.955  3093.0
+                               holdout  0.431  27.116  81.891   624.0
+                               oot      0.410  28.672  80.636   346.0
++ VXN + VIX/VIX3M              dev      0.605  27.012  79.955  3093.0
+                               holdout  0.437  26.606  80.609   624.0
+                               oot      0.443  27.195  80.058   346.0
++ VXN + VIX/VIX3M + VXN change dev      0.608  26.883  79.955  3093.0
+                               holdout  0.436  26.667  81.250   624.0
+                               oot      0.450  26.825  80.925   346.0
+
+Added inputs, dev coefficient and 95% block-bootstrap range (log-log: 0.3 on log VXN = VXN 10% higher -> forecast about 3% bigger):
+                         model                  input  coef    lo    hi  ATR coef in this model
+                         + VIX                log VIX 0.423 0.332 0.540                   0.227
+                         + VXN                log VXN 0.682 0.568 0.826                   0.155
+                   + VIX/VIX3M          log VIX/VIX3M 1.172 0.855 1.454                   0.264
+             + VXN + VIX/VIX3M                log VXN 0.624 0.519 0.760                   0.064
+             + VXN + VIX/VIX3M          log VIX/VIX3M 0.993 0.714 1.287                   0.064
++ VXN + VIX/VIX3M + VXN change                log VXN 0.556 0.457 0.694                   0.107
++ VXN + VIX/VIX3M + VXN change          log VIX/VIX3M 0.856 0.606 1.126                   0.107
++ VXN + VIX/VIX3M + VXN change VXN 1-day change (log) 0.647 0.316 0.864                   0.107
+
+Where it helps: base vs '+ VXN + VIX/VIX3M' by VIX/VIX3M regime and VXN jumps (bias = median actual vs forecast, + = sessions bigger than forecast):
+ period                  group   n  MAE base %  MAE + VXN + VIX/VIX3M %  bias base %  bias new %
+holdout                    all 624        27.2                     26.6         -8.0        -6.7
+holdout     regime calm (<0.9) 348        26.2                     25.1        -10.1        -6.0
+holdout  regime normal (0.9-1) 241        28.4                     27.5         -6.9       -10.7
+holdout  regime inverted (>=1)  35        35.4                     29.9          1.0         2.9
+holdout VXN jumped (top fifth) 105        28.1                     27.2         -4.5        -5.4
+    oot                    all 346        28.1                     27.2          9.0         6.8
+    oot     regime calm (<0.9) 248        27.8                     27.9          9.1         8.3
+    oot  regime normal (0.9-1)  78        30.2                     26.9          4.2         6.5
+    oot  regime inverted (>=1)  20        27.1                     21.6         13.4         6.0
+    oot VXN jumped (top fifth)  75        27.9                     24.7          6.0         6.0
+
+========================================================================================================================
+London  dev n=3192, holdout n=651, OOT n=356
+
+Scores (R2 of log range; MAE = median miss in % of the forecast; in 80% should be about 80):
+                                           R2   MAE %  in 80%       n
+base (current model)           dev      0.592  24.777  79.950  3192.0
+                               holdout  0.402  27.596  82.181   651.0
+                               oot      0.425  25.224  78.933   356.0
++ VIX                          dev      0.607  24.758  79.950  3192.0
+                               holdout  0.437  25.933  82.181   651.0
+                               oot      0.435  25.423  80.899   356.0
++ VXN                          dev      0.607  24.725  79.950  3192.0
+                               holdout  0.435  27.046  82.796   651.0
+                               oot      0.441  24.560  79.213   356.0
++ VIX/VIX3M                    dev      0.597  25.374  79.950  3192.0
+                               holdout  0.412  26.752  82.028   651.0
+                               oot      0.436  26.152  81.180   356.0
++ VXN + VIX/VIX3M              dev      0.610  25.104  79.950  3192.0
+                               holdout  0.437  26.288  81.720   651.0
+                               oot      0.452  25.447  80.337   356.0
++ VXN + VIX/VIX3M + VXN change dev      0.612  24.792  79.950  3192.0
+                               holdout  0.441  26.389  81.874   651.0
+                               oot      0.457  24.949  80.337   356.0
+
+Added inputs, dev coefficient and 95% block-bootstrap range (log-log: 0.3 on log VXN = VXN 10% higher -> forecast about 3% bigger):
+                         model                  input  coef    lo    hi  ATR coef in this model
+                         + VIX                log VIX 0.459 0.357 0.578                   0.280
+                         + VXN                log VXN 0.556 0.426 0.699                   0.210
+                   + VIX/VIX3M          log VIX/VIX3M 0.728 0.510 1.025                   0.317
+             + VXN + VIX/VIX3M                log VXN 0.528 0.397 0.669                   0.153
+             + VXN + VIX/VIX3M          log VIX/VIX3M 0.602 0.369 0.850                   0.153
++ VXN + VIX/VIX3M + VXN change                log VXN 0.487 0.358 0.630                   0.183
++ VXN + VIX/VIX3M + VXN change          log VIX/VIX3M 0.518 0.298 0.782                   0.183
++ VXN + VIX/VIX3M + VXN change VXN 1-day change (log) 0.446 0.260 0.680                   0.183
+
+Where it helps: base vs '+ VXN + VIX/VIX3M' by VIX/VIX3M regime and VXN jumps (bias = median actual vs forecast, + = sessions bigger than forecast):
+ period                  group   n  MAE base %  MAE + VXN + VIX/VIX3M %  bias base %  bias new %
+holdout                    all 651        27.6                     26.3         -3.8        -3.0
+holdout     regime calm (<0.9) 369        28.5                     26.8         -4.4        -2.5
+holdout  regime normal (0.9-1) 246        26.7                     25.2         -2.4        -5.4
+holdout  regime inverted (>=1)  36        23.5                     21.5          2.3         3.4
+holdout VXN jumped (top fifth) 106        28.4                     26.9          1.0        -1.4
+    oot                    all 356        25.2                     25.4         -2.0        -4.6
+    oot     regime calm (<0.9) 255        23.9                     23.2         -2.3        -4.2
+    oot  regime normal (0.9-1)  81        30.0                     30.3         -0.9        -6.6
+    oot  regime inverted (>=1)  20        29.2                     30.9          6.6        -7.2
+    oot VXN jumped (top fifth)  76        27.2                     27.0         11.4         4.8
+
+========================================================================================================================
+NY AM  dev n=3196, holdout n=649, OOT n=355
+
+Scores (R2 of log range; MAE = median miss in % of the forecast; in 80% should be about 80):
+                                           R2   MAE %  in 80%       n
+base (current model)           dev      0.510  24.955  79.975  3196.0
+                               holdout  0.302  25.376  76.117   649.0
+                               oot      0.355  23.455  81.408   355.0
++ VIX                          dev      0.524  24.258  79.975  3196.0
+                               holdout  0.316  26.180  75.809   649.0
+                               oot      0.344  23.573  80.845   355.0
++ VXN                          dev      0.530  24.153  79.975  3196.0
+                               holdout  0.328  25.717  76.117   649.0
+                               oot      0.361  23.757  80.563   355.0
++ VIX/VIX3M                    dev      0.516  24.728  79.975  3196.0
+                               holdout  0.320  25.495  76.888   649.0
+                               oot      0.351  23.463  81.972   355.0
++ VXN + VIX/VIX3M              dev      0.534  24.079  79.975  3196.0
+                               holdout  0.338  26.309  76.579   649.0
+                               oot      0.359  24.266  81.127   355.0
++ VXN + VIX/VIX3M + VXN change dev      0.537  24.102  79.975  3196.0
+                               holdout  0.337  26.369  76.579   649.0
+                               oot      0.342  24.379  80.563   355.0
+
+Added inputs, dev coefficient and 95% block-bootstrap range (log-log: 0.3 on log VXN = VXN 10% higher -> forecast about 3% bigger):
+                         model                  input  coef    lo    hi  ATR coef in this model
+                         + VIX                log VIX 0.389 0.291 0.486                   0.205
+                         + VXN                log VXN 0.583 0.452 0.717                   0.148
+                   + VIX/VIX3M          log VIX/VIX3M 0.734 0.519 1.009                   0.238
+             + VXN + VIX/VIX3M                log VXN 0.556 0.424 0.684                   0.083
+             + VXN + VIX/VIX3M          log VIX/VIX3M 0.601 0.377 0.872                   0.083
++ VXN + VIX/VIX3M + VXN change                log VXN 0.516 0.394 0.639                   0.118
++ VXN + VIX/VIX3M + VXN change          log VIX/VIX3M 0.520 0.298 0.783                   0.118
++ VXN + VIX/VIX3M + VXN change VXN 1-day change (log) 0.483 0.258 0.693                   0.118
+
+Where it helps: base vs '+ VXN + VIX/VIX3M' by VIX/VIX3M regime and VXN jumps (bias = median actual vs forecast, + = sessions bigger than forecast):
+ period                  group   n  MAE base %  MAE + VXN + VIX/VIX3M %  bias base %  bias new %
+holdout                    all 649        25.4                     26.3         -0.2         2.5
+holdout     regime calm (<0.9) 368        27.1                     28.2         -3.8         1.9
+holdout  regime normal (0.9-1) 245        24.9                     25.1          4.8         5.7
+holdout  regime inverted (>=1)  36        17.6                     16.0         -8.5        -4.9
+holdout VXN jumped (top fifth) 106        21.1                     20.8         -1.5        -3.4
+    oot                    all 355        23.5                     24.3         -2.5        -3.9
+    oot     regime calm (<0.9) 255        26.0                     25.1         -0.9        -3.3
+    oot  regime normal (0.9-1)  80        18.8                     20.9         -0.8        -3.1
+    oot  regime inverted (>=1)  20        21.8                     28.5        -11.9       -21.6
+    oot VXN jumped (top fifth)  76        25.5                     26.7         -3.6       -10.0
+
+========================================================================================================================
+NY PM  dev n=3111, holdout n=624, OOT n=346
+
+Scores (R2 of log range; MAE = median miss in % of the forecast; in 80% should be about 80):
+                                           R2   MAE %  in 80%       n
+base (current model)           dev      0.529  27.561  80.006  3111.0
+                               holdout  0.271  26.157  82.051   624.0
+                               oot      0.256  31.779  73.410   346.0
++ VIX                          dev      0.539  26.679  80.006  3111.0
+                               holdout  0.280  26.380  81.250   624.0
+                               oot      0.275  32.023  73.121   346.0
++ VXN                          dev      0.540  27.171  80.006  3111.0
+                               holdout  0.295  26.078  82.051   624.0
+                               oot      0.239  32.228  69.364   346.0
++ VIX/VIX3M                    dev      0.534  27.001  80.006  3111.0
+                               holdout  0.286  26.440  81.571   624.0
+                               oot      0.272  32.451  74.277   346.0
++ VXN + VIX/VIX3M              dev      0.545  26.736  80.006  3111.0
+                               holdout  0.304  26.065  81.090   624.0
+                               oot      0.255  31.346  70.520   346.0
++ VXN + VIX/VIX3M + VXN change dev      0.545  26.906  80.006  3111.0
+                               holdout  0.304  26.184  81.250   624.0
+                               oot      0.256  31.590  71.098   346.0
+
+Added inputs, dev coefficient and 95% block-bootstrap range (log-log: 0.3 on log VXN = VXN 10% higher -> forecast about 3% bigger):
+                         model                  input  coef     lo    hi  ATR coef in this model
+                         + VIX                log VIX 0.380  0.295 0.471                   0.281
+                         + VXN                log VXN 0.477  0.365 0.611                   0.201
+                   + VIX/VIX3M          log VIX/VIX3M 0.759  0.445 1.107                   0.345
+             + VXN + VIX/VIX3M                log VXN 0.461  0.345 0.587                   0.162
+             + VXN + VIX/VIX3M          log VIX/VIX3M 0.699  0.405 1.018                   0.162
++ VXN + VIX/VIX3M + VXN change                log VXN 0.448  0.336 0.575                   0.174
++ VXN + VIX/VIX3M + VXN change          log VIX/VIX3M 0.675  0.367 0.988                   0.174
++ VXN + VIX/VIX3M + VXN change VXN 1-day change (log) 0.166 -0.043 0.445                   0.174
+
+Where it helps: base vs '+ VXN + VIX/VIX3M' by VIX/VIX3M regime and VXN jumps (bias = median actual vs forecast, + = sessions bigger than forecast):
+ period                  group   n  MAE base %  MAE + VXN + VIX/VIX3M %  bias base %  bias new %
+holdout                    all 624        26.2                     26.1         -1.2         0.1
+holdout     regime calm (<0.9) 346        27.5                     26.7         -1.9         3.3
+holdout  regime normal (0.9-1) 242        25.1                     24.9          1.7        -0.8
+holdout  regime inverted (>=1)  36        27.2                     31.0         -5.2       -11.8
+holdout VXN jumped (top fifth) 105        23.7                     25.1          2.0         2.9
+    oot                    all 346        31.8                     31.3         -9.7       -11.4
+    oot     regime calm (<0.9) 247        30.1                     29.6         -9.7       -11.0
+    oot  regime normal (0.9-1)  79        33.9                     34.8         -8.1       -14.9
+    oot  regime inverted (>=1)  20        36.6                     37.4         -6.1       -16.6
+    oot VXN jumped (top fifth)  75        33.8                     34.6        -10.2       -11.5
