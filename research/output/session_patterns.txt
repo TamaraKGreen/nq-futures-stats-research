@@ -9,7 +9,8 @@ Groups k-means (k = 6, 20 restarts) on dev sessions (to 2022). Holdout sessions 
        random-walk paths (no direction, the session's real intraday volatility pattern, as in session_timing.py) are
        each put in the nearest group, so every group has: share in dev, share in holdout, share in a random walk.
        share / RW share > 1 = the shape is more common than chance.
-Output research/output/session_patterns.json (feeds the pattern page) and session_patterns.txt.
+Output research/output/session_patterns.json (feeds the pattern page), session_patterns.txt, and
+       session_pattern_labels.csv (the shape of every dev / holdout session, used by session_sequences.py).
 
 
 Asia  (dev n=3210, holdout n=651)
