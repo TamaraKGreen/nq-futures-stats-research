@@ -1,7 +1,7 @@
 
 The most common intraday SHAPES of each session (Asia 19-02, London 02-08, NY AM 08-12, NY PM 12-17). NQ.
 
-    python3 research/stats/session_patterns.py [--k 6]
+    python3 research/stats/session_patterns.py [--k 6] [--symbol nq|es|gc]   (es / gc write files ending _es / _gc)
 
 Path   each session's closes, scaled to its own range: 0 = session low, 1 = session high (so size is removed and only
        the shape is left), sampled at 24 equal time steps (the opening price is step 0).
