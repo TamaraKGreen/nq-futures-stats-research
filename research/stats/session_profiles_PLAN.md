@@ -1,10 +1,10 @@
 # Session profile study: plan
 
-**Goal:** describe each of the five sessions (Globex open, Asia, London, NY AM, NY PM) with a small set of profiles, then measure
+**Goal:** describe each of the four sessions (Asia, London, NY AM, NY PM) with a small set of profiles, then measure
 how the sessions relate to one another: profile to profile, size to size, direction to direction, and each
 session's prices against the earlier sessions' levels. Keep only what beats chance and holds out of sample.
 
-Status: decisions in section 8 settled; phase 1 next.
+Status: decisions in section 8 settled; phase 1 done (`research/output/session_profiles_phase1_nq.txt`).
 
 ---
 
@@ -12,10 +12,9 @@ Status: decisions in section 8 settled; phase 1 next.
 
 | | |
 |---|---|
-| Sessions (New York time) | **Open 18:00–20:00 · Asia 20:00–02:00 · London 02:00–08:00 · NY AM 08:00–12:00 · NY PM 12:00–17:00** |
-| Note | Adding the 2-hour Globex open session moves the Asia start from 19:00 (the Pine `Session Statistical Levels` hours) to 20:00 |
-| Not in any session | 17:00–18:00, the CME daily break (no trading) |
-| Chain | ... NY PM → Open → Asia → London → NY AM → NY PM → Open ...; Friday NY PM → Sunday Open counts as back to back, tagged `weekend` |
+| Sessions (New York time) | **Asia 19:00–02:00 · London 02:00–08:00 · NY AM 08:00–12:00 · NY PM 12:00–17:00** (as in the Pine `Session Statistical Levels`) |
+| Not in any session | 17:00–19:00 (the CME break and the 18:00 reopen hour) |
+| Chain | ... NY PM → Asia → London → NY AM → NY PM → Asia ...; Friday NY PM → Sunday Asia counts as back to back, tagged `weekend` |
 | Main symbol | NQ, 1-minute, 2010-06 → 2026-11 (`load_15y("nq")`) |
 | Cross-checks | ES and gold, on the main results only |
 | Minimum coverage | a session needs ≥ 40% of its minutes to have a bar, otherwise it is dropped |
@@ -79,7 +78,7 @@ swapped (inside and expansion before trend). A result has to hold across these, 
 - Checks: are the shares stable over time, and does any session have a distinctive profile (e.g. NY PM rejections)?
 
 ### 4.2 Transitions: one step
-Five links: Open → Asia, Asia → London, London → NY AM, NY AM → NY PM, NY PM → next Open.
+Four links: Asia → London, London → NY AM, NY AM → NY PM, NY PM → next Asia.
 - P(next shape | previous shape), P(next size | previous size), and P(next shape | previous shape × size).
 - For every cell: the gain over the next session's own base rate, with a 95% block-bootstrap interval (blocks of 20 days).
 - An overall measure of dependence per link (Cramér's V, compared against shuffled data).
@@ -87,7 +86,7 @@ Five links: Open → Asia, Asia → London, London → NY AM, NY AM → NY PM, N
 
 ### 4.3 Transitions: two steps and the whole day
 - P(next | previous two), as in the rotation study, generalised to all the shapes.
-- **Day paths:** the five-session sequence of shapes from Open to NY PM. The most common paths, and observed against
+- **Day paths:** the four-session sequence of shapes from Asia to NY PM. The most common paths, and observed against
   expected if sessions were unrelated (each session's labels shuffled across days).
 - Grouped versions for readable output, e.g. "overnight trend, NY rotates" or "everything rotates".
 
@@ -102,8 +101,8 @@ For each session against the previous one, and against **every earlier session o
   volatility and the same starting distance. Only the excess over that benchmark counts.
 
 ### 4.5 Where the day's high and low are made
-- Which session holds the futures day's high and low, and both together (5 × 5 table).
-- Updated as the day runs. At 20:00, 02:00, 08:00 and 12:00, given what is known: P(a later session makes a new day high or
+- Which session holds the futures day's high and low, and both together (4 × 4 table).
+- Updated as the day runs. At 02:00, 08:00 and 12:00, given what is known: P(a later session makes a new day high or
   low), conditioned on the profiles so far and on where price sits in the day's range.
 
 ### 4.6 Size and direction links
@@ -112,15 +111,8 @@ For each session against the previous one, and against **every earlier session o
 - Direction agreement between each pair of sessions against 50%. The earlier work found direction effects of only
   3–6 points, so this is mainly a check.
 
-### 4.7 Event days
-Each session tagged by the scheduled US releases in it or just before it: CPI, NFP (employment report), FOMC
-statement (14:00, in NY PM), and optionally PPI, retail sales, GDP and PCE. Most land at 08:30, inside NY AM.
-- Profile and size frequencies on event days against other days.
-- Every result in 4.2–4.6 rerun with event days removed, so a stat that only exists because of event days is
-  identified as such.
-
-### 4.8 At the decision points
-Information known at 20:00, 02:00, 08:00 and 12:00, used to predict the next session's shape, size, direction and level
+### 4.7 At the decision points
+Information known at 02:00, 08:00 and 12:00, used to predict the next session's shape, size, direction and level
 interactions. The search runs in dev only. Candidates are written to a list, and only that list is checked in the
 holdout.
 
@@ -143,9 +135,8 @@ The OOT window is checked once, on the final list only, and reported as it comes
 
 | File | What |
 |---|---|
-| `research/data/econ_calendar.csv` | release dates and times 2010–2026 (event, date, time ET, source), built from official schedules |
 | `research/stats/session_profiles.py` | builds the session table and profiles; `--part` runs one analysis at a time |
-| `research/output/session_profiles_*.txt` / `.csv` | one result file per analysis (4.1–4.8) |
+| `research/output/session_profiles_*.txt` / `.csv` | one result file per analysis (4.1–4.7) |
 | `research/output/session_profiles_SUMMARY.md` | the stats that passed section 5, in plain language, with dev / holdout / OOT side by side |
 | Pine (optional, last) | the surviving stats shown live, in `Session Statistical Levels` or a new table indicator |
 
@@ -153,15 +144,15 @@ The OOT window is checked once, on the final list only, and reported as it comes
 
 | Phase | Work | Check-in |
 |---|---|---|
-| 1 | Session table, profiles, 4.1 frequencies, sanity checks (coverage, DST, rolls, weekends); event calendar | review the profile shares before going on |
+| 1 | Session table, profiles, 4.1 frequencies, sanity checks (coverage, DST, rolls, weekends) | review the profile shares before going on |
 | 2 | 4.2 one-step transitions, 4.4 levels with the random-walk benchmark | first look at what links exist |
-| 3 | 4.3 two-step transitions and day paths, 4.5 day high / low, 4.6 size and direction, 4.7 event days | |
-| 4 | 4.8 decision-point candidates, holdout check, OOT once, summary | final list |
+| 3 | 4.3 two-step transitions and day paths, 4.5 day high / low, 4.6 size and direction | |
+| 4 | 4.7 decision-point candidates, holdout check, OOT once, summary | final list |
 | 5 | Pine indicator, if wanted | |
 
 ## 8. Decisions (settled)
 
 1. **Shapes:** trend, inside, expansion, rejection, rotation (section 3).
-2. **Sessions:** a 2-hour Globex open session, 18:00–20:00, is added; Asia becomes 20:00–02:00.
+2. **Sessions:** the four above. A 2-hour Globex open session (18:00–20:00) was tried and dropped.
 3. **Periods:** dev to 2022, holdout 2023 → 2025-07-09, OOT after that.
-4. **Event days:** tagged, with an event calendar added to the repo (section 4.7).
+4. **Event days:** not part of this study.

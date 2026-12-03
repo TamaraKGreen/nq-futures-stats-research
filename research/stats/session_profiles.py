@@ -4,8 +4,8 @@ Session profile study (plan: research/stats/session_profiles_PLAN.md).
     python3 research/stats/session_profiles.py            # phase 1: session table, profiles, frequencies, checks
     python3 research/stats/session_profiles.py --symbol es
 
-Sessions (New York): Open 18:00-20:00 | Asia 20:00-02:00 | London 02:00-08:00 | NY AM 08:00-12:00 | NY PM 12:00-17:00
-Chained in time: ... NY PM -> Open -> Asia -> London -> NY AM -> NY PM -> Open ...
+Sessions (New York): Asia 19:00-02:00 | London 02:00-08:00 | NY AM 08:00-12:00 | NY PM 12:00-17:00
+Chained in time: ... NY PM -> Asia -> London -> NY AM -> NY PM -> Asia ...   (17:00-19:00 is not in any session)
 Periods: dev to 2022-12-31 | holdout 2023-01-01 -> 2025-07-09 | OOT 2025-07-10 on (not looked at in phase 1).
 
 Shapes, first matching rule wins:
@@ -31,7 +31,7 @@ CACHE = OUT / "session_profiles_{sym}.parquet"          # not committed (researc
 VOL = ROOT / "Vix and Volatility study" / "data" / "vol_indexes"
 pd.set_option("display.width", 250); pd.set_option("display.max_rows", 400); pd.set_option("display.max_columns", 60)
 
-SESSIONS = [("Open", 1080, 1200), ("Asia", 1200, 120), ("London", 120, 480), ("NY AM", 480, 720), ("NY PM", 720, 1020)]
+SESSIONS = [("Asia", 1140, 120), ("London", 120, 480), ("NY AM", 480, 720), ("NY PM", 720, 1020)]
 NAMES = [s[0] for s in SESSIONS]
 DEV_END, HOLD_END = pd.Timestamp("2022-12-31"), pd.Timestamp("2025-07-09")
 SHAPES = ["trend up", "trend down", "inside", "expansion", "rejection up", "rejection down", "rotation"]
@@ -59,7 +59,7 @@ def build(sym="nq"):
     for i, (_, a, b) in enumerate(SESSIONS):
         m = ((mod >= a) | (mod < b)) if a > b else ((mod >= a) & (mod < b))
         slot[m] = i; length[i] = (1440 - a + b) if a > b else (b - a)
-    start = np.array([SESSIONS[i][1] for i in range(5)])
+    start = np.array([SESSIONS[i][1] for i in range(len(SESSIONS))])
     d = df.assign(slot=slot, mod=mod)[slot >= 0].reset_index(drop=True)
     d["elapsed"] = (d["mod"] - start[d.slot]) % 1440                      # minutes since the session start
     g = d.groupby(["sess", "slot"], sort=True)
@@ -78,7 +78,7 @@ def build(sym="nq"):
     dropped = n_all - len(s)
 
     days = pd.Index(sorted(s.sess.unique()))
-    s["k"] = days.get_indexer(s.sess) * 5 + s.slot
+    s["k"] = days.get_indexer(s.sess) * len(SESSIONS) + s.slot
     s = s.sort_values("k").reset_index(drop=True)
     prev_ok = np.r_[False, np.diff(s.k.to_numpy()) == 1]
     s["prev_ok"] = prev_ok
@@ -111,7 +111,6 @@ def build(sym="nq"):
     s["year"] = s.sess.dt.year
     s["dow"] = s.sess.dt.day_name().str[:3]
     s = add_regime(s)
-    s = add_events(s)
     s.attrs["dropped"] = dropped
     return s
 
@@ -133,32 +132,11 @@ def add_regime(s):
     v = pd.read_csv(VOL / "VIX.csv", parse_dates=["date"]).set_index("date").close
     v3 = pd.read_csv(VOL / "VIX3M.csv", parse_dates=["date"]).set_index("date").close
     ratio = (v / v3).dropna()
-    # value at the last close strictly before the trading day (Open/Asia sessions start the evening before it)
+    # value at the last close strictly before the trading day (Asia starts the evening before it)
     prior = ratio.reindex(ratio.index.union(s.sess.unique())).ffill().shift(1)
     r = s.sess.map(prior)
     s["vix_ratio"] = r
     s["regime"] = np.select([r.isna(), r < 0.9, r < 1.0], [None, "calm (<0.9)", "normal (0.9-1)"], "stressed (>=1)")
-    return s
-
-
-def add_events(s):
-    p = ROOT / "research" / "data" / "econ_calendar.csv"
-    s["event"] = None
-    if not p.exists():
-        return s
-    cal = pd.read_csv(p, parse_dates=["date"])
-    t = cal.time_et.str.slice(0, 2).astype(int) * 60 + cal.time_et.str.slice(3, 5).astype(int)
-    # release time -> session of that trading day (all scheduled US releases fall in daytime sessions)
-    def which(m):
-        for name, a, b in SESSIONS[2:]:
-            if a <= m < b:
-                return name
-        return None
-    cal["name"] = [which(m) for m in t]
-    key = cal.groupby(["date", "name"]).event.agg(lambda x: "+".join(sorted(set(x))))
-    s["event"] = [key.get((d, n)) for d, n in zip(s.sess, s.name)]
-    days = cal.groupby("date").event.agg(lambda x: "+".join(sorted(set(x))))
-    s["event_day"] = s.sess.map(days)
     return s
 
 
@@ -182,9 +160,7 @@ def phase1(s, sym):
     q = x.assign(dst=np.where(x.sess.dt.month.isin([1, 2, 12]), "winter", np.where(x.sess.dt.month.isin([6, 7, 8]), "summer", "other")))
     p(q[q.dst != "other"].pivot_table(index="name", columns="dst", values="first_bar", aggfunc="median").loc[NAMES].to_string())
     p(f"\nback-to-back links: {x.prev_ok.mean():.1%} of sessions follow the previous one directly; "
-      f"{int(x.weekend.sum())} Monday Open sessions follow Friday NY PM over a weekend")
-    p("\nevent tags (FOMC only for now; CPI/NFP pending a source):")
-    p(x.event.value_counts(dropna=True).to_string() if x.event.notna().any() else "  none")
+      f"{int(x.weekend.sum())} Monday Asia sessions follow Friday NY PM over a weekend")
 
     hr("1. TYPICAL SESSION - medians, dev + holdout")
     p(x.groupby("name").agg(range_pts=("rng", "median"), range_pct=("rng_pct", "median"), range_atr=("rng_atr", "median"),
@@ -227,12 +203,6 @@ def phase1(s, sym):
                     ("wick .67", {"wick": .67}), ("wick .80", {"wick": .8}), ("inside/expansion first", {"relational_first": True})]:
         rows[lab] = pd.Series(shape(y, **kw)).value_counts(normalize=True).reindex(SHAPES) * 100
     p(pd.DataFrame(rows).T.round(1).to_string())
-
-    hr("7. EVENT DAYS - NY PM shape and size on FOMC days vs other days, dev + holdout")
-    z = x[x.name == "NY PM"].assign(fomc=lambda d: np.where(d.event.fillna("").str.contains("FOMC"), "FOMC", "other"))
-    t = pd.crosstab(z.fomc, z["shape"], normalize="index").reindex(columns=SHAPES) * 100
-    t["median range ATR"] = z.groupby("fomc").rng_atr.median(); t["n"] = z.groupby("fomc").size()
-    p(t.round(2).to_string())
 
     txt = "\n".join(out)
     (OUT / f"session_profiles_phase1_{sym}.txt").write_text(txt + "\n")
