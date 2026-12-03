@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>NQ Session Shapes</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -123,6 +124,7 @@ td{font-variant-numeric:tabular-nums}
 @media (max-width:640px){.rr{grid-template-columns:1fr 1fr}.rr .rbar{grid-column:1/-1;order:3}}
 .fhow{font-size:14px;max-width:820px}
 @media (max-width:760px){.fin{grid-template-columns:repeat(2,minmax(0,1fr))}.fout{grid-template-columns:1fr}}
+.oot{color:var(--ink)}
 </style>
 
 <section class="band"><div class="wrap">
@@ -151,9 +153,10 @@ td{font-variant-numeric:tabular-nums}
     </div>
     <div>
       <h2>What it says</h2>
-      <p>The mirror images are not equally common. An early low that rallies and holds is 1.16 to 1.27 times as common as chance in every session; its mirror, an early high that sells off, is 0.67 to 0.89 times. Sell-offs that recover beat chance by about 20% everywhere, while rallies that fade do not.</p>
-      <p>That is NQ's upward drift showing up inside each session: up moves persist, down moves get bought. The one exception is NY AM, where a flat start followed by a sell-off after 10:00 is 1.17 times as common as chance. The 2023 to mid-2025 shares (under each panel) are close to the 2010-2022 ones.</p>
-      <p class="sub">NQ 1-minute, Jun 2010 to Jul 2025. Groups found by k-means on 2010-2022 sessions; later sessions and random-walk paths are put in the nearest group. Script: research/stats/session_patterns.py.</p>
+      <p>The mirror images are not equally common. An early low that rallies and holds is 1.16 to 1.27 times as common as chance in every session; its mirror, an early high that sells off, is 0.67 to 0.89 times. Sell-offs that recover beat chance by about 20% everywhere in 2010-22, while rallies that fade do not.</p>
+      <p>That is NQ's upward drift showing up inside each session: up moves persist, down moves get bought. The 2023 to mid-2025 shares (under each panel) are close to the 2010-2022 ones.</p>
+      <p><b>Out of time (Jul 2025 to Nov 2026, about 350 sessions each, looked at once):</b> the early low that rallies still beats chance in all four sessions (1.10-1.34&times;) and the early-high sell-off is still rarer than chance in all four. Sell-off-then-recover held in London and NY PM but not in Asia or NY AM. NY AM's flat start then late sell-off, 1.17&times; chance before, came in at 0.91&times;: treat it as chance.</p>
+      <p class="sub">NQ 1-minute, Jun 2010 to Nov 2026; the last 16 months (from 10 Jul 2025) were held back until every result was fixed (research/stats/session_oot_check.py). Groups found by k-means on 2010-2022 sessions; later sessions and random-walk paths are put in the nearest group. Script: research/stats/session_patterns.py.</p>
     </div>
   </div>
 
@@ -167,7 +170,7 @@ td{font-variant-numeric:tabular-nums}
 
 <section class="band nx" id="next"><div class="wrap">
   <h2 class="big">What comes next</h2>
-  <p class="lede">Pick what the earlier sessions did and see what the next session does. Its shape and direction barely move: only one combination shifts direction by more than 8 points and holds in 2023-25 (a big NY AM that started flat and rallied late: NY PM closes up 68% vs 56%, 59% in 2023-25). Two things do move. Size carries over: a small session tends to be followed by a small one, a big by a big. And which levels get taken, because the next session starts where the last one closed, and a wide previous session puts its high or low further away.</p>
+  <p class="lede">Pick what the earlier sessions did and see what the next session does. Its shape and direction barely move: only one combination shifts direction by more than 8 points and holds in 2023-25 (a big NY AM that started flat and rallied late: NY PM closes up 68% vs 56%, 59% in 2023-25), and since Jul 2025 it has had only 17 cases (59%), too few to confirm. Two things do move, and both held up again from Jul 2025 to Nov 2026 (more than 90% of their 2010-22 effects pointed the same way). Size carries over: a small session tends to be followed by a small one, a big by a big. And which levels get taken, because the next session starts where the last one closed, and a wide previous session puts its high or low further away.</p>
   <div class="ctl">
     <div><div style="font-size:13px;color:var(--soft);font-weight:600;margin-bottom:4px">Next session</div><div class="tg" id="ntg" role="group" aria-label="Next session"></div></div>
     <label for="ncond">Condition<select id="ncond"></select></label>
@@ -180,11 +183,11 @@ td{font-variant-numeric:tabular-nums}
     <div><h3>Shape of the next session</h3><div id="nshp"></div></div>
   </div>
   <div class="key"><span><i style="background:var(--teal)"></i>differs from usual (95% range excludes zero)</span><span><i style="background:color-mix(in srgb,var(--soft) 45%,transparent)"></i>no reliable difference</span><span><i style="background:var(--ink);width:2px;height:14px"></i>usual rate</span></div>
-  <p class="sub" style="margin-top:14px">Size thirds are a third each by construction, so 33% is the usual rate. Why the levels move: a session that closed near its low hands the next session an open near that low, so the low is close and gets taken often. Phase 2 of the study found that a random walk starting from the same spot takes it just as often; read these as odds, not as a pull toward the level. 2010-22 rates; 2023-25 in brackets. Script: research/stats/session_sequences.py.</p>
+  <p class="sub" style="margin-top:14px">Size thirds are a third each by construction, so 33% is the usual rate. Why the levels move: a session that closed near its low hands the next session an open near that low, so the low is close and gets taken often. Phase 2 of the study found that a random walk starting from the same spot takes it just as often; read these as odds, not as a pull toward the level. 2010-22 rates; 2023-25 in brackets; below it, Jul 2025 to Nov 2026, the window held back until the end (shown with 15+ sessions, * = under 30). Scripts: research/stats/session_sequences.py, session_oot_check.py.</p>
 </div></section>
 <section class="band nx" id="size"><div class="wrap">
   <h2 class="big">How big will the next session be?</h2>
-  <p class="lede">Size is the one thing the earlier sessions predict well. Enter the ranges of the last four sessions and get the next session's likely range, with the band it fell in half and 80% of the time. In 2023-25, sessions this forecast called big were bigger than usual about 70% of the time; ones it called small, 21-32%.</p>
+  <p class="lede">Size is the one thing the earlier sessions predict well. Enter the ranges of the last four sessions and get the next session's likely range, with the band it fell in half and 80% of the time. In 2023-25, sessions this forecast called big were bigger than usual about 70% of the time, ones it called small 21-32%; from Jul 2025 to Nov 2026, 74-78% and 24-29%.</p>
   <div class="ctl">
     <div><div style="font-size:13px;color:var(--soft);font-weight:600;margin-bottom:4px">Forecast for</div><div class="tg" id="ftg" role="group" aria-label="Session to forecast"></div></div>
     <label for="fpx">NQ price<input id="fpx" type="number" inputmode="decimal" step="any"></label>
@@ -206,6 +209,7 @@ td{font-variant-numeric:tabular-nums}
 <script>
 {
 const D = __DATA__;
+const O = __OOT__; window.__OOT = O;
 window.__PAT = D;
 const ORDER = ["Early low, rally, hold","Sell-off, then recover","Flat start, then late rally","Flat start, then late sell-off","Rally, then fade","Early high, sell-off, base"];
 const BLURB = {
@@ -238,7 +242,7 @@ m.insertAdjacentHTML("beforeend", ORDER.map(sh => `<div class="row"><div class="
   S.map((s,i) => { const g = byShape[i][sh]; const r = g.dev_share/g.rw_share; const cls = r >= 1.1 ? "up" : r <= 0.9 ? "dn" : "";
     return `<div class="cell" data-s="${i}"><div class="fig" data-i="${i}" data-sh="${esc(sh)}"><svg aria-label="${esc(s.name)} ${esc(sh)} median path"></svg></div>
       <div class="meta"><span class="pct">${pc(g.dev_share)}</span><span class="rt ${cls}"><i></i>${r.toFixed(2)}&times; chance</span></div>
-      <div class="sub">2023-25: ${pc(g.hold_share)} &middot; closes up ${Math.round(100*g.bullish)}%<br>high ~${hhmm(s.start+g.t_high)}, low ~${hhmm(s.start+g.t_low)}<br>range ${g.range_pct.toFixed(2)}% median, ${g.range_mean.toFixed(2)}% mean<br>big ${Math.round(100*g.size_share.big)}% &middot; small ${Math.round(100*g.size_share.small)}%</div></div>`; }).join("") + `</div>`).join(""));
+      <div class="sub">2023-25: ${pc(g.hold_share)} &middot; <span class="oot">since Jul 25: ${pc(O.shapes[s.name + "|" + sh])} (${(O.shapes[s.name + "|" + sh]/g.rw_share).toFixed(2)}&times;)</span><br>closes up ${Math.round(100*g.bullish)}%<br>high ~${hhmm(s.start+g.t_high)}, low ~${hhmm(s.start+g.t_low)}<br>range ${g.range_pct.toFixed(2)}% median, ${g.range_mean.toFixed(2)}% mean<br>big ${Math.round(100*g.size_share.big)}% &middot; small ${Math.round(100*g.size_share.small)}%</div></div>`; }).join("") + `</div>`).join(""));
 
 // panels
 const tip = document.getElementById("tip");
@@ -277,11 +281,12 @@ document.getElementById("sz").innerHTML = S.map(s => { const z = s.size_pct, d =
   return `<div class="szc"><h3>${esc(s.name)}</h3><div class="szn"><div><b>${f2(d.median)}</b><span>median</span></div><div><b>${f2(d.mean)}</b><span>mean</span></div></div>
     <dl><dt>Middle half</dt><dd>${f2(d.q25)} to ${f2(d.q75)}</dd><dt>Widest 10%</dt><dd>over ${f2(d.q90)}</dd>
     <dt>2023-25</dt><dd>${f2(h.median)} median, ${f2(h.mean)} mean</dd>
+    <dt>Jul 25-Nov 26</dt><dd>${f2(O.size_pct[s.name].median)} median, ${f2(O.size_pct[s.name].mean)} mean</dd>
     <dt>Small / normal / big</dt><dd>${["small","normal","big"].map(k => z.by_third[k].median.toFixed(2)).join(" / ")}% median</dd></dl></div>`; }).join("");
 
 // table
-document.getElementById("tbl").innerHTML = `<thead><tr><th>Session</th><th>Shape</th><th>2010-22</th><th>2023-25</th><th>Random walk</th><th>vs chance</th><th>Closes up</th><th>Range median</th><th>Range mean</th><th>Big / small</th><th>n 2010-22</th></tr></thead><tbody>` +
-  S.map((s,i) => ORDER.map(sh => { const g = byShape[i][sh]; return `<tr><td>${esc(s.name)}</td><td>${esc(sh)}</td><td>${pc(g.dev_share)}</td><td>${pc(g.hold_share)}</td><td>${pc(g.rw_share)}</td><td>${(g.dev_share/g.rw_share).toFixed(2)}&times;</td><td>${Math.round(100*g.bullish)}%</td><td>${g.range_pct.toFixed(2)}%</td><td>${g.range_mean.toFixed(2)}%</td><td>${Math.round(100*g.size_share.big)}% / ${Math.round(100*g.size_share.small)}%</td><td>${g.n_dev}</td></tr>`; }).join("")).join("") + `</tbody>`;
+document.getElementById("tbl").innerHTML = `<thead><tr><th>Session</th><th>Shape</th><th>2010-22</th><th>2023-25</th><th>Jul 25-Nov 26</th><th>Random walk</th><th>vs chance</th><th>vs chance Jul 25-Nov 26</th><th>Closes up</th><th>Range median</th><th>Range mean</th><th>Big / small</th><th>n 2010-22</th></tr></thead><tbody>` +
+  S.map((s,i) => ORDER.map(sh => { const g = byShape[i][sh]; return `<tr><td>${esc(s.name)}</td><td>${esc(sh)}</td><td>${pc(g.dev_share)}</td><td>${pc(g.hold_share)}</td><td>${pc(O.shapes[s.name + "|" + sh])}</td><td>${pc(g.rw_share)}</td><td>${(g.dev_share/g.rw_share).toFixed(2)}&times;</td><td>${(O.shapes[s.name + "|" + sh]/g.rw_share).toFixed(2)}&times;</td><td>${Math.round(100*g.bullish)}%</td><td>${g.range_pct.toFixed(2)}%</td><td>${g.range_mean.toFixed(2)}%</td><td>${Math.round(100*g.size_share.big)}% / ${Math.round(100*g.size_share.small)}%</td><td>${g.n_dev}</td></tr>`; }).join("")).join("") + `</tbody>`;
 }
 </script>
 
@@ -316,22 +321,24 @@ function fillVal(pick) {
   if (pick && vals.some(v => v.value === pick)) nv.value = pick;
   show();
 }
-function row(label, o, base, icon) {
+function row(label, o, base, icon, oo) {
   if (!o) return "";
   const [p, lift, lo, hi, ph] = o, sig = (lo > 0 || hi < 0);
+  const ot = oo && oo[0] >= 15 && oo[1] != null ? `<br>since Jul 25: ${oo[1].toFixed(0)}%${oo[0] < 30 ? "*" : ""}` : "";
   return `<div class="br"><div class="nm">${icon||""}<span>${esc(label)}</span></div>
     <div class="track"><div class="fill ${sig?"sig":""}" style="width:${Math.min(100,p)}%"></div><div class="base" style="left:calc(${Math.min(100,base)}% - 1px)"></div></div>
-    <div class="v"><b>${p.toFixed(0)}%</b> <span style="color:var(--soft)">vs ${base.toFixed(0)}%</span><small>${lift>0?"+":""}${lift.toFixed(0)} pts${ph==null?"":` (2023-25: ${ph.toFixed(0)}%)`}</small></div></div>`;
+    <div class="v"><b>${p.toFixed(0)}%</b> <span style="color:var(--soft)">vs ${base.toFixed(0)}%</span><small>${lift>0?"+":""}${lift.toFixed(0)} pts${ph==null?"":` (2023-25: ${ph.toFixed(0)}%)`}${ot}</small></div></div>`;
 }
 function show() {
   const t = Q.targets[T], c = t.conditions[+nc.value], v = c.values.find(x => x.value === nv.value) || c.values[0];
   if (!v) return;
-  const o = v.out, b = t.base;
+  const o = v.out, b = t.base, OE = window.__OOT.explorer, ok = k => OE[`${t.name}|${c.label}|${v.value}|${k}`];
   document.getElementById("nsaid").textContent = `${pretty(c.label, v.value)} → ${t.name}`;
-  document.getElementById("nn").textContent = `${v.n} sessions in 2010-22, ${v.hold_n} in 2023-25.` + (v.n < 100 ? " Small sample: treat with care." : "");
-  document.getElementById("nlev").innerHTML = [`takes ${t.prev} high`, `takes ${t.prev} low`, "closes up"].map(k => row(k.replace("NY AM","NY AM's"), o[k], b[k])).join("");
-  document.getElementById("nsz").innerHTML = ["small","normal","big"].map(k => row(k, o["is " + k], b["is " + k])).join("");
-  document.getElementById("nshp").innerHTML = Q.shapes.map(sh => row(sh, o["is " + sh], b["is " + sh], spark(t.name, sh))).join("");
+  const on = (ok("closes up") || [0])[0];
+  document.getElementById("nn").textContent = `${v.n} sessions in 2010-22, ${v.hold_n} in 2023-25, ${on} since Jul 2025.` + (v.n < 100 ? " Small sample: treat with care." : "") + (on < 30 ? " Since-Jul-25 rates need 15+ sessions to show; * = under 30." : "");
+  document.getElementById("nlev").innerHTML = [`takes ${t.prev} high`, `takes ${t.prev} low`, "closes up"].map(k => row(k.replace("NY AM","NY AM's"), o[k], b[k], "", ok(k))).join("");
+  document.getElementById("nsz").innerHTML = ["small","normal","big"].map(k => row(k, o["is " + k], b["is " + k], "", ok("is " + k))).join("");
+  document.getElementById("nshp").innerHTML = Q.shapes.map(sh => row(sh, o["is " + sh], b["is " + sh], spark(t.name, sh), ok("is " + sh))).join("");
 }
 ntg.addEventListener("click", e => { const bt = e.target.closest("button"); if (!bt) return; T = +bt.dataset.i; ntg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === bt)); fillCond(true); });
 nc.addEventListener("change", () => fillVal(null));
@@ -405,9 +412,10 @@ function rel(t, med, P) {
   box.innerHTML = `<h3>Against earlier sessions today</h3><p>After an earlier session of this size, ${esc(t.name)} has typically been this many times as wide (bar = middle half of 2010-22 days, line = median, dot = the forecast above). Overall, ${esc(t.name)} is ${same.map(([n]) => { const pr = REL.pairs.find(x => x.later === t.name && x.earlier === n); return pr ? `${pr.dev["median x"].toFixed(2)}&times; ${esc(n)}` : ""; }).join(" and ")} on a typical day.</p>${rows}
     <div class="key" style="margin:8px 0 0"><span><i style="background:color-mix(in srgb,var(--soft) 30%,transparent)"></i>middle half of days</span><span><i style="background:var(--ink);width:2px;height:14px"></i>median</span><span><i style="background:var(--teal);border-radius:50%"></i>forecast</span></div>`;
 }
-const sc = F.targets.map(t => [t.name, t.scores["usual alone"].holdout, t.scores["full model"].holdout]);
-document.getElementById("fsc").innerHTML = `<thead><tr><th>Session</th><th>Median miss: usual only</th><th>Median miss: forecast</th><th>Fit: usual only</th><th>Fit: forecast</th><th>Inside 80% band</th></tr></thead><tbody>` +
-  sc.map(([n,u,m]) => `<tr><td>${esc(n)}</td><td>${u["median abs error %"]}%</td><td>${m["median abs error %"]}%</td><td>${Math.round(100*u.R2)}%</td><td>${Math.round(100*m.R2)}%</td><td>${m["in 80% band"]}%</td></tr>`).join("") + `</tbody><caption style="caption-side:bottom;text-align:left;font-size:12px;color:var(--soft);padding-top:6px">2023 to Jul 2025, not used to fit.</caption>`;
+const OF = window.__OOT.forecast;
+const sc = F.targets.map(t => [t.name, t.scores["usual alone"].holdout, t.scores["full model"].holdout, OF[t.name]]);
+document.getElementById("fsc").innerHTML = `<thead><tr><th rowspan="2">Session</th><th colspan="3">2023 to Jul 2025</th><th colspan="3">Jul 2025 to Nov 2026</th></tr><tr><th>Median miss: usual only &rarr; forecast</th><th>Fit: usual only &rarr; forecast</th><th>Inside 80% band</th><th>Median miss: usual only &rarr; forecast</th><th>Fit: usual only &rarr; forecast</th><th>Inside 80% band</th></tr></thead><tbody>` +
+  sc.map(([n,u,m,o]) => `<tr><td>${esc(n)}</td><td>${u["median abs error %"]}% &rarr; ${m["median abs error %"]}%</td><td>${Math.round(100*u.R2)}% &rarr; ${Math.round(100*m.R2)}%</td><td>${m["in 80% band"]}%</td><td>${o["miss usual %"]}% &rarr; ${o["miss forecast %"]}%</td><td>${Math.round(100*o["fit usual"])}% &rarr; ${Math.round(100*o["fit forecast"])}%</td><td>${o["in 80% band"]}%</td></tr>`).join("") + `</tbody><caption style="caption-side:bottom;text-align:left;font-size:12px;color:var(--soft);padding-top:6px">Neither period was used to fit; Jul 2025 to Nov 2026 was held back until the end and looked at once.</caption>`;
 ftg.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; T = +b.dataset.i; ftg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); inputs(); });
 px.addEventListener("input", inputs); atr.addEventListener("input", calc);
 inputs();

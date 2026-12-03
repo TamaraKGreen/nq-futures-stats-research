@@ -38,6 +38,7 @@ NAMES = ["Asia", "London", "NY AM", "NY PM"]
 pd.set_option("display.width", 230); pd.set_option("display.max_rows", 400); pd.set_option("display.max_colwidth", 90)
 TXT = [__doc__]
 SUMMARY = []
+PAGE = {}          # OOT figures for the page (research/scripts/build_session_page.py)
 
 
 def p(*a):
@@ -71,6 +72,8 @@ def shapes():
                          "dev %": 100 * g["dev_share"], "hold %": 100 * g["hold_share"], "OOT %": 100 * sh_o, "OOT n": len(o),
                          "dev x": g["dev_share"] / g["rw_share"], "OOT x": sh_o / g["rw_share"]})
     t = pd.DataFrame(rows)
+    PAGE["shapes"] = {f"{r.session}|{r['shape']}": round(r["OOT %"] / 100, 4) for _, r in t.iterrows()}
+    PAGE["shape_n"] = {s_: int(n) for s_, n in t.groupby("session")["OOT n"].first().items()}
     key = {"Early low, rally, hold": "more", "Sell-off, then recover": "more", "Early high, sell-off, base": "less"}
     t["claim"] = t["shape"].map(key)
     t.loc[(t.session == "NY AM") & (t["shape"] == "Flat start, then late sell-off"), "claim"] = "more"
@@ -176,6 +179,8 @@ def sequences():
         oc = SQ.outcomes_for(w, target.replace(" ", ""), prev.replace(" ", ""))
         res.append(SQ.table(w, target, conds, oc, "oot"))
     r = pd.concat(res)[["target", "condition", "value", "outcome", "hold n", "P hold"]].rename(columns={"hold n": "OOT n", "P hold": "P OOT"})
+    PAGE["explorer"] = {f"{x.target}|{x.condition}|{x.value}|{x.outcome}": [int(x["OOT n"]), None if pd.isna(x["P OOT"]) else round(float(x["P OOT"]), 1)]
+                        for _, x in r.iterrows()}
     c = cand.merge(r, on=["target", "condition", "value", "outcome"], how="left")
     c["OOT lift"] = c["P OOT"] - c["base"]
     c["kind"] = np.select([c.outcome.str.match(r"is (small|normal|big)$"), c.outcome.str.startswith("takes"),
@@ -226,6 +231,9 @@ def forecast():
                     n=("r", "size"), forecast=("m", "median"), actual=("r", "median"), bigger=("r", lambda s: 100 * (s > 1).mean()))
                 tt.insert(0, "session", target); thirds.append(tt.reset_index().rename(columns={"m": "group", "index": "group"}))
     t = pd.DataFrame(rows)
+    PAGE["forecast"] = {r.session: {"miss usual %": r["miss usual %"], "miss forecast %": r["miss forecast %"], "fit usual": r["fit usual"],
+                                    "fit forecast": r["fit forecast"], "in 80% band": r["in 80% band"], "n": r.n}
+                        for _, r in t[t.period == "oot"].iterrows()}
     p(t.to_string(index=False))
     p("\nOOT sessions split by what the forecast called (x their usual range; 'bigger' = % actually bigger than usual):")
     p(pd.concat(thirds).round(2).to_string(index=False))
@@ -258,6 +266,10 @@ def main():
     for lab, k, n, pv in SUMMARY:
         p(f"  {lab:60} {k:4} of {n:<4} {100*k/max(n,1):5.0f}%   p = {pv:.2g}")
     (OUT / "session_oot_check.txt").write_text("\n".join(TXT) + "\n")
+    z = prof[(prof.period == "oot") & (prof.rng > 0)]
+    PAGE["size_pct"] = {n: {"median": float(g.rng_pct.median()), "mean": float(g.rng_pct.mean()), "n": len(g)} for n, g in z.groupby("name")}
+    PAGE["window"] = [str(z.sess.min().date()), str(z.sess.max().date())]
+    (OUT / "session_oot.json").write_text(json.dumps(PAGE))
 
 
 if __name__ == "__main__":
