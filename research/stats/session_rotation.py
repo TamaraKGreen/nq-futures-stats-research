@@ -7,7 +7,9 @@ get trend in three back-to-back sessions; typically rotation (consolidation) fol
 Sessions  (New York time, chained through time: ... US PM -> Asia -> Europe -> US AM -> US PM -> Asia ...)
           main:  Asia 18:00-02:00 | Europe 02:00-09:30 | US AM 09:30-12:00 | US PM 12:00-16:00
           alt :  Asia 18:00-03:00 | Europe 03:00-09:30 | US AM 09:30-13:00 | US PM 13:00-16:00
-          16:00-18:00 is not in any session. Friday PM -> Monday Asia counts as back-to-back (weekend ignored).
+          yours: Asia 19:00-02:00 | London 02:00-08:00 | NY AM 08:00-12:00 | NY PM 12:00-17:00
+                 (the author's own hours, from the Pine "Session Statistical Levels" indicator)
+          16:00-18:00 (yours: 17:00-19:00) is not in any session. Friday PM -> Monday Asia counts as back-to-back (weekend ignored).
           A session needs >= 40% of its minutes to have a bar, otherwise it (and any chain through it) is dropped.
 Trend     fixed before looking at results, three definitions:
           ER60   efficiency |close-open| / (high-low) >= 0.60      (main)
@@ -40,6 +42,7 @@ SLOTS = ["Asia", "Europe", "US AM", "US PM"]
 SPLITS = {   # slot start minutes (NY wall clock); Asia starts 18:00 the evening before
     "main": [("Asia", 1080, 120), ("Europe", 120, 570), ("US AM", 570, 720), ("US PM", 720, 960)],
     "alt":  [("Asia", 1080, 180), ("Europe", 180, 570), ("US AM", 570, 780), ("US PM", 780, 960)],
+    "yours": [("Asia", 1140, 120), ("London", 120, 480), ("NY AM", 480, 720), ("NY PM", 720, 1020)],
 }
 OOT = pd.Timestamp("2025-07-10")
 RNG = np.random.default_rng(7)
@@ -77,7 +80,7 @@ def sessions(df, split):
     # usual size of this slot: median of the previous 20 days' ranges (no look-ahead)
     s["rng_med20"] = s.groupby("slot").rng.transform(lambda x: x.shift(1).rolling(20, min_periods=15).median())
     s["rel_rng"] = s.rng / s.rng_med20
-    s["slot_name"] = s.slot.map(dict(enumerate(SLOTS)))
+    s["slot_name"] = s.slot.map({i: x[0] for i, x in enumerate(SPLITS[split])})
     s["period"] = period(s.sess)
     return s
 
@@ -168,7 +171,7 @@ def size_table(tr):
     return pd.DataFrame(rows).set_index("slot").round(2)
 
 
-def main():
+def main(split="main"):
     out = []
     p = lambda *a: out.append(" ".join(str(x) for x in a))
     hr = lambda t: p("\n" + "=" * 110 + "\n" + t + "\n")
@@ -177,20 +180,20 @@ def main():
     for sym in ["nq", "es", "gc"]:
         for sp in SPLITS:
             cache[sym, sp] = sessions(data[data.symbol == sym], sp)
-    s = cache["nq", "main"]
+    s = cache["nq", split]
     t = label(s, "ER60")
     tr = triples(s, t)
     p(__doc__)
-    p(f"NQ main split: {len(s):,} sessions, {s.sess.min().date()} -> {s.sess.max().date()}, "
+    p(f"NQ {split} split: {len(s):,} sessions, {s.sess.min().date()} -> {s.sess.max().date()}, "
       f"{len(tr):,} with two back-to-back predecessors")
 
-    hr("1. HOW OFTEN EACH SESSION TRENDS (NQ, main split)")
+    hr(f"1. HOW OFTEN EACH SESSION TRENDS (NQ, {split} split)")
     base = s.assign(T60=t, T50=label(s, "ER50"), T70=label(s, "ER70"), BIG=label(s, "BIG")).groupby("slot_name", sort=False)
     p((base[["T50", "T60", "T70", "BIG"]].mean() * 100).round(1).rename(
         columns=lambda c: f"% {c.replace('T', 'ER')} trend" if c != "BIG" else "% BIG trend").to_string())
     p("\nmedian efficiency ER:", base.er.median().round(2).to_dict())
 
-    hr("2. THE CLAIM: P(trend now | previous two sessions trended)  -  NQ, ER60, main split\n"
+    hr("2. THE CLAIM: P(trend now | previous two sessions trended)  -  NQ, ER60, " + split + " split\n"
        "   TT = trend,trend   TR = trend then rotation   RT = rotation then trend   RR = rotation,rotation\n"
        "   'TT minus rest' < 0 supports the claim. CI = 95% block bootstrap.")
     p(cond_table(tr, None).to_string())
@@ -237,9 +240,9 @@ def main():
     p(pd.DataFrame(rows).set_index("slot").round(1).to_string())
 
     txt = "\n".join(out)
-    (OUT / "session_rotation.txt").write_text(txt + "\n")
+    (OUT / ("session_rotation.txt" if split == "main" else f"session_rotation_{split}.txt")).write_text(txt + "\n")
     print(txt)
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else "main")
