@@ -1,0 +1,172 @@
+<title>NQ Session Shapes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a research note for one trader, read like a newspaper graphics page
+   IDEA the small-multiples panel of a markets desk: one shape per row, one session per column
+   PICTURE 24 tiny price paths (median + middle half), each with its frequency and how it compares with chance
+   COLOUR white ground, ink #14161a, teal #0b5d63 leads the paths, rust #b4532a marks shapes rarer than chance
+   TYPE Libre Caslon Text for the title and figures + Inter for text
+   LAYOUT laptop: title and three key figures across the top, the 6x4 matrix beneath; phone: session tabs, one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8ecec);--soft:light-dark(#5b6166,#9aa5a7);--rule:light-dark(#dfe3e4,#26323a);--teal:light-dark(#0b5d63,#4fb3b9);--band:light-dark(rgba(11,93,99,.14),rgba(79,179,185,.18));--rust:light-dark(#b4532a,#e08a63);--panel:light-dark(#f6f8f8,#121c1f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,4.4vw,48px)/1.05 "Libre Caslon Text",Georgia,serif;letter-spacing:-.02em;margin:0 0 12px}
+.lede{font-size:17px;max-width:62ch;margin:0;color:var(--ink)}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.fg{padding:12px 14px 4px 0}
+.fg+.fg{padding-left:14px;border-left:1px solid var(--rule)}
+.fg b{display:block;font:700 30px/1.1 "Libre Caslon Text",Georgia,serif;white-space:nowrap}
+.fg span{display:block;font-size:13px;color:var(--soft);line-height:1.35;margin-top:4px}
+.tabs{display:none;gap:6px;margin:18px 0 4px;flex-wrap:wrap}
+.tabs button{font:600 15px Inter,sans-serif;padding:10px 14px;min-height:44px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.m{margin-top:8px}
+.hd,.row{display:grid;grid-template-columns:minmax(150px,1.05fr) repeat(4,minmax(0,1fr));gap:0 14px}
+.hd{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:2;border-bottom:1px solid var(--ink);padding:10px 0 8px}
+.hd div{font-weight:600;font-size:15px}
+.hd small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.row{border-bottom:1px solid var(--rule);padding:14px 0}
+.rh h3{font:700 19px/1.2 "Libre Caslon Text",Georgia,serif;margin:0 0 6px}
+.rh p{margin:0;font-size:13px;color:var(--soft);line-height:1.4}
+.cell{display:flex;flex-direction:column}
+.fig{position:relative;height:108px;border-left:1px solid var(--rule);border-bottom:1px solid var(--rule);touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.meta{display:flex;align-items:baseline;gap:8px;margin-top:6px;flex-wrap:wrap}
+.pct{font:700 22px/1 "Libre Caslon Text",Georgia,serif;white-space:nowrap}
+.rt{font-size:13px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.rt i{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--soft)}
+.rt.up i{background:var(--teal)}.rt.dn i{background:var(--rust)}
+.sub{font-size:13px;color:var(--soft);line-height:1.35}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:6px 9px;border-radius:5px;z-index:9;white-space:nowrap}
+svg text{font:12px Inter,sans-serif;fill:var(--soft);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);border-top:2px solid var(--ink);padding-top:16px}
+.notes h2{font:700 22px/1.2 "Libre Caslon Text",Georgia,serif;margin:0 0 8px}
+.notes p,.notes li{font-size:15px;margin:0 0 8px}
+.notes ul{padding-left:18px;margin:0}
+details{margin-top:24px}
+summary{cursor:pointer;font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;margin-top:10px;width:100%}
+th,td{padding:6px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+td{font-variant-numeric:tabular-nums}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){.tabs{display:flex}.hd{display:none}.row{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.m[data-sel="0"] .cell:not([data-s="0"]),.m[data-sel="1"] .cell:not([data-s="1"]),.m[data-sel="2"] .cell:not([data-s="2"]),.m[data-sel="3"] .cell:not([data-s="3"]){display:none}.notes{grid-template-columns:minmax(0,1fr)}.fg b{font-size:24px}}
+@media(max-width:420px){.figs{grid-template-columns:minmax(0,1fr)}.fg+.fg{border-left:0;padding-left:0;border-top:1px solid var(--rule)}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>NQ session shapes</h1>
+      <p class="lede">Every Asia, London, NY AM and NY PM session falls into one of six shapes. Rallies from an early low and recoveries after a sell-off happen more often than a random walk would make them; sell-offs from an early high happen less.</p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+
+  <div class="tabs" id="tabs" role="group" aria-label="Session"></div>
+
+  <div class="m" id="m" data-sel="2">
+    <div class="hd" id="hd"><div><small>Shape, most to least common vs chance</small></div></div>
+  </div>
+
+  <div class="notes band" style="padding-inline:0">
+    <div>
+      <h2>How to read a panel</h2>
+      <ul>
+        <li>The line is the median path of every session in that group, from the session open (left) to its close (right). Bottom of the box = the session's low, top = its high, so size is removed and only the shape is left.</li>
+        <li>The shaded band holds the middle half of sessions at each point in time. Hover or touch a panel for the clock time.</li>
+        <li>The large figure is how often the shape occurred in 2010-2022; "vs chance" compares it with 20,000 random-walk sessions that have no direction but the session's real intraday volatility (the 08:30 and 09:30 spikes included).</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What it says</h2>
+      <p>The mirror images are not equally common. An early low that rallies and holds is 1.16 to 1.27 times as common as chance in every session; its mirror, an early high that sells off, is 0.67 to 0.89 times. Sell-offs that recover beat chance by about 20% everywhere, while rallies that fade do not.</p>
+      <p>That is NQ's upward drift showing up inside each session: up moves persist, down moves get bought. The one exception is NY AM, where a quiet start followed by a sell-off after 10:00 is 1.17 times as common as chance. The 2023 to mid-2025 shares (under each panel) are close to the 2010-2022 ones.</p>
+      <p class="sub">NQ 1-minute, Jun 2010 to Jul 2025. Groups found by k-means on 2010-2022 sessions; later sessions and random-walk paths are put in the nearest group. Script: research/stats/session_patterns.py.</p>
+    </div>
+  </div>
+
+  <details><summary>All figures as a table</summary><div class="scroll"><table id="tbl"></table></div></details>
+</div></section>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+{
+const D = __DATA__;
+const ORDER = ["Early low, rally, hold","Sell-off, then recover","Quiet, then late rally","Quiet, then late sell-off","Rally, then fade","Early high, sell-off, base"];
+const BLURB = {
+  "Early low, rally, hold":"Low made in the first hour or so, then a steady climb that holds into the close.",
+  "Sell-off, then recover":"Drops into the middle of the session, then climbs back toward the open or higher.",
+  "Quiet, then late rally":"Flat for the first half, then a rally into the close.",
+  "Quiet, then late sell-off":"Flat for the first half, then a sell-off into the close.",
+  "Rally, then fade":"Rallies into the middle of the session, then gives it back.",
+  "Early high, sell-off, base":"High made early, a sell-off, then a flat base near the low."};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pc = x => (100*x).toFixed(1) + "%";
+const hhmm = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(m/60)).padStart(2,"0") + ":" + String(m%60).padStart(2,"0"); };
+const S = D.sessions, N = D.steps;
+const byShape = S.map(s => Object.fromEntries(s.groups.map(g => [g.shape, g])));
+
+// key figures
+const rng = sh => { const r = S.map((s,i) => byShape[i][sh].dev_share/byShape[i][sh].rw_share); return [Math.min(...r), Math.max(...r)]; };
+const kf = [["Early low, rally, hold","more common than chance in every session"],["Sell-off, then recover","more common than chance in every session"],["Early high, sell-off, base","less common than chance in every session"]];
+document.getElementById("figs").innerHTML = kf.map(([sh, t]) => { const [a,b] = rng(sh); return `<div class="fg"><b>${a.toFixed(2)}-${b.toFixed(2)}&times;</b><span>${esc(sh)}: ${esc(t)}</span></div>`; }).join("");
+
+// header + tabs
+const hd = document.getElementById("hd");
+hd.insertAdjacentHTML("beforeend", S.map(s => `<div>${esc(s.name)}<small>${hhmm(s.start)}-${hhmm(s.start+s.minutes)} ET</small></div>`).join(""));
+const tabs = document.getElementById("tabs"), m = document.getElementById("m");
+tabs.innerHTML = S.map((s,i) => `<button type="button" data-i="${i}" aria-pressed="${i===2}">${esc(s.name)}</button>`).join("");
+tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; m.dataset.sel = b.dataset.i; tabs.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+
+// rows
+m.insertAdjacentHTML("beforeend", ORDER.map(sh => `<div class="row"><div class="rh"><h3>${esc(sh)}</h3><p>${esc(BLURB[sh])}</p></div>` +
+  S.map((s,i) => { const g = byShape[i][sh]; const r = g.dev_share/g.rw_share; const cls = r >= 1.1 ? "up" : r <= 0.9 ? "dn" : "";
+    return `<div class="cell" data-s="${i}"><div class="fig" data-i="${i}" data-sh="${esc(sh)}"><svg aria-label="${esc(s.name)} ${esc(sh)} median path"></svg></div>
+      <div class="meta"><span class="pct">${pc(g.dev_share)}</span><span class="rt ${cls}"><i></i>${r.toFixed(2)}&times; chance</span></div>
+      <div class="sub">2023-25: ${pc(g.hold_share)} &middot; closes up ${Math.round(100*g.bullish)}%<br>high ~${hhmm(s.start+g.t_high)}, low ~${hhmm(s.start+g.t_low)}</div></div>`; }).join("") + `</div>`).join(""));
+
+// panels
+const tip = document.getElementById("tip");
+function draw(fig) {
+  const svg = fig.firstElementChild, W = fig.clientWidth, H = fig.clientHeight;
+  if (!W || !H) return;
+  const i = +fig.dataset.i, g = byShape[i][fig.dataset.sh], s = S[i];
+  const pad = 3, x = k => pad + k*(W-2*pad)/N, y = v => H - pad - v*(H-2*pad);
+  const line = a => a.map((v,k) => `${k?"L":"M"}${x(k).toFixed(1)},${y(v).toFixed(1)}`).join("");
+  const area = line(g.q75) + g.q25.slice().reverse().map((v,k) => `L${x(N-k).toFixed(1)},${y(v).toFixed(1)}`).join("") + "Z";
+  const mid = s.minutes/2;
+  svg.innerHTML = `<line x1="${x(N/2)}" x2="${x(N/2)}" y1="0" y2="${H}" stroke="var(--rule)" stroke-dasharray="3 3"/>
+    <path d="${area}" fill="var(--band)"/>
+    <path d="${line(g.median)}" fill="none" stroke="var(--teal)" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${x(0)}" cy="${y(g.median[0])}" r="3.5" fill="var(--teal)" stroke="var(--bg)" stroke-width="2"/>
+    <line class="ch" y1="0" y2="${H}" stroke="var(--ink)" stroke-width="1" opacity="0"/>`;
+  fig._x = x; fig._mid = mid;
+}
+const figs = [...document.querySelectorAll(".fig")];
+const ro = new ResizeObserver(es => es.forEach(e => draw(e.target)));
+figs.forEach(f => { ro.observe(f);
+  f.addEventListener("pointermove", e => {
+    const i = +f.dataset.i, g = byShape[i][f.dataset.sh], s = S[i], r = f.getBoundingClientRect();
+    const k = Math.max(0, Math.min(N, Math.round((e.clientX - r.left - 3) / ((r.width - 6) / N))));
+    const ch = f.querySelector(".ch"); if (ch) { ch.setAttribute("x1", f._x(k)); ch.setAttribute("x2", f._x(k)); ch.setAttribute("opacity", ".5"); }
+    tip.textContent = `${s.name} ${hhmm(s.start + k*s.minutes/N)} · median ${Math.round(100*g.median[k])}% of the range (middle half ${Math.round(100*g.q25[k])}-${Math.round(100*g.q75[k])}%)`;
+    tip.hidden = false;
+    const tw = tip.offsetWidth; tip.style.left = Math.max(8, Math.min(innerWidth - tw - 8, e.clientX - tw/2)) + "px"; tip.style.top = (e.clientY - 44) + "px";
+  });
+  f.addEventListener("pointerleave", () => { tip.hidden = true; const ch = f.querySelector(".ch"); if (ch) ch.setAttribute("opacity", "0"); });
+});
+
+// table
+document.getElementById("tbl").innerHTML = `<thead><tr><th>Session</th><th>Shape</th><th>2010-22</th><th>2023-25</th><th>Random walk</th><th>vs chance</th><th>Closes up</th><th>n 2010-22</th></tr></thead><tbody>` +
+  S.map((s,i) => ORDER.map(sh => { const g = byShape[i][sh]; return `<tr><td>${esc(s.name)}</td><td>${esc(sh)}</td><td>${pc(g.dev_share)}</td><td>${pc(g.hold_share)}</td><td>${pc(g.rw_share)}</td><td>${(g.dev_share/g.rw_share).toFixed(2)}&times;</td><td>${Math.round(100*g.bullish)}%</td><td>${g.n_dev}</td></tr>`; }).join("")).join("") + `</tbody>`;
+}
+</script>

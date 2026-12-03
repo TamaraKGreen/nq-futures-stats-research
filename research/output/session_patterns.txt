@@ -1,0 +1,45 @@
+
+The most common intraday SHAPES of each session (Asia 19-02, London 02-08, NY AM 08-12, NY PM 12-17). NQ.
+
+    python3 research/stats/session_patterns.py [--k 6]
+
+Path   each session's closes, scaled to its own range: 0 = session low, 1 = session high (so size is removed and only
+       the shape is left), sampled at 24 equal time steps (the opening price is step 0).
+Groups k-means (k = 6, 20 restarts) on dev sessions (to 2022). Holdout sessions (2023 -> 2025-07-09) and 20,000
+       random-walk paths (no direction, the session's real intraday volatility pattern, as in session_timing.py) are
+       each put in the nearest group, so every group has: share in dev, share in holdout, share in a random walk.
+       share / RW share > 1 = the shape is more common than chance.
+Output research/output/session_patterns.json (feeds the pattern page) and session_patterns.txt.
+
+
+Asia  (dev n=3210, holdout n=651)
+  Early low, rally, hold       : dev 23.8%  hold 22.9%  RW 19.7%  x1.21  bull 97%  high@261m low@23m  path 0.14 0.23 0.43 0.61 0.72 0.77 0.78 0.78 0.77 0.77
+  Early high, sell-off, base   : dev 19.3%  hold 16.4%  RW 21.6%  x0.89  bull 10%  high@30m low@221m  path 0.84 0.77 0.57 0.37 0.28 0.27 0.29 0.32 0.34 0.34
+  Quiet, then late rally       : dev 15.1%  hold 15.4%  RW 15.7%  x0.96  bull 97%  high@387m low@71m  path 0.22 0.23 0.24 0.30 0.37 0.48 0.60 0.73 0.85 0.85
+  Quiet, then late sell-off    : dev 14.8%  hold 15.7%  RW 17.3%  x0.85  bull 3%  high@76m low@360m  path 0.80 0.79 0.78 0.71 0.57 0.44 0.33 0.26 0.22 0.22
+  Rally, then fade             : dev 13.8%  hold 14.6%  RW 14.5%  x0.95  bull 55%  high@146m low@78m  path 0.32 0.36 0.56 0.66 0.61 0.53 0.46 0.39 0.37 0.37
+  Sell-off, then recover       : dev 13.2%  hold 15.1%  RW 11.1%  x1.19  bull 51%  high@188m low@132m  path 0.68 0.62 0.43 0.38 0.51 0.61 0.67 0.69 0.71 0.71
+
+London  (dev n=3218, holdout n=651)
+  Early low, rally, hold       : dev 23.9%  hold 22.3%  RW 19.9%  x1.20  bull 94%  high@251m low@40m  path 0.18 0.23 0.35 0.56 0.69 0.75 0.77 0.77 0.76 0.76
+  Early high, sell-off, base   : dev 18.5%  hold 18.3%  RW 23.9%  x0.77  bull 6%  high@41m low@247m  path 0.84 0.81 0.67 0.50 0.36 0.29 0.26 0.29 0.30 0.30
+  Sell-off, then recover       : dev 16.1%  hold 15.4%  RW 13.8%  x1.16  bull 42%  high@79m low@144m  path 0.72 0.67 0.48 0.34 0.35 0.41 0.53 0.63 0.68 0.68
+  Quiet, then late rally       : dev 15.9%  hold 16.1%  RW 15.7%  x1.01  bull 97%  high@328m low@75m  path 0.21 0.27 0.27 0.30 0.37 0.47 0.60 0.73 0.83 0.83
+  Rally, then fade             : dev 13.6%  hold 15.4%  RW 14.6%  x0.93  bull 57%  high@134m low@187m  path 0.29 0.39 0.58 0.65 0.65 0.57 0.47 0.41 0.37 0.37
+  Quiet, then late sell-off    : dev 11.9%  hold 12.6%  RW 12.0%  x1.00  bull 3%  high@76m low@333m  path 0.78 0.78 0.77 0.74 0.69 0.61 0.47 0.33 0.17 0.17
+
+NY AM  (dev n=3222, holdout n=649)
+  Early low, rally, hold       : dev 21.3%  hold 21.9%  RW 18.4%  x1.16  bull 100%  high@195m low@37m  path 0.13 0.15 0.18 0.21 0.57 0.72 0.79 0.82 0.86 0.86
+  Early high, sell-off, base   : dev 20.0%  hold 21.1%  RW 24.6%  x0.81  bull 3%  high@46m low@171m  path 0.87 0.85 0.83 0.81 0.49 0.32 0.26 0.28 0.28 0.28
+  Quiet, then late rally       : dev 16.2%  hold 17.3%  RW 15.4%  x1.05  bull 98%  high@215m low@100m  path 0.32 0.33 0.32 0.32 0.36 0.46 0.64 0.80 0.86 0.86
+  Sell-off, then recover       : dev 15.3%  hold 14.2%  RW 12.7%  x1.21  bull 51%  high@128m low@122m  path 0.70 0.68 0.64 0.62 0.36 0.46 0.60 0.66 0.71 0.71
+  Quiet, then late sell-off    : dev 14.8%  hold 13.7%  RW 12.6%  x1.17  bull 3%  high@101m low@219m  path 0.75 0.74 0.75 0.75 0.75 0.63 0.43 0.28 0.20 0.20
+  Rally, then fade             : dev 12.4%  hold 11.9%  RW 16.3%  x0.76  bull 56%  high@125m low@106m  path 0.33 0.34 0.37 0.38 0.70 0.69 0.50 0.40 0.38 0.38
+
+NY PM  (dev n=3127, holdout n=624)
+  Early low, rally, hold       : dev 19.3%  hold 24.0%  RW 15.1%  x1.27  bull 97%  high@218m low@16m  path 0.17 0.28 0.42 0.56 0.67 0.73 0.78 0.80 0.81 0.81
+  Quiet, then late rally       : dev 18.8%  hold 14.4%  RW 19.2%  x0.98  bull 98%  high@246m low@52m  path 0.22 0.24 0.25 0.30 0.37 0.50 0.66 0.84 0.90 0.90
+  Quiet, then late sell-off    : dev 17.1%  hold 14.6%  RW 17.9%  x0.96  bull 3%  high@63m low@240m  path 0.76 0.77 0.78 0.77 0.67 0.54 0.33 0.18 0.15 0.15
+  Rally, then fade             : dev 16.4%  hold 15.2%  RW 15.6%  x1.05  bull 50%  high@163m low@76m  path 0.34 0.40 0.48 0.58 0.67 0.67 0.56 0.37 0.36 0.36
+  Sell-off, then recover       : dev 15.3%  hold 14.4%  RW 12.3%  x1.24  bull 62%  high@116m low@145m  path 0.67 0.65 0.60 0.48 0.41 0.41 0.56 0.73 0.76 0.76
+  Early high, sell-off, base   : dev 13.2%  hold 17.3%  RW 19.8%  x0.67  bull 3%  high@10m low@194m  path 0.88 0.78 0.62 0.45 0.36 0.31 0.30 0.29 0.30 0.30
