@@ -57,6 +57,31 @@ table{border-collapse:collapse;font-size:14px;margin-top:10px;width:100%}
 th,td{padding:6px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
 th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
 td{font-variant-numeric:tabular-nums}
+.nx{border-top:2px solid var(--ink)}
+.nx h2.big{font:700 clamp(28px,3.4vw,40px)/1.08 "Libre Caslon Text",Georgia,serif;letter-spacing:-.02em;margin:0 0 10px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;margin:18px 0 6px}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--soft);font-weight:600}
+.ctl select{font:16px Inter,sans-serif;padding:9px 10px;min-height:44px;border:1px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink);max-width:min(560px,90vw)}
+.tg{display:flex;gap:6px;flex-wrap:wrap}
+.tg button{font:600 15px Inter,sans-serif;padding:10px 14px;min-height:44px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+.tg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.said{font:700 20px/1.3 "Libre Caslon Text",Georgia,serif;margin:16px 0 4px}
+.nnote{font-size:13px;color:var(--soft);margin:0 0 14px}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px)}
+.res h3{font-size:15px;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+.br{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) max-content;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule)}
+.br .nm{font-size:14px;line-height:1.25;display:flex;gap:8px;align-items:center}
+.br .nm svg{flex:none;width:40px;height:20px}
+.track{position:relative;height:16px;background:var(--panel);border-radius:3px}
+.track .fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:color-mix(in srgb,var(--soft) 45%,transparent)}
+.track .fill.sig{background:var(--teal)}
+.track .base{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.br .v{font-size:14px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.br .v b{font-size:16px}
+.br .v small{display:block;color:var(--soft);font-size:13px}
+.key{font-size:13px;color:var(--soft);margin-top:10px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.key i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+@media(max-width:760px){.res{grid-template-columns:minmax(0,1fr)}.br{grid-template-columns:minmax(0,8em) minmax(0,1fr) max-content}}
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:680px){.tabs{display:flex}.hd{display:none}.row{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.m[data-sel="0"] .cell:not([data-s="0"]),.m[data-sel="1"] .cell:not([data-s="1"]),.m[data-sel="2"] .cell:not([data-s="2"]),.m[data-sel="3"] .cell:not([data-s="3"]){display:none}.notes{grid-template-columns:minmax(0,1fr)}.fg b{font-size:24px}}
 @media(max-width:420px){.figs{grid-template-columns:minmax(0,1fr)}.fg+.fg{border-left:0;padding-left:0;border-top:1px solid var(--rule)}}
@@ -96,11 +121,30 @@ td{font-variant-numeric:tabular-nums}
 
   <details><summary>All figures as a table</summary><div class="scroll"><table id="tbl"></table></div></details>
 </div></section>
+
+<section class="band nx" id="next"><div class="wrap">
+  <h2 class="big">What comes next</h2>
+  <p class="lede">Pick what the earlier sessions did and see what the next session does. Its shape and direction barely move: no combination shifts them by more than about 8 points, and none of those shifts holds up in 2023-25. What does move is which levels get taken, because the next session starts where the last one closed.</p>
+  <div class="ctl">
+    <div><div style="font-size:13px;color:var(--soft);font-weight:600;margin-bottom:4px">Next session</div><div class="tg" id="ntg" role="group" aria-label="Next session"></div></div>
+    <label for="ncond">Condition<select id="ncond"></select></label>
+    <label for="nval">What happened<select id="nval"></select></label>
+  </div>
+  <p class="said" id="nsaid"></p>
+  <p class="nnote" id="nn"></p>
+  <div class="res">
+    <div><h3>Levels and direction</h3><div id="nlev"></div></div>
+    <div><h3>Shape of the next session</h3><div id="nshp"></div></div>
+  </div>
+  <div class="key"><span><i style="background:var(--teal)"></i>differs from usual (95% range excludes zero)</span><span><i style="background:color-mix(in srgb,var(--soft) 45%,transparent)"></i>no reliable difference</span><span><i style="background:var(--ink);width:2px;height:14px"></i>usual rate</span></div>
+  <p class="sub" style="margin-top:14px">Why the levels move: a session that closed near its low hands the next session an open near that low, so the low is close and gets taken often. Phase 2 of the study found that a random walk starting from the same spot takes it just as often; read these as odds, not as a pull toward the level. 2010-22 rates; 2023-25 in brackets. Script: research/stats/session_sequences.py.</p>
+</div></section>
 <div class="tip" id="tip" hidden></div>
 
 <script>
 {
 const D = __DATA__;
+window.__PAT = D;
 const ORDER = ["Early low, rally, hold","Sell-off, then recover","Quiet, then late rally","Quiet, then late sell-off","Rally, then fade","Early high, sell-off, base"];
 const BLURB = {
   "Early low, rally, hold":"Low made in the first hour or so, then a steady climb that holds into the close.",
@@ -168,5 +212,59 @@ figs.forEach(f => { ro.observe(f);
 // table
 document.getElementById("tbl").innerHTML = `<thead><tr><th>Session</th><th>Shape</th><th>2010-22</th><th>2023-25</th><th>Random walk</th><th>vs chance</th><th>Closes up</th><th>n 2010-22</th></tr></thead><tbody>` +
   S.map((s,i) => ORDER.map(sh => { const g = byShape[i][sh]; return `<tr><td>${esc(s.name)}</td><td>${esc(sh)}</td><td>${pc(g.dev_share)}</td><td>${pc(g.hold_share)}</td><td>${pc(g.rw_share)}</td><td>${(g.dev_share/g.rw_share).toFixed(2)}&times;</td><td>${Math.round(100*g.bullish)}%</td><td>${g.n_dev}</td></tr>`; }).join("")).join("") + `</tbody>`;
+}
+</script>
+
+<script>
+{
+const Q = __SEQ__;
+const P = window.__PAT;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ntg = document.getElementById("ntg"), nc = document.getElementById("ncond"), nv = document.getElementById("nval");
+let T = 1;
+const DEF = {1:["London shape","Quiet, then late sell-off"]};
+ntg.innerHTML = Q.targets.map((t,i) => `<button type="button" data-i="${i}" aria-pressed="${i===T}">${esc(t.name)}</button>`).join("");
+function spark(name, shape) {
+  const s = P.sessions.find(x => x.name === name); if (!s) return "";
+  const g = s.groups.find(x => x.shape === shape); if (!g) return "";
+  const n = g.median.length - 1;
+  const d = g.median.map((v,k) => `${k?"L":"M"}${(2+k*36/n).toFixed(1)},${(18-v*16).toFixed(1)}`).join("");
+  return `<svg viewBox="0 0 40 20" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--teal)" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+}
+const pretty = (label, value) => { const a = label.split(" + "), b = value.split(" | "); if (a.length > 1) return a.map((x,i) => `${x}: ${b[i]}`).join(" · "); return /direction/.test(label) ? value.replace(" | ", ", ") : `${label}: ${value}`; };
+function fillCond(keep) {
+  const t = Q.targets[T];
+  nc.innerHTML = t.conditions.map((c,i) => `<option value="${i}">${esc(c.label)}</option>`).join("");
+  let ci = 0, vi = 0;
+  if (keep && DEF[T]) { ci = Math.max(0, t.conditions.findIndex(c => c.label === DEF[T][0])); }
+  nc.value = ci; fillVal(keep && DEF[T] ? DEF[T][1] : null);
+}
+function fillVal(pick) {
+  const c = Q.targets[T].conditions[+nc.value];
+  const vals = c.values.slice().sort((a,b) => b.n - a.n);
+  nv.innerHTML = vals.map(v => `<option value="${esc(v.value)}">${esc(c.label.includes(" + ") ? pretty(c.label, v.value) : v.value.replace(" | ", ", "))} (${v.n})</option>`).join("");
+  if (pick && vals.some(v => v.value === pick)) nv.value = pick;
+  show();
+}
+function row(label, o, base, icon) {
+  if (!o) return "";
+  const [p, lift, lo, hi, ph] = o, sig = (lo > 0 || hi < 0);
+  return `<div class="br"><div class="nm">${icon||""}<span>${esc(label)}</span></div>
+    <div class="track"><div class="fill ${sig?"sig":""}" style="width:${Math.min(100,p)}%"></div><div class="base" style="left:calc(${Math.min(100,base)}% - 1px)"></div></div>
+    <div class="v"><b>${p.toFixed(0)}%</b> <span style="color:var(--soft)">vs ${base.toFixed(0)}%</span><small>${lift>0?"+":""}${lift.toFixed(0)} pts${ph==null?"":` (2023-25: ${ph.toFixed(0)}%)`}</small></div></div>`;
+}
+function show() {
+  const t = Q.targets[T], c = t.conditions[+nc.value], v = c.values.find(x => x.value === nv.value) || c.values[0];
+  if (!v) return;
+  const o = v.out, b = t.base;
+  document.getElementById("nsaid").textContent = `${pretty(c.label, v.value)} → ${t.name}`;
+  document.getElementById("nn").textContent = `${v.n} sessions in 2010-22, ${v.hold_n} in 2023-25.` + (v.n < 100 ? " Small sample: treat with care." : "");
+  document.getElementById("nlev").innerHTML = [`takes ${t.prev} high`, `takes ${t.prev} low`, "closes up"].map(k => row(k.replace("NY AM","NY AM's"), o[k], b[k])).join("");
+  document.getElementById("nshp").innerHTML = Q.shapes.map(sh => row(sh, o["is " + sh], b["is " + sh], spark(t.name, sh))).join("");
+}
+ntg.addEventListener("click", e => { const bt = e.target.closest("button"); if (!bt) return; T = +bt.dataset.i; ntg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === bt)); fillCond(true); });
+nc.addEventListener("change", () => fillVal(null));
+nv.addEventListener("change", show);
+fillCond(true);
 }
 </script>

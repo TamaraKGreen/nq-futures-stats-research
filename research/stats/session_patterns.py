@@ -9,7 +9,8 @@ Groups k-means (k = 6, 20 restarts) on dev sessions (to 2022). Holdout sessions 
        random-walk paths (no direction, the session's real intraday volatility pattern, as in session_timing.py) are
        each put in the nearest group, so every group has: share in dev, share in holdout, share in a random walk.
        share / RW share > 1 = the shape is more common than chance.
-Output research/output/session_patterns.json (feeds the pattern page) and session_patterns.txt.
+Output research/output/session_patterns.json (feeds the pattern page), session_patterns.txt, and
+       session_pattern_labels.csv (the shape of every dev / holdout session, used by session_sequences.py).
 """
 import argparse
 import json
@@ -94,6 +95,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--k", type=int, default=6); a = ap.parse_args()
     nq = load_15y("nq")
     result, txt = {"steps": STEPS, "sessions": []}, [__doc__]
+    labels = []
     for name, s0, s1 in SESS:
         arr, meta = session_arrays(nq, name, s0, s1)
         y, ok, th, tl, bull, rpct = paths(arr)
@@ -121,6 +123,11 @@ def main():
         groups.sort(key=lambda g: -g["dev_share"])
         if a.k == len(SHAPES):
             name_groups(groups)
+        id2shape = {g["id"]: g.get("shape", str(g["id"])) for g in groups}
+        for msk, lb in [(dev, lab), (hold, lab_h)]:
+            labels.append(pd.DataFrame({"sess": meta.sess.to_numpy()[msk], "session": name,
+                                        "period": per[msk], "shape": [id2shape[j] for j in lb],
+                                        "bull": bull[msk], "range_pct": np.round(rpct[msk], 4)}))
         result["sessions"].append({"name": name, "start": s0, "minutes": L, "n_dev": int(dev.sum()),
                                    "n_hold": int(hold.sum()), "groups": groups})
         txt.append(f"\n{name}  (dev n={dev.sum()}, holdout n={hold.sum()})")
@@ -131,6 +138,7 @@ def main():
                        f"high@{g['t_high']:.0f}m low@{g['t_low']:.0f}m  path " + " ".join(f"{v:.2f}" for v in med[::3]) + f" {med[-1]:.2f}")
         print("\n".join(txt[-a.k - 1:]))
     (OUT / "session_patterns.json").write_text(json.dumps(result))
+    pd.concat(labels).sort_values(["sess", "session"]).to_csv(OUT / "session_pattern_labels.csv", index=False)
     (OUT / "session_patterns.txt").write_text("\n".join(txt) + "\n")
 
 
