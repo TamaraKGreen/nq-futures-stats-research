@@ -1,7 +1,7 @@
 """
 The most common intraday SHAPES of each session (Asia 19-02, London 02-08, NY AM 08-12, NY PM 12-17). NQ.
 
-    python3 research/stats/session_patterns.py [--k 6]
+    python3 research/stats/session_patterns.py [--k 6] [--symbol nq|es|gc]   (es / gc write files ending _es / _gc)
 
 Path   each session's closes, scaled to its own range: 0 = session low, 1 = session high (so size is removed and only
        the shape is left), sampled at 24 equal time steps (the opening price is step 0).
@@ -96,11 +96,12 @@ def nearest(X, c):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--k", type=int, default=6); a = ap.parse_args()
-    nq = load_15y("nq")
+    ap = argparse.ArgumentParser(); ap.add_argument("--k", type=int, default=6); ap.add_argument("--symbol", default="nq"); a = ap.parse_args()
+    sfx = "" if a.symbol == "nq" else "_" + a.symbol
+    nq = load_15y(a.symbol)
     result, txt = {"steps": STEPS, "sessions": []}, [__doc__]
     labels = []
-    prof = pd.read_parquet(OUT / "session_profiles_nq.parquet")[["sess", "name", "size"]]
+    prof = pd.read_parquet(OUT / f"session_profiles_{a.symbol}.parquet")[["sess", "name", "size"]]
     size_of = {(a, b): c for a, b, c in zip(prof.sess, prof.name, prof["size"])}
     for name, s0, s1 in SESS:
         arr, meta = session_arrays(nq, name, s0, s1, include_oot=True)
@@ -162,9 +163,9 @@ def main():
                        f"range % med {g['range_pct']:.2f} mean {g['range_mean']:.2f}  big/small {100*g['size_share']['big']:.0f}/{100*g['size_share']['small']:.0f}%  "
                        f"high@{g['t_high']:.0f}m low@{g['t_low']:.0f}m  path " + " ".join(f"{v:.2f}" for v in med[::3]) + f" {med[-1]:.2f}")
         print("\n".join(txt[-a.k - 3:]))
-    (OUT / "session_patterns.json").write_text(json.dumps(result))
-    pd.concat(labels).sort_values(["sess", "session"]).to_csv(OUT / "session_pattern_labels.csv", index=False)
-    (OUT / "session_patterns.txt").write_text("\n".join(txt) + "\n")
+    (OUT / f"session_patterns{sfx}.json").write_text(json.dumps(result))
+    pd.concat(labels).sort_values(["sess", "session"]).to_csv(OUT / f"session_pattern_labels{sfx}.csv", index=False)
+    (OUT / f"session_patterns{sfx}.txt").write_text("\n".join(txt) + "\n")
 
 
 if __name__ == "__main__":
