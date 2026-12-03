@@ -10,7 +10,8 @@ Groups k-means (k = 6, 20 restarts) on dev sessions (to 2022). Holdout sessions 
        each put in the nearest group, so every group has: share in dev, share in holdout, share in a random walk.
        share / RW share > 1 = the shape is more common than chance.
 Output research/output/session_patterns.json (feeds the pattern page), session_patterns.txt, and
-       session_pattern_labels.csv (the shape of every dev / holdout session, used by session_sequences.py).
+       session_pattern_labels.csv (the shape of every session, used by session_sequences.py; OOT sessions, after
+       2025-07-09, are labelled with the same dev groups but used only by session_oot_check.py).
 Size   range in % of the session open, (high - low) / open x 100: mean, median and spread per session and per shape;
        plus the ATR size third (small / normal / big, from session_profiles.py: range / ATR14 against the same
        session's last 250 values) for each shape.
