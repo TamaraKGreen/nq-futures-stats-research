@@ -10,7 +10,9 @@ Targets and what is known when they start:
   NY AM  (08:00)  <- Asia shape, London shape, Asia x London shapes, how London treated Asia's range
                      (took Asia high only / low only / both / stayed inside), Asia and London direction
   NY PM  (12:00)  <- NY AM shape, London shape, London x NY AM shapes, how NY AM treated London's range
-Outcomes: the target's shape (6), closes up, takes the previous session's high, takes its low.
+Size: the ATR size third of each session (small / normal / big: range / ATR14 against the same session's last 250
+      values, from session_profiles.py) is used both as a condition and as an outcome.
+Outcomes: the target's shape (6), its size third (3), closes up, takes the previous session's high, takes its low.
 Lift = P(outcome | condition) - P(outcome) for that target, in percentage points (the base rate is from dev).
 95% CI by block bootstrap (20 trading days). Dev = to 2022, holdout = 2023 -> 2025-07-09; OOT not used.
 CANDIDATE: single condition: dev n >= 100, |lift| >= 5; two-session combination: dev n >= 60, |lift| >= 8;
@@ -29,7 +31,7 @@ import pandas as pd
 
 OUT = ROOT / "research" / "output"
 pd.set_option("display.width", 250); pd.set_option("display.max_rows", 500); pd.set_option("display.max_columns", 30)
-SHAPES = ["Early low, rally, hold", "Sell-off, then recover", "Quiet, then late rally", "Quiet, then late sell-off",
+SHAPES = ["Early low, rally, hold", "Sell-off, then recover", "Flat start, then late rally", "Flat start, then late sell-off",
           "Rally, then fade", "Early high, sell-off, base"]
 RNG = np.random.default_rng(9)
 ROWS = []
@@ -41,7 +43,7 @@ def wide():
     prof = prof.rename(columns={"name": "session"})
     d = lab.merge(prof, on=["sess", "session"], how="left")
     w = d.drop_duplicates(["sess", "session"]).pivot(index="sess", columns="session",
-                                                    values=["shape", "bull", "h", "l", "vs_prev", "prev_ok", "period"])
+                                                    values=["shape", "size", "bull", "h", "l", "vs_prev", "prev_ok", "period"])
     w.columns = [f"{a}_{b}" for a, b in w.columns]
     w = w.rename(columns=lambda c: c.replace(" ", ""))
     # prior day's NY PM shape for London <- prior NY PM is not used; Asia's predecessor is the prior NY PM
@@ -87,6 +89,8 @@ def table(w, target, conds, outcomes, kind):
 
 def outcomes_for(w, s, prev):
     o = {f"is {sh}": (w[f"shape_{s}"] == sh).astype(float).where(w[f"shape_{s}"].notna()) for sh in SHAPES}
+    for z in ["small", "normal", "big"]:
+        o[f"is {z}"] = (w[f"size_{s}"] == z).astype(float).where(w[f"size_{s}"].notna())
     o["closes up"] = w[f"bull_{s}"].map({True: 1.0, False: 0.0})
     ok = w[f"prev_ok_{s}"] == True
     o[f"takes {prev} high"] = (w[f"h_{s}"] > w[f"h_{prev}"]).astype(float).where(ok & w[f"h_{prev}"].notna())
@@ -101,15 +105,20 @@ def main():
     w["dir_NYAM"] = w.bull_NYAM.map({True: "NY AM up", False: "NY AM down"})
     specs = [
         ("London", "Asia", [("Asia shape", "shape_Asia"), ("prior NY PM shape", "shape_prevNYPM"),
-                             ("Asia vs prior NY PM range", "vs_prev_Asia")]),
+                             ("Asia vs prior NY PM range", "vs_prev_Asia"),
+                             ("Asia size", "size_Asia"), ("Asia shape + Asia size", ["shape_Asia", "size_Asia"])]),
         ("NY AM", "London", [("Asia shape", "shape_Asia"), ("London shape", "shape_London"),
                               ("London vs Asia range", "vs_prev_London"), ("Asia and London direction", ["dir_Asia", "dir_London"]),
                               ("Asia shape + London shape", ["shape_Asia", "shape_London"]),
-                              ("London shape + London vs Asia", ["shape_London", "vs_prev_London"])]),
+                              ("London shape + London vs Asia", ["shape_London", "vs_prev_London"]),
+                              ("London size", "size_London"), ("London shape + London size", ["shape_London", "size_London"]),
+                              ("Asia size + London size", ["size_Asia", "size_London"])]),
         ("NY PM", "NY AM", [("NY AM shape", "shape_NYAM"), ("London shape", "shape_London"),
                              ("NY AM vs London range", "vs_prev_NYAM"), ("London and NY AM direction", ["dir_London", "dir_NYAM"]),
                              ("London shape + NY AM shape", ["shape_London", "shape_NYAM"]),
-                             ("NY AM shape + NY AM vs London", ["shape_NYAM", "vs_prev_NYAM"])]),
+                             ("NY AM shape + NY AM vs London", ["shape_NYAM", "vs_prev_NYAM"]),
+                             ("NY AM size", "size_NYAM"), ("NY AM shape + NY AM size", ["shape_NYAM", "size_NYAM"]),
+                             ("London size + NY AM size", ["size_London", "size_NYAM"])]),
     ]
     out = [__doc__]
     page = {"shapes": SHAPES, "targets": []}

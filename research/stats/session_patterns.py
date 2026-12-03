@@ -11,6 +11,9 @@ Groups k-means (k = 6, 20 restarts) on dev sessions (to 2022). Holdout sessions 
        share / RW share > 1 = the shape is more common than chance.
 Output research/output/session_patterns.json (feeds the pattern page), session_patterns.txt, and
        session_pattern_labels.csv (the shape of every dev / holdout session, used by session_sequences.py).
+Size   range in % of the session open, (high - low) / open x 100: mean, median and spread per session and per shape;
+       plus the ATR size third (small / normal / big, from session_profiles.py: range / ATR14 against the same
+       session's last 250 values) for each shape.
 """
 import argparse
 import json
@@ -69,8 +72,8 @@ def kmeans(X, k, restarts=20, iters=100):
 SHAPES = {   # template paths (0 = session low, 1 = high), used only to give each group a consistent name
     "Early low, rally, hold": lambda t: np.clip(t * 2.2, 0, 1) * 0.75 + 0.1,
     "Early high, sell-off, base": lambda t: 0.85 - np.clip(t * 2.2, 0, 1) * 0.6,
-    "Quiet, then late rally": lambda t: 0.25 + np.clip((t - 0.4) / 0.6, 0, 1) * 0.65,
-    "Quiet, then late sell-off": lambda t: 0.78 - np.clip((t - 0.4) / 0.6, 0, 1) * 0.6,
+    "Flat start, then late rally": lambda t: 0.25 + np.clip((t - 0.4) / 0.6, 0, 1) * 0.65,
+    "Flat start, then late sell-off": lambda t: 0.78 - np.clip((t - 0.4) / 0.6, 0, 1) * 0.6,
     "Rally, then fade": lambda t: 0.3 + 0.4 * np.sin(np.pi * np.clip(t * 1.1, 0, 1)),
     "Sell-off, then recover": lambda t: 0.7 - 0.35 * np.sin(np.pi * np.clip(t * 1.1, 0, 1)),
 }
@@ -96,6 +99,8 @@ def main():
     nq = load_15y("nq")
     result, txt = {"steps": STEPS, "sessions": []}, [__doc__]
     labels = []
+    prof = pd.read_parquet(OUT / "session_profiles_nq.parquet")[["sess", "name", "size"]]
+    size_of = {(a, b): c for a, b, c in zip(prof.sess, prof.name, prof["size"])}
     for name, s0, s1 in SESS:
         arr, meta = session_arrays(nq, name, s0, s1)
         y, ok, th, tl, bull, rpct = paths(arr)
@@ -103,6 +108,8 @@ def main():
         sim, _ = simulate(var_profile(arr, meta))
         ys, oks, ths, tls, bulls, _ = paths(sim)
         dev = ok & (per == "dev"); hold = ok & (per == "holdout")
+        size = np.array([size_of.get((d, name)) for d in meta.sess], dtype=object)
+        yrs = pd.DatetimeIndex(meta.sess).year.to_numpy()
         cen, lab = kmeans(y[dev], a.k)
         lab_h, lab_r = nearest(y[hold], cen), nearest(ys[oks], cen)
         L = (s1 - s0) % 1440
@@ -119,6 +126,9 @@ def main():
                 "bullish": float(bull[dev][m].mean()),
                 "t_high": float(np.median(th[dev][m]) * L), "t_low": float(np.median(tl[dev][m]) * L),
                 "range_pct": float(np.median(rpct[dev][m])),
+                "range_mean": float(np.mean(rpct[dev][m])),
+                "range_q25": float(np.percentile(rpct[dev][m], 25)), "range_q75": float(np.percentile(rpct[dev][m], 75)),
+                "size_share": {z: float(np.mean(size[dev][m] == z)) for z in ["small", "normal", "big"]},
             })
         groups.sort(key=lambda g: -g["dev_share"])
         if a.k == len(SHAPES):
@@ -127,16 +137,29 @@ def main():
         for msk, lb in [(dev, lab), (hold, lab_h)]:
             labels.append(pd.DataFrame({"sess": meta.sess.to_numpy()[msk], "session": name,
                                         "period": per[msk], "shape": [id2shape[j] for j in lb],
-                                        "bull": bull[msk], "range_pct": np.round(rpct[msk], 4)}))
+                                        "bull": bull[msk], "range_pct": np.round(rpct[msk], 4), "size": size[msk]}))
+        rs = lambda msk: {"mean": float(np.mean(rpct[msk])), "median": float(np.median(rpct[msk])),
+                          "q25": float(np.percentile(rpct[msk], 25)), "q75": float(np.percentile(rpct[msk], 75)),
+                          "q90": float(np.percentile(rpct[msk], 90)), "n": int(msk.sum())}
+        size_pct = {"dev": rs(dev), "holdout": rs(hold),
+                    "by_year": {int(y): {"median": float(np.median(rpct[ok & (yrs == y)])), "mean": float(np.mean(rpct[ok & (yrs == y)]))}
+                                for y in sorted(set(yrs[ok & ((per == "dev") | (per == "holdout"))]))},
+                    "by_third": {z: rs(dev & (size == z)) for z in ["small", "normal", "big"]}}
         result["sessions"].append({"name": name, "start": s0, "minutes": L, "n_dev": int(dev.sum()),
-                                   "n_hold": int(hold.sum()), "groups": groups})
+                                   "n_hold": int(hold.sum()), "groups": groups, "size_pct": size_pct})
+        txt.append(f"\n{name} range % of price - dev: mean {size_pct['dev']['mean']:.2f} median {size_pct['dev']['median']:.2f} "
+                   f"(25-75%: {size_pct['dev']['q25']:.2f}-{size_pct['dev']['q75']:.2f}); holdout: mean {size_pct['holdout']['mean']:.2f} "
+                   f"median {size_pct['holdout']['median']:.2f}; ATR thirds (dev median): " +
+                   ", ".join(f"{z} {v['median']:.2f}" for z, v in size_pct['by_third'].items()))
+        txt.append("  median by year: " + " ".join(f"{y}:{v['median']:.2f}" for y, v in size_pct["by_year"].items()))
         txt.append(f"\n{name}  (dev n={dev.sum()}, holdout n={hold.sum()})")
         for g in groups:
             med = g["median"]
             txt.append(f"  {g.get('shape', g['id'])!s:28} : dev {100*g['dev_share']:.1f}%  hold {100*g['hold_share']:.1f}%  "
                        f"RW {100*g['rw_share']:.1f}%  x{g['dev_share']/g['rw_share']:.2f}  bull {100*g['bullish']:.0f}%  "
+                       f"range % med {g['range_pct']:.2f} mean {g['range_mean']:.2f}  big/small {100*g['size_share']['big']:.0f}/{100*g['size_share']['small']:.0f}%  "
                        f"high@{g['t_high']:.0f}m low@{g['t_low']:.0f}m  path " + " ".join(f"{v:.2f}" for v in med[::3]) + f" {med[-1]:.2f}")
-        print("\n".join(txt[-a.k - 1:]))
+        print("\n".join(txt[-a.k - 3:]))
     (OUT / "session_patterns.json").write_text(json.dumps(result))
     pd.concat(labels).sort_values(["sess", "session"]).to_csv(OUT / "session_pattern_labels.csv", index=False)
     (OUT / "session_patterns.txt").write_text("\n".join(txt) + "\n")

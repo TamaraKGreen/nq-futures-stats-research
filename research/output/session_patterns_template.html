@@ -85,6 +85,13 @@ td{font-variant-numeric:tabular-nums}
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:680px){.tabs{display:flex}.hd{display:none}.row{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.m[data-sel="0"] .cell:not([data-s="0"]),.m[data-sel="1"] .cell:not([data-s="1"]),.m[data-sel="2"] .cell:not([data-s="2"]),.m[data-sel="3"] .cell:not([data-s="3"]){display:none}.notes{grid-template-columns:minmax(0,1fr)}.fg b{font-size:24px}}
 @media(max-width:420px){.figs{grid-template-columns:minmax(0,1fr)}.fg+.fg{border-left:0;padding-left:0;border-top:1px solid var(--rule)}}
+.sz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.szc{border:1px solid var(--rule);border-radius:10px;padding:14px}
+.szc h3{margin:0 0 8px;font-size:15px}
+.szn{display:flex;gap:18px;margin-bottom:10px}.szn b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.szn span{font-size:12px;color:var(--soft)}
+.szc dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px}.szc dt{color:var(--soft)}.szc dd{margin:0;font-variant-numeric:tabular-nums}
+@media (max-width:760px){.sz{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.sz{grid-template-columns:1fr}}
 </style>
 
 <section class="band"><div class="wrap">
@@ -114,17 +121,22 @@ td{font-variant-numeric:tabular-nums}
     <div>
       <h2>What it says</h2>
       <p>The mirror images are not equally common. An early low that rallies and holds is 1.16 to 1.27 times as common as chance in every session; its mirror, an early high that sells off, is 0.67 to 0.89 times. Sell-offs that recover beat chance by about 20% everywhere, while rallies that fade do not.</p>
-      <p>That is NQ's upward drift showing up inside each session: up moves persist, down moves get bought. The one exception is NY AM, where a quiet start followed by a sell-off after 10:00 is 1.17 times as common as chance. The 2023 to mid-2025 shares (under each panel) are close to the 2010-2022 ones.</p>
+      <p>That is NQ's upward drift showing up inside each session: up moves persist, down moves get bought. The one exception is NY AM, where a flat start followed by a sell-off after 10:00 is 1.17 times as common as chance. The 2023 to mid-2025 shares (under each panel) are close to the 2010-2022 ones.</p>
       <p class="sub">NQ 1-minute, Jun 2010 to Jul 2025. Groups found by k-means on 2010-2022 sessions; later sessions and random-walk paths are put in the nearest group. Script: research/stats/session_patterns.py.</p>
     </div>
   </div>
+
+  <h2 style="margin-top:28px">How big is each session?</h2>
+  <p class="lede" style="margin-bottom:14px">Range = (high &minus; low) as a % of the session's open price. The mean sits above the median in every session because a few very wide sessions pull it up. "Flat start" is about when the move came, not size: the late sell-offs are among the widest sessions.</p>
+  <div class="sz" id="sz"></div>
+  <p class="sub" style="margin-top:10px">Small / normal / big: the session's range in ATR14 (of the futures day, known before the session starts) against the same session's last 250 values, split into thirds. Each shape's mix of thirds is under its panel above.</p>
 
   <details><summary>All figures as a table</summary><div class="scroll"><table id="tbl"></table></div></details>
 </div></section>
 
 <section class="band nx" id="next"><div class="wrap">
   <h2 class="big">What comes next</h2>
-  <p class="lede">Pick what the earlier sessions did and see what the next session does. Its shape and direction barely move: no combination shifts them by more than about 8 points, and none of those shifts holds up in 2023-25. What does move is which levels get taken, because the next session starts where the last one closed.</p>
+  <p class="lede">Pick what the earlier sessions did and see what the next session does. Its shape and direction barely move: only one combination shifts direction by more than 8 points and holds in 2023-25 (a big NY AM that started flat and rallied late: NY PM closes up 68% vs 56%, 59% in 2023-25). Two things do move. Size carries over: a small session tends to be followed by a small one, a big by a big. And which levels get taken, because the next session starts where the last one closed, and a wide previous session puts its high or low further away.</p>
   <div class="ctl">
     <div><div style="font-size:13px;color:var(--soft);font-weight:600;margin-bottom:4px">Next session</div><div class="tg" id="ntg" role="group" aria-label="Next session"></div></div>
     <label for="ncond">Condition<select id="ncond"></select></label>
@@ -133,11 +145,11 @@ td{font-variant-numeric:tabular-nums}
   <p class="said" id="nsaid"></p>
   <p class="nnote" id="nn"></p>
   <div class="res">
-    <div><h3>Levels and direction</h3><div id="nlev"></div></div>
+    <div><h3>Levels and direction</h3><div id="nlev"></div><h3 style="margin-top:18px">Size of the next session</h3><div id="nsz"></div></div>
     <div><h3>Shape of the next session</h3><div id="nshp"></div></div>
   </div>
   <div class="key"><span><i style="background:var(--teal)"></i>differs from usual (95% range excludes zero)</span><span><i style="background:color-mix(in srgb,var(--soft) 45%,transparent)"></i>no reliable difference</span><span><i style="background:var(--ink);width:2px;height:14px"></i>usual rate</span></div>
-  <p class="sub" style="margin-top:14px">Why the levels move: a session that closed near its low hands the next session an open near that low, so the low is close and gets taken often. Phase 2 of the study found that a random walk starting from the same spot takes it just as often; read these as odds, not as a pull toward the level. 2010-22 rates; 2023-25 in brackets. Script: research/stats/session_sequences.py.</p>
+  <p class="sub" style="margin-top:14px">Size thirds are a third each by construction, so 33% is the usual rate. Why the levels move: a session that closed near its low hands the next session an open near that low, so the low is close and gets taken often. Phase 2 of the study found that a random walk starting from the same spot takes it just as often; read these as odds, not as a pull toward the level. 2010-22 rates; 2023-25 in brackets. Script: research/stats/session_sequences.py.</p>
 </div></section>
 <div class="tip" id="tip" hidden></div>
 
@@ -145,12 +157,12 @@ td{font-variant-numeric:tabular-nums}
 {
 const D = __DATA__;
 window.__PAT = D;
-const ORDER = ["Early low, rally, hold","Sell-off, then recover","Quiet, then late rally","Quiet, then late sell-off","Rally, then fade","Early high, sell-off, base"];
+const ORDER = ["Early low, rally, hold","Sell-off, then recover","Flat start, then late rally","Flat start, then late sell-off","Rally, then fade","Early high, sell-off, base"];
 const BLURB = {
   "Early low, rally, hold":"Low made in the first hour or so, then a steady climb that holds into the close.",
   "Sell-off, then recover":"Drops into the middle of the session, then climbs back toward the open or higher.",
-  "Quiet, then late rally":"Flat for the first half, then a rally into the close.",
-  "Quiet, then late sell-off":"Flat for the first half, then a sell-off into the close.",
+  "Flat start, then late rally":"Flat for the first half, then a rally into the close.",
+  "Flat start, then late sell-off":"Flat for the first half, then a sell-off into the close.",
   "Rally, then fade":"Rallies into the middle of the session, then gives it back.",
   "Early high, sell-off, base":"High made early, a sell-off, then a flat base near the low."};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -176,7 +188,7 @@ m.insertAdjacentHTML("beforeend", ORDER.map(sh => `<div class="row"><div class="
   S.map((s,i) => { const g = byShape[i][sh]; const r = g.dev_share/g.rw_share; const cls = r >= 1.1 ? "up" : r <= 0.9 ? "dn" : "";
     return `<div class="cell" data-s="${i}"><div class="fig" data-i="${i}" data-sh="${esc(sh)}"><svg aria-label="${esc(s.name)} ${esc(sh)} median path"></svg></div>
       <div class="meta"><span class="pct">${pc(g.dev_share)}</span><span class="rt ${cls}"><i></i>${r.toFixed(2)}&times; chance</span></div>
-      <div class="sub">2023-25: ${pc(g.hold_share)} &middot; closes up ${Math.round(100*g.bullish)}%<br>high ~${hhmm(s.start+g.t_high)}, low ~${hhmm(s.start+g.t_low)}</div></div>`; }).join("") + `</div>`).join(""));
+      <div class="sub">2023-25: ${pc(g.hold_share)} &middot; closes up ${Math.round(100*g.bullish)}%<br>high ~${hhmm(s.start+g.t_high)}, low ~${hhmm(s.start+g.t_low)}<br>range ${g.range_pct.toFixed(2)}% median, ${g.range_mean.toFixed(2)}% mean<br>big ${Math.round(100*g.size_share.big)}% &middot; small ${Math.round(100*g.size_share.small)}%</div></div>`; }).join("") + `</div>`).join(""));
 
 // panels
 const tip = document.getElementById("tip");
@@ -209,9 +221,17 @@ figs.forEach(f => { ro.observe(f);
   f.addEventListener("pointerleave", () => { tip.hidden = true; const ch = f.querySelector(".ch"); if (ch) ch.setAttribute("opacity", "0"); });
 });
 
+// session size
+const f2 = x => x.toFixed(2) + "%";
+document.getElementById("sz").innerHTML = S.map(s => { const z = s.size_pct, d = z.dev, h = z.holdout;
+  return `<div class="szc"><h3>${esc(s.name)}</h3><div class="szn"><div><b>${f2(d.median)}</b><span>median</span></div><div><b>${f2(d.mean)}</b><span>mean</span></div></div>
+    <dl><dt>Middle half</dt><dd>${f2(d.q25)} to ${f2(d.q75)}</dd><dt>Widest 10%</dt><dd>over ${f2(d.q90)}</dd>
+    <dt>2023-25</dt><dd>${f2(h.median)} median, ${f2(h.mean)} mean</dd>
+    <dt>Small / normal / big</dt><dd>${["small","normal","big"].map(k => z.by_third[k].median.toFixed(2)).join(" / ")}% median</dd></dl></div>`; }).join("");
+
 // table
-document.getElementById("tbl").innerHTML = `<thead><tr><th>Session</th><th>Shape</th><th>2010-22</th><th>2023-25</th><th>Random walk</th><th>vs chance</th><th>Closes up</th><th>n 2010-22</th></tr></thead><tbody>` +
-  S.map((s,i) => ORDER.map(sh => { const g = byShape[i][sh]; return `<tr><td>${esc(s.name)}</td><td>${esc(sh)}</td><td>${pc(g.dev_share)}</td><td>${pc(g.hold_share)}</td><td>${pc(g.rw_share)}</td><td>${(g.dev_share/g.rw_share).toFixed(2)}&times;</td><td>${Math.round(100*g.bullish)}%</td><td>${g.n_dev}</td></tr>`; }).join("")).join("") + `</tbody>`;
+document.getElementById("tbl").innerHTML = `<thead><tr><th>Session</th><th>Shape</th><th>2010-22</th><th>2023-25</th><th>Random walk</th><th>vs chance</th><th>Closes up</th><th>Range median</th><th>Range mean</th><th>Big / small</th><th>n 2010-22</th></tr></thead><tbody>` +
+  S.map((s,i) => ORDER.map(sh => { const g = byShape[i][sh]; return `<tr><td>${esc(s.name)}</td><td>${esc(sh)}</td><td>${pc(g.dev_share)}</td><td>${pc(g.hold_share)}</td><td>${pc(g.rw_share)}</td><td>${(g.dev_share/g.rw_share).toFixed(2)}&times;</td><td>${Math.round(100*g.bullish)}%</td><td>${g.range_pct.toFixed(2)}%</td><td>${g.range_mean.toFixed(2)}%</td><td>${Math.round(100*g.size_share.big)}% / ${Math.round(100*g.size_share.small)}%</td><td>${g.n_dev}</td></tr>`; }).join("")).join("") + `</tbody>`;
 }
 </script>
 
@@ -222,7 +242,7 @@ const P = window.__PAT;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ntg = document.getElementById("ntg"), nc = document.getElementById("ncond"), nv = document.getElementById("nval");
 let T = 1;
-const DEF = {1:["London shape","Quiet, then late sell-off"]};
+const DEF = {1:["London shape","Flat start, then late sell-off"]};
 ntg.innerHTML = Q.targets.map((t,i) => `<button type="button" data-i="${i}" aria-pressed="${i===T}">${esc(t.name)}</button>`).join("");
 function spark(name, shape) {
   const s = P.sessions.find(x => x.name === name); if (!s) return "";
@@ -260,6 +280,7 @@ function show() {
   document.getElementById("nsaid").textContent = `${pretty(c.label, v.value)} → ${t.name}`;
   document.getElementById("nn").textContent = `${v.n} sessions in 2010-22, ${v.hold_n} in 2023-25.` + (v.n < 100 ? " Small sample: treat with care." : "");
   document.getElementById("nlev").innerHTML = [`takes ${t.prev} high`, `takes ${t.prev} low`, "closes up"].map(k => row(k.replace("NY AM","NY AM's"), o[k], b[k])).join("");
+  document.getElementById("nsz").innerHTML = ["small","normal","big"].map(k => row(k, o["is " + k], b["is " + k])).join("");
   document.getElementById("nshp").innerHTML = Q.shapes.map(sh => row(sh, o["is " + sh], b["is " + sh], spark(t.name, sh))).join("");
 }
 ntg.addEventListener("click", e => { const bt = e.target.closest("button"); if (!bt) return; T = +bt.dataset.i; ntg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === bt)); fillCond(true); });

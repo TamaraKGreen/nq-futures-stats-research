@@ -10,7 +10,9 @@ Targets and what is known when they start:
   NY AM  (08:00)  <- Asia shape, London shape, Asia x London shapes, how London treated Asia's range
                      (took Asia high only / low only / both / stayed inside), Asia and London direction
   NY PM  (12:00)  <- NY AM shape, London shape, London x NY AM shapes, how NY AM treated London's range
-Outcomes: the target's shape (6), closes up, takes the previous session's high, takes its low.
+Size: the ATR size third of each session (small / normal / big: range / ATR14 against the same session's last 250
+      values, from session_profiles.py) is used both as a condition and as an outcome.
+Outcomes: the target's shape (6), its size third (3), closes up, takes the previous session's high, takes its low.
 Lift = P(outcome | condition) - P(outcome) for that target, in percentage points (the base rate is from dev).
 95% CI by block bootstrap (20 trading days). Dev = to 2022, holdout = 2023 -> 2025-07-09; OOT not used.
 CANDIDATE: single condition: dev n >= 100, |lift| >= 5; two-session combination: dev n >= 60, |lift| >= 8;
@@ -21,139 +23,363 @@ Output: research/output/session_sequences.txt, session_sequences.json (feeds the
 
 
 ========================================================================================================================
-London: base rates (dev) - is Early low, rally, hold 23.9%, is Sell-off, then recover 16.1%, is Quiet, then late rally 15.9%, is Quiet, then late sell-off 11.9%, is Rally, then fade 13.6%, is Early high, sell-off, base 18.5%, closes up 54.0%, takes Asia high 62.2%, takes Asia low 50.8%
+London: base rates (dev) - is Early low, rally, hold 23.9%, is Sell-off, then recover 16.1%, is Flat start, then late rally 15.9%, is Flat start, then late sell-off 11.9%, is Rally, then fade 13.6%, is Early high, sell-off, base 18.5%, is small 34.0%, is normal 32.7%, is big 33.3%, closes up 54.0%, takes Asia high 62.2%, takes Asia low 50.8%
 
 ========================================================================================================================
-NY AM: base rates (dev) - is Early low, rally, hold 21.3%, is Sell-off, then recover 15.3%, is Quiet, then late rally 16.2%, is Quiet, then late sell-off 14.8%, is Rally, then fade 12.4%, is Early high, sell-off, base 20.0%, closes up 52.9%, takes London high 68.6%, takes London low 64.2%
+NY AM: base rates (dev) - is Early low, rally, hold 21.3%, is Sell-off, then recover 15.3%, is Flat start, then late rally 16.2%, is Flat start, then late sell-off 14.8%, is Rally, then fade 12.4%, is Early high, sell-off, base 20.0%, is small 33.3%, is normal 33.8%, is big 32.9%, closes up 52.9%, takes London high 68.6%, takes London low 64.2%
 
 ========================================================================================================================
-NY PM: base rates (dev) - is Early low, rally, hold 19.3%, is Sell-off, then recover 15.3%, is Quiet, then late rally 18.8%, is Quiet, then late sell-off 17.1%, is Rally, then fade 16.4%, is Early high, sell-off, base 13.2%, closes up 55.6%, takes NYAM high 48.4%, takes NYAM low 38.4%
+NY PM: base rates (dev) - is Early low, rally, hold 19.3%, is Sell-off, then recover 15.3%, is Flat start, then late rally 18.8%, is Flat start, then late sell-off 17.1%, is Rally, then fade 16.4%, is Early high, sell-off, base 13.2%, is small 33.3%, is normal 33.5%, is big 33.2%, closes up 55.6%, takes NYAM high 48.4%, takes NYAM low 38.4%
 
 ========================================================================================================================
-CANDIDATES: 116 of 1512 rows tested pass
+CANDIDATES: 340 of 2985 rows tested pass
 
 
---- London (16 of 144 tested)
-                condition                      value                   outcome  dev n  P dev  base  lift             CI  hold n  P hold
-               Asia shape  Quiet, then late sell-off           takes Asia high    474   39.5  62.2 -22.8 [-26.4, -19.2]     102    38.2
-               Asia shape     Quiet, then late rally            takes Asia low    485   30.7  50.8 -20.1 [-24.9, -15.0]     100    32.0
-               Asia shape           Rally, then fade            takes Asia low    444   70.0  50.8  19.2 [+14.5, +24.4]      95    77.9
-               Asia shape     Early low, rally, hold            takes Asia low    762   31.8  50.8 -19.1 [-22.2, -15.7]     149    35.6
-               Asia shape Early high, sell-off, base            takes Asia low    618   67.6  50.8  16.8 [+12.1, +21.6]     107    58.9
-               Asia shape Early high, sell-off, base           takes Asia high    618   46.1  62.2 -16.1 [-20.8, -11.7]     107    50.5
-               Asia shape     Sell-off, then recover           takes Asia high    425   77.4  62.2  15.2 [+11.7, +18.5]      98    78.6
-               Asia shape  Quiet, then late sell-off            takes Asia low    474   66.0  50.8  15.2  [+9.5, +20.3]     102    82.4
-               Asia shape     Quiet, then late rally           takes Asia high    485   76.5  62.2  14.3 [+10.1, +18.6]     100    86.0
-               Asia shape     Early low, rally, hold           takes Asia high    762   72.8  62.2  10.6  [+7.8, +13.5]     149    73.8
-Asia vs prior NY PM range             took high only            takes Asia low    994   42.5  50.8  -8.4  [-10.8, -5.7]     195    42.1
-        prior NY PM shape Early high, sell-off, base           takes Asia high    413   68.8  62.2   6.5  [+2.7, +10.4]     108    71.3
-Asia vs prior NY PM range                     inside           takes Asia high   1334   68.3  62.2   6.1   [+3.7, +8.3]     294    70.7
-Asia vs prior NY PM range                     inside            takes Asia low   1334   56.8  50.8   6.0   [+3.0, +8.5]     294    61.2
-Asia vs prior NY PM range              took low only           takes Asia high    734   56.5  62.2  -5.7   [-9.4, -1.7]     129    50.4
-        prior NY PM shape Early high, sell-off, base is Early low, rally, hold    414   29.2  23.9   5.3  [+0.5, +10.6]     108    25.0
+--- London (79 of 444 tested)
+                condition                                   value                   outcome  dev n  P dev  base  lift             CI  hold n  P hold
+   Asia shape + Asia size            Early low, rally, hold | big            takes Asia low    297   16.8  50.8 -34.0 [-38.0, -29.6]      65    29.2
+   Asia shape + Asia size    Flat start, then late sell-off | big           takes Asia high    200   29.0  62.2 -33.2 [-39.2, -26.7]      51    23.5
+   Asia shape + Asia size        Early high, sell-off, base | big           takes Asia high    206   31.1  62.2 -31.2 [-37.3, -24.2]      43    30.2
+   Asia shape + Asia size       Flat start, then late rally | big            takes Asia low    165   21.8  50.8 -29.0 [-36.2, -22.3]      29    17.2
+   Asia shape + Asia size        Early high, sell-off, base | big                    is big    206   59.7  33.3  26.4 [+21.3, +31.8]      43    65.1
+   Asia shape + Asia size     Flat start, then late rally | small                  is small    144   57.6  34.0  23.6 [+16.7, +32.0]      39    64.1
+   Asia shape + Asia size        Early high, sell-off, base | big                  is small    206   10.7  34.0 -23.3 [-29.1, -17.4]      43    11.6
+               Asia shape          Flat start, then late sell-off           takes Asia high    474   39.5  62.2 -22.8 [-26.3, -19.1]     102    38.2
+   Asia shape + Asia size     Flat start, then late rally | small           takes Asia high    144   84.7  62.2  22.5 [+17.6, +27.6]      39    84.6
+   Asia shape + Asia size          Early low, rally, hold | small                  is small    188   56.4  34.0  22.4 [+15.7, +28.6]      37    64.9
+   Asia shape + Asia size            Sell-off, then recover | big            takes Asia low     80   28.7  50.8 -22.1 [-24.6, -20.8]      28    21.4
+   Asia shape + Asia size    Flat start, then late rally | normal            takes Asia low    157   29.3  50.8 -21.5 [-28.1, -15.8]      32    28.1
+   Asia shape + Asia size                Rally, then fade | small            takes Asia low    224   72.3  50.8  21.5 [+15.4, +26.8]      52    80.8
+   Asia shape + Asia size Flat start, then late sell-off | normal            takes Asia low    140   71.4  50.8  20.6 [+14.9, +26.3]      31    80.6
+   Asia shape + Asia size    Flat start, then late sell-off | big                  is small    200   13.5  34.0 -20.5 [-24.0, -16.8]      51     9.8
+   Asia shape + Asia size    Flat start, then late sell-off | big                    is big    200   53.5  33.3  20.2 [+13.5, +26.5]      51    60.8
+               Asia shape             Flat start, then late rally            takes Asia low    485   30.7  50.8 -20.1 [-24.6, -15.4]     100    32.0
+               Asia shape                        Rally, then fade            takes Asia low    444   70.0  50.8  19.2 [+13.9, +23.8]      95    77.9
+               Asia shape                  Early low, rally, hold            takes Asia low    762   31.8  50.8 -19.1 [-22.5, -15.6]     149    35.6
+   Asia shape + Asia size    Flat start, then late rally | normal           takes Asia high    157   80.9  62.2  18.7 [+14.7, +22.8]      32    87.5
+   Asia shape + Asia size Flat start, then late sell-off | normal           takes Asia high    140   43.6  62.2 -18.6 [-23.6, -12.9]      31    45.2
+   Asia shape + Asia size               Rally, then fade | normal            takes Asia low    134   69.4  50.8  18.6  [+9.5, +25.9]      30    86.7
+   Asia shape + Asia size          Early low, rally, hold | small                    is big    188   14.9  33.3 -18.4 [-24.2, -13.2]      37     2.7
+   Asia shape + Asia size     Early high, sell-off, base | normal           takes Asia high    209   44.0  62.2 -18.2  [-25.1, -9.3]      40    52.5
+   Asia shape + Asia size            Sell-off, then recover | big                  is small     80   16.2  34.0 -17.8 [-21.5, -14.0]      28    21.4
+   Asia shape + Asia size     Early high, sell-off, base | normal            takes Asia low    209   67.9  50.8  17.1 [+10.1, +24.0]      40    60.0
+               Asia shape              Early high, sell-off, base            takes Asia low    618   67.6  50.8  16.8 [+11.8, +21.5]     107    58.9
+   Asia shape + Asia size     Flat start, then late rally | small                    is big    144   16.7  33.3 -16.6  [-23.2, -9.8]      39    12.8
+               Asia shape              Early high, sell-off, base           takes Asia high    618   46.1  62.2 -16.1 [-20.6, -11.6]     107    50.5
+                Asia size                                   small                  is small   1049   49.9  34.0  15.8 [+12.0, +19.5]     212    50.9
+   Asia shape + Asia size         Sell-off, then recover | normal           takes Asia high    141   78.0  62.2  15.8  [+8.7, +20.9]      30    83.3
+   Asia shape + Asia size        Early high, sell-off, base | big            takes Asia low    206   66.5  50.8  15.7  [+9.3, +22.0]      43    62.8
+   Asia shape + Asia size         Early low, rally, hold | normal            takes Asia low    253   35.6  50.8 -15.3  [-22.8, -7.9]      47    34.0
+               Asia shape                  Sell-off, then recover           takes Asia high    425   77.4  62.2  15.2 [+11.6, +18.3]      98    78.6
+               Asia shape          Flat start, then late sell-off            takes Asia low    474   66.0  50.8  15.2  [+9.3, +20.9]     102    82.4
+   Asia shape + Asia size          Sell-off, then recover | small           takes Asia high    196   77.0  62.2  14.8  [+9.7, +19.8]      40    77.5
+               Asia shape             Flat start, then late rally           takes Asia high    485   76.5  62.2  14.3  [+9.8, +18.2]     100    86.0
+                Asia size                                     big                  is small   1012   19.8  34.0 -14.3 [-16.7, -11.9]     229    17.9
+                Asia size                                   small                    is big   1049   19.3  33.3 -14.0 [-16.3, -11.2]     212    17.5
+                Asia size                                     big                    is big   1012   46.3  33.3  13.1  [+8.7, +17.1]     229    52.0
+   Asia shape + Asia size          Sell-off, then recover | small                    is big    196   20.4  33.3 -12.9  [-19.3, -6.3]      40    30.0
+   Asia shape + Asia size            Sell-off, then recover | big           takes Asia high     80   75.0  62.2  12.8  [+7.8, +19.0]      28    75.0
+   Asia shape + Asia size                Rally, then fade | small                    is big    224   21.0  33.3 -12.3  [-17.8, -5.3]      52    19.2
+   Asia shape + Asia size          Early low, rally, hold | small           takes Asia high    188   74.5  62.2  12.2  [+4.3, +21.3]      37    70.3
+   Asia shape + Asia size               Rally, then fade | normal           takes Asia high    134   50.0  62.2 -12.2  [-19.5, -5.1]      30    46.7
+   Asia shape + Asia size          Sell-off, then recover | small                  is small    196   45.9  34.0  11.9  [+2.7, +20.1]      40    35.0
+   Asia shape + Asia size            Sell-off, then recover | big                    is big     80   45.0  33.3  11.7  [+4.2, +21.7]      28    42.9
+                Asia size                                     big            takes Asia low   1012   39.3  50.8 -11.5  [-14.3, -8.5]     229    46.7
+   Asia shape + Asia size         Sell-off, then recover | normal                  is small    141   23.4  34.0 -10.6  [-19.1, -1.5]      30    30.0
+               Asia shape                  Early low, rally, hold           takes Asia high    762   72.8  62.2  10.6  [+7.6, +13.7]     149    73.8
+   Asia shape + Asia size         Early low, rally, hold | normal           takes Asia high    253   72.7  62.2  10.5  [+4.6, +17.8]      47    76.6
+   Asia shape + Asia size                Rally, then fade | small                  is small    224   44.2  34.0  10.2  [+4.9, +15.3]      52    48.1
+                Asia size                                     big           takes Asia high   1012   52.5  62.2  -9.7  [-12.3, -7.2]     229    55.0
+                Asia size                                   small            takes Asia low   1049   60.3  50.8   9.5  [+6.5, +13.0]     212    61.8
+                Asia size                                   small           takes Asia high   1049   71.4  62.2   9.2  [+6.5, +12.2]     212    70.8
+   Asia shape + Asia size    Flat start, then late rally | normal                    is big    157   24.2  33.3  -9.1  [-16.1, -0.2]      32     9.4
+               Asia shape             Flat start, then late rally                  is small    467   43.0  34.0   9.0  [+3.7, +14.2]     100    58.0
+Asia vs prior NY PM range                           took low only                  is small    708   25.1  34.0  -8.9  [-12.7, -5.6]     129    20.9
+Asia vs prior NY PM range                           took low only                    is big    708   41.9  33.3   8.7  [+4.9, +12.8]     129    46.5
+Asia vs prior NY PM range                          took high only                    is big    963   24.6  33.3  -8.7  [-11.6, -5.7]     195    26.2
+   Asia shape + Asia size               Rally, then fade | normal                  is small    134   25.4  34.0  -8.6  [-13.9, -3.5]      30    13.3
+   Asia shape + Asia size            Early low, rally, hold | big           takes Asia high    297   70.7  62.2   8.5  [+4.4, +12.9]      65    73.8
+Asia vs prior NY PM range                          took high only            takes Asia low    994   42.5  50.8  -8.4  [-11.1, -5.4]     195    42.1
+        prior NY PM shape          Flat start, then late sell-off                  is small    509   25.7  34.0  -8.3  [-12.5, -3.5]      91    24.2
+               Asia shape             Flat start, then late rally                    is big    467   25.1  33.3  -8.2  [-12.9, -3.7]     100    20.0
+               Asia shape              Early high, sell-off, base                    is big    599   40.9  33.3   7.6  [+2.6, +12.1]     107    41.1
+        prior NY PM shape             Flat start, then late rally                  is small    555   41.4  34.0   7.4  [+2.8, +12.6]      91    39.6
+        prior NY PM shape          Flat start, then late sell-off                    is big    509   40.5  33.3   7.2  [+2.7, +11.7]      91    46.2
+Asia vs prior NY PM range                          took high only                  is small    963   40.6  34.0   6.6  [+2.9, +10.3]     195    43.1
+        prior NY PM shape              Early high, sell-off, base           takes Asia high    413   68.8  62.2   6.5  [+3.0, +10.2]     108    71.3
+               Asia shape              Early high, sell-off, base                  is small    599   27.9  34.0  -6.1   [-9.6, -2.2]     107    24.3
+Asia vs prior NY PM range                                  inside           takes Asia high   1334   68.3  62.2   6.1   [+3.8, +8.4]     294    70.7
+Asia vs prior NY PM range                                  inside            takes Asia low   1334   56.8  50.8   6.0   [+3.2, +8.4]     294    61.2
+               Asia shape          Flat start, then late sell-off                    is big    454   39.0  33.3   5.7  [+1.0, +10.5]     102    47.1
+Asia vs prior NY PM range                           took low only           takes Asia high    734   56.5  62.2  -5.7   [-9.5, -1.3]     129    50.4
+        prior NY PM shape              Early high, sell-off, base is Early low, rally, hold    414   29.2  23.9   5.3  [+0.5, +10.6]     108    25.0
+        prior NY PM shape              Early high, sell-off, base                    is big    404   38.4  33.3   5.1  [+0.6, +10.0]     108    43.5
+        prior NY PM shape                        Rally, then fade                    is big    493   28.2  33.3  -5.1   [-9.3, -0.7]      95    25.3
+        prior NY PM shape              Early high, sell-off, base                  is small    404   29.0  34.0  -5.1   [-9.5, -0.3]     108    23.1
 
---- NY AM (46 of 711 tested)
-                    condition                                                  value           outcome  dev n  P dev  base  lift             CI  hold n  P hold
-London shape + London vs Asia                  Quiet, then late sell-off | took both takes London high    125   41.6  68.6 -27.0 [-33.8, -19.3]      29    51.7
-London shape + London vs Asia              Quiet, then late sell-off | took low only takes London high    182   44.0  68.6 -24.7 [-29.1, -19.8]      37    43.2
-                 London shape                              Quiet, then late sell-off takes London high    383   44.6  68.6 -24.0 [-28.5, -18.9]      81    50.6
-London shape + London vs Asia                  Quiet, then late sell-off | took both  takes London low    125   88.0  64.2  23.8 [+20.1, +26.7]      29    69.0
-                 London shape                              Quiet, then late sell-off  takes London low    383   85.9  64.2  21.7 [+17.5, +24.8]      81    74.1
-    Asia shape + London shape Quiet, then late sell-off | Early high, sell-off, base takes London high     83   47.0  68.6 -21.6 [-28.9, -14.4]      25    48.0
-London shape + London vs Asia              Quiet, then late sell-off | took low only  takes London low    182   84.1  64.2  19.9 [+16.8, +23.3]      37    75.7
-    Asia shape + London shape    Early high, sell-off, base | Early low, rally, hold  takes London low    128   44.5  64.2 -19.7 [-25.4, -14.2]      29    55.2
-London shape + London vs Asia                 Early high, sell-off, base | took both takes London high    126   49.2  68.6 -19.4  [-34.8, -6.2]      30    33.3
-London shape + London vs Asia             Early high, sell-off, base | took low only takes London high    364   50.0  68.6 -18.6 [-24.9, -11.5]      71    54.9
-London shape + London vs Asia                     Early low, rally, hold | took both  takes London low    148   45.9  64.2 -18.3  [-29.5, -6.1]      31    48.4
-London shape + London vs Asia                 Early high, sell-off, base | took both  takes London low    126   81.0  64.2  16.8 [+10.8, +24.2]      30    83.3
-                 London shape                             Early high, sell-off, base takes London high    594   52.2  68.6 -16.4 [-21.3, -11.2]     119    48.7
-London shape + London vs Asia                Quiet, then late rally | took high only takes London high    311   84.9  68.6  16.3 [+10.5, +22.3]      62    83.9
-London shape + London vs Asia                Early low, rally, hold | took high only  takes London low    529   48.2  64.2 -16.0 [-19.9, -11.7]      96    42.7
-    Asia shape + London shape    Early high, sell-off, base | Quiet, then late rally  takes London low    116   48.3  64.2 -15.9  [-24.7, -8.4]      27    48.1
-    Asia shape + London shape        Early low, rally, hold | Early low, rally, hold  takes London low    189   48.7  64.2 -15.5  [-21.5, -8.7]      34    55.9
-                 London shape                                 Early low, rally, hold  takes London low    767   48.8  64.2 -15.4 [-19.7, -11.3]     144    47.2
-                 London shape                                 Quiet, then late rally takes London high    513   84.0  68.6  15.4 [+11.8, +19.3]     105    85.7
-London shape + London vs Asia                Quiet, then late rally | took high only  takes London low    311   49.2  64.2 -15.0 [-20.1, -10.1]      62    56.5
-    Asia and London direction                                  Asia up | London down  takes London low    815   78.2  64.2  14.0 [+10.9, +17.3]     164    76.2
-London shape + London vs Asia                      Rally, then fade | took high only  takes London low    254   78.0  64.2  13.8  [+9.3, +18.5]      57    86.0
-    Asia and London direction                                Asia down | London down takes London high    660   55.0  68.6 -13.6  [-17.4, -9.4]     131    50.4
-                 London shape                                       Rally, then fade  takes London low    437   77.6  64.2  13.4 [+10.8, +16.0]     100    85.0
-                 London shape                                 Quiet, then late rally  takes London low    513   51.1  64.2 -13.1  [-16.9, -9.2]     105    53.3
-    Asia and London direction                                  Asia down | London up  takes London low    803   51.3  64.2 -12.9  [-15.5, -9.7]     160    58.1
-    Asia shape + London shape        Early low, rally, hold | Sell-off, then recover takes London high    112   81.2  68.6  12.6  [+8.0, +19.8]      30    76.7
-    Asia and London direction                                  Asia up | London down takes London high    815   56.4  68.6 -12.2  [-16.4, -7.8]     164    54.9
-    Asia and London direction                                  Asia down | London up takes London high    803   80.6  68.6  12.0  [+9.1, +15.0]     160    85.0
-    Asia shape + London shape    Early high, sell-off, base | Early low, rally, hold takes London high    128   80.5  68.6  11.9  [+4.0, +18.9]      29    93.1
-London shape + London vs Asia                 Sell-off, then recover | took low only takes London high    249   80.3  68.6  11.7  [+6.9, +16.4]      52    71.2
-    Asia shape + London shape    Early high, sell-off, base | Quiet, then late rally takes London high    116   80.2  68.6  11.6  [+7.2, +16.4]      27    92.6
-    Asia and London direction                                Asia down | London down  takes London low    660   75.3  64.2  11.1  [+8.2, +13.7]     131    73.3
-                 London shape                                 Sell-off, then recover takes London high    518   79.5  68.6  10.9  [+7.9, +14.3]     100    77.0
-    Asia and London direction                                    Asia up | London up takes London high    925   78.7  68.6  10.1  [+7.1, +12.9]     194    88.7
-    Asia shape + London shape              Early low, rally, hold | Rally, then fade  takes London low    116   74.1  64.2   9.9  [+6.3, +13.4]      25    88.0
-    Asia shape + London shape        Early low, rally, hold | Early low, rally, hold takes London high    189   78.3  68.6   9.7  [+4.4, +14.9]      34    91.2
-    Asia and London direction                                    Asia up | London up  takes London low    925   55.0  64.2  -9.2  [-12.8, -5.7]     194    51.0
-                 London shape                             Early high, sell-off, base  takes London low    594   73.2  64.2   9.0  [+5.2, +12.6]     119    73.9
-                 London shape                                 Early low, rally, hold takes London high    767   77.2  68.6   8.6  [+5.3, +11.4]     144    91.0
-         London vs Asia range                                                 inside takes London high    265   76.6  68.6   8.0  [+2.9, +12.9]      38    84.2
-         London vs Asia range                                          took low only takes London high    945   61.4  68.6  -7.2  [-10.1, -4.0]     198    60.6
-         London vs Asia range                                                 inside  takes London low    265   70.9  64.2   6.7  [+3.4, +10.1]      38    71.1
-         London vs Asia range                                         took high only takes London high   1308   75.1  68.6   6.5   [+4.0, +8.8]     260    80.8
-         London vs Asia range                                         took high only  takes London low   1308   58.1  64.2  -6.1   [-8.9, -3.0]     260    60.0
-         London vs Asia range                                              took both takes London high    685   63.2  68.6  -5.4   [-8.9, -2.2]     153    66.7
+--- NY AM (111 of 1305 tested)
+                    condition                                                       value           outcome  dev n  P dev  base  lift             CI  hold n  P hold
+   London shape + London size                        Flat start, then late sell-off | big takes London high    169   36.7  68.6 -31.9 [-37.3, -26.4]      45    46.7
+   London shape + London size                            Early high, sell-off, base | big takes London high    262   38.9  68.6 -29.7 [-36.6, -22.8]      58    41.4
+   London shape + London size                                Early low, rally, hold | big  takes London low    292   35.3  64.2 -28.9 [-35.0, -22.5]      50    34.0
+London shape + London vs Asia                  Flat start, then late sell-off | took both takes London high    125   41.6  68.6 -27.0 [-34.1, -19.9]      29    51.7
+   London shape + London size                          Early high, sell-off, base | small          is small    133   60.2  33.3  26.8 [+17.2, +35.4]      28    39.3
+   London shape + London size                        Flat start, then late sell-off | big            is big    169   59.2  32.9  26.3 [+16.1, +32.7]      45    40.0
+   London shape + London size                           Flat start, then late rally | big  takes London low    150   38.0  64.2 -26.2 [-34.8, -18.3]      32    46.9
+London shape + London vs Asia              Flat start, then late sell-off | took low only takes London high    182   44.0  68.6 -24.7 [-29.1, -19.7]      37    43.2
+                 London shape                              Flat start, then late sell-off takes London high    383   44.6  68.6 -24.0 [-28.6, -18.1]      81    50.6
+London shape + London vs Asia                  Flat start, then late sell-off | took both  takes London low    125   88.0  64.2  23.8 [+20.8, +27.4]      29    69.0
+      Asia size + London size                                                   big | big            is big    468   55.8  32.9  22.9 [+16.6, +28.4]     119    49.6
+      Asia size + London size                                               small | small          is small    520   56.0  33.3  22.7 [+18.2, +27.1]     106    57.5
+                 London shape                              Flat start, then late sell-off  takes London low    383   85.9  64.2  21.7 [+18.1, +25.1]      81    74.1
+    Asia shape + London shape Flat start, then late sell-off | Early high, sell-off, base takes London high     83   47.0  68.6 -21.6 [-30.7, -14.4]      25    48.0
+   London shape + London size                              Early low, rally, hold | small          is small    196   53.6  33.3  20.3 [+12.7, +28.4]      43    48.8
+      Asia size + London size                                                   big | big          is small    468   13.2  33.3 -20.1 [-23.8, -16.0]     119    16.8
+London shape + London vs Asia              Flat start, then late sell-off | took low only  takes London low    182   84.1  64.2  19.9 [+16.4, +23.0]      37    75.7
+   London shape + London size                        Flat start, then late sell-off | big  takes London low    169   84.0  64.2  19.8 [+12.0, +26.7]      45    68.9
+    Asia shape + London shape         Early high, sell-off, base | Early low, rally, hold  takes London low    128   44.5  64.2 -19.7 [-26.5, -14.2]      29    55.2
+London shape + London vs Asia                      Early high, sell-off, base | took both takes London high    126   49.2  68.6 -19.4  [-33.3, -6.2]      30    33.3
+   London shape + London size                        Flat start, then late sell-off | big          is small    169   14.2  33.3 -19.1 [-24.7, -11.7]      45    20.0
+London shape + London vs Asia                  Early high, sell-off, base | took low only takes London high    364   50.0  68.6 -18.6 [-24.9, -11.9]      71    54.9
+London shape + London vs Asia                          Early low, rally, hold | took both  takes London low    148   45.9  64.2 -18.3  [-29.6, -7.5]      31    48.4
+                  London size                                                       small          is small   1053   50.4  33.3  17.1 [+13.5, +20.4]     228    50.0
+      Asia size + London size                                               small | small            is big    520   15.8  32.9 -17.1 [-20.1, -14.2]     106    23.6
+London shape + London vs Asia                      Early high, sell-off, base | took both  takes London low    126   81.0  64.2  16.8 [+11.2, +23.4]      30    83.3
+   London shape + London size                            Early high, sell-off, base | big          is small    262   16.8  33.3 -16.5 [-21.5, -10.8]      58    27.6
+                 London shape                                  Early high, sell-off, base takes London high    594   52.2  68.6 -16.4 [-21.1, -11.1]     119    48.7
+London shape + London vs Asia                Flat start, then late rally | took high only takes London high    311   84.9  68.6  16.3 [+10.3, +22.7]      62    83.9
+   London shape + London size                        Flat start, then late rally | normal takes London high    183   84.7  68.6  16.1 [+12.3, +19.7]      32    87.5
+   London shape + London size                         Flat start, then late rally | small takes London high    169   84.6  68.6  16.0 [+10.3, +21.9]      41    92.7
+London shape + London vs Asia                     Early low, rally, hold | took high only  takes London low    529   48.2  64.2 -16.0 [-19.5, -11.7]      96    42.7
+   London shape + London size                            Early high, sell-off, base | big            is big    262   48.9  32.9  16.0  [+9.5, +22.1]      58    43.1
+                  London size                                                         big          is small   1031   17.4  33.3 -15.9 [-18.8, -12.8]     221    20.8
+    Asia shape + London shape    Early high, sell-off, base | Flat start, then late rally  takes London low    116   48.3  64.2 -15.9  [-24.7, -8.4]      27    48.1
+   London shape + London size                          Early high, sell-off, base | small            is big    133   17.3  32.9 -15.6  [-24.2, -6.6]      28    25.0
+    Asia shape + London shape             Early low, rally, hold | Early low, rally, hold  takes London low    189   48.7  64.2 -15.5  [-20.8, -8.9]      34    55.9
+   London shape + London size                              Sell-off, then recover | small          is small    248   48.8  33.3  15.5  [+8.2, +22.1]      49    53.1
+                 London shape                                      Early low, rally, hold  takes London low    767   48.8  64.2 -15.4 [-19.5, -11.4]     144    47.2
+                 London shape                                 Flat start, then late rally takes London high    513   84.0  68.6  15.4 [+11.7, +19.1]     105    85.7
+   London shape + London size                        Flat start, then late rally | normal  takes London low    183   49.2  64.2 -15.0  [-22.7, -6.2]      32    53.1
+London shape + London vs Asia                Flat start, then late rally | took high only  takes London low    311   49.2  64.2 -15.0  [-19.5, -9.9]      62    56.5
+   London shape + London size                                    Rally, then fade | small          is small    224   48.2  33.3  14.9  [+8.6, +21.6]      50    44.0
+                  London size                                                         big            is big   1031   47.7  32.9  14.8 [+10.8, +18.6]     221    45.2
+   London shape + London size                             Sell-off, then recover | normal takes London high    157   83.4  68.6  14.8  [+9.9, +18.6]      32    75.0
+   London shape + London size                           Flat start, then late rally | big takes London high    150   83.3  68.6  14.7  [+6.0, +22.1]      32    75.0
+   London shape + London size                              Early low, rally, hold | small            is big    196   18.9  32.9 -14.0  [-20.8, -8.9]      43    20.9
+   London shape + London size                           Flat start, then late rally | big          is small    150   19.3  33.3 -14.0  [-19.6, -8.5]      32    18.8
+    Asia and London direction                                       Asia up | London down  takes London low    815   78.2  64.2  14.0 [+10.7, +17.0]     164    76.2
+London shape + London vs Asia                           Rally, then fade | took high only  takes London low    254   78.0  64.2  13.8  [+8.6, +18.5]      57    86.0
+    Asia and London direction                                     Asia down | London down takes London high    660   55.0  68.6 -13.6  [-17.0, -9.4]     131    50.4
+                 London shape                                            Rally, then fade  takes London low    437   77.6  64.2  13.4 [+10.9, +15.8]     100    85.0
+   London shape + London size                          Early high, sell-off, base | small  takes London low    133   77.4  64.2  13.2  [+3.5, +22.9]      28    78.6
+      Asia size + London size                                                normal | big          is small    358   20.1  33.3 -13.2  [-16.9, -9.4]      65    27.7
+                 London shape                                 Flat start, then late rally  takes London low    513   51.1  64.2 -13.1  [-17.0, -9.0]     105    53.3
+   London shape + London size                                    Rally, then fade | small  takes London low    224   77.2  64.2  13.0  [+7.2, +18.4]      50    84.0
+    Asia and London direction                                       Asia down | London up  takes London low    803   51.3  64.2 -12.9 [-16.1, -10.3]     160    58.1
+   London shape + London size                                   Rally, then fade | normal  takes London low    135   77.0  64.2  12.8  [+7.2, +20.1]      33    84.8
+                  London size                                                       small            is big   1053   20.1  32.9 -12.7 [-15.8, -10.1]     228    24.6
+   London shape + London size                              Sell-off, then recover | small            is big    248   20.2  32.9 -12.7  [-16.8, -8.7]      49    32.7
+      Asia size + London size                                                 small | big takes London high    202   55.9  68.6 -12.7  [-18.9, -5.7]      37    56.8
+    Asia shape + London shape             Early low, rally, hold | Sell-off, then recover takes London high    112   81.2  68.6  12.6  [+6.4, +19.0]      30    76.7
+      Asia size + London size                                                normal | big takes London high    358   56.1  68.6 -12.5  [-19.0, -6.5]      65    56.9
+      Asia size + London size                                                big | normal          is small    343   21.0  33.3 -12.3  [-16.1, -7.8]      69    21.7
+    Asia and London direction                                       Asia up | London down takes London high    815   56.4  68.6 -12.2  [-16.9, -7.8]     164    54.9
+   London shape + London size                         Flat start, then late rally | small            is big    169   20.7  32.9 -12.2  [-17.3, -6.3]      41    24.4
+   London shape + London size                              Early low, rally, hold | small takes London high    196   80.6  68.6  12.0  [+6.9, +17.1]      43    95.3
+    Asia and London direction                                       Asia down | London up takes London high    803   80.6  68.6  12.0  [+8.7, +15.2]     160    85.0
+    Asia shape + London shape         Early high, sell-off, base | Early low, rally, hold takes London high    128   80.5  68.6  11.9  [+4.0, +18.1]      29    93.1
+      Asia size + London size                                              normal | small          is small    330   45.2  33.3  11.9  [+4.7, +17.3]      81    50.6
+London shape + London vs Asia                      Sell-off, then recover | took low only takes London high    249   80.3  68.6  11.7  [+6.5, +16.5]      52    71.2
+   London shape + London size                         Flat start, then late rally | small          is small    169   45.0  33.3  11.7  [+5.8, +17.4]      41    51.2
+    Asia shape + London shape    Early high, sell-off, base | Flat start, then late rally takes London high    116   80.2  68.6  11.6  [+7.2, +16.4]      27    92.6
+    Asia and London direction                                     Asia down | London down  takes London low    660   75.3  64.2  11.1  [+8.3, +14.2]     131    73.3
+      Asia size + London size                                                 small | big          is small    202   22.3  33.3 -11.0  [-18.6, -4.2]      37    21.6
+                 London shape                                      Sell-off, then recover takes London high    518   79.5  68.6  10.9  [+7.4, +14.3]     100    77.0
+   London shape + London size                             Early low, rally, hold | normal  takes London low    241   53.5  64.2 -10.7  [-15.5, -5.9]      51    58.8
+   London shape + London size                                Early low, rally, hold | big          is small    292   22.9  33.3 -10.4  [-15.0, -5.1]      50    20.0
+      Asia size + London size                                              normal | small  takes London low    330   74.5  64.2  10.3  [+4.6, +15.5]      81    67.9
+                  London size                                                         big takes London high   1031   58.4  68.6 -10.2  [-13.0, -7.3]     221    63.8
+      Asia size + London size                                                normal | big            is big    358   43.0  32.9  10.1  [+3.8, +16.8]      65    44.6
+   London shape + London size                             Sell-off, then recover | normal         is normal    157   43.9  33.8  10.1  [+5.8, +14.1]      32    40.6
+    Asia and London direction                                         Asia up | London up takes London high    925   78.7  68.6  10.1  [+7.1, +13.1]     194    88.7
+   London shape + London size                              Sell-off, then recover | small takes London high    248   78.6  68.6  10.0  [+5.6, +14.0]      49    81.6
+    Asia shape + London shape                   Early low, rally, hold | Rally, then fade  takes London low    116   74.1  64.2   9.9  [+6.3, +13.3]      25    88.0
+      Asia size + London size                                              normal | small            is big    330   23.0  32.9  -9.9  [-15.6, -4.4]      81    22.2
+    Asia shape + London shape Flat start, then late sell-off | Early high, sell-off, base          is small     81   23.5  33.3  -9.8  [-15.3, -3.4]      25    28.0
+    Asia shape + London shape             Early low, rally, hold | Early low, rally, hold takes London high    189   78.3  68.6   9.7  [+3.6, +14.4]      34    91.2
+   London shape + London size                            Early high, sell-off, base | big  takes London low    262   73.7  64.2   9.5  [+3.8, +14.7]      58    70.7
+   London shape + London size                                   Rally, then fade | normal            is big    135   42.2  32.9   9.3  [+1.5, +16.4]      33    39.4
+      Asia size + London size                                                 big | small  takes London low    200   73.5  64.2   9.3  [+4.8, +14.1]      41    68.3
+    Asia and London direction                                         Asia up | London up  takes London low    925   55.0  64.2  -9.2  [-12.6, -5.6]     194    51.0
+   London shape + London size                             Sell-off, then recover | normal          is small    157   24.2  33.3  -9.1  [-14.6, -4.3]      32    28.1
+                 London shape                                  Early high, sell-off, base  takes London low    594   73.2  64.2   9.0  [+5.1, +12.5]     119    73.9
+   London shape + London size                             Early low, rally, hold | normal takes London high    241   77.6  68.6   9.0  [+2.6, +14.4]      51    84.3
+                 London shape                                      Early low, rally, hold takes London high    767   77.2  68.6   8.6  [+5.4, +11.8]     144    91.0
+   London shape + London size                         Early high, sell-off, base | normal            is big    180   24.4  32.9  -8.4  [-13.4, -4.5]      33    30.3
+   London shape + London size                                    Rally, then fade | small            is big    224   24.6  32.9  -8.3  [-15.5, -1.0]      50    26.0
+      Asia size + London size                                              normal | small takes London high    330   76.7  68.6   8.0  [+2.5, +12.6]      81    77.8
+         London vs Asia range                                                      inside takes London high    265   76.6  68.6   8.0  [+3.2, +12.8]      38    84.2
+                  London size                                                       small  takes London low   1053   71.6  64.2   7.4   [+4.5, +9.9]     228    66.2
+                   Asia shape                                 Flat start, then late rally          is small    467   40.7  33.3   7.4  [+2.1, +12.7]     100    37.0
+         London vs Asia range                                               took low only takes London high    945   61.4  68.6  -7.2  [-10.5, -4.4]     198    60.6
+                  London size                                                       small takes London high   1053   75.8  68.6   7.2   [+4.0, +9.8]     228    79.4
+                  London size                                                         big  takes London low   1031   57.3  64.2  -6.9   [-9.8, -4.0]     221    58.8
+         London vs Asia range                                                      inside  takes London low    265   70.9  64.2   6.7  [+3.7, +10.2]      38    71.1
+         London vs Asia range                                              took high only takes London high   1308   75.1  68.6   6.5   [+3.9, +8.9]     260    80.8
+         London vs Asia range                                              took high only  takes London low   1308   58.1  64.2  -6.1   [-8.8, -3.2]     260    60.0
+                 London shape                                            Rally, then fade         is normal    429   27.7  33.8  -6.1  [-10.0, -1.3]     100    28.0
+         London vs Asia range                                                   took both takes London high    685   63.2  68.6  -5.4   [-9.2, -1.9]     153    66.7
+                   Asia shape                              Flat start, then late sell-off          is small    453   28.3  33.3  -5.0   [-7.9, -2.0]     102    27.5
 
---- NY PM (54 of 657 tested)
-                    condition                                               value         outcome  dev n  P dev  base  lift             CI  hold n  P hold
-NY AM shape + NY AM vs London               Quiet, then late sell-off | took both takes NYAM high    236   13.1  48.4 -35.3 [-38.7, -31.8]      39    20.5
-   London shape + NY AM shape Early high, sell-off, base | Quiet, then late rally takes NYAM high     94   80.9  48.4  32.4 [+25.4, +40.6]      25    88.0
-NY AM shape + NY AM vs London           Quiet, then late sell-off | took low only  takes NYAM low    192   70.3  38.4  31.9 [+24.1, +40.6]      37    67.6
-   London shape + NY AM shape Early low, rally, hold | Early high, sell-off, base takes NYAM high    150   16.7  48.4 -31.8 [-35.0, -28.4]      30    16.7
-NY AM shape + NY AM vs London             Quiet, then late rally | took high only takes NYAM high    235   80.0  48.4  31.6 [+28.2, +35.3]      46    84.8
-                  NY AM shape                           Quiet, then late sell-off takes NYAM high    466   18.2  48.4 -30.2 [-32.8, -27.5]      87    24.1
-   London shape + NY AM shape     Early low, rally, hold | Early low, rally, hold takes NYAM high    171   78.4  48.4  29.9 [+25.3, +34.4]      36    72.2
-                  NY AM shape                              Quiet, then late rally takes NYAM high    499   77.8  48.4  29.3 [+26.1, +32.3]     109    77.1
-NY AM shape + NY AM vs London              Early high, sell-off, base | took both takes NYAM high    198   19.2  48.4 -29.2 [-33.8, -24.4]      56    21.4
-NY AM shape + NY AM vs London          Early high, sell-off, base | took low only takes NYAM high    383   19.8  48.4 -28.6 [-33.1, -24.1]      67     9.0
-                  NY AM shape                           Quiet, then late sell-off  takes NYAM low    466   67.0  38.4  28.5 [+22.5, +33.8]      87    67.8
-                  NY AM shape                          Early high, sell-off, base takes NYAM high    623   20.2  48.4 -28.2 [-31.1, -25.1]     132    15.2
-   London shape + NY AM shape Sell-off, then recover | Early high, sell-off, base takes NYAM high     92   20.7  48.4 -27.8 [-33.2, -22.2]      26    19.2
-NY AM shape + NY AM vs London                  Quiet, then late rally | took both takes NYAM high    212   75.9  48.4  27.5 [+19.1, +33.1]      47    66.0
-   London shape + NY AM shape     Early low, rally, hold | Early low, rally, hold  takes NYAM low    171   11.7  38.4 -26.7 [-30.6, -22.3]      36     8.3
-NY AM shape + NY AM vs London           Quiet, then late sell-off | took low only takes NYAM high    192   21.9  48.4 -26.5 [-31.7, -21.4]      37    16.2
-NY AM shape + NY AM vs London               Quiet, then late sell-off | took both  takes NYAM low    236   64.8  38.4  26.4 [+19.1, +34.4]      39    69.2
-   London and NY AM direction                            London down | NY AM down takes NYAM high    652   23.2  48.4 -25.3 [-28.1, -22.0]     133    21.8
-NY AM shape + NY AM vs London             Quiet, then late rally | took high only  takes NYAM low    235   15.3  38.4 -23.1 [-28.2, -17.8]      46    28.3
-   London and NY AM direction                              London up | NY AM down takes NYAM high    815   25.4  48.4 -23.0 [-25.9, -20.2]     158    28.5
-NY AM shape + NY AM vs London             Early low, rally, hold | took high only takes NYAM high    480   70.8  48.4  22.4 [+19.1, +25.8]      99    71.7
-                  NY AM shape                              Early low, rally, hold takes NYAM high    668   70.4  48.4  21.9 [+18.7, +25.2]     138    71.7
-   London and NY AM direction                              London down | NY AM up takes NYAM high    786   70.4  48.4  21.9 [+18.6, +25.1]     147    72.8
-NY AM shape + NY AM vs London                  Quiet, then late rally | took both  takes NYAM low    212   16.5  38.4 -21.9 [-28.1, -16.6]      47    27.7
-NY AM shape + NY AM vs London                  Early low, rally, hold | took both  takes NYAM low    168   16.7  38.4 -21.8 [-25.9, -17.9]      34     8.8
-NY AM shape + NY AM vs London             Early low, rally, hold | took high only  takes NYAM low    480   16.7  38.4 -21.8 [-24.9, -18.7]      99    12.1
-                  NY AM shape                              Early low, rally, hold  takes NYAM low    668   16.8  38.4 -21.7 [-24.9, -18.6]     138    11.6
-                  NY AM shape                              Quiet, then late rally  takes NYAM low    499   17.2  38.4 -21.2 [-24.4, -18.4]     109    25.7
-   London and NY AM direction                                London up | NY AM up takes NYAM high    864   69.2  48.4  20.8 [+17.9, +23.5]     186    66.1
-   London and NY AM direction                            London down | NY AM down  takes NYAM low    652   58.9  38.4  20.5 [+16.8, +24.3]     133    60.9
-NY AM shape + NY AM vs London                  Early low, rally, hold | took both takes NYAM high    168   68.5  48.4  20.0 [+16.6, +24.1]      34    70.6
-   London shape + NY AM shape Early high, sell-off, base | Quiet, then late rally  takes NYAM low     94   19.1  38.4 -19.3 [-23.7, -13.4]      25     8.0
-NY AM shape + NY AM vs London          Early high, sell-off, base | took low only  takes NYAM low    383   57.4  38.4  19.0 [+13.6, +24.1]      67    67.2
-NY AM shape + NY AM vs London                   Rally, then fade | took high only  takes NYAM low    197   56.3  38.4  17.9 [+11.6, +23.7]      42    50.0
-   London shape + NY AM shape Sell-off, then recover | Early high, sell-off, base  takes NYAM low     92   55.4  38.4  17.0  [+9.4, +24.7]      26    65.4
-   London and NY AM direction                              London down | NY AM up  takes NYAM low    786   21.5  38.4 -16.9 [-19.5, -14.3]     147    18.4
-   London and NY AM direction                              London up | NY AM down  takes NYAM low    815   55.3  38.4  16.9 [+13.5, +20.3]     158    65.8
-NY AM shape + NY AM vs London              Sell-off, then recover | took low only takes NYAM high    221   65.2  48.4  16.7 [+12.0, +21.7]      38    65.8
-   London and NY AM direction                                London up | NY AM up  takes NYAM low    864   22.5  38.4 -16.0 [-18.3, -13.6]     186    21.5
-                  NY AM shape                          Early high, sell-off, base  takes NYAM low    623   54.4  38.4  16.0 [+11.3, +21.2]     132    65.9
-                  NY AM shape                                    Rally, then fade  takes NYAM low    395   54.2  38.4  15.7 [+10.5, +20.1]      72    51.4
-   London shape + NY AM shape Early low, rally, hold | Early high, sell-off, base  takes NYAM low    150   54.0  38.4  15.6  [+6.9, +22.9]      30    63.3
-                  NY AM shape                              Sell-off, then recover takes NYAM high    476   63.7  48.4  15.2 [+10.9, +20.3]      86    67.4
-NY AM shape + NY AM vs London                  Sell-off, then recover | took both takes NYAM high    170   63.5  48.4  15.1  [+6.6, +21.6]      36    61.1
-        NY AM vs London range                                      took high only takes NYAM high   1039   63.5  48.4  15.1 [+12.7, +17.9]     215    65.1
-NY AM shape + NY AM vs London                  Sell-off, then recover | took both  takes NYAM low    170   24.1  38.4 -14.3  [-19.7, -8.4]      36    13.9
-        NY AM vs London range                                       took low only takes NYAM high    902   35.6  48.4 -12.8  [-15.5, -9.8]     165    32.1
-        NY AM vs London range                                       took low only  takes NYAM low    902   51.1  38.4  12.7  [+8.8, +16.6]     165    55.2
-                  NY AM shape                                    Rally, then fade takes NYAM high    395   35.9  48.4 -12.5  [-17.4, -6.7]      72    30.6
-        NY AM vs London range                                      took high only  takes NYAM low   1039   27.8  38.4 -10.6  [-13.6, -7.8]     215    29.3
-NY AM shape + NY AM vs London                   Rally, then fade | took high only takes NYAM high    197   38.6  48.4  -9.8  [-16.4, -3.8]      42    33.3
-NY AM shape + NY AM vs London              Early high, sell-off, base | took both  takes NYAM low    198   48.0  38.4   9.5  [+1.6, +18.5]      56    62.5
-                  NY AM shape                              Sell-off, then recover  takes NYAM low    476   29.2  38.4  -9.2  [-14.2, -4.2]      86    29.1
-NY AM shape + NY AM vs London           Quiet, then late sell-off | took low only       closes up    192   46.9  55.6  -8.8  [-14.9, -2.1]      37    40.5
+--- NY PM (150 of 1236 tested)
+                    condition                                                    value                           outcome  dev n  P dev  base  lift             CI  hold n  P hold
+     NY AM shape + NY AM size                     Flat start, then late sell-off | big                   takes NYAM high    211    9.5  48.4 -38.9 [-42.7, -35.2]      35     5.7
+NY AM shape + NY AM vs London               Flat start, then late sell-off | took both                   takes NYAM high    236   13.1  48.4 -35.3 [-38.7, -31.8]      39    20.5
+     NY AM shape + NY AM size                        Flat start, then late rally | big                   takes NYAM high    130   83.1  48.4  34.7 [+27.0, +40.5]      32    87.5
+     NY AM shape + NY AM size                         Early high, sell-off, base | big                   takes NYAM high    296   14.2  48.4 -34.2 [-37.8, -31.1]      67     3.0
+     NY AM shape + NY AM size                     Flat start, then late sell-off | big                            is big    210   65.7  33.2  32.5 [+25.4, +40.3]      35    37.1
+   London shape + NY AM shape Early high, sell-off, base | Flat start, then late rally                   takes NYAM high     94   80.9  48.4  32.4 [+25.4, +40.8]      25    88.0
+     NY AM shape + NY AM size                        Flat start, then late rally | big                    takes NYAM low    130    6.2  38.4 -32.3 [-35.6, -28.4]      32     6.2
+NY AM shape + NY AM vs London           Flat start, then late sell-off | took low only                    takes NYAM low    192   70.3  38.4  31.9 [+23.6, +39.7]      37    67.6
+   London shape + NY AM shape      Early low, rally, hold | Early high, sell-off, base                   takes NYAM high    150   16.7  48.4 -31.8 [-34.8, -28.4]      30    16.7
+NY AM shape + NY AM vs London             Flat start, then late rally | took high only                   takes NYAM high    235   80.0  48.4  31.6 [+27.8, +35.0]      46    84.8
+     NY AM shape + NY AM size                      Flat start, then late rally | small                   takes NYAM high    188   78.7  48.4  30.3 [+25.1, +35.1]      47    72.3
+                  NY AM shape                           Flat start, then late sell-off                   takes NYAM high    466   18.2  48.4 -30.2 [-33.0, -27.3]      87    24.1
+   London shape + NY AM shape          Early low, rally, hold | Early low, rally, hold                   takes NYAM high    171   78.4  48.4  29.9 [+25.5, +34.0]      36    72.2
+                  NY AM shape                              Flat start, then late rally                   takes NYAM high    499   77.8  48.4  29.3 [+26.1, +32.6]     109    77.1
+     NY AM shape + NY AM size                     Flat start, then late sell-off | big                    takes NYAM low    211   67.8  38.4  29.3 [+23.8, +33.7]      35    68.6
+NY AM shape + NY AM vs London                   Early high, sell-off, base | took both                   takes NYAM high    198   19.2  48.4 -29.2 [-33.8, -24.4]      56    21.4
+NY AM shape + NY AM vs London               Early high, sell-off, base | took low only                   takes NYAM high    383   19.8  48.4 -28.6 [-32.9, -24.4]      67     9.0
+     NY AM shape + NY AM size                             Early low, rally, hold | big                    takes NYAM low    243    9.9  38.4 -28.6 [-31.9, -24.6]      59     8.5
+                  NY AM shape                           Flat start, then late sell-off                    takes NYAM low    466   67.0  38.4  28.5 [+23.0, +33.4]      87    67.8
+                  NY AM shape                               Early high, sell-off, base                   takes NYAM high    623   20.2  48.4 -28.2 [-31.3, -25.8]     132    15.2
+   London shape + NY AM shape      Sell-off, then recover | Early high, sell-off, base                   takes NYAM high     92   20.7  48.4 -27.8 [-33.2, -22.3]      26    19.2
+NY AM shape + NY AM vs London                  Flat start, then late rally | took both                   takes NYAM high    212   75.9  48.4  27.5 [+21.1, +34.5]      47    66.0
+     NY AM shape + NY AM size                           Early low, rally, hold | small                          is small    145   60.7  33.3  27.4 [+22.4, +31.7]      33    75.8
+     NY AM shape + NY AM size                      Early high, sell-off, base | normal                   takes NYAM high    185   21.1  48.4 -27.3 [-31.4, -23.6]      37    21.6
+   London shape + NY AM shape          Early low, rally, hold | Early low, rally, hold                    takes NYAM low    171   11.7  38.4 -26.7 [-30.8, -22.3]      36     8.3
+     London size + NY AM size                                                big | big                            is big    486   59.9  33.2  26.7 [+22.0, +31.7]     100    49.0
+NY AM shape + NY AM vs London           Flat start, then late sell-off | took low only                   takes NYAM high    192   21.9  48.4 -26.5 [-31.4, -21.3]      37    16.2
+NY AM shape + NY AM vs London               Flat start, then late sell-off | took both                    takes NYAM low    236   64.8  38.4  26.4 [+17.9, +34.8]      39    69.2
+     NY AM shape + NY AM size                      Flat start, then late rally | small                          is small    188   59.6  33.3  26.3 [+19.1, +32.7]      47    53.2
+     NY AM shape + NY AM size                     Flat start, then late sell-off | big                          is small    210    7.6  33.3 -25.7 [-29.0, -22.4]      35    20.0
+     NY AM shape + NY AM size                           Early low, rally, hold | small                   takes NYAM high    145   73.8  48.4  25.4 [+21.6, +29.2]      33    75.8
+   London and NY AM direction                                 London down | NY AM down                   takes NYAM high    652   23.2  48.4 -25.3 [-28.1, -22.5]     133    21.8
+     NY AM shape + NY AM size                  Flat start, then late sell-off | normal                   takes NYAM high    142   23.2  48.4 -25.2 [-30.8, -18.8]      28    39.3
+     NY AM shape + NY AM size                  Flat start, then late sell-off | normal                    takes NYAM low    142   63.4  38.4  24.9 [+16.5, +32.7]      28    64.3
+     NY AM shape + NY AM size                     Flat start, then late rally | normal                   takes NYAM high    161   73.3  48.4  24.9 [+15.6, +33.6]      30    73.3
+     NY AM shape + NY AM size                           Early low, rally, hold | small                            is big    145    9.7  33.2 -23.5 [-26.9, -19.3]      33    21.2
+NY AM shape + NY AM vs London             Flat start, then late rally | took high only                    takes NYAM low    235   15.3  38.4 -23.1 [-28.2, -18.0]      46    28.3
+   London and NY AM direction                                   London up | NY AM down                   takes NYAM high    815   25.4  48.4 -23.0 [-25.7, -20.2]     158    28.5
+     London size + NY AM size                                            small | small                          is small    481   56.1  33.3  22.8 [+18.1, +27.5]     101    60.4
+NY AM shape + NY AM vs London                  Early low, rally, hold | took high only                   takes NYAM high    480   70.8  48.4  22.4 [+19.0, +25.7]      99    71.7
+     NY AM shape + NY AM size                             Early low, rally, hold | big                   takes NYAM high    243   70.8  48.4  22.4 [+17.8, +27.3]      59    71.2
+     NY AM shape + NY AM size                         Early high, sell-off, base | big                          is small    296   11.1  33.3 -22.1 [-25.6, -18.6]      67    13.4
+                  NY AM shape                                   Early low, rally, hold                   takes NYAM high    668   70.4  48.4  21.9 [+18.4, +24.9]     138    71.7
+   London and NY AM direction                                   London down | NY AM up                   takes NYAM high    786   70.4  48.4  21.9 [+19.0, +25.1]     147    72.8
+NY AM shape + NY AM vs London                  Flat start, then late rally | took both                    takes NYAM low    212   16.5  38.4 -21.9 [-27.6, -16.5]      47    27.7
+     NY AM shape + NY AM size                         Early high, sell-off, base | big                            is big    296   55.1  33.2  21.9 [+13.4, +30.0]      67    49.3
+NY AM shape + NY AM vs London                       Early low, rally, hold | took both                    takes NYAM low    168   16.7  38.4 -21.8 [-26.6, -17.9]      34     8.8
+NY AM shape + NY AM vs London                  Early low, rally, hold | took high only                    takes NYAM low    480   16.7  38.4 -21.8 [-24.8, -18.2]      99    12.1
+                  NY AM shape                                   Early low, rally, hold                    takes NYAM low    668   16.8  38.4 -21.7 [-24.9, -18.6]     138    11.6
+                  NY AM shape                              Flat start, then late rally                    takes NYAM low    499   17.2  38.4 -21.2 [-24.3, -18.1]     109    25.7
+   London and NY AM direction                                     London up | NY AM up                   takes NYAM high    864   69.2  48.4  20.8 [+18.0, +23.8]     186    66.1
+   London and NY AM direction                                 London down | NY AM down                    takes NYAM low    652   58.9  38.4  20.5 [+16.4, +24.5]     133    60.9
+     NY AM shape + NY AM size                     Flat start, then late rally | normal                    takes NYAM low    161   18.0  38.4 -20.4 [-27.9, -13.6]      30    36.7
+NY AM shape + NY AM vs London           Flat start, then late sell-off | took low only                            is big    187   53.5  33.2  20.3 [+14.5, +25.6]      37    37.8
+NY AM shape + NY AM vs London                       Early low, rally, hold | took both                   takes NYAM high    168   68.5  48.4  20.0 [+16.6, +24.1]      34    70.6
+     NY AM shape + NY AM size                      Flat start, then late rally | small                            is big    188   13.3  33.2 -19.9 [-25.2, -14.0]      47    27.7
+     NY AM shape + NY AM size                          Early low, rally, hold | normal                   takes NYAM high    259   68.0  48.4  19.5 [+13.8, +25.0]      46    69.6
+     NY AM shape + NY AM size                      Early high, sell-off, base | normal                    takes NYAM low    185   57.8  38.4  19.4 [+12.1, +25.7]      37    64.9
+     London size + NY AM size                                                big | big                          is small    486   14.0  33.3 -19.3 [-23.3, -15.4]     100    16.0
+   London shape + NY AM shape Early high, sell-off, base | Flat start, then late rally                    takes NYAM low     94   19.1  38.4 -19.3 [-23.7, -14.0]      25     8.0
+     NY AM shape + NY AM size                           Early low, rally, hold | small                    takes NYAM low    145   19.3  38.4 -19.1 [-27.8, -11.2]      33    15.2
+NY AM shape + NY AM vs London               Early high, sell-off, base | took low only                    takes NYAM low    383   57.4  38.4  19.0 [+12.9, +24.8]      67    67.2
+                   NY AM size                                                    small                          is small    961   51.9  33.3  18.6 [+14.4, +23.5]     209    50.2
+     NY AM shape + NY AM size                       Early high, sell-off, base | small                          is small    125   51.2  33.3  17.9 [+13.1, +23.7]      28    46.4
+NY AM shape + NY AM vs London                        Rally, then fade | took high only                    takes NYAM low    197   56.3  38.4  17.9 [+11.6, +24.0]      42    50.0
+     London size + NY AM size                                            small | small                            is big    481   15.6  33.2 -17.6 [-20.2, -14.7]     101    20.8
+     NY AM shape + NY AM size                           Sell-off, then recover | small                   takes NYAM high    226   65.9  48.4  17.5 [+12.0, +22.8]      42    71.4
+     NY AM shape + NY AM size                           Sell-off, then recover | small                            is big    226   15.9  33.2 -17.3 [-21.1, -13.3]      42    19.0
+   London shape + NY AM shape      Sell-off, then recover | Early high, sell-off, base                    takes NYAM low     92   55.4  38.4  17.0  [+9.4, +25.8]      26    65.4
+   London and NY AM direction                                   London down | NY AM up                    takes NYAM low    786   21.5  38.4 -16.9 [-19.5, -14.5]     147    18.4
+   London and NY AM direction                                   London up | NY AM down                    takes NYAM low    815   55.3  38.4  16.9 [+13.5, +20.6]     158    65.8
+                   NY AM size                                                      big                            is big   1014   50.0  33.2  16.8 [+13.3, +20.0]     219    43.4
+NY AM shape + NY AM vs London                   Sell-off, then recover | took low only                   takes NYAM high    221   65.2  48.4  16.7 [+12.2, +22.1]      38    65.8
+     NY AM shape + NY AM size                                 Rally, then fade | small                    takes NYAM low    184   54.9  38.4  16.5 [+11.6, +22.1]      35    62.9
+                   NY AM size                                                    small                            is big    961   16.9  33.2 -16.3 [-18.8, -13.4]     209    24.9
+     NY AM shape + NY AM size                           Sell-off, then recover | small                          is small    226   49.6  33.3  16.3 [+10.1, +22.2]      42    38.1
+     London size + NY AM size                                             normal | big                          is small    316   17.1  33.3 -16.2 [-20.6, -11.8]      64    20.3
+     London size + NY AM size                                           normal | small                            is big    304   17.1  33.2 -16.1 [-20.4, -11.7]      63    28.6
+   London and NY AM direction                                     London up | NY AM up                    takes NYAM low    864   22.5  38.4 -16.0 [-18.5, -13.6]     186    21.5
+                  NY AM shape                               Early high, sell-off, base                    takes NYAM low    623   54.4  38.4  16.0 [+11.2, +21.0]     132    65.9
+     NY AM shape + NY AM size                       Early high, sell-off, base | small                    takes NYAM low    125   54.4  38.4  16.0  [+6.1, +26.1]      28    64.3
+   London shape + NY AM shape          Early low, rally, hold | Early low, rally, hold                            is big    162   17.3  33.2 -15.9  [-22.7, -9.2]      36    25.0
+                  NY AM shape                                         Rally, then fade                    takes NYAM low    395   54.2  38.4  15.7 [+11.9, +20.0]      72    51.4
+     NY AM shape + NY AM size                          Early low, rally, hold | normal                    takes NYAM low    259   22.8  38.4 -15.7 [-20.4, -10.9]      46    13.0
+NY AM shape + NY AM vs London           Flat start, then late sell-off | took low only                          is small    187   17.6  33.3 -15.6 [-18.3, -13.3]      37    29.7
+     NY AM shape + NY AM size                       Early high, sell-off, base | small                   takes NYAM high    125   32.8  48.4 -15.6  [-24.0, -6.1]      28    35.7
+                  NY AM shape                           Flat start, then late sell-off                            is big    445   48.8  33.2  15.6 [+11.1, +19.5]      87    39.1
+   London shape + NY AM shape      Early low, rally, hold | Early high, sell-off, base                    takes NYAM low    150   54.0  38.4  15.6  [+7.8, +23.7]      30    63.3
+     London size + NY AM size                                           normal | small                          is small    304   48.7  33.3  15.4 [+10.1, +20.9]      63    41.3
+                   NY AM size                                                      big                          is small   1014   17.9  33.3 -15.3 [-17.9, -12.4]     219    20.5
+                  NY AM shape                                   Sell-off, then recover                   takes NYAM high    476   63.7  48.4  15.2 [+10.7, +20.4]      86    67.4
+NY AM shape + NY AM vs London                       Sell-off, then recover | took both                   takes NYAM high    170   63.5  48.4  15.1  [+7.3, +22.2]      36    61.1
+        NY AM vs London range                                           took high only                   takes NYAM high   1039   63.5  48.4  15.1 [+12.7, +17.5]     215    65.1
+     NY AM shape + NY AM size                                 Rally, then fade | small                            is big    184   18.5  33.2 -14.7  [-20.1, -8.9]      35    28.6
+     NY AM shape + NY AM size                      Flat start, then late rally | small                    takes NYAM low    188   23.9  38.4 -14.5 [-19.3, -10.4]      47    31.9
+NY AM shape + NY AM vs London                       Sell-off, then recover | took both                    takes NYAM low    170   24.1  38.4 -14.3  [-19.3, -7.8]      36    13.9
+     NY AM shape + NY AM size                         Early high, sell-off, base | big                    takes NYAM low    296   52.7  38.4  14.3  [+9.2, +20.8]      67    67.2
+   London shape + NY AM shape          Early low, rally, hold | Early low, rally, hold                          is small    162   47.5  33.3  14.2  [+4.9, +22.9]      36    41.7
+     NY AM shape + NY AM size                          Sell-off, then recover | normal                   takes NYAM high    155   62.6  48.4  14.2  [+4.6, +24.8]      31    64.5
+     London size + NY AM size                                              big | small                            is big    171   19.3  33.2 -13.9  [-18.4, -9.7]      45    28.9
+                  NY AM shape                           Flat start, then late sell-off                          is small    445   20.0  33.3 -13.3  [-17.4, -8.8]      87    31.0
+        NY AM vs London range                                            took low only                   takes NYAM high    902   35.6  48.4 -12.8 [-15.5, -10.1]     165    32.1
+     London size + NY AM size                                           normal | small                   takes NYAM high    304   61.2  48.4  12.8  [+7.2, +18.3]      63    58.7
+     London size + NY AM size                                             normal | big                            is big    316   45.9  33.2  12.7  [+7.7, +17.8]      64    39.1
+        NY AM vs London range                                            took low only                    takes NYAM low    902   51.1  38.4  12.7  [+8.5, +16.2]     165    55.2
+NY AM shape + NY AM vs London                  Early low, rally, hold | took high only                          is small    469   45.8  33.3  12.6  [+8.3, +17.1]      99    45.5
+                  NY AM shape                                         Rally, then fade                   takes NYAM high    395   35.9  48.4 -12.5  [-17.8, -7.7]      72    30.6
+     NY AM shape + NY AM size                       Early high, sell-off, base | small                            is big    125   20.8  33.2 -12.4  [-19.2, -4.4]      28    14.3
+     NY AM shape + NY AM size                                 Rally, then fade | small                          is small    184   45.7  33.3  12.4  [+3.1, +22.1]      35    45.7
+     London size + NY AM size                                              big | small                          is small    171   45.6  33.3  12.3  [+4.7, +20.2]      45    40.0
+NY AM shape + NY AM vs London               Flat start, then late sell-off | took both                            is big    222   45.5  33.2  12.3  [+5.1, +20.9]      39    33.3
+NY AM shape + NY AM vs London             Flat start, then late rally | took high only                            is big    225   20.9  33.2 -12.3  [-18.0, -6.5]      46    30.4
+     NY AM shape + NY AM size                        Flat start, then late rally | big                         closes up    130   67.7  55.6  12.0  [+5.8, +18.2]      32    59.4
+NY AM shape + NY AM vs London             Flat start, then late rally | took high only                          is small    225   45.3  33.3  12.0  [+7.2, +18.5]      46    47.8
+     London size + NY AM size                                             normal | big                   takes NYAM high    316   36.4  48.4 -12.0  [-15.8, -8.0]      64    34.4
+     London size + NY AM size                                              small | big                   takes NYAM high    210   36.7  48.4 -11.8  [-17.1, -6.6]      55    38.2
+NY AM shape + NY AM vs London                  Early low, rally, hold | took high only                            is big    469   22.2  33.2 -11.0  [-13.8, -8.1]      99    29.3
+     NY AM shape + NY AM size                        Flat start, then late rally | big is Flat start, then late sell-off    130    6.2  17.1 -11.0  [-15.6, -5.0]      32    12.5
+        NY AM vs London range                                           took high only                    takes NYAM low   1039   27.8  38.4 -10.6  [-13.7, -7.6]     215    29.3
+NY AM shape + NY AM vs London               Early high, sell-off, base | took low only                          is small    375   22.9  33.3 -10.4  [-14.5, -6.3]      67    32.8
+                  NY AM shape                                   Early low, rally, hold                          is small    647   43.6  33.3  10.3  [+6.0, +14.7]     138    46.4
+NY AM shape + NY AM vs London               Early high, sell-off, base | took low only                            is big    375   43.5  33.2  10.3  [+4.2, +16.7]      67    34.3
+   London and NY AM direction                                 London down | NY AM down                            is big    631   43.3  33.2  10.1  [+5.9, +14.3]     133    33.8
+     London size + NY AM size                                              big | small                   takes NYAM high    171   58.5  48.4  10.1  [+2.6, +17.7]      45    66.7
+     NY AM shape + NY AM size                          Sell-off, then recover | normal                    takes NYAM low    155   28.4  38.4 -10.1  [-15.2, -4.8]      31    16.1
+   London and NY AM direction                                     London up | NY AM up                            is big    828   23.2  33.2 -10.0  [-13.0, -6.9]     186    31.2
+NY AM shape + NY AM vs London                        Rally, then fade | took high only                   takes NYAM high    197   38.6  48.4  -9.8  [-16.5, -4.0]      42    33.3
+                   NY AM size                                                    small                   takes NYAM high    961   58.1  48.4   9.6  [+5.8, +12.9]     209    58.4
+     NY AM shape + NY AM size                          Early low, rally, hold | normal                            is big    259   23.6  33.2  -9.6  [-14.7, -4.2]      46    19.6
+     London size + NY AM size                                           small | normal                            is big    305   23.6  33.2  -9.6  [-13.5, -5.0]      54    29.6
+     NY AM shape + NY AM size                          Early low, rally, hold | normal                          is small    259   42.9  33.3   9.6  [+2.3, +16.3]      46    43.5
+                  NY AM shape                                   Early low, rally, hold                            is big    647   23.6  33.2  -9.5  [-12.5, -6.2]     138    29.0
+NY AM shape + NY AM vs London                   Early high, sell-off, base | took both                    takes NYAM low    198   48.0  38.4   9.5  [+1.1, +19.2]      56    62.5
+     London size + NY AM size                                             big | normal                          is small    357   23.8  33.3  -9.5  [-14.7, -3.6]      75    30.7
+     NY AM shape + NY AM size                        Flat start, then late rally | big                          is small    130   23.8  33.3  -9.4  [-20.0, -2.6]      32    31.2
+   London and NY AM direction                                     London up | NY AM up                          is small    828   42.6  33.3   9.3  [+5.8, +13.1]     186    41.9
+                   NY AM size                                                      big                   takes NYAM high   1015   39.1  48.4  -9.3  [-11.6, -6.9]     219    38.4
+                  NY AM shape                                   Sell-off, then recover                    takes NYAM low    476   29.2  38.4  -9.2  [-14.1, -4.1]      86    29.1
+     NY AM shape + NY AM size                          Sell-off, then recover | normal                          is small    155   24.5  33.3  -8.8  [-12.7, -4.3]      31    32.3
+NY AM shape + NY AM vs London           Flat start, then late sell-off | took low only                         closes up    192   46.9  55.6  -8.8  [-14.3, -2.4]      37    40.5
+        NY AM vs London range                                            took low only                            is big    875   41.9  33.2   8.8  [+5.0, +12.2]     165    36.4
+   London and NY AM direction                                 London down | NY AM down                          is small    631   24.7  33.3  -8.6  [-12.5, -4.7]     133    29.3
+     NY AM shape + NY AM size                  Flat start, then late sell-off | normal                         closes up    142   47.2  55.6  -8.5  [-13.4, -4.6]      28    53.6
+        NY AM vs London range                                           took high only                          is small   1005   41.6  33.3   8.3  [+4.6, +12.3]     215    40.9
+        NY AM vs London range                                           took high only                            is big   1005   25.0  33.2  -8.2  [-11.0, -5.1]     215    33.0
+        NY AM vs London range                                            took low only                          is small    875   25.6  33.3  -7.7  [-10.6, -4.6]     165    30.9
+                  NY AM shape                               Early high, sell-off, base                            is big    605   40.8  33.2   7.6  [+2.8, +12.1]     132    34.1
+                  NY AM shape                               Early high, sell-off, base                          is small    605   25.8  33.3  -7.5  [-10.9, -4.0]     132    30.3
+                  NY AM shape                              Flat start, then late rally                          is small    479   40.7  33.3   7.4  [+2.7, +12.2]     109    39.4
+                 London shape                           Flat start, then late sell-off                         is normal    363   28.4  33.5  -5.1   [-9.0, -1.1]      79    31.6
