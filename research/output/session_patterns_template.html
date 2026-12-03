@@ -107,6 +107,20 @@ td{font-variant-numeric:tabular-nums}
 .fbar .md{position:absolute;top:4px;width:3px;height:26px;background:var(--teal);border-radius:2px}
 .fbar .us{position:absolute;top:2px;width:2px;height:30px;background:var(--ink)}
 .fsub{font-size:14px;line-height:1.5}
+.frel{margin:0 0 18px}
+.frel h3{font-size:15px;margin:0 0 4px}
+.frel>p{font-size:14px;color:var(--soft);margin:0 0 10px;max-width:820px}
+.rr{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,2.2fr) minmax(150px,1fr);gap:6px 18px;align-items:center;padding:10px 0;border-top:1px solid var(--rule);font-size:14px}
+.rr .k b{display:block;font-size:15px}.rr .k small,.rr .e small{color:var(--soft)}
+.rr .e{text-align:right}
+.rr .rw{grid-column:1/-1;margin:2px 0 0;font-size:13px;color:var(--soft);border-left:3px solid var(--soft);padding-left:10px}.rr .e b{font-size:18px;font-variant-numeric:tabular-nums}
+.rbar{position:relative;height:30px}
+.rbar .rq{position:absolute;top:9px;height:12px;background:color-mix(in srgb,var(--soft) 30%,transparent);border-radius:3px}
+.rbar .rm{position:absolute;top:5px;width:2px;height:20px;background:var(--ink)}
+.rbar .rf{position:absolute;top:8px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--teal);border:2px solid var(--bg)}
+.rbar .r1{position:absolute;top:0;width:1px;height:30px;background:var(--rule)}
+.rbar span{position:absolute;top:22px;font-size:11px;color:var(--soft);transform:translateX(-50%)}
+@media (max-width:640px){.rr{grid-template-columns:1fr 1fr}.rr .rbar{grid-column:1/-1;order:3}}
 .fhow{font-size:14px;max-width:820px}
 @media (max-width:760px){.fin{grid-template-columns:repeat(2,minmax(0,1fr))}.fout{grid-template-columns:1fr}}
 </style>
@@ -178,9 +192,10 @@ td{font-variant-numeric:tabular-nums}
   </div>
   <div class="fin" id="fin"></div>
   <div class="fout" id="fout" aria-live="polite"></div>
+  <div class="frel" id="frel" aria-live="polite"></div>
   <details><summary>How the forecast works and how well it did</summary>
     <div class="fhow">
-      <p>One model per session, fitted on 2010-2022: log range = constant + weights &times; (log of the session's usual range, log ATR, and log of how big each of the last four sessions was against its own usual). Asia also uses the gap from the prior close and Monday. "Usual" = the median range of that session over its last 20 sessions. The bands come from how far 2010-22 sessions landed from their forecast. Defaults are the values going into 25 Nov 2026, the last day in the data: edit them for today.</p>
+      <p>One model per session, fitted on 2010-2022: log range = constant + weights &times; (log of the session's usual range, log ATR, and log of how big each of the last four sessions was against its own usual). Asia also uses the gap from the prior close and Monday. The "against earlier sessions today" ratios are plain medians from 2010-22 days, split by whether the earlier session was small (under 0.8&times; its usual), normal or big (over 1.22&times;); they come from research/stats/session_relative_size.py. "Usual" = the median range of that session over its last 20 sessions. The bands come from how far 2010-22 sessions landed from their forecast. Defaults are the values going into 25 Nov 2026, the last day in the data: edit them for today.</p>
       <div class="scroll"><table id="fsc"></table></div>
       <p class="sub">Median miss = half of sessions landed within this % of the forecast. Fit = share of the day-to-day variation in log range explained. Script: research/stats/session_size_forecast.py.</p>
     </div>
@@ -328,6 +343,7 @@ fillCond(true);
 <script>
 {
 const F = __SIZE__;
+const REL = __REL__;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ftg = document.getElementById("ftg"), fin = document.getElementById("fin"), out = document.getElementById("fout");
 const px = document.getElementById("fpx"), atr = document.getElementById("fatr");
@@ -364,6 +380,30 @@ function calc() {
     <div><div class="fsub">Likely ${esc(t.name)} range: <b>${esc(word)}</b>. Half of similar sessions fell between <b>${Math.round(lo50)} and ${Math.round(hi50)}</b> points, 80% between <b>${Math.round(lo80)} and ${Math.round(hi80)}</b>. Chance it beats its usual ${Math.round(uP)}: <b>${Math.round(pBig)}%</b>.</div>
     <div class="fbar" role="img" aria-label="Forecast band"><div class="b80" style="left:${X(lo80)};width:calc(${X(hi80)} - ${X(lo80)})"></div><div class="b50" style="left:${X(lo50)};width:calc(${X(hi50)} - ${X(lo50)})"></div><div class="md" style="left:calc(${X(med)} - 1px)"></div><div class="us" style="left:${X(uP)}" title="usual"></div></div>
     <div class="key" style="margin:0"><span><i style="background:color-mix(in srgb,var(--teal) 60%,transparent)"></i>half of sessions</span><span><i style="background:color-mix(in srgb,var(--teal) 25%,transparent)"></i>80%</span><span><i style="background:var(--ink);width:2px;height:14px"></i>usual</span></div></div>`;
+  rel(t, med, P);
+}
+// same-day ratios: the target against each earlier session of the same day
+function rel(t, med, P) {
+  const box = document.getElementById("frel");
+  const same = t.lags.map((n,k) => [n, k]).filter(([n]) => !n.startsWith("prior "));
+  if (!same.length) { box.innerHTML = `<h3>Against earlier sessions today</h3><p>Asia is the first session of the trading day, so there is nothing earlier the same day to compare it with.</p>`; return; }
+  const rows = same.map(([n,k]) => {
+    const pr = REL.pairs.find(x => x.later === t.name && x.earlier === n); if (!pr) return "";
+    const v = +document.getElementById("fl" + k).value; if (!(v > 0)) return "";
+    const ru = v / usualPts(n), cls = ru < 0.8 ? "small" : ru > 1.22 ? "big" : "normal";
+    const b = pr.by_earlier_size[cls + "|dev"], all = pr.dev, fx = med / v;
+    const top = Math.max(4, b.q75 * 1.15, fx * 1.1), X = r => (100 * Math.min(r, top) / top).toFixed(2) + "%";
+    return `<div class="rr"><div class="k"><b>vs ${esc(n)}</b><small>${Math.round(v)} pts today, ${cls} for ${esc(n)}</small></div>
+      <div class="rbar" role="img" aria-label="${esc(t.name)} as a multiple of ${esc(n)}: typical ${b.median.toFixed(2)} times, forecast ${fx.toFixed(2)} times">
+        <div class="r1" style="left:${X(1)}"></div><span style="left:${X(1)}">1&times;</span>
+        <div class="rq" style="left:${X(b.q25)};width:calc(${X(b.q75)} - ${X(b.q25)})"></div><div class="rm" style="left:${X(b.median)}"></div><div class="rf" style="left:${X(fx)}"></div>
+        <span style="left:${X(b.median)}">${b.median.toFixed(2)}&times;</span></div>
+      <div class="e"><b>~${Math.round(v * b.median)} pts</b><br><small>${Math.round(v*b.q25)}-${Math.round(v*b.q75)} middle half &middot; bigger than ${esc(n)} ${Math.round(b.bigger)}%</small></div>
+      ${(() => { const now = usualPts(t.name) / usualPts(n), then = all["median x"]; return Math.abs(Math.log(now / then)) > Math.log(1.25)
+        ? `<p class="rw">Lately ${esc(t.name)} has been only ${now.toFixed(2)}&times; ${esc(n)} (their usual sizes, ${Math.round(usualPts(t.name))} vs ${Math.round(usualPts(n))}), against ${then.toFixed(2)}&times; in 2010-22. This ratio does not know that; the forecast above does, so lean on the forecast.`.replace("only " + now.toFixed(2), (now > then ? "" : "only ") + now.toFixed(2)) : ""; })()}</div>`;
+  }).join("");
+  box.innerHTML = `<h3>Against earlier sessions today</h3><p>After an earlier session of this size, ${esc(t.name)} has typically been this many times as wide (bar = middle half of 2010-22 days, line = median, dot = the forecast above). Overall, ${esc(t.name)} is ${same.map(([n]) => { const pr = REL.pairs.find(x => x.later === t.name && x.earlier === n); return pr ? `${pr.dev["median x"].toFixed(2)}&times; ${esc(n)}` : ""; }).join(" and ")} on a typical day.</p>${rows}
+    <div class="key" style="margin:8px 0 0"><span><i style="background:color-mix(in srgb,var(--soft) 30%,transparent)"></i>middle half of days</span><span><i style="background:var(--ink);width:2px;height:14px"></i>median</span><span><i style="background:var(--teal);border-radius:50%"></i>forecast</span></div>`;
 }
 const sc = F.targets.map(t => [t.name, t.scores["usual alone"].holdout, t.scores["full model"].holdout]);
 document.getElementById("fsc").innerHTML = `<thead><tr><th>Session</th><th>Median miss: usual only</th><th>Median miss: forecast</th><th>Fit: usual only</th><th>Fit: forecast</th><th>Inside 80% band</th></tr></thead><tbody>` +
