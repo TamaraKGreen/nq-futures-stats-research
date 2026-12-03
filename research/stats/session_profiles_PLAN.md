@@ -4,7 +4,7 @@
 how the sessions relate to one another: profile to profile, size to size, direction to direction, and each
 session's prices against the earlier sessions' levels. Keep only what beats chance and holds out of sample.
 
-Status: decisions in section 8 settled; phase 1 done (`research/output/session_profiles_phase1_nq.txt`).
+Status: decisions in section 8 settled; phases 1-2 done (`research/output/session_profiles_phase1_nq.txt`, `session_profiles_phase2_nq.txt`); phase 3 next.
 
 ---
 
