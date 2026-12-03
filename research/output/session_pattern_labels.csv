@@ -15351,3 +15351,1417 @@ sess,session,period,shape,bull,range_pct,size
 2025-07-09,London,holdout,"Early low, rally, hold",True,0.4754,big
 2025-07-09,NY AM,holdout,"Rally, then fade",True,0.8381,normal
 2025-07-09,NY PM,holdout,"Early low, rally, hold",True,0.5382,normal
+2025-07-10,Asia,oot,"Early high, sell-off, base",False,0.3589,normal
+2025-07-10,London,oot,"Flat start, then late rally",True,0.4186,normal
+2025-07-10,NY AM,oot,"Early high, sell-off, base",False,0.8182,normal
+2025-07-10,NY PM,oot,"Early low, rally, hold",False,0.3768,small
+2025-07-11,Asia,oot,"Sell-off, then recover",False,0.943,big
+2025-07-11,London,oot,"Early high, sell-off, base",False,0.5132,big
+2025-07-11,NY AM,oot,"Early low, rally, hold",True,0.645,normal
+2025-07-11,NY PM,oot,"Flat start, then late sell-off",False,0.4243,small
+2025-07-14,Asia,oot,"Sell-off, then recover",False,0.2611,normal
+2025-07-14,London,oot,"Early low, rally, hold",True,0.4358,big
+2025-07-14,NY AM,oot,"Flat start, then late rally",True,0.7876,big
+2025-07-14,NY PM,oot,"Rally, then fade",True,0.2923,small
+2025-07-15,Asia,oot,"Flat start, then late rally",True,0.7728,big
+2025-07-15,London,oot,"Early low, rally, hold",True,0.2592,normal
+2025-07-15,NY AM,oot,"Sell-off, then recover",False,0.5471,normal
+2025-07-15,NY PM,oot,"Flat start, then late sell-off",False,0.7363,big
+2025-07-16,Asia,oot,"Rally, then fade",False,0.2955,normal
+2025-07-16,London,oot,"Early low, rally, hold",True,0.4129,big
+2025-07-16,NY AM,oot,"Flat start, then late sell-off",False,1.1033,big
+2025-07-16,NY PM,oot,"Early low, rally, hold",True,0.6394,big
+2025-07-17,Asia,oot,"Flat start, then late rally",True,0.3603,big
+2025-07-17,London,oot,"Early high, sell-off, base",False,0.3454,normal
+2025-07-17,NY AM,oot,"Flat start, then late rally",True,0.8219,big
+2025-07-17,NY PM,oot,"Sell-off, then recover",True,0.1957,small
+2025-07-18,Asia,oot,"Flat start, then late rally",True,0.2279,normal
+2025-07-18,London,oot,"Early high, sell-off, base",False,0.25,small
+2025-07-18,NY AM,oot,"Early high, sell-off, base",False,0.576,normal
+2025-07-18,NY PM,oot,"Sell-off, then recover",False,0.343,small
+2025-07-21,Asia,oot,"Early low, rally, hold",True,0.1732,small
+2025-07-21,London,oot,"Rally, then fade",True,0.1837,small
+2025-07-21,NY AM,oot,"Early low, rally, hold",True,0.8635,big
+2025-07-21,NY PM,oot,"Flat start, then late sell-off",False,0.4062,normal
+2025-07-22,Asia,oot,"Flat start, then late sell-off",False,0.2999,normal
+2025-07-22,London,oot,"Early high, sell-off, base",True,0.3431,normal
+2025-07-22,NY AM,oot,"Early high, sell-off, base",False,1.0362,big
+2025-07-22,NY PM,oot,"Rally, then fade",False,0.4234,normal
+2025-07-23,Asia,oot,"Early low, rally, hold",True,0.3753,big
+2025-07-23,London,oot,"Rally, then fade",True,0.2193,small
+2025-07-23,NY AM,oot,"Early high, sell-off, base",True,0.631,normal
+2025-07-23,NY PM,oot,"Flat start, then late rally",True,0.9686,big
+2025-07-24,Asia,oot,"Rally, then fade",False,0.2159,normal
+2025-07-24,London,oot,"Early low, rally, hold",True,0.2396,normal
+2025-07-24,NY AM,oot,"Sell-off, then recover",True,0.4394,small
+2025-07-24,NY PM,oot,"Early low, rally, hold",True,0.3613,small
+2025-07-25,Asia,oot,"Rally, then fade",True,0.2211,normal
+2025-07-25,London,oot,"Sell-off, then recover",False,0.2723,normal
+2025-07-25,NY AM,oot,"Early low, rally, hold",True,0.4216,small
+2025-07-25,NY PM,oot,"Rally, then fade",True,0.2946,small
+2025-07-28,Asia,oot,"Flat start, then late rally",True,0.2796,normal
+2025-07-28,London,oot,"Early high, sell-off, base",False,0.4263,big
+2025-07-28,NY AM,oot,"Flat start, then late sell-off",False,0.3925,small
+2025-07-28,NY PM,oot,"Sell-off, then recover",True,0.3097,small
+2025-07-29,Asia,oot,"Early low, rally, hold",True,0.1594,small
+2025-07-29,London,oot,"Early low, rally, hold",True,0.2867,normal
+2025-07-29,NY AM,oot,"Flat start, then late sell-off",False,0.9078,big
+2025-07-29,NY PM,oot,"Flat start, then late sell-off",False,0.4446,normal
+2025-07-30,Asia,oot,"Early low, rally, hold",True,0.1896,normal
+2025-07-30,London,oot,"Sell-off, then recover",True,0.2542,normal
+2025-07-30,NY AM,oot,"Flat start, then late rally",True,0.385,small
+2025-07-30,NY PM,oot,"Sell-off, then recover",True,1.4131,big
+2025-07-31,Asia,oot,"Early low, rally, hold",True,0.412,big
+2025-07-31,London,oot,"Rally, then fade",False,0.3876,big
+2025-07-31,NY AM,oot,"Early high, sell-off, base",False,1.3833,big
+2025-07-31,NY PM,oot,"Early high, sell-off, base",False,1.3844,big
+2025-08-01,Asia,oot,"Early low, rally, hold",True,0.4767,big
+2025-08-01,London,oot,"Early high, sell-off, base",False,1.1377,big
+2025-08-01,NY AM,oot,"Early high, sell-off, base",False,1.5891,big
+2025-08-01,NY PM,oot,"Early high, sell-off, base",False,1.1759,big
+2025-08-04,Asia,oot,"Early low, rally, hold",True,0.4987,big
+2025-08-04,London,oot,"Early low, rally, hold",True,0.5678,big
+2025-08-04,NY AM,oot,"Early low, rally, hold",True,0.9871,big
+2025-08-04,NY PM,oot,"Flat start, then late rally",True,0.4784,normal
+2025-08-05,Asia,oot,"Flat start, then late rally",True,0.2604,normal
+2025-08-05,London,oot,"Sell-off, then recover",True,0.3627,normal
+2025-08-05,NY AM,oot,"Flat start, then late sell-off",False,1.2434,big
+2025-08-05,NY PM,oot,"Flat start, then late sell-off",False,0.7234,big
+2025-08-06,Asia,oot,"Flat start, then late rally",True,0.6585,big
+2025-08-06,London,oot,"Early high, sell-off, base",False,0.5165,big
+2025-08-06,NY AM,oot,"Flat start, then late rally",True,1.0151,big
+2025-08-06,NY PM,oot,"Early low, rally, hold",True,0.4258,small
+2025-08-07,Asia,oot,"Rally, then fade",True,0.2856,normal
+2025-08-07,London,oot,"Early low, rally, hold",True,0.7314,big
+2025-08-07,NY AM,oot,"Flat start, then late sell-off",False,0.8227,normal
+2025-08-07,NY PM,oot,"Sell-off, then recover",True,0.8724,big
+2025-08-08,Asia,oot,"Rally, then fade",False,0.3396,normal
+2025-08-08,London,oot,"Early low, rally, hold",True,0.3116,small
+2025-08-08,NY AM,oot,"Early low, rally, hold",True,0.7837,normal
+2025-08-08,NY PM,oot,"Flat start, then late rally",True,0.4751,small
+2025-08-11,Asia,oot,"Early low, rally, hold",True,0.3034,normal
+2025-08-11,London,oot,"Sell-off, then recover",False,0.4075,normal
+2025-08-11,NY AM,oot,"Sell-off, then recover",True,0.3655,small
+2025-08-11,NY PM,oot,"Early high, sell-off, base",False,0.9132,big
+2025-08-12,Asia,oot,"Rally, then fade",False,0.3416,normal
+2025-08-12,London,oot,"Flat start, then late sell-off",True,0.2835,small
+2025-08-12,NY AM,oot,"Flat start, then late rally",True,1.0533,big
+2025-08-12,NY PM,oot,"Early low, rally, hold",True,0.4494,small
+2025-08-13,Asia,oot,"Flat start, then late rally",True,0.2016,small
+2025-08-13,London,oot,"Early low, rally, hold",True,0.3435,normal
+2025-08-13,NY AM,oot,"Flat start, then late sell-off",False,0.7346,normal
+2025-08-13,NY PM,oot,"Rally, then fade",True,0.3093,small
+2025-08-14,Asia,oot,"Flat start, then late sell-off",False,0.2777,small
+2025-08-14,London,oot,"Flat start, then late rally",True,0.2415,small
+2025-08-14,NY AM,oot,"Rally, then fade",False,0.8954,normal
+2025-08-14,NY PM,oot,"Rally, then fade",False,0.4816,small
+2025-08-15,Asia,oot,"Flat start, then late rally",True,0.3044,normal
+2025-08-15,London,oot,"Early high, sell-off, base",False,0.3801,normal
+2025-08-15,NY AM,oot,"Early high, sell-off, base",False,0.7932,normal
+2025-08-15,NY PM,oot,"Rally, then fade",True,0.3521,small
+2025-08-18,Asia,oot,"Rally, then fade",True,0.173,small
+2025-08-18,London,oot,"Early high, sell-off, base",False,0.4832,normal
+2025-08-18,NY AM,oot,"Rally, then fade",False,0.4428,small
+2025-08-18,NY PM,oot,"Early low, rally, hold",True,0.3948,small
+2025-08-19,Asia,oot,"Early high, sell-off, base",False,0.3936,normal
+2025-08-19,London,oot,"Early low, rally, hold",True,0.2981,small
+2025-08-19,NY AM,oot,"Early high, sell-off, base",False,1.1294,big
+2025-08-19,NY PM,oot,"Early high, sell-off, base",False,0.6441,normal
+2025-08-20,Asia,oot,"Early high, sell-off, base",False,0.568,big
+2025-08-20,London,oot,"Early low, rally, hold",True,0.4612,normal
+2025-08-20,NY AM,oot,"Early high, sell-off, base",False,1.7138,big
+2025-08-20,NY PM,oot,"Flat start, then late rally",True,0.8632,big
+2025-08-21,Asia,oot,"Early low, rally, hold",True,0.4374,normal
+2025-08-21,London,oot,"Flat start, then late sell-off",False,0.4445,normal
+2025-08-21,NY AM,oot,"Rally, then fade",False,0.8258,normal
+2025-08-21,NY PM,oot,"Early low, rally, hold",True,0.5872,normal
+2025-08-22,Asia,oot,"Early high, sell-off, base",False,0.3076,normal
+2025-08-22,London,oot,"Early low, rally, hold",True,0.8797,big
+2025-08-22,NY AM,oot,"Early low, rally, hold",True,1.9117,big
+2025-08-22,NY PM,oot,"Rally, then fade",True,0.4996,normal
+2025-08-25,Asia,oot,"Early high, sell-off, base",False,0.3288,normal
+2025-08-25,London,oot,"Early high, sell-off, base",False,0.4519,normal
+2025-08-25,NY AM,oot,"Early low, rally, hold",True,0.7362,normal
+2025-08-25,NY PM,oot,"Flat start, then late sell-off",False,0.5424,normal
+2025-08-26,Asia,oot,"Sell-off, then recover",False,0.6156,big
+2025-08-26,London,oot,"Early low, rally, hold",False,0.3844,normal
+2025-08-26,NY AM,oot,"Early low, rally, hold",True,0.5401,small
+2025-08-26,NY PM,oot,"Flat start, then late rally",True,0.5613,normal
+2025-08-27,Asia,oot,"Rally, then fade",False,0.1588,small
+2025-08-27,London,oot,"Sell-off, then recover",True,0.2193,small
+2025-08-27,NY AM,oot,"Sell-off, then recover",True,0.6068,small
+2025-08-27,NY PM,oot,"Rally, then fade",False,1.0763,big
+2025-08-28,Asia,oot,"Early low, rally, hold",True,0.4114,big
+2025-08-28,London,oot,"Rally, then fade",True,0.5203,big
+2025-08-28,NY AM,oot,"Flat start, then late rally",True,0.7632,normal
+2025-08-28,NY PM,oot,"Early low, rally, hold",True,0.5119,normal
+2025-08-29,Asia,oot,"Early high, sell-off, base",False,0.1748,small
+2025-08-29,London,oot,"Early high, sell-off, base",False,0.5248,big
+2025-08-29,NY AM,oot,"Early high, sell-off, base",False,1.1263,big
+2025-08-29,NY PM,oot,"Sell-off, then recover",True,0.4172,small
+2025-09-01,Asia,oot,"Flat start, then late sell-off",False,0.6193,big
+2025-09-01,London,oot,"Early low, rally, hold",True,0.5634,big
+2025-09-01,NY AM,oot,"Flat start, then late rally",True,0.277,small
+2025-09-02,Asia,oot,"Flat start, then late sell-off",False,0.3399,normal
+2025-09-02,London,oot,"Early high, sell-off, base",False,0.9963,big
+2025-09-02,NY AM,oot,"Rally, then fade",False,1.0969,big
+2025-09-02,NY PM,oot,"Flat start, then late rally",True,1.511,big
+2025-09-03,Asia,oot,"Flat start, then late sell-off",False,0.2024,small
+2025-09-03,London,oot,"Early low, rally, hold",True,0.639,big
+2025-09-03,NY AM,oot,"Flat start, then late rally",False,0.6629,normal
+2025-09-03,NY PM,oot,"Sell-off, then recover",True,0.6556,normal
+2025-09-04,Asia,oot,"Rally, then fade",True,0.4299,big
+2025-09-04,London,oot,"Early low, rally, hold",True,0.3579,normal
+2025-09-04,NY AM,oot,"Sell-off, then recover",True,0.6214,small
+2025-09-04,NY PM,oot,"Flat start, then late rally",True,0.8337,big
+2025-09-05,Asia,oot,"Flat start, then late rally",True,0.2942,normal
+2025-09-05,London,oot,"Early low, rally, hold",True,0.2378,small
+2025-09-05,NY AM,oot,"Early high, sell-off, base",False,1.6701,big
+2025-09-05,NY PM,oot,"Flat start, then late rally",True,0.4679,small
+2025-09-08,Asia,oot,"Flat start, then late sell-off",False,0.2812,small
+2025-09-08,London,oot,"Early low, rally, hold",True,0.2518,small
+2025-09-08,NY AM,oot,"Early low, rally, hold",True,0.6081,small
+2025-09-08,NY PM,oot,"Early high, sell-off, base",False,0.4765,small
+2025-09-09,Asia,oot,"Sell-off, then recover",True,0.2413,small
+2025-09-09,London,oot,"Rally, then fade",True,0.3084,small
+2025-09-09,NY AM,oot,"Flat start, then late sell-off",False,0.5524,small
+2025-09-09,NY PM,oot,"Flat start, then late rally",True,0.5876,normal
+2025-09-10,Asia,oot,"Early low, rally, hold",True,0.2291,small
+2025-09-10,London,oot,"Sell-off, then recover",True,0.3146,normal
+2025-09-10,NY AM,oot,"Rally, then fade",True,0.6013,small
+2025-09-10,NY PM,oot,"Early high, sell-off, base",False,0.6921,big
+2025-09-11,Asia,oot,"Rally, then fade",False,0.2009,small
+2025-09-11,London,oot,"Early low, rally, hold",True,0.3245,normal
+2025-09-11,NY AM,oot,"Flat start, then late rally",True,0.8686,normal
+2025-09-11,NY PM,oot,"Rally, then fade",False,0.2102,small
+2025-09-12,Asia,oot,"Flat start, then late rally",True,0.1988,small
+2025-09-12,London,oot,"Sell-off, then recover",True,0.3318,normal
+2025-09-12,NY AM,oot,"Flat start, then late rally",True,0.4741,small
+2025-09-12,NY PM,oot,"Rally, then fade",True,0.3622,small
+2025-09-15,Asia,oot,"Flat start, then late rally",True,0.2155,small
+2025-09-15,London,oot,"Sell-off, then recover",True,0.3459,normal
+2025-09-15,NY AM,oot,"Early low, rally, hold",True,0.6223,normal
+2025-09-15,NY PM,oot,"Sell-off, then recover",True,0.2904,small
+2025-09-16,Asia,oot,"Flat start, then late rally",True,0.3067,normal
+2025-09-16,London,oot,"Early low, rally, hold",True,0.2673,small
+2025-09-16,NY AM,oot,"Early high, sell-off, base",False,0.4369,small
+2025-09-16,NY PM,oot,"Early low, rally, hold",True,0.2601,small
+2025-09-17,Asia,oot,"Flat start, then late sell-off",False,0.2149,small
+2025-09-17,London,oot,"Flat start, then late sell-off",False,0.3946,normal
+2025-09-17,NY AM,oot,"Early high, sell-off, base",False,0.5826,normal
+2025-09-17,NY PM,oot,"Sell-off, then recover",True,1.2648,big
+2025-09-18,Asia,oot,"Flat start, then late rally",True,0.3806,big
+2025-09-18,London,oot,"Early low, rally, hold",True,0.6876,big
+2025-09-18,NY AM,oot,"Sell-off, then recover",False,0.878,big
+2025-09-18,NY PM,oot,"Flat start, then late sell-off",False,0.4518,normal
+2025-09-19,Asia,oot,"Early high, sell-off, base",False,0.2708,normal
+2025-09-19,London,oot,"Early low, rally, hold",True,0.3289,normal
+2025-09-19,NY AM,oot,"Rally, then fade",True,0.4427,small
+2025-09-19,NY PM,oot,"Flat start, then late rally",True,0.4754,normal
+2025-09-22,Asia,oot,"Sell-off, then recover",False,0.1932,small
+2025-09-22,London,oot,"Early high, sell-off, base",False,0.3965,normal
+2025-09-22,NY AM,oot,"Early low, rally, hold",True,0.6938,normal
+2025-09-22,NY PM,oot,"Early low, rally, hold",True,0.4707,normal
+2025-09-23,Asia,oot,"Rally, then fade",True,0.1501,small
+2025-09-23,London,oot,"Rally, then fade",True,0.212,small
+2025-09-23,NY AM,oot,"Early high, sell-off, base",False,0.326,small
+2025-09-23,NY PM,oot,"Early high, sell-off, base",False,0.6975,big
+2025-09-24,Asia,oot,"Sell-off, then recover",True,0.2042,small
+2025-09-24,London,oot,"Early low, rally, hold",True,0.2695,normal
+2025-09-24,NY AM,oot,"Flat start, then late sell-off",False,0.888,big
+2025-09-24,NY PM,oot,"Early low, rally, hold",True,0.5348,normal
+2025-09-25,Asia,oot,"Rally, then fade",True,0.2263,normal
+2025-09-25,London,oot,"Flat start, then late sell-off",False,0.7161,big
+2025-09-25,NY AM,oot,"Sell-off, then recover",True,1.1151,big
+2025-09-25,NY PM,oot,"Sell-off, then recover",False,0.9655,big
+2025-09-26,Asia,oot,"Early high, sell-off, base",False,0.277,normal
+2025-09-26,London,oot,"Early high, sell-off, base",True,0.4184,big
+2025-09-26,NY AM,oot,"Early high, sell-off, base",False,0.9233,big
+2025-09-26,NY PM,oot,"Early low, rally, hold",True,0.7251,big
+2025-09-29,Asia,oot,"Early low, rally, hold",True,0.3333,big
+2025-09-29,London,oot,"Early low, rally, hold",True,0.3575,normal
+2025-09-29,NY AM,oot,"Rally, then fade",False,0.5819,normal
+2025-09-29,NY PM,oot,"Flat start, then late sell-off",False,0.3602,small
+2025-09-30,Asia,oot,"Sell-off, then recover",True,0.2054,small
+2025-09-30,London,oot,"Sell-off, then recover",False,0.4057,big
+2025-09-30,NY AM,oot,"Sell-off, then recover",True,0.5665,normal
+2025-09-30,NY PM,oot,"Flat start, then late rally",True,0.7336,big
+2025-10-01,Asia,oot,"Early high, sell-off, base",False,0.3654,big
+2025-10-01,London,oot,"Flat start, then late rally",True,0.6865,big
+2025-10-01,NY AM,oot,"Early low, rally, hold",True,0.8569,big
+2025-10-01,NY PM,oot,"Early low, rally, hold",True,0.4332,normal
+2025-10-02,Asia,oot,"Early low, rally, hold",True,0.2929,normal
+2025-10-02,London,oot,"Flat start, then late rally",True,0.3879,normal
+2025-10-02,NY AM,oot,"Early high, sell-off, base",False,0.7406,normal
+2025-10-02,NY PM,oot,"Early low, rally, hold",True,0.3689,small
+2025-10-03,Asia,oot,"Early low, rally, hold",True,0.3774,big
+2025-10-03,London,oot,"Flat start, then late sell-off",False,0.2711,small
+2025-10-03,NY AM,oot,"Sell-off, then recover",True,0.4654,small
+2025-10-03,NY PM,oot,"Early high, sell-off, base",False,0.9256,big
+2025-10-06,Asia,oot,"Flat start, then late rally",True,0.2345,normal
+2025-10-06,London,oot,"Flat start, then late rally",True,0.56,big
+2025-10-06,NY AM,oot,"Sell-off, then recover",True,0.5281,small
+2025-10-06,NY PM,oot,"Rally, then fade",False,0.3124,small
+2025-10-07,Asia,oot,"Flat start, then late rally",True,0.2536,normal
+2025-10-07,London,oot,"Flat start, then late rally",True,0.3337,normal
+2025-10-07,NY AM,oot,"Flat start, then late sell-off",False,1.1513,big
+2025-10-07,NY PM,oot,"Sell-off, then recover",True,0.4035,normal
+2025-10-08,Asia,oot,"Early low, rally, hold",False,0.2652,normal
+2025-10-08,London,oot,"Early low, rally, hold",True,0.3402,normal
+2025-10-08,NY AM,oot,"Early low, rally, hold",True,0.871,big
+2025-10-08,NY PM,oot,"Flat start, then late rally",True,0.5197,normal
+2025-10-09,Asia,oot,"Early high, sell-off, base",False,0.343,big
+2025-10-09,London,oot,"Early high, sell-off, base",False,0.2899,normal
+2025-10-09,NY AM,oot,"Early high, sell-off, base",False,0.5698,normal
+2025-10-09,NY PM,oot,"Sell-off, then recover",True,0.5502,normal
+2025-10-10,Asia,oot,"Rally, then fade",True,0.232,normal
+2025-10-10,London,oot,"Flat start, then late sell-off",False,0.4076,big
+2025-10-10,NY AM,oot,"Flat start, then late sell-off",False,2.8315,big
+2025-10-10,NY PM,oot,"Flat start, then late sell-off",False,2.7773,big
+2025-10-13,Asia,oot,"Early low, rally, hold",True,0.8293,big
+2025-10-13,London,oot,"Rally, then fade",False,0.8566,big
+2025-10-13,NY AM,oot,"Sell-off, then recover",True,0.7623,normal
+2025-10-13,NY PM,oot,"Rally, then fade",True,0.3856,small
+2025-10-14,Asia,oot,"Flat start, then late sell-off",False,1.5794,big
+2025-10-14,London,oot,"Flat start, then late sell-off",False,0.9987,big
+2025-10-14,NY AM,oot,"Flat start, then late rally",True,1.6965,big
+2025-10-14,NY PM,oot,"Flat start, then late sell-off",False,1.0552,big
+2025-10-15,Asia,oot,"Flat start, then late rally",True,0.7244,big
+2025-10-15,London,oot,"Early low, rally, hold",True,0.4943,normal
+2025-10-15,NY AM,oot,"Rally, then fade",False,0.9525,normal
+2025-10-15,NY PM,oot,"Sell-off, then recover",True,1.3195,big
+2025-10-16,Asia,oot,"Sell-off, then recover",False,0.4184,normal
+2025-10-16,London,oot,"Early low, rally, hold",True,0.529,normal
+2025-10-16,NY AM,oot,"Rally, then fade",False,0.9316,normal
+2025-10-16,NY PM,oot,"Early high, sell-off, base",False,1.4136,big
+2025-10-17,Asia,oot,"Flat start, then late sell-off",False,0.8871,big
+2025-10-17,London,oot,"Sell-off, then recover",True,1.3117,big
+2025-10-17,NY AM,oot,"Rally, then fade",True,1.1657,normal
+2025-10-17,NY PM,oot,"Early low, rally, hold",True,0.9125,normal
+2025-10-20,Asia,oot,"Early low, rally, hold",True,0.6863,big
+2025-10-20,London,oot,"Early high, sell-off, base",False,0.456,small
+2025-10-20,NY AM,oot,"Early low, rally, hold",True,1.0744,normal
+2025-10-20,NY PM,oot,"Rally, then fade",True,0.2557,small
+2025-10-21,Asia,oot,"Rally, then fade",False,0.3643,small
+2025-10-21,London,oot,"Sell-off, then recover",True,0.2194,small
+2025-10-21,NY AM,oot,"Sell-off, then recover",True,0.488,small
+2025-10-21,NY PM,oot,"Flat start, then late sell-off",False,0.473,small
+2025-10-22,Asia,oot,"Flat start, then late rally",True,0.4689,normal
+2025-10-22,London,oot,"Early high, sell-off, base",False,0.5206,normal
+2025-10-22,NY AM,oot,"Flat start, then late sell-off",False,1.1338,normal
+2025-10-22,NY PM,oot,"Sell-off, then recover",False,1.2161,big
+2025-10-23,Asia,oot,"Early low, rally, hold",True,0.6469,big
+2025-10-23,London,oot,"Flat start, then late sell-off",False,0.6586,normal
+2025-10-23,NY AM,oot,"Early low, rally, hold",True,1.1192,normal
+2025-10-23,NY PM,oot,"Early low, rally, hold",True,0.4455,small
+2025-10-24,Asia,oot,"Flat start, then late rally",True,0.2481,small
+2025-10-24,London,oot,"Sell-off, then recover",True,0.2742,small
+2025-10-24,NY AM,oot,"Early low, rally, hold",True,0.8069,small
+2025-10-24,NY PM,oot,"Rally, then fade",False,0.287,small
+2025-10-27,Asia,oot,"Flat start, then late rally",True,0.3227,small
+2025-10-27,London,oot,"Flat start, then late rally",True,0.3258,small
+2025-10-27,NY AM,oot,"Flat start, then late rally",True,0.4396,small
+2025-10-27,NY PM,oot,"Flat start, then late rally",True,0.4808,small
+2025-10-28,Asia,oot,"Early high, sell-off, base",False,0.2779,small
+2025-10-28,London,oot,"Flat start, then late rally",True,0.235,small
+2025-10-28,NY AM,oot,"Rally, then fade",True,0.3934,small
+2025-10-28,NY PM,oot,"Early low, rally, hold",True,0.6562,small
+2025-10-29,Asia,oot,"Early low, rally, hold",True,0.3792,normal
+2025-10-29,London,oot,"Early high, sell-off, base",True,0.317,small
+2025-10-29,NY AM,oot,"Rally, then fade",False,0.411,small
+2025-10-29,NY PM,oot,"Sell-off, then recover",False,1.2596,big
+2025-10-30,Asia,oot,"Rally, then fade",True,0.9886,big
+2025-10-30,London,oot,"Rally, then fade",False,0.3853,small
+2025-10-30,NY AM,oot,"Early high, sell-off, base",False,1.2576,normal
+2025-10-30,NY PM,oot,"Sell-off, then recover",True,1.1408,big
+2025-10-31,Asia,oot,"Early low, rally, hold",True,0.3298,small
+2025-10-31,London,oot,"Flat start, then late rally",True,0.3373,small
+2025-10-31,NY AM,oot,"Early high, sell-off, base",False,0.8543,normal
+2025-10-31,NY PM,oot,"Rally, then fade",False,0.881,normal
+2025-11-03,Asia,oot,"Flat start, then late sell-off",False,0.3499,normal
+2025-11-03,London,oot,"Early low, rally, hold",True,0.6325,big
+2025-11-03,NY AM,oot,"Early high, sell-off, base",False,0.9579,normal
+2025-11-03,NY PM,oot,"Early high, sell-off, base",False,0.4355,small
+2025-11-04,Asia,oot,"Flat start, then late sell-off",False,1.2506,big
+2025-11-04,London,oot,"Sell-off, then recover",False,0.6072,big
+2025-11-04,NY AM,oot,"Rally, then fade",True,0.895,normal
+2025-11-04,NY PM,oot,"Early high, sell-off, base",False,0.9124,big
+2025-11-05,Asia,oot,"Sell-off, then recover",True,1.0665,big
+2025-11-05,London,oot,"Flat start, then late sell-off",False,0.5807,normal
+2025-11-05,NY AM,oot,"Early low, rally, hold",True,1.1772,big
+2025-11-05,NY PM,oot,"Rally, then fade",False,0.7197,normal
+2025-11-06,Asia,oot,"Sell-off, then recover",False,0.6121,big
+2025-11-06,London,oot,"Early low, rally, hold",True,0.6288,big
+2025-11-06,NY AM,oot,"Early high, sell-off, base",False,2.4091,big
+2025-11-06,NY PM,oot,"Rally, then fade",True,0.9546,big
+2025-11-07,Asia,oot,"Sell-off, then recover",True,0.7416,big
+2025-11-07,London,oot,"Flat start, then late sell-off",False,1.1569,big
+2025-11-07,NY AM,oot,"Early high, sell-off, base",False,1.7077,big
+2025-11-07,NY PM,oot,"Early low, rally, hold",True,2.0973,big
+2025-11-10,Asia,oot,"Early low, rally, hold",True,0.9256,big
+2025-11-10,London,oot,"Early low, rally, hold",True,0.4417,normal
+2025-11-10,NY AM,oot,"Rally, then fade",False,0.8399,normal
+2025-11-10,NY PM,oot,"Early low, rally, hold",True,0.9914,big
+2025-11-11,Asia,oot,"Flat start, then late sell-off",False,0.4535,normal
+2025-11-11,London,oot,"Early high, sell-off, base",False,0.4205,small
+2025-11-11,NY AM,oot,"Early high, sell-off, base",False,0.6545,small
+2025-11-11,NY PM,oot,"Early low, rally, hold",True,0.7428,normal
+2025-11-12,Asia,oot,"Early low, rally, hold",True,0.4922,normal
+2025-11-12,London,oot,"Rally, then fade",True,0.4229,small
+2025-11-12,NY AM,oot,"Early high, sell-off, base",False,1.2553,big
+2025-11-12,NY PM,oot,"Early low, rally, hold",True,0.5346,small
+2025-11-13,Asia,oot,"Early low, rally, hold",True,0.7165,big
+2025-11-13,London,oot,"Early high, sell-off, base",False,0.739,big
+2025-11-13,NY AM,oot,"Early high, sell-off, base",False,1.7119,big
+2025-11-13,NY PM,oot,"Early high, sell-off, base",False,1.0014,big
+2025-11-14,Asia,oot,"Flat start, then late sell-off",False,0.7428,big
+2025-11-14,London,oot,"Flat start, then late sell-off",False,1.6086,big
+2025-11-14,NY AM,oot,"Early low, rally, hold",True,2.5977,big
+2025-11-14,NY PM,oot,"Early high, sell-off, base",False,0.8793,normal
+2025-11-17,Asia,oot,"Early low, rally, hold",True,0.6844,big
+2025-11-17,London,oot,"Flat start, then late sell-off",False,0.9877,big
+2025-11-17,NY AM,oot,"Rally, then fade",True,1.2296,normal
+2025-11-17,NY PM,oot,"Early high, sell-off, base",False,1.8574,big
+2025-11-18,Asia,oot,"Flat start, then late sell-off",False,1.4145,big
+2025-11-18,London,oot,"Rally, then fade",True,1.0371,big
+2025-11-18,NY AM,oot,"Early high, sell-off, base",False,1.8454,big
+2025-11-18,NY PM,oot,"Flat start, then late sell-off",False,1.2848,big
+2025-11-19,Asia,oot,"Rally, then fade",False,0.8561,big
+2025-11-19,London,oot,"Early low, rally, hold",True,0.8207,big
+2025-11-19,NY AM,oot,"Rally, then fade",True,1.6825,big
+2025-11-19,NY PM,oot,"Flat start, then late rally",True,1.8987,big
+2025-11-20,Asia,oot,"Early low, rally, hold",True,0.4849,normal
+2025-11-20,London,oot,"Early high, sell-off, base",False,0.7338,normal
+2025-11-20,NY AM,oot,"Flat start, then late sell-off",False,3.1722,big
+2025-11-20,NY PM,oot,"Early high, sell-off, base",False,2.3146,big
+2025-11-21,Asia,oot,"Rally, then fade",True,0.5946,normal
+2025-11-21,London,oot,"Early high, sell-off, base",True,1.4768,big
+2025-11-21,NY AM,oot,"Sell-off, then recover",True,1.8436,big
+2025-11-21,NY PM,oot,"Rally, then fade",False,1.6111,big
+2025-11-24,Asia,oot,"Early low, rally, hold",True,0.4853,small
+2025-11-24,London,oot,"Early high, sell-off, base",True,0.8233,normal
+2025-11-24,NY AM,oot,"Early low, rally, hold",True,1.6273,normal
+2025-11-24,NY PM,oot,"Early low, rally, hold",True,0.662,small
+2025-11-25,Asia,oot,"Flat start, then late sell-off",False,0.2925,small
+2025-11-25,London,oot,"Sell-off, then recover",True,0.6154,small
+2025-11-25,NY AM,oot,"Sell-off, then recover",False,1.4372,normal
+2025-11-25,NY PM,oot,"Flat start, then late rally",True,0.9699,normal
+2025-11-26,Asia,oot,"Early low, rally, hold",True,0.6179,normal
+2025-11-26,London,oot,"Early high, sell-off, base",False,0.4651,small
+2025-11-26,NY AM,oot,"Flat start, then late rally",True,0.9622,small
+2025-11-26,NY PM,oot,"Early high, sell-off, base",False,0.3481,small
+2025-11-27,Asia,oot,"Sell-off, then recover",False,0.1629,small
+2025-11-27,London,oot,"Rally, then fade",False,0.1413,small
+2025-11-27,NY AM,oot,"Rally, then fade",False,0.1265,small
+2025-11-28,NY AM,oot,"Flat start, then late rally",True,0.4149,small
+2025-12-01,Asia,oot,"Early high, sell-off, base",False,1.0906,big
+2025-12-01,London,oot,"Rally, then fade",False,0.5224,small
+2025-12-01,NY AM,oot,"Early low, rally, hold",True,0.9583,small
+2025-12-01,NY PM,oot,"Flat start, then late sell-off",False,0.5455,small
+2025-12-02,Asia,oot,"Flat start, then late sell-off",False,0.436,normal
+2025-12-02,London,oot,"Early low, rally, hold",True,0.7252,normal
+2025-12-02,NY AM,oot,"Rally, then fade",True,1.002,small
+2025-12-02,NY PM,oot,"Early low, rally, hold",True,0.589,small
+2025-12-03,Asia,oot,"Early low, rally, hold",True,0.399,small
+2025-12-03,London,oot,"Sell-off, then recover",False,0.2787,small
+2025-12-03,NY AM,oot,"Sell-off, then recover",False,0.9989,small
+2025-12-03,NY PM,oot,"Early low, rally, hold",True,0.5096,small
+2025-12-04,Asia,oot,"Sell-off, then recover",True,0.2057,small
+2025-12-04,London,oot,"Sell-off, then recover",True,0.3479,small
+2025-12-04,NY AM,oot,"Early high, sell-off, base",False,0.8867,small
+2025-12-04,NY PM,oot,"Sell-off, then recover",False,0.6416,small
+2025-12-05,Asia,oot,"Early low, rally, hold",True,0.4645,normal
+2025-12-05,London,oot,"Rally, then fade",False,0.2616,small
+2025-12-05,NY AM,oot,"Rally, then fade",True,1.1215,normal
+2025-12-05,NY PM,oot,"Early low, rally, hold",True,0.3644,small
+2025-12-08,Asia,oot,"Early low, rally, hold",True,0.4321,normal
+2025-12-08,London,oot,"Sell-off, then recover",True,0.2278,small
+2025-12-08,NY AM,oot,"Early high, sell-off, base",False,0.9088,normal
+2025-12-08,NY PM,oot,"Sell-off, then recover",True,0.5567,small
+2025-12-09,Asia,oot,"Flat start, then late sell-off",False,0.3216,small
+2025-12-09,London,oot,"Flat start, then late sell-off",False,0.4341,normal
+2025-12-09,NY AM,oot,"Flat start, then late rally",True,0.6079,small
+2025-12-09,NY PM,oot,"Flat start, then late sell-off",False,0.2373,small
+2025-12-10,Asia,oot,"Flat start, then late rally",True,0.2883,small
+2025-12-10,London,oot,"Flat start, then late sell-off",False,0.5048,normal
+2025-12-10,NY AM,oot,"Sell-off, then recover",True,0.7457,small
+2025-12-10,NY PM,oot,"Flat start, then late rally",True,1.075,big
+2025-12-11,Asia,oot,"Early high, sell-off, base",False,1.3642,big
+2025-12-11,London,oot,"Flat start, then late rally",True,0.8889,big
+2025-12-11,NY AM,oot,"Early high, sell-off, base",False,1.2037,big
+2025-12-11,NY PM,oot,"Flat start, then late rally",True,1.4383,big
+2025-12-12,Asia,oot,"Rally, then fade",True,0.2474,small
+2025-12-12,London,oot,"Early high, sell-off, base",False,0.5851,big
+2025-12-12,NY AM,oot,"Flat start, then late sell-off",False,2.0113,big
+2025-12-12,NY PM,oot,"Flat start, then late sell-off",True,0.9017,big
+2025-12-15,Asia,oot,"Early low, rally, hold",True,0.3821,normal
+2025-12-15,London,oot,"Early low, rally, hold",True,0.5193,big
+2025-12-15,NY AM,oot,"Early high, sell-off, base",False,1.4861,big
+2025-12-15,NY PM,oot,"Early high, sell-off, base",False,0.4402,small
+2025-12-16,Asia,oot,"Early high, sell-off, base",False,0.8456,big
+2025-12-16,London,oot,"Early low, rally, hold",True,0.9986,big
+2025-12-16,NY AM,oot,"Rally, then fade",True,0.9102,big
+2025-12-16,NY PM,oot,"Flat start, then late rally",False,1.0746,big
+2025-12-17,Asia,oot,"Early low, rally, hold",True,0.6054,big
+2025-12-17,London,oot,"Early low, rally, hold",True,0.5011,big
+2025-12-17,NY AM,oot,"Early high, sell-off, base",False,2.0089,big
+2025-12-17,NY PM,oot,"Early high, sell-off, base",False,0.7879,big
+2025-12-18,Asia,oot,"Sell-off, then recover",True,0.4452,normal
+2025-12-18,London,oot,"Early low, rally, hold",True,0.5283,normal
+2025-12-18,NY AM,oot,"Early low, rally, hold",True,1.3857,big
+2025-12-18,NY PM,oot,"Flat start, then late sell-off",False,0.8578,big
+2025-12-19,Asia,oot,"Early low, rally, hold",True,0.4375,normal
+2025-12-19,London,oot,"Flat start, then late sell-off",False,0.4526,normal
+2025-12-19,NY AM,oot,"Early low, rally, hold",True,1.2915,big
+2025-12-19,NY PM,oot,"Early low, rally, hold",True,0.3813,small
+2025-12-22,Asia,oot,"Early low, rally, hold",True,0.2113,small
+2025-12-22,London,oot,"Flat start, then late rally",True,0.2306,small
+2025-12-22,NY AM,oot,"Early high, sell-off, base",False,0.6479,small
+2025-12-22,NY PM,oot,"Early high, sell-off, base",False,0.211,small
+2025-12-23,Asia,oot,"Flat start, then late sell-off",False,0.3325,normal
+2025-12-23,London,oot,"Rally, then fade",True,0.2747,small
+2025-12-23,NY AM,oot,"Flat start, then late rally",True,0.6551,small
+2025-12-23,NY PM,oot,"Flat start, then late rally",True,0.2784,small
+2025-12-24,Asia,oot,"Early high, sell-off, base",False,0.1918,small
+2025-12-24,London,oot,"Flat start, then late rally",True,0.1318,small
+2025-12-24,NY AM,oot,"Flat start, then late rally",True,0.3912,small
+2025-12-26,Asia,oot,"Flat start, then late sell-off",False,0.1874,small
+2025-12-26,London,oot,"Early low, rally, hold",True,0.2155,small
+2025-12-26,NY AM,oot,"Sell-off, then recover",False,0.3901,small
+2025-12-26,NY PM,oot,"Rally, then fade",False,0.1981,small
+2025-12-29,Asia,oot,"Early high, sell-off, base",False,0.3199,normal
+2025-12-29,London,oot,"Early high, sell-off, base",False,0.3515,normal
+2025-12-29,NY AM,oot,"Rally, then fade",False,0.6302,small
+2025-12-29,NY PM,oot,"Early low, rally, hold",True,0.4913,normal
+2025-12-30,Asia,oot,"Flat start, then late rally",True,0.2266,small
+2025-12-30,London,oot,"Rally, then fade",True,0.2624,small
+2025-12-30,NY AM,oot,"Flat start, then late rally",False,0.4645,small
+2025-12-30,NY PM,oot,"Flat start, then late sell-off",False,0.2955,small
+2025-12-31,Asia,oot,"Flat start, then late sell-off",False,0.303,normal
+2025-12-31,London,oot,"Sell-off, then recover",True,0.3106,small
+2025-12-31,NY AM,oot,"Early high, sell-off, base",False,0.6799,normal
+2025-12-31,NY PM,oot,"Flat start, then late sell-off",False,0.8026,big
+2026-01-02,Asia,oot,"Early low, rally, hold",True,0.6913,big
+2026-01-02,London,oot,"Early low, rally, hold",True,0.4603,normal
+2026-01-02,NY AM,oot,"Flat start, then late sell-off",False,1.9842,big
+2026-01-02,NY PM,oot,"Early low, rally, hold",True,0.7567,normal
+2026-01-05,Asia,oot,"Flat start, then late rally",True,0.2848,normal
+2026-01-05,London,oot,"Early low, rally, hold",True,0.5224,big
+2026-01-05,NY AM,oot,"Early low, rally, hold",True,0.7346,normal
+2026-01-05,NY PM,oot,"Early high, sell-off, base",False,0.4833,normal
+2026-01-06,Asia,oot,"Early low, rally, hold",True,0.4772,big
+2026-01-06,London,oot,"Sell-off, then recover",False,0.5551,big
+2026-01-06,NY AM,oot,"Rally, then fade",True,0.7352,normal
+2026-01-06,NY PM,oot,"Early low, rally, hold",True,0.6353,normal
+2026-01-07,Asia,oot,"Flat start, then late sell-off",False,0.2865,normal
+2026-01-07,London,oot,"Sell-off, then recover",False,0.2367,small
+2026-01-07,NY AM,oot,"Early low, rally, hold",True,0.8374,normal
+2026-01-07,NY PM,oot,"Flat start, then late sell-off",False,0.6999,big
+2026-01-08,Asia,oot,"Flat start, then late sell-off",False,0.6758,big
+2026-01-08,London,oot,"Rally, then fade",True,0.4853,big
+2026-01-08,NY AM,oot,"Early high, sell-off, base",False,0.9664,big
+2026-01-08,NY PM,oot,"Sell-off, then recover",True,0.5717,normal
+2026-01-09,Asia,oot,"Sell-off, then recover",True,0.2921,normal
+2026-01-09,London,oot,"Early low, rally, hold",True,0.4476,big
+2026-01-09,NY AM,oot,"Flat start, then late rally",True,1.1845,big
+2026-01-09,NY PM,oot,"Rally, then fade",True,0.3995,normal
+2026-01-12,Asia,oot,"Early high, sell-off, base",False,0.8747,big
+2026-01-12,London,oot,"Sell-off, then recover",True,0.5006,big
+2026-01-12,NY AM,oot,"Early low, rally, hold",True,0.9698,big
+2026-01-12,NY PM,oot,"Rally, then fade",False,0.338,small
+2026-01-13,Asia,oot,"Flat start, then late rally",True,0.336,big
+2026-01-13,London,oot,"Early high, sell-off, base",False,0.2556,normal
+2026-01-13,NY AM,oot,"Sell-off, then recover",True,0.9123,big
+2026-01-13,NY PM,oot,"Early high, sell-off, base",False,0.8266,big
+2026-01-14,Asia,oot,"Flat start, then late sell-off",False,0.3486,big
+2026-01-14,London,oot,"Flat start, then late sell-off",False,0.6873,big
+2026-01-14,NY AM,oot,"Early high, sell-off, base",False,1.4178,big
+2026-01-14,NY PM,oot,"Flat start, then late rally",True,0.9358,big
+2026-01-15,Asia,oot,"Flat start, then late rally",True,0.6268,big
+2026-01-15,London,oot,"Early low, rally, hold",True,0.7082,big
+2026-01-15,NY AM,oot,"Sell-off, then recover",True,0.5783,normal
+2026-01-15,NY PM,oot,"Flat start, then late sell-off",False,1.0087,big
+2026-01-16,Asia,oot,"Early low, rally, hold",True,0.3729,normal
+2026-01-16,London,oot,"Flat start, then late rally",True,0.3011,normal
+2026-01-16,NY AM,oot,"Early high, sell-off, base",False,1.1595,big
+2026-01-16,NY PM,oot,"Rally, then fade",False,0.3655,small
+2026-01-19,Asia,oot,"Early high, sell-off, base",False,0.4202,big
+2026-01-19,London,oot,"Early high, sell-off, base",False,0.6027,big
+2026-01-19,NY AM,oot,"Flat start, then late rally",True,0.5804,small
+2026-01-20,Asia,oot,"Flat start, then late sell-off",False,0.7083,big
+2026-01-20,London,oot,"Sell-off, then recover",False,0.8899,big
+2026-01-20,NY AM,oot,"Early low, rally, hold",True,0.9848,big
+2026-01-20,NY PM,oot,"Early high, sell-off, base",False,1.2156,big
+2026-01-21,Asia,oot,"Early low, rally, hold",True,0.4588,big
+2026-01-21,London,oot,"Flat start, then late sell-off",False,0.8791,big
+2026-01-21,NY AM,oot,"Early low, rally, hold",True,1.8067,big
+2026-01-21,NY PM,oot,"Flat start, then late rally",True,2.0274,big
+2026-01-22,Asia,oot,"Flat start, then late sell-off",False,0.4647,normal
+2026-01-22,London,oot,"Early low, rally, hold",True,0.8487,big
+2026-01-22,NY AM,oot,"Sell-off, then recover",False,0.7901,normal
+2026-01-22,NY PM,oot,"Flat start, then late sell-off",False,0.5405,normal
+2026-01-23,Asia,oot,"Early low, rally, hold",True,0.5231,big
+2026-01-23,London,oot,"Early high, sell-off, base",False,0.7177,big
+2026-01-23,NY AM,oot,"Early low, rally, hold",True,1.1276,big
+2026-01-23,NY PM,oot,"Early high, sell-off, base",False,0.5264,normal
+2026-01-26,Asia,oot,"Early low, rally, hold",True,0.6152,big
+2026-01-26,London,oot,"Sell-off, then recover",True,0.6233,big
+2026-01-26,NY AM,oot,"Early low, rally, hold",True,1.053,big
+2026-01-26,NY PM,oot,"Flat start, then late sell-off",False,0.3957,small
+2026-01-27,Asia,oot,"Early low, rally, hold",True,0.5919,big
+2026-01-27,London,oot,"Flat start, then late rally",True,0.2923,small
+2026-01-27,NY AM,oot,"Early low, rally, hold",True,0.7287,normal
+2026-01-27,NY PM,oot,"Early low, rally, hold",True,0.3067,small
+2026-01-28,Asia,oot,"Flat start, then late rally",True,0.8168,big
+2026-01-28,London,oot,"Sell-off, then recover",False,0.3004,small
+2026-01-28,NY AM,oot,"Flat start, then late sell-off",False,0.781,normal
+2026-01-28,NY PM,oot,"Early low, rally, hold",True,1.1276,big
+2026-01-29,Asia,oot,"Flat start, then late rally",True,0.6992,big
+2026-01-29,London,oot,"Flat start, then late sell-off",False,0.4724,normal
+2026-01-29,NY AM,oot,"Early high, sell-off, base",False,2.55,big
+2026-01-29,NY PM,oot,"Flat start, then late rally",True,1.3272,big
+2026-01-30,Asia,oot,"Early high, sell-off, base",False,0.9924,big
+2026-01-30,London,oot,"Flat start, then late rally",True,0.9922,big
+2026-01-30,NY AM,oot,"Rally, then fade",False,0.7573,small
+2026-01-30,NY PM,oot,"Early high, sell-off, base",False,0.8813,normal
+2026-02-02,Asia,oot,"Early high, sell-off, base",False,1.8232,big
+2026-02-02,London,oot,"Early low, rally, hold",True,1.1661,big
+2026-02-02,NY AM,oot,"Early low, rally, hold",True,1.7901,big
+2026-02-02,NY PM,oot,"Flat start, then late sell-off",False,0.4934,small
+2026-02-03,Asia,oot,"Sell-off, then recover",True,0.4114,normal
+2026-02-03,London,oot,"Early high, sell-off, base",False,0.4011,small
+2026-02-03,NY AM,oot,"Early high, sell-off, base",False,2.0619,big
+2026-02-03,NY PM,oot,"Sell-off, then recover",False,1.1121,big
+2026-02-04,Asia,oot,"Flat start, then late rally",True,0.4483,normal
+2026-02-04,London,oot,"Sell-off, then recover",False,0.6272,normal
+2026-02-04,NY AM,oot,"Flat start, then late sell-off",False,1.9287,big
+2026-02-04,NY PM,oot,"Flat start, then late rally",True,1.5887,big
+2026-02-05,Asia,oot,"Early high, sell-off, base",True,1.0103,big
+2026-02-05,London,oot,"Flat start, then late sell-off",False,1.6602,big
+2026-02-05,NY AM,oot,"Early high, sell-off, base",True,1.684,big
+2026-02-05,NY PM,oot,"Flat start, then late sell-off",False,1.9342,big
+2026-02-06,Asia,oot,"Early low, rally, hold",True,1.5369,big
+2026-02-06,London,oot,"Early low, rally, hold",True,1.5583,big
+2026-02-06,NY AM,oot,"Flat start, then late rally",True,1.4163,normal
+2026-02-06,NY PM,oot,"Flat start, then late rally",True,0.942,normal
+2026-02-09,Asia,oot,"Early high, sell-off, base",False,0.7517,big
+2026-02-09,London,oot,"Early high, sell-off, base",False,0.9805,big
+2026-02-09,NY AM,oot,"Flat start, then late rally",True,1.7868,big
+2026-02-09,NY PM,oot,"Rally, then fade",False,0.4598,small
+2026-02-10,Asia,oot,"Sell-off, then recover",False,0.3324,small
+2026-02-10,London,oot,"Flat start, then late rally",True,0.4523,small
+2026-02-10,NY AM,oot,"Rally, then fade",False,0.7558,small
+2026-02-10,NY PM,oot,"Early high, sell-off, base",False,0.7877,normal
+2026-02-11,Asia,oot,"Rally, then fade",False,0.3136,small
+2026-02-11,London,oot,"Sell-off, then recover",False,0.5689,normal
+2026-02-11,NY AM,oot,"Early high, sell-off, base",False,1.6122,normal
+2026-02-11,NY PM,oot,"Early low, rally, hold",True,0.8687,normal
+2026-02-12,Asia,oot,"Early low, rally, hold",True,0.5172,normal
+2026-02-12,London,oot,"Flat start, then late rally",True,0.2804,small
+2026-02-12,NY AM,oot,"Flat start, then late sell-off",False,2.4215,big
+2026-02-12,NY PM,oot,"Flat start, then late sell-off",False,0.8934,normal
+2026-02-13,Asia,oot,"Flat start, then late sell-off",False,0.8965,big
+2026-02-13,London,oot,"Flat start, then late sell-off",False,0.7445,normal
+2026-02-13,NY AM,oot,"Flat start, then late rally",True,1.4406,normal
+2026-02-13,NY PM,oot,"Flat start, then late sell-off",False,1.0595,normal
+2026-02-16,Asia,oot,"Flat start, then late sell-off",False,0.3171,small
+2026-02-16,London,oot,"Rally, then fade",True,0.4059,small
+2026-02-16,NY AM,oot,"Early high, sell-off, base",False,0.8243,small
+2026-02-17,Asia,oot,"Early high, sell-off, base",False,1.1141,big
+2026-02-17,London,oot,"Rally, then fade",False,0.6273,normal
+2026-02-17,NY AM,oot,"Flat start, then late rally",True,1.4908,normal
+2026-02-17,NY PM,oot,"Rally, then fade",True,1.1349,normal
+2026-02-18,Asia,oot,"Flat start, then late rally",True,0.5605,normal
+2026-02-18,London,oot,"Early low, rally, hold",True,0.6466,normal
+2026-02-18,NY AM,oot,"Early low, rally, hold",True,1.4674,normal
+2026-02-18,NY PM,oot,"Early high, sell-off, base",False,1.0863,normal
+2026-02-19,Asia,oot,"Early low, rally, hold",True,0.4296,small
+2026-02-19,London,oot,"Early high, sell-off, base",False,0.9553,big
+2026-02-19,NY AM,oot,"Rally, then fade",False,0.7901,small
+2026-02-19,NY PM,oot,"Sell-off, then recover",False,0.6269,small
+2026-02-20,Asia,oot,"Flat start, then late rally",True,0.3919,small
+2026-02-20,London,oot,"Flat start, then late sell-off",False,0.7768,normal
+2026-02-20,NY AM,oot,"Early low, rally, hold",True,1.8568,big
+2026-02-20,NY PM,oot,"Early low, rally, hold",False,0.9682,normal
+2026-02-23,Asia,oot,"Early high, sell-off, base",False,0.6558,normal
+2026-02-23,London,oot,"Early low, rally, hold",True,0.566,normal
+2026-02-23,NY AM,oot,"Flat start, then late sell-off",False,1.4938,normal
+2026-02-23,NY PM,oot,"Sell-off, then recover",True,0.5771,small
+2026-02-24,Asia,oot,"Early low, rally, hold",True,0.4629,normal
+2026-02-24,London,oot,"Sell-off, then recover",False,0.5687,normal
+2026-02-24,NY AM,oot,"Early low, rally, hold",True,1.4214,normal
+2026-02-24,NY PM,oot,"Early high, sell-off, base",False,0.3606,small
+2026-02-25,Asia,oot,"Rally, then fade",False,0.4811,normal
+2026-02-25,London,oot,"Flat start, then late rally",True,0.5291,normal
+2026-02-25,NY AM,oot,"Early low, rally, hold",True,0.9467,normal
+2026-02-25,NY PM,oot,"Flat start, then late rally",True,0.7278,normal
+2026-02-26,Asia,oot,"Sell-off, then recover",True,0.317,small
+2026-02-26,London,oot,"Rally, then fade",True,0.2971,small
+2026-02-26,NY AM,oot,"Early high, sell-off, base",False,2.1815,big
+2026-02-26,NY PM,oot,"Early low, rally, hold",True,0.8422,normal
+2026-02-27,Asia,oot,"Early low, rally, hold",True,0.4251,normal
+2026-02-27,London,oot,"Flat start, then late sell-off",False,0.8019,big
+2026-02-27,NY AM,oot,"Early low, rally, hold",True,0.9611,normal
+2026-02-27,NY PM,oot,"Sell-off, then recover",False,0.6558,normal
+2026-03-02,Asia,oot,"Flat start, then late sell-off",False,1.5087,big
+2026-03-02,London,oot,"Early low, rally, hold",True,1.0249,big
+2026-03-02,NY AM,oot,"Early low, rally, hold",True,1.8331,big
+2026-03-02,NY PM,oot,"Flat start, then late sell-off",False,0.6162,normal
+2026-03-03,Asia,oot,"Early high, sell-off, base",False,0.9861,big
+2026-03-03,London,oot,"Early high, sell-off, base",False,1.6058,big
+2026-03-03,NY AM,oot,"Flat start, then late rally",True,1.5162,big
+2026-03-03,NY PM,oot,"Rally, then fade",True,1.0032,normal
+2026-03-04,Asia,oot,"Early high, sell-off, base",False,1.2327,big
+2026-03-04,London,oot,"Early low, rally, hold",True,1.4632,big
+2026-03-04,NY AM,oot,"Early low, rally, hold",True,1.5121,big
+2026-03-04,NY PM,oot,"Rally, then fade",False,0.4981,small
+2026-03-05,Asia,oot,"Early high, sell-off, base",False,1.0687,big
+2026-03-05,London,oot,"Early low, rally, hold",False,0.9266,big
+2026-03-05,NY AM,oot,"Rally, then fade",False,1.1139,normal
+2026-03-05,NY PM,oot,"Flat start, then late rally",False,1.3996,big
+2026-03-06,Asia,oot,"Early low, rally, hold",True,0.413,normal
+2026-03-06,London,oot,"Early high, sell-off, base",False,1.3343,big
+2026-03-06,NY AM,oot,"Flat start, then late rally",True,1.2331,normal
+2026-03-06,NY PM,oot,"Flat start, then late sell-off",False,1.3072,big
+2026-03-09,Asia,oot,"Early high, sell-off, base",False,1.3423,big
+2026-03-09,London,oot,"Flat start, then late rally",True,1.1779,big
+2026-03-09,NY AM,oot,"Flat start, then late rally",True,1.42,normal
+2026-03-09,NY PM,oot,"Flat start, then late rally",True,1.957,big
+2026-03-10,Asia,oot,"Rally, then fade",True,0.6785,normal
+2026-03-10,London,oot,"Rally, then fade",True,0.8474,big
+2026-03-10,NY AM,oot,"Flat start, then late rally",True,1.1613,normal
+2026-03-10,NY PM,oot,"Flat start, then late sell-off",False,1.1024,normal
+2026-03-11,Asia,oot,"Early low, rally, hold",True,0.6458,normal
+2026-03-11,London,oot,"Early high, sell-off, base",False,0.6293,normal
+2026-03-11,NY AM,oot,"Rally, then fade",False,1.1705,normal
+2026-03-11,NY PM,oot,"Sell-off, then recover",True,0.6136,small
+2026-03-12,Asia,oot,"Early high, sell-off, base",False,0.6369,normal
+2026-03-12,London,oot,"Early low, rally, hold",True,0.7327,normal
+2026-03-12,NY AM,oot,"Early high, sell-off, base",False,1.2139,normal
+2026-03-12,NY PM,oot,"Flat start, then late sell-off",False,0.8818,normal
+2026-03-13,Asia,oot,"Rally, then fade",False,0.6955,normal
+2026-03-13,London,oot,"Flat start, then late rally",True,1.0912,big
+2026-03-13,NY AM,oot,"Flat start, then late sell-off",False,1.6765,big
+2026-03-13,NY PM,oot,"Flat start, then late sell-off",False,0.634,small
+2026-03-16,Asia,oot,"Early low, rally, hold",True,0.6243,normal
+2026-03-16,London,oot,"Flat start, then late rally",True,0.6434,normal
+2026-03-16,NY AM,oot,"Rally, then fade",True,0.6244,small
+2026-03-16,NY PM,oot,"Rally, then fade",False,0.8055,normal
+2026-03-17,Asia,oot,"Flat start, then late sell-off",False,0.5188,normal
+2026-03-17,London,oot,"Early low, rally, hold",True,0.5236,small
+2026-03-17,NY AM,oot,"Rally, then fade",True,1.2103,normal
+2026-03-17,NY PM,oot,"Sell-off, then recover",True,0.444,small
+2026-03-18,Asia,oot,"Early low, rally, hold",True,0.6998,normal
+2026-03-18,London,oot,"Flat start, then late sell-off",False,0.449,small
+2026-03-18,NY AM,oot,"Early high, sell-off, base",False,1.2235,normal
+2026-03-18,NY PM,oot,"Flat start, then late sell-off",False,1.4097,big
+2026-03-19,Asia,oot,"Rally, then fade",True,0.6068,normal
+2026-03-19,London,oot,"Sell-off, then recover",False,0.6109,normal
+2026-03-19,NY AM,oot,"Sell-off, then recover",False,1.0215,small
+2026-03-19,NY PM,oot,"Flat start, then late rally",True,1.2819,big
+2026-03-20,Asia,oot,"Rally, then fade",False,0.41,small
+2026-03-20,London,oot,"Flat start, then late sell-off",False,1.2087,big
+2026-03-20,NY AM,oot,"Early high, sell-off, base",False,1.2119,normal
+2026-03-20,NY PM,oot,"Early high, sell-off, base",False,1.5857,big
+2026-03-23,Asia,oot,"Flat start, then late sell-off",False,0.6581,normal
+2026-03-23,London,oot,"Flat start, then late rally",True,4.1318,big
+2026-03-23,NY AM,oot,"Rally, then fade",False,1.4144,normal
+2026-03-23,NY PM,oot,"Rally, then fade",True,0.9361,normal
+2026-03-24,Asia,oot,"Early high, sell-off, base",False,1.1865,big
+2026-03-24,London,oot,"Rally, then fade",True,1.0201,big
+2026-03-24,NY AM,oot,"Sell-off, then recover",False,1.0817,small
+2026-03-24,NY PM,oot,"Flat start, then late rally",True,1.6042,big
+2026-03-25,Asia,oot,"Early high, sell-off, base",False,0.7103,normal
+2026-03-25,London,oot,"Early low, rally, hold",True,0.8664,normal
+2026-03-25,NY AM,oot,"Flat start, then late sell-off",False,1.0339,small
+2026-03-25,NY PM,oot,"Flat start, then late sell-off",False,0.7466,small
+2026-03-26,Asia,oot,"Rally, then fade",False,0.7136,normal
+2026-03-26,London,oot,"Early high, sell-off, base",False,0.8215,normal
+2026-03-26,NY AM,oot,"Rally, then fade",False,0.8806,small
+2026-03-26,NY PM,oot,"Early high, sell-off, base",False,1.405,big
+2026-03-27,Asia,oot,"Flat start, then late rally",True,0.7122,normal
+2026-03-27,London,oot,"Early high, sell-off, base",False,1.4503,big
+2026-03-27,NY AM,oot,"Early high, sell-off, base",False,0.9614,small
+2026-03-27,NY PM,oot,"Early high, sell-off, base",False,1.3768,big
+2026-03-30,Asia,oot,"Flat start, then late rally",True,1.1622,big
+2026-03-30,London,oot,"Flat start, then late rally",True,1.0141,big
+2026-03-30,NY AM,oot,"Early high, sell-off, base",False,1.1765,normal
+2026-03-30,NY PM,oot,"Early high, sell-off, base",False,1.522,big
+2026-03-31,Asia,oot,"Early low, rally, hold",True,1.9199,big
+2026-03-31,London,oot,"Rally, then fade",True,0.6853,normal
+2026-03-31,NY AM,oot,"Rally, then fade",True,1.1804,normal
+2026-03-31,NY PM,oot,"Early low, rally, hold",True,2.301,big
+2026-04-01,Asia,oot,"Flat start, then late rally",True,0.5458,small
+2026-04-01,London,oot,"Sell-off, then recover",True,0.8381,normal
+2026-04-01,NY AM,oot,"Flat start, then late rally",True,1.203,normal
+2026-04-01,NY PM,oot,"Early high, sell-off, base",False,0.9203,normal
+2026-04-02,Asia,oot,"Early high, sell-off, base",False,2.0355,big
+2026-04-02,London,oot,"Flat start, then late sell-off",False,0.8418,normal
+2026-04-02,NY AM,oot,"Early low, rally, hold",True,2.5365,big
+2026-04-02,NY PM,oot,"Flat start, then late rally",True,0.7302,small
+2026-04-03,Asia,oot,"Early high, sell-off, base",False,0.4318,small
+2026-04-03,London,oot,"Early high, sell-off, base",False,0.2895,small
+2026-04-06,Asia,oot,"Early low, rally, hold",True,1.1867,big
+2026-04-06,London,oot,"Early low, rally, hold",True,0.7882,normal
+2026-04-06,NY AM,oot,"Rally, then fade",True,0.8496,small
+2026-04-06,NY PM,oot,"Early low, rally, hold",True,0.7133,small
+2026-04-07,Asia,oot,"Early high, sell-off, base",False,0.8456,big
+2026-04-07,London,oot,"Rally, then fade",False,1.006,big
+2026-04-07,NY AM,oot,"Early high, sell-off, base",False,1.5138,normal
+2026-04-07,NY PM,oot,"Flat start, then late rally",True,1.5545,big
+2026-04-08,Asia,oot,"Early low, rally, hold",True,1.1308,big
+2026-04-08,London,oot,"Flat start, then late rally",True,0.4406,small
+2026-04-08,NY AM,oot,"Early high, sell-off, base",False,1.3109,normal
+2026-04-08,NY PM,oot,"Flat start, then late sell-off",False,0.8543,normal
+2026-04-09,Asia,oot,"Sell-off, then recover",False,0.2996,small
+2026-04-09,London,oot,"Sell-off, then recover",False,0.4235,small
+2026-04-09,NY AM,oot,"Flat start, then late rally",True,0.9479,small
+2026-04-09,NY PM,oot,"Sell-off, then recover",True,0.4953,small
+2026-04-10,Asia,oot,"Early low, rally, hold",True,0.4393,small
+2026-04-10,London,oot,"Flat start, then late rally",True,0.3939,small
+2026-04-10,NY AM,oot,"Rally, then fade",False,0.5867,small
+2026-04-10,NY PM,oot,"Flat start, then late rally",True,0.4582,small
+2026-04-13,Asia,oot,"Early low, rally, hold",True,0.6972,big
+2026-04-13,London,oot,"Flat start, then late rally",True,0.4655,small
+2026-04-13,NY AM,oot,"Early low, rally, hold",True,1.1449,normal
+2026-04-13,NY PM,oot,"Flat start, then late rally",True,1.2515,big
+2026-04-14,Asia,oot,"Rally, then fade",False,0.2315,small
+2026-04-14,London,oot,"Early low, rally, hold",True,0.522,small
+2026-04-14,NY AM,oot,"Early low, rally, hold",True,0.9662,small
+2026-04-14,NY PM,oot,"Early low, rally, hold",True,0.5072,small
+2026-04-15,Asia,oot,"Rally, then fade",False,0.3539,small
+2026-04-15,London,oot,"Rally, then fade",True,0.4398,small
+2026-04-15,NY AM,oot,"Early low, rally, hold",True,0.9808,small
+2026-04-15,NY PM,oot,"Early low, rally, hold",True,1.0507,normal
+2026-04-16,Asia,oot,"Early low, rally, hold",True,0.3098,small
+2026-04-16,London,oot,"Flat start, then late sell-off",False,0.4668,small
+2026-04-16,NY AM,oot,"Sell-off, then recover",True,1.0125,normal
+2026-04-16,NY PM,oot,"Early high, sell-off, base",False,0.7877,normal
+2026-04-17,Asia,oot,"Flat start, then late sell-off",False,0.2181,small
+2026-04-17,London,oot,"Early low, rally, hold",True,0.4591,small
+2026-04-17,NY AM,oot,"Early low, rally, hold",True,1.1876,normal
+2026-04-17,NY PM,oot,"Sell-off, then recover",True,0.5568,small
+2026-04-20,Asia,oot,"Rally, then fade",False,0.3853,small
+2026-04-20,London,oot,"Early low, rally, hold",True,0.4261,small
+2026-04-20,NY AM,oot,"Flat start, then late sell-off",False,0.9697,normal
+2026-04-20,NY PM,oot,"Flat start, then late rally",True,0.6396,normal
+2026-04-21,Asia,oot,"Flat start, then late rally",True,0.221,small
+2026-04-21,London,oot,"Flat start, then late rally",True,0.3895,small
+2026-04-21,NY AM,oot,"Flat start, then late sell-off",False,0.8289,normal
+2026-04-21,NY PM,oot,"Sell-off, then recover",False,0.9071,big
+2026-04-22,Asia,oot,"Early low, rally, hold",True,0.4553,normal
+2026-04-22,London,oot,"Flat start, then late sell-off",True,0.3158,small
+2026-04-22,NY AM,oot,"Early low, rally, hold",True,0.735,small
+2026-04-22,NY PM,oot,"Flat start, then late rally",True,0.6625,normal
+2026-04-23,Asia,oot,"Flat start, then late sell-off",False,0.9294,big
+2026-04-23,London,oot,"Sell-off, then recover",True,0.5875,normal
+2026-04-23,NY AM,oot,"Flat start, then late rally",True,0.7362,small
+2026-04-23,NY PM,oot,"Sell-off, then recover",False,1.6139,big
+2026-04-24,Asia,oot,"Rally, then fade",True,0.4419,normal
+2026-04-24,London,oot,"Flat start, then late rally",True,1.1048,big
+2026-04-24,NY AM,oot,"Flat start, then late rally",True,1.0531,normal
+2026-04-24,NY PM,oot,"Flat start, then late rally",True,0.3741,small
+2026-04-27,Asia,oot,"Early low, rally, hold",True,0.6415,big
+2026-04-27,London,oot,"Flat start, then late rally",True,0.4089,small
+2026-04-27,NY AM,oot,"Early high, sell-off, base",False,0.6741,small
+2026-04-27,NY PM,oot,"Early low, rally, hold",True,0.391,small
+2026-04-28,Asia,oot,"Flat start, then late sell-off",False,0.5894,big
+2026-04-28,London,oot,"Flat start, then late sell-off",False,1.0881,big
+2026-04-28,NY AM,oot,"Rally, then fade",False,0.895,normal
+2026-04-28,NY PM,oot,"Early low, rally, hold",True,0.7263,normal
+2026-04-29,Asia,oot,"Early low, rally, hold",True,0.4426,normal
+2026-04-29,London,oot,"Sell-off, then recover",False,0.4369,normal
+2026-04-29,NY AM,oot,"Sell-off, then recover",False,0.7018,small
+2026-04-29,NY PM,oot,"Rally, then fade",False,1.1748,big
+2026-04-30,Asia,oot,"Flat start, then late sell-off",False,1.4596,big
+2026-04-30,London,oot,"Early low, rally, hold",True,1.135,big
+2026-04-30,NY AM,oot,"Early high, sell-off, base",False,1.4094,big
+2026-04-30,NY PM,oot,"Early low, rally, hold",True,1.0013,big
+2026-05-01,Asia,oot,"Rally, then fade",True,0.3553,normal
+2026-05-01,London,oot,"Early high, sell-off, base",False,0.334,small
+2026-05-01,NY AM,oot,"Early low, rally, hold",True,1.3423,big
+2026-05-01,NY PM,oot,"Flat start, then late sell-off",False,0.5226,normal
+2026-05-04,Asia,oot,"Early low, rally, hold",True,0.5943,big
+2026-05-04,London,oot,"Flat start, then late sell-off",False,1.0345,big
+2026-05-04,NY AM,oot,"Flat start, then late sell-off",False,0.8759,normal
+2026-05-04,NY PM,oot,"Early low, rally, hold",True,0.7419,normal
+2026-05-05,Asia,oot,"Early low, rally, hold",True,0.463,normal
+2026-05-05,London,oot,"Early low, rally, hold",True,0.5053,normal
+2026-05-05,NY AM,oot,"Early low, rally, hold",True,0.7918,normal
+2026-05-05,NY PM,oot,"Flat start, then late rally",True,0.5573,normal
+2026-05-06,Asia,oot,"Sell-off, then recover",False,0.4837,big
+2026-05-06,London,oot,"Flat start, then late rally",True,1.1788,big
+2026-05-06,NY AM,oot,"Flat start, then late rally",True,0.8786,normal
+2026-05-06,NY PM,oot,"Flat start, then late rally",True,1.0075,big
+2026-05-07,Asia,oot,"Flat start, then late rally",True,0.3165,small
+2026-05-07,London,oot,"Rally, then fade",True,0.4326,normal
+2026-05-07,NY AM,oot,"Early low, rally, hold",True,0.824,normal
+2026-05-07,NY PM,oot,"Sell-off, then recover",False,0.8207,big
+2026-05-08,Asia,oot,"Early low, rally, hold",True,0.7749,big
+2026-05-08,London,oot,"Early low, rally, hold",True,0.4565,normal
+2026-05-08,NY AM,oot,"Early low, rally, hold",True,1.2397,big
+2026-05-08,NY PM,oot,"Flat start, then late rally",True,0.6732,normal
+2026-05-11,Asia,oot,"Rally, then fade",True,0.5283,big
+2026-05-11,London,oot,"Sell-off, then recover",True,0.4289,normal
+2026-05-11,NY AM,oot,"Flat start, then late rally",True,0.7786,small
+2026-05-11,NY PM,oot,"Flat start, then late sell-off",False,0.5608,normal
+2026-05-12,Asia,oot,"Early high, sell-off, base",False,0.7709,big
+2026-05-12,London,oot,"Flat start, then late sell-off",False,0.5438,normal
+2026-05-12,NY AM,oot,"Flat start, then late sell-off",False,1.6029,big
+2026-05-12,NY PM,oot,"Flat start, then late rally",True,1.5473,big
+2026-05-13,Asia,oot,"Early low, rally, hold",True,0.8733,big
+2026-05-13,London,oot,"Early low, rally, hold",True,0.5376,normal
+2026-05-13,NY AM,oot,"Sell-off, then recover",False,1.1228,normal
+2026-05-13,NY PM,oot,"Early low, rally, hold",True,0.9084,big
+2026-05-14,Asia,oot,"Flat start, then late sell-off",True,0.6049,big
+2026-05-14,London,oot,"Early high, sell-off, base",False,0.5413,normal
+2026-05-14,NY AM,oot,"Early low, rally, hold",True,1.1019,normal
+2026-05-14,NY PM,oot,"Sell-off, then recover",False,0.6276,normal
+2026-05-15,Asia,oot,"Flat start, then late sell-off",False,1.5265,big
+2026-05-15,London,oot,"Early high, sell-off, base",False,0.9981,big
+2026-05-15,NY AM,oot,"Flat start, then late rally",True,1.0015,normal
+2026-05-15,NY PM,oot,"Flat start, then late sell-off",False,1.2832,big
+2026-05-18,Asia,oot,"Early high, sell-off, base",False,1.1032,big
+2026-05-18,London,oot,"Early low, rally, hold",True,0.977,big
+2026-05-18,NY AM,oot,"Early high, sell-off, base",False,1.639,big
+2026-05-18,NY PM,oot,"Sell-off, then recover",True,1.032,big
+2026-05-19,Asia,oot,"Early high, sell-off, base",False,1.0409,big
+2026-05-19,London,oot,"Early high, sell-off, base",False,0.9996,big
+2026-05-19,NY AM,oot,"Early high, sell-off, base",False,1.4036,big
+2026-05-19,NY PM,oot,"Rally, then fade",True,1.1625,big
+2026-05-20,Asia,oot,"Sell-off, then recover",True,0.7852,big
+2026-05-20,London,oot,"Early low, rally, hold",True,0.715,big
+2026-05-20,NY AM,oot,"Flat start, then late rally",True,1.3307,big
+2026-05-20,NY PM,oot,"Rally, then fade",False,0.6392,normal
+2026-05-21,Asia,oot,"Early low, rally, hold",True,0.9446,big
+2026-05-21,London,oot,"Rally, then fade",False,0.9271,big
+2026-05-21,NY AM,oot,"Sell-off, then recover",True,0.7281,small
+2026-05-21,NY PM,oot,"Early low, rally, hold",True,1.1831,big
+2026-05-22,Asia,oot,"Sell-off, then recover",True,0.3902,small
+2026-05-22,London,oot,"Early high, sell-off, base",False,0.7759,big
+2026-05-22,NY AM,oot,"Flat start, then late rally",True,0.7633,small
+2026-05-22,NY PM,oot,"Flat start, then late sell-off",False,0.8312,normal
+2026-05-25,Asia,oot,"Early low, rally, hold",True,0.6366,big
+2026-05-25,London,oot,"Sell-off, then recover",True,0.3329,small
+2026-05-25,NY AM,oot,"Flat start, then late sell-off",False,0.2794,small
+2026-05-26,Asia,oot,"Early high, sell-off, base",False,0.4375,normal
+2026-05-26,London,oot,"Flat start, then late rally",True,0.5737,normal
+2026-05-26,NY AM,oot,"Early low, rally, hold",True,0.9778,normal
+2026-05-26,NY PM,oot,"Early low, rally, hold",True,0.6357,normal
+2026-05-27,Asia,oot,"Rally, then fade",True,0.3995,normal
+2026-05-27,London,oot,"Early low, rally, hold",True,0.8014,big
+2026-05-27,NY AM,oot,"Early high, sell-off, base",False,1.657,big
+2026-05-27,NY PM,oot,"Flat start, then late rally",True,0.7842,normal
+2026-05-28,Asia,oot,"Flat start, then late sell-off",False,1.0878,big
+2026-05-28,London,oot,"Rally, then fade",True,0.4498,normal
+2026-05-28,NY AM,oot,"Flat start, then late rally",True,1.2457,big
+2026-05-28,NY PM,oot,"Early low, rally, hold",True,0.3502,small
+2026-05-29,Asia,oot,"Sell-off, then recover",True,0.3664,small
+2026-05-29,London,oot,"Sell-off, then recover",True,0.3515,small
+2026-05-29,NY AM,oot,"Rally, then fade",True,0.8764,normal
+2026-05-29,NY PM,oot,"Sell-off, then recover",True,0.5162,small
+2026-06-01,Asia,oot,"Early low, rally, hold",True,0.4761,normal
+2026-06-01,London,oot,"Early high, sell-off, base",False,0.484,normal
+2026-06-01,NY AM,oot,"Sell-off, then recover",True,0.8625,normal
+2026-06-01,NY PM,oot,"Rally, then fade",True,0.7967,normal
+2026-06-02,Asia,oot,"Early high, sell-off, base",True,0.582,big
+2026-06-02,London,oot,"Early low, rally, hold",True,0.3839,small
+2026-06-02,NY AM,oot,"Flat start, then late rally",True,0.8974,normal
+2026-06-02,NY PM,oot,"Flat start, then late rally",True,0.5368,small
+2026-06-03,Asia,oot,"Sell-off, then recover",False,0.5512,big
+2026-06-03,London,oot,"Early low, rally, hold",True,0.404,normal
+2026-06-03,NY AM,oot,"Sell-off, then recover",False,1.0128,normal
+2026-06-03,NY PM,oot,"Rally, then fade",False,0.7074,normal
+2026-06-04,Asia,oot,"Early low, rally, hold",True,0.586,big
+2026-06-04,London,oot,"Early high, sell-off, base",False,1.2474,big
+2026-06-04,NY AM,oot,"Flat start, then late rally",True,1.0519,normal
+2026-06-04,NY PM,oot,"Rally, then fade",False,0.6913,normal
+2026-06-05,Asia,oot,"Early high, sell-off, base",False,1.0505,big
+2026-06-05,London,oot,"Early low, rally, hold",False,0.653,big
+2026-06-05,NY AM,oot,"Early high, sell-off, base",False,1.8011,big
+2026-06-05,NY PM,oot,"Flat start, then late sell-off",False,2.9637,big
+2026-06-08,Asia,oot,"Rally, then fade",True,1.3601,big
+2026-06-08,London,oot,"Flat start, then late rally",True,1.5086,big
+2026-06-08,NY AM,oot,"Flat start, then late rally",True,1.4009,big
+2026-06-08,NY PM,oot,"Flat start, then late sell-off",False,1.0647,big
+2026-06-09,Asia,oot,"Early low, rally, hold",True,1.1826,big
+2026-06-09,London,oot,"Early low, rally, hold",True,0.545,normal
+2026-06-09,NY AM,oot,"Flat start, then late sell-off",False,3.931,big
+2026-06-09,NY PM,oot,"Early low, rally, hold",True,3.375,big
+2026-06-10,Asia,oot,"Flat start, then late sell-off",False,1.086,big
+2026-06-10,London,oot,"Early high, sell-off, base",False,1.3958,big
+2026-06-10,NY AM,oot,"Rally, then fade",True,2.1722,big
+2026-06-10,NY PM,oot,"Flat start, then late sell-off",False,1.6895,big
+2026-06-11,Asia,oot,"Early low, rally, hold",True,1.8954,big
+2026-06-11,London,oot,"Early low, rally, hold",True,0.8714,normal
+2026-06-11,NY AM,oot,"Rally, then fade",False,1.6332,normal
+2026-06-11,NY PM,oot,"Early low, rally, hold",True,3.0,big
+2026-06-12,Asia,oot,"Flat start, then late sell-off",False,0.9151,big
+2026-06-12,London,oot,"Early low, rally, hold",True,1.4115,big
+2026-06-12,NY AM,oot,"Sell-off, then recover",False,1.7883,big
+2026-06-12,NY PM,oot,"Early low, rally, hold",True,1.1659,normal
+2026-06-15,Asia,oot,"Early low, rally, hold",True,0.8707,big
+2026-06-15,London,oot,"Flat start, then late rally",True,0.3889,small
+2026-06-15,NY AM,oot,"Early low, rally, hold",True,1.1389,small
+2026-06-15,NY PM,oot,"Early high, sell-off, base",False,0.3238,small
+2026-06-16,Asia,oot,"Sell-off, then recover",False,0.3392,small
+2026-06-16,London,oot,"Flat start, then late rally",True,0.577,small
+2026-06-16,NY AM,oot,"Flat start, then late sell-off",False,1.7615,normal
+2026-06-16,NY PM,oot,"Flat start, then late sell-off",False,0.9937,normal
+2026-06-17,Asia,oot,"Early low, rally, hold",True,0.7225,normal
+2026-06-17,London,oot,"Flat start, then late sell-off",False,0.6451,small
+2026-06-17,NY AM,oot,"Sell-off, then recover",True,0.8581,small
+2026-06-17,NY PM,oot,"Flat start, then late sell-off",False,1.9606,big
+2026-06-18,Asia,oot,"Early low, rally, hold",True,0.7053,normal
+2026-06-18,London,oot,"Early low, rally, hold",True,0.593,small
+2026-06-18,NY AM,oot,"Early low, rally, hold",True,0.9359,small
+2026-06-18,NY PM,oot,"Flat start, then late rally",True,0.5042,small
+2026-06-19,Asia,oot,"Flat start, then late sell-off",False,1.0282,big
+2026-06-19,London,oot,"Rally, then fade",True,0.6118,small
+2026-06-19,NY AM,oot,"Early low, rally, hold",True,0.5876,small
+2026-06-22,Asia,oot,"Early low, rally, hold",True,1.073,big
+2026-06-22,London,oot,"Rally, then fade",True,0.6201,small
+2026-06-22,NY AM,oot,"Flat start, then late sell-off",False,1.3875,small
+2026-06-22,NY PM,oot,"Early low, rally, hold",True,0.5719,small
+2026-06-23,Asia,oot,"Flat start, then late sell-off",False,1.7756,big
+2026-06-23,London,oot,"Early high, sell-off, base",False,1.2663,big
+2026-06-23,NY AM,oot,"Rally, then fade",False,1.4411,small
+2026-06-23,NY PM,oot,"Early high, sell-off, base",False,1.136,normal
+2026-06-24,Asia,oot,"Rally, then fade",True,1.0318,normal
+2026-06-24,London,oot,"Flat start, then late sell-off",True,0.4435,small
+2026-06-24,NY AM,oot,"Sell-off, then recover",False,1.2809,small
+2026-06-24,NY PM,oot,"Sell-off, then recover",True,3.0009,big
+2026-06-25,Asia,oot,"Sell-off, then recover",True,0.7013,small
+2026-06-25,London,oot,"Rally, then fade",True,0.4702,small
+2026-06-25,NY AM,oot,"Early high, sell-off, base",False,3.2127,big
+2026-06-25,NY PM,oot,"Sell-off, then recover",True,1.1328,small
+2026-06-26,Asia,oot,"Early high, sell-off, base",False,2.4673,big
+2026-06-26,London,oot,"Rally, then fade",True,0.9335,normal
+2026-06-26,NY AM,oot,"Flat start, then late rally",True,1.8211,normal
+2026-06-26,NY PM,oot,"Flat start, then late sell-off",False,1.5023,normal
+2026-06-29,Asia,oot,"Sell-off, then recover",True,1.0826,normal
+2026-06-29,London,oot,"Early low, rally, hold",True,0.6201,small
+2026-06-29,NY AM,oot,"Sell-off, then recover",True,1.9306,normal
+2026-06-29,NY PM,oot,"Early low, rally, hold",True,0.7884,small
+2026-06-30,Asia,oot,"Flat start, then late rally",True,0.9405,normal
+2026-06-30,London,oot,"Sell-off, then recover",False,0.5196,small
+2026-06-30,NY AM,oot,"Early low, rally, hold",True,1.6092,normal
+2026-06-30,NY PM,oot,"Rally, then fade",True,0.4834,small
+2026-07-01,Asia,oot,"Flat start, then late sell-off",False,0.6096,small
+2026-07-01,London,oot,"Sell-off, then recover",False,0.4765,small
+2026-07-01,NY AM,oot,"Sell-off, then recover",False,1.0119,small
+2026-07-01,NY PM,oot,"Flat start, then late sell-off",False,0.9114,small
+2026-07-02,Asia,oot,"Early low, rally, hold",False,0.9532,big
+2026-07-02,London,oot,"Sell-off, then recover",False,0.841,normal
+2026-07-02,NY AM,oot,"Flat start, then late sell-off",False,2.3614,big
+2026-07-02,NY PM,oot,"Sell-off, then recover",False,1.2122,normal
+2026-07-03,Asia,oot,"Early low, rally, hold",True,1.0788,big
+2026-07-03,London,oot,"Flat start, then late rally",True,0.2917,small
+2026-07-03,NY AM,oot,"Rally, then fade",True,0.2667,small
+2026-07-06,Asia,oot,"Early high, sell-off, base",False,1.0961,big
+2026-07-06,London,oot,"Early low, rally, hold",True,0.5379,small
+2026-07-06,NY AM,oot,"Early low, rally, hold",True,1.0292,small
+2026-07-06,NY PM,oot,"Early high, sell-off, base",False,0.7041,small
+2026-07-07,Asia,oot,"Flat start, then late sell-off",False,1.2386,big
+2026-07-07,London,oot,"Rally, then fade",False,0.5145,small
+2026-07-07,NY AM,oot,"Early high, sell-off, base",False,1.7071,normal
+2026-07-07,NY PM,oot,"Flat start, then late sell-off",True,1.054,normal
+2026-07-08,Asia,oot,"Rally, then fade",False,0.9963,big
+2026-07-08,London,oot,"Early high, sell-off, base",False,1.7208,big
+2026-07-08,NY AM,oot,"Rally, then fade",True,1.2548,normal
+2026-07-08,NY PM,oot,"Early low, rally, hold",True,1.3996,big
+2026-07-09,Asia,oot,"Rally, then fade",True,0.7307,normal
+2026-07-09,London,oot,"Rally, then fade",True,0.5784,small
+2026-07-09,NY AM,oot,"Flat start, then late rally",True,1.0666,small
+2026-07-09,NY PM,oot,"Early low, rally, hold",True,0.4333,small
+2026-07-10,Asia,oot,"Sell-off, then recover",False,0.5347,small
+2026-07-10,London,oot,"Sell-off, then recover",False,0.5712,small
+2026-07-10,NY AM,oot,"Early low, rally, hold",True,1.0615,small
+2026-07-10,NY PM,oot,"Early low, rally, hold",True,0.4475,small
+2026-07-13,Asia,oot,"Flat start, then late sell-off",False,1.6658,big
+2026-07-13,London,oot,"Early low, rally, hold",True,0.7226,normal
+2026-07-13,NY AM,oot,"Sell-off, then recover",False,0.9036,small
+2026-07-13,NY PM,oot,"Early high, sell-off, base",False,0.851,normal
+2026-07-14,Asia,oot,"Flat start, then late rally",True,1.1148,big
+2026-07-14,London,oot,"Flat start, then late rally",True,0.4224,small
+2026-07-14,NY AM,oot,"Flat start, then late rally",True,1.1954,normal
+2026-07-14,NY PM,oot,"Rally, then fade",True,0.5833,small
+2026-07-15,Asia,oot,"Early low, rally, hold",True,1.0085,big
+2026-07-15,London,oot,"Early high, sell-off, base",False,0.6343,normal
+2026-07-15,NY AM,oot,"Early high, sell-off, base",False,1.582,big
+2026-07-15,NY PM,oot,"Early low, rally, hold",True,1.1689,normal
+2026-07-16,Asia,oot,"Sell-off, then recover",False,0.6848,normal
+2026-07-16,London,oot,"Flat start, then late sell-off",False,1.3095,big
+2026-07-16,NY AM,oot,"Sell-off, then recover",False,0.939,small
+2026-07-16,NY PM,oot,"Early high, sell-off, base",False,1.0777,normal
+2026-07-17,Asia,oot,"Flat start, then late sell-off",False,1.4407,big
+2026-07-17,London,oot,"Sell-off, then recover",False,0.9581,big
+2026-07-17,NY AM,oot,"Flat start, then late rally",True,1.8798,big
+2026-07-17,NY PM,oot,"Flat start, then late sell-off",False,1.1673,normal
+2026-07-20,Asia,oot,"Rally, then fade",False,0.6966,normal
+2026-07-20,London,oot,"Flat start, then late rally",True,1.1924,big
+2026-07-20,NY AM,oot,"Rally, then fade",False,1.0981,small
+2026-07-20,NY PM,oot,"Early high, sell-off, base",False,1.2685,big
+2026-07-21,Asia,oot,"Early low, rally, hold",True,1.385,big
+2026-07-21,London,oot,"Early low, rally, hold",True,0.409,small
+2026-07-21,NY AM,oot,"Flat start, then late rally",True,0.8773,small
+2026-07-21,NY PM,oot,"Rally, then fade",True,0.3777,small
+2026-07-22,Asia,oot,"Flat start, then late sell-off",False,0.6721,normal
+2026-07-22,London,oot,"Sell-off, then recover",False,0.5331,small
+2026-07-22,NY AM,oot,"Early low, rally, hold",True,1.3431,normal
+2026-07-22,NY PM,oot,"Flat start, then late sell-off",False,0.7364,small
+2026-07-23,Asia,oot,"Rally, then fade",True,0.8969,big
+2026-07-23,London,oot,"Flat start, then late sell-off",False,0.7727,normal
+2026-07-23,NY AM,oot,"Flat start, then late sell-off",False,1.848,big
+2026-07-23,NY PM,oot,"Sell-off, then recover",True,1.0345,normal
+2026-07-24,Asia,oot,"Flat start, then late sell-off",False,0.9415,big
+2026-07-24,London,oot,"Early low, rally, hold",True,0.7891,normal
+2026-07-24,NY AM,oot,"Early high, sell-off, base",False,1.5482,big
+2026-07-24,NY PM,oot,"Early high, sell-off, base",False,1.4636,big
+2026-07-27,Asia,oot,"Sell-off, then recover",True,0.7296,normal
+2026-07-27,London,oot,"Rally, then fade",False,0.4104,small
+2026-07-27,NY AM,oot,"Early high, sell-off, base",False,2.654,big
+2026-07-27,NY PM,oot,"Flat start, then late rally",True,0.9612,normal
+2026-07-28,Asia,oot,"Flat start, then late sell-off",False,1.1526,big
+2026-07-28,London,oot,"Rally, then fade",True,0.7621,normal
+2026-07-28,NY AM,oot,"Sell-off, then recover",True,1.6415,big
+2026-07-28,NY PM,oot,"Early high, sell-off, base",False,0.6979,small
+2026-07-29,Asia,oot,"Early high, sell-off, base",True,1.9391,big
+2026-07-29,London,oot,"Early low, rally, hold",True,1.1648,big
+2026-07-29,NY AM,oot,"Early high, sell-off, base",False,1.94,big
+2026-07-29,NY PM,oot,"Rally, then fade",False,3.2633,big
+2026-07-30,Asia,oot,"Rally, then fade",True,1.0046,big
+2026-07-30,London,oot,"Flat start, then late rally",True,1.4834,big
+2026-07-30,NY AM,oot,"Early low, rally, hold",True,1.9866,big
+2026-07-30,NY PM,oot,"Flat start, then late rally",True,1.2821,normal
+2026-07-31,Asia,oot,"Flat start, then late rally",True,0.8047,normal
+2026-07-31,London,oot,"Rally, then fade",False,0.6673,normal
+2026-07-31,NY AM,oot,"Early high, sell-off, base",False,2.2623,big
+2026-07-31,NY PM,oot,"Rally, then fade",True,0.9912,normal
+2026-08-03,Asia,oot,"Early low, rally, hold",True,0.5627,small
+2026-08-03,London,oot,"Flat start, then late sell-off",False,0.899,normal
+2026-08-03,NY AM,oot,"Early low, rally, hold",True,1.7628,normal
+2026-08-03,NY PM,oot,"Early low, rally, hold",True,0.6052,small
+2026-08-04,Asia,oot,"Sell-off, then recover",True,0.8396,normal
+2026-08-04,London,oot,"Flat start, then late rally",True,0.8195,normal
+2026-08-04,NY AM,oot,"Early low, rally, hold",True,1.74,normal
+2026-08-04,NY PM,oot,"Early low, rally, hold",True,0.9951,normal
+2026-08-05,Asia,oot,"Flat start, then late rally",True,0.6312,normal
+2026-08-05,London,oot,"Early high, sell-off, base",False,0.6413,small
+2026-08-05,NY AM,oot,"Flat start, then late sell-off",False,1.2057,small
+2026-08-05,NY PM,oot,"Flat start, then late sell-off",False,1.0391,normal
+2026-08-06,Asia,oot,"Sell-off, then recover",False,0.6591,normal
+2026-08-06,London,oot,"Flat start, then late sell-off",False,0.7336,normal
+2026-08-06,NY AM,oot,"Early low, rally, hold",True,1.5102,normal
+2026-08-06,NY PM,oot,"Rally, then fade",False,0.4303,small
+2026-08-07,Asia,oot,"Early high, sell-off, base",False,0.5589,small
+2026-08-07,London,oot,"Early low, rally, hold",True,0.5191,small
+2026-08-07,NY AM,oot,"Sell-off, then recover",True,1.024,small
+2026-08-07,NY PM,oot,"Sell-off, then recover",True,0.6423,small
+2026-08-10,Asia,oot,"Early low, rally, hold",True,0.4758,small
+2026-08-10,London,oot,"Flat start, then late sell-off",False,0.4611,small
+2026-08-10,NY AM,oot,"Rally, then fade",False,0.6068,small
+2026-08-10,NY PM,oot,"Early high, sell-off, base",False,0.4565,small
+2026-08-11,Asia,oot,"Early low, rally, hold",True,0.6584,normal
+2026-08-11,London,oot,"Flat start, then late rally",True,0.5673,small
+2026-08-11,NY AM,oot,"Early high, sell-off, base",False,0.8036,small
+2026-08-11,NY PM,oot,"Sell-off, then recover",False,0.4998,small
+2026-08-12,Asia,oot,"Early low, rally, hold",True,0.3154,small
+2026-08-12,London,oot,"Early low, rally, hold",True,0.5048,small
+2026-08-12,NY AM,oot,"Flat start, then late sell-off",False,0.8427,small
+2026-08-12,NY PM,oot,"Flat start, then late sell-off",False,0.4274,small
+2026-08-13,Asia,oot,"Flat start, then late rally",True,0.443,small
+2026-08-13,London,oot,"Sell-off, then recover",False,0.2828,small
+2026-08-13,NY AM,oot,"Early low, rally, hold",True,1.5241,big
+2026-08-13,NY PM,oot,"Rally, then fade",True,0.5263,small
+2026-08-14,Asia,oot,"Early high, sell-off, base",False,0.3567,small
+2026-08-14,London,oot,"Early low, rally, hold",True,0.3993,small
+2026-08-14,NY AM,oot,"Flat start, then late sell-off",False,0.8409,small
+2026-08-14,NY PM,oot,"Flat start, then late rally",True,0.36,small
+2026-08-17,Asia,oot,"Flat start, then late rally",True,0.2938,small
+2026-08-17,London,oot,"Rally, then fade",True,0.2709,small
+2026-08-17,NY AM,oot,"Sell-off, then recover",False,0.4408,small
+2026-08-17,NY PM,oot,"Early high, sell-off, base",False,0.6242,small
+2026-08-18,Asia,oot,"Flat start, then late sell-off",False,0.9508,big
+2026-08-18,London,oot,"Early high, sell-off, base",False,0.7012,normal
+2026-08-18,NY AM,oot,"Early high, sell-off, base",False,0.9143,small
+2026-08-18,NY PM,oot,"Early high, sell-off, base",False,0.4167,small
+2026-08-19,Asia,oot,"Rally, then fade",False,0.5674,normal
+2026-08-19,London,oot,"Rally, then fade",True,0.7138,big
+2026-08-19,NY AM,oot,"Sell-off, then recover",True,1.2917,normal
+2026-08-19,NY PM,oot,"Early high, sell-off, base",False,0.6147,small
+2026-08-20,Asia,oot,"Flat start, then late sell-off",False,0.3651,small
+2026-08-20,London,oot,"Flat start, then late sell-off",False,1.1408,big
+2026-08-20,NY AM,oot,"Rally, then fade",False,0.7842,small
+2026-08-20,NY PM,oot,"Early high, sell-off, base",False,0.635,normal
+2026-08-21,Asia,oot,"Early low, rally, hold",True,0.3837,small
+2026-08-21,London,oot,"Flat start, then late rally",True,0.6283,big
+2026-08-21,NY AM,oot,"Early high, sell-off, base",False,1.0814,normal
+2026-08-21,NY PM,oot,"Early high, sell-off, base",False,0.3362,small
+2026-08-24,Asia,oot,"Flat start, then late sell-off",False,0.9952,big
+2026-08-24,London,oot,"Early low, rally, hold",True,0.5693,normal
+2026-08-24,NY AM,oot,"Sell-off, then recover",False,1.0224,normal
+2026-08-24,NY PM,oot,"Flat start, then late sell-off",False,0.5228,small
+2026-08-25,Asia,oot,"Early low, rally, hold",True,0.7692,big
+2026-08-25,London,oot,"Flat start, then late rally",True,0.7304,big
+2026-08-25,NY AM,oot,"Early high, sell-off, base",False,0.9422,normal
+2026-08-25,NY PM,oot,"Sell-off, then recover",True,0.381,small
+2026-08-26,Asia,oot,"Sell-off, then recover",False,0.6573,big
+2026-08-26,London,oot,"Sell-off, then recover",False,0.3206,small
+2026-08-26,NY AM,oot,"Rally, then fade",False,0.6827,small
+2026-08-26,NY PM,oot,"Flat start, then late rally",True,0.9164,big
+2026-08-27,Asia,oot,"Early high, sell-off, base",False,0.7642,big
+2026-08-27,London,oot,"Early low, rally, hold",True,0.8841,big
+2026-08-27,NY AM,oot,"Sell-off, then recover",True,0.7147,normal
+2026-08-27,NY PM,oot,"Sell-off, then recover",True,0.6132,normal
+2026-08-28,Asia,oot,"Rally, then fade",False,0.3881,normal
+2026-08-28,London,oot,"Sell-off, then recover",True,0.2542,small
+2026-08-28,NY AM,oot,"Flat start, then late rally",False,1.0354,big
+2026-08-28,NY PM,oot,"Early high, sell-off, base",False,0.5304,normal
+2026-08-31,Asia,oot,"Flat start, then late rally",True,0.692,big
+2026-08-31,London,oot,"Flat start, then late sell-off",False,0.3725,normal
+2026-08-31,NY AM,oot,"Rally, then fade",False,0.5496,small
+2026-08-31,NY PM,oot,"Flat start, then late rally",True,0.598,normal
+2026-09-01,Asia,oot,"Early high, sell-off, base",True,0.4628,normal
+2026-09-01,London,oot,"Early high, sell-off, base",False,1.3539,big
+2026-09-01,NY AM,oot,"Flat start, then late rally",True,0.9513,big
+2026-09-01,NY PM,oot,"Early high, sell-off, base",False,1.0198,big
+2026-09-02,Asia,oot,"Early high, sell-off, base",False,0.4617,normal
+2026-09-02,London,oot,"Early high, sell-off, base",True,0.6656,big
+2026-09-02,NY AM,oot,"Flat start, then late rally",True,0.6731,small
+2026-09-02,NY PM,oot,"Sell-off, then recover",False,0.2972,small
+2026-09-03,Asia,oot,"Sell-off, then recover",True,0.6168,big
+2026-09-03,London,oot,"Rally, then fade",False,0.6569,big
+2026-09-03,NY AM,oot,"Early low, rally, hold",True,1.5066,big
+2026-09-03,NY PM,oot,"Rally, then fade",False,0.3665,small
+2026-09-04,Asia,oot,"Flat start, then late rally",True,0.5016,normal
+2026-09-04,London,oot,"Early low, rally, hold",True,0.4406,normal
+2026-09-04,NY AM,oot,"Flat start, then late sell-off",False,0.7277,normal
+2026-09-04,NY PM,oot,"Sell-off, then recover",True,0.4328,small
+2026-09-07,Asia,oot,"Flat start, then late rally",True,0.3668,normal
+2026-09-07,London,oot,"Flat start, then late sell-off",False,0.5015,normal
+2026-09-07,NY AM,oot,"Rally, then fade",True,0.3715,small
+2026-09-08,Asia,oot,"Early low, rally, hold",True,0.8112,big
+2026-09-08,London,oot,"Sell-off, then recover",False,0.5783,big
+2026-09-08,NY AM,oot,"Sell-off, then recover",True,0.8843,big
+2026-09-08,NY PM,oot,"Flat start, then late sell-off",False,0.4915,normal
+2026-09-09,Asia,oot,"Early low, rally, hold",True,0.4595,normal
+2026-09-09,London,oot,"Flat start, then late sell-off",False,0.8963,big
+2026-09-09,NY AM,oot,"Rally, then fade",True,0.887,big
+2026-09-09,NY PM,oot,"Early low, rally, hold",True,0.3294,small
+2026-09-10,Asia,oot,"Flat start, then late rally",True,0.4901,big
+2026-09-10,London,oot,"Flat start, then late sell-off",False,0.7792,big
+2026-09-10,NY AM,oot,"Flat start, then late rally",False,0.803,normal
+2026-09-10,NY PM,oot,"Early high, sell-off, base",False,0.4948,normal
+2026-09-11,Asia,oot,"Flat start, then late rally",True,0.6949,big
+2026-09-11,London,oot,"Early low, rally, hold",True,0.425,normal
+2026-09-11,NY AM,oot,"Sell-off, then recover",True,1.0103,big
+2026-09-11,NY PM,oot,"Flat start, then late sell-off",False,0.3701,small
+2026-09-14,Asia,oot,"Early high, sell-off, base",False,0.3704,normal
+2026-09-14,London,oot,"Early high, sell-off, base",False,0.7609,big
+2026-09-14,NY AM,oot,"Flat start, then late rally",True,1.3253,big
+2026-09-14,NY PM,oot,"Rally, then fade",True,0.5972,normal
+2026-09-15,Asia,oot,"Flat start, then late sell-off",False,0.6339,big
+2026-09-15,London,oot,"Sell-off, then recover",True,0.668,big
+2026-09-15,NY AM,oot,"Early high, sell-off, base",False,0.9136,big
+2026-09-15,NY PM,oot,"Sell-off, then recover",False,0.3245,small
+2026-09-16,Asia,oot,"Flat start, then late rally",True,0.4525,normal
+2026-09-16,London,oot,"Flat start, then late rally",True,0.3179,normal
+2026-09-16,NY AM,oot,"Flat start, then late rally",True,0.6323,normal
+2026-09-16,NY PM,oot,"Flat start, then late sell-off",False,1.6475,big
+2026-09-17,Asia,oot,"Early low, rally, hold",True,0.4387,normal
+2026-09-17,London,oot,"Early low, rally, hold",True,0.869,big
+2026-09-17,NY AM,oot,"Sell-off, then recover",True,0.5326,small
+2026-09-17,NY PM,oot,"Rally, then fade",False,0.2992,small
+2026-09-18,Asia,oot,"Flat start, then late rally",True,0.7116,big
+2026-09-18,London,oot,"Rally, then fade",False,0.4833,normal
+2026-09-18,NY AM,oot,"Early high, sell-off, base",False,0.5387,small
+2026-09-18,NY PM,oot,"Flat start, then late rally",True,1.1243,big
+2026-09-21,Asia,oot,"Early low, rally, hold",True,0.3972,normal
+2026-09-21,London,oot,"Early low, rally, hold",True,0.5857,big
+2026-09-21,NY AM,oot,"Early low, rally, hold",True,1.4447,big
+2026-09-21,NY PM,oot,"Early low, rally, hold",True,0.8535,big
+2026-09-22,Asia,oot,"Rally, then fade",False,0.4444,normal
+2026-09-22,London,oot,"Sell-off, then recover",False,0.5865,big
+2026-09-22,NY AM,oot,"Early low, rally, hold",True,0.8188,normal
+2026-09-22,NY PM,oot,"Flat start, then late rally",True,0.5702,normal
+2026-09-23,Asia,oot,"Early high, sell-off, base",False,0.2827,small
+2026-09-23,London,oot,"Flat start, then late sell-off",False,0.593,big
+2026-09-23,NY AM,oot,"Early high, sell-off, base",False,1.196,big
+2026-09-23,NY PM,oot,"Early low, rally, hold",True,0.4423,small
+2026-09-24,Asia,oot,"Flat start, then late sell-off",False,0.6219,big
+2026-09-24,London,oot,"Early high, sell-off, base",False,0.8576,big
+2026-09-24,NY AM,oot,"Rally, then fade",True,0.7206,normal
+2026-09-24,NY PM,oot,"Early low, rally, hold",True,1.0506,big
+2026-09-25,Asia,oot,"Flat start, then late rally",True,0.6175,big
+2026-09-25,London,oot,"Flat start, then late rally",True,0.5235,normal
+2026-09-25,NY AM,oot,"Early high, sell-off, base",False,0.9496,normal
+2026-09-25,NY PM,oot,"Sell-off, then recover",True,0.3678,small
+2026-09-28,Asia,oot,"Early high, sell-off, base",False,0.8777,big
+2026-09-28,London,oot,"Sell-off, then recover",False,0.4828,normal
+2026-09-28,NY AM,oot,"Early high, sell-off, base",False,1.3137,big
+2026-09-28,NY PM,oot,"Rally, then fade",True,0.7323,normal
+2026-09-29,Asia,oot,"Early high, sell-off, base",False,0.7844,big
+2026-09-29,London,oot,"Early low, rally, hold",True,0.925,big
+2026-09-29,NY AM,oot,"Flat start, then late sell-off",False,0.6331,small
+2026-09-29,NY PM,oot,"Early low, rally, hold",True,0.5648,normal
+2026-09-30,Asia,oot,"Early high, sell-off, base",False,0.5413,normal
+2026-09-30,London,oot,"Rally, then fade",False,0.637,big
+2026-09-30,NY AM,oot,"Early low, rally, hold",True,1.2112,big
+2026-09-30,NY PM,oot,"Flat start, then late sell-off",False,0.8428,big
+2026-10-01,Asia,oot,"Flat start, then late rally",True,1.204,big
+2026-10-01,London,oot,"Early high, sell-off, base",False,1.2663,big
+2026-10-01,NY AM,oot,"Early high, sell-off, base",False,1.1674,big
+2026-10-01,NY PM,oot,"Early low, rally, hold",True,1.0706,big
+2026-10-02,Asia,oot,"Flat start, then late rally",True,0.4679,normal
+2026-10-02,London,oot,"Early low, rally, hold",True,0.6348,normal
+2026-10-02,NY AM,oot,"Rally, then fade",True,1.1783,big
+2026-10-02,NY PM,oot,"Sell-off, then recover",False,0.4357,small
+2026-10-05,Asia,oot,"Flat start, then late sell-off",False,0.6426,big
+2026-10-05,London,oot,"Early high, sell-off, base",False,0.4566,normal
+2026-10-05,NY AM,oot,"Early low, rally, hold",True,0.934,normal
+2026-10-05,NY PM,oot,"Early low, rally, hold",True,0.5459,normal
+2026-10-06,Asia,oot,"Rally, then fade",True,0.3255,small
+2026-10-06,London,oot,"Flat start, then late rally",True,0.6238,normal
+2026-10-06,NY AM,oot,"Flat start, then late rally",True,0.5125,small
+2026-10-06,NY PM,oot,"Flat start, then late sell-off",False,0.335,small
+2026-10-07,Asia,oot,"Flat start, then late sell-off",False,0.2771,small
+2026-10-07,London,oot,"Flat start, then late sell-off",False,0.8411,big
+2026-10-07,NY AM,oot,"Flat start, then late rally",True,0.7356,small
+2026-10-07,NY PM,oot,"Early low, rally, hold",True,0.3478,small
+2026-10-08,Asia,oot,"Flat start, then late sell-off",False,0.4614,normal
+2026-10-08,London,oot,"Early high, sell-off, base",False,0.7351,big
+2026-10-08,NY AM,oot,"Rally, then fade",True,0.6846,small
+2026-10-08,NY PM,oot,"Early high, sell-off, base",False,1.6447,big
+2026-10-09,Asia,oot,"Flat start, then late rally",True,0.7218,big
+2026-10-09,London,oot,"Rally, then fade",True,0.4277,normal
+2026-10-09,NY AM,oot,"Early high, sell-off, base",False,0.8396,normal
+2026-10-09,NY PM,oot,"Early low, rally, hold",True,0.3509,small
+2026-10-12,Asia,oot,"Sell-off, then recover",True,0.4208,normal
+2026-10-12,London,oot,"Early high, sell-off, base",False,0.5913,big
+2026-10-12,NY AM,oot,"Early high, sell-off, base",False,0.7462,normal
+2026-10-12,NY PM,oot,"Early high, sell-off, base",False,0.4377,small
+2026-10-13,Asia,oot,"Early high, sell-off, base",False,0.8882,big
+2026-10-13,London,oot,"Early low, rally, hold",False,0.4724,normal
+2026-10-13,NY AM,oot,"Rally, then fade",True,0.7289,normal
+2026-10-13,NY PM,oot,"Sell-off, then recover",True,0.3908,small
+2026-10-14,Asia,oot,"Early low, rally, hold",False,0.4771,normal
+2026-10-14,London,oot,"Rally, then fade",True,0.5089,normal
+2026-10-14,NY AM,oot,"Early high, sell-off, base",False,1.7635,big
+2026-10-14,NY PM,oot,"Early high, sell-off, base",False,0.8754,big
+2026-10-15,Asia,oot,"Early high, sell-off, base",False,0.7068,big
+2026-10-15,London,oot,"Sell-off, then recover",False,0.6443,big
+2026-10-15,NY AM,oot,"Flat start, then late rally",True,1.4732,big
+2026-10-15,NY PM,oot,"Flat start, then late rally",True,0.9579,big
+2026-10-16,Asia,oot,"Flat start, then late rally",True,0.8838,big
+2026-10-16,London,oot,"Flat start, then late sell-off",False,0.5258,normal
+2026-10-16,NY AM,oot,"Early high, sell-off, base",False,1.6108,big
+2026-10-16,NY PM,oot,"Early high, sell-off, base",False,1.4819,big
+2026-10-19,Asia,oot,"Early low, rally, hold",True,0.8129,big
+2026-10-19,London,oot,"Early high, sell-off, base",False,0.4966,normal
+2026-10-19,NY AM,oot,"Flat start, then late rally",True,1.1094,normal
+2026-10-19,NY PM,oot,"Early high, sell-off, base",False,0.7768,normal
+2026-10-20,Asia,oot,"Flat start, then late sell-off",False,0.7639,normal
+2026-10-20,London,oot,"Early high, sell-off, base",False,0.766,big
+2026-10-20,NY AM,oot,"Early low, rally, hold",True,1.7333,big
+2026-10-20,NY PM,oot,"Early high, sell-off, base",True,0.8208,normal
+2026-10-21,Asia,oot,"Rally, then fade",False,0.6226,normal
+2026-10-21,London,oot,"Sell-off, then recover",True,0.6419,normal
+2026-10-21,NY AM,oot,"Flat start, then late rally",True,0.9659,normal
+2026-10-21,NY PM,oot,"Flat start, then late sell-off",False,0.7565,normal
+2026-10-22,Asia,oot,"Flat start, then late sell-off",False,1.1667,big
+2026-10-22,London,oot,"Sell-off, then recover",False,0.5128,normal
+2026-10-22,NY AM,oot,"Early high, sell-off, base",False,1.2435,normal
+2026-10-22,NY PM,oot,"Early high, sell-off, base",False,1.1817,big
+2026-10-23,Asia,oot,"Early low, rally, hold",True,0.6515,normal
+2026-10-23,London,oot,"Rally, then fade",True,0.6959,normal
+2026-10-23,NY AM,oot,"Early low, rally, hold",True,1.1635,normal
+2026-10-23,NY PM,oot,"Early high, sell-off, base",False,0.6981,normal
+2026-10-26,Asia,oot,"Early high, sell-off, base",False,0.9681,big
+2026-10-26,London,oot,"Flat start, then late rally",True,0.9315,big
+2026-10-26,NY AM,oot,"Flat start, then late rally",True,1.3899,big
+2026-10-26,NY PM,oot,"Rally, then fade",True,0.5397,small
+2026-10-27,Asia,oot,"Flat start, then late sell-off",False,0.921,big
+2026-10-27,London,oot,"Flat start, then late rally",True,1.106,big
+2026-10-27,NY AM,oot,"Flat start, then late rally",True,1.1872,normal
+2026-10-27,NY PM,oot,"Early high, sell-off, base",False,0.4205,small
+2026-10-28,Asia,oot,"Flat start, then late rally",True,0.5407,small
+2026-10-28,London,oot,"Rally, then fade",True,0.3293,small
+2026-10-28,NY AM,oot,"Early high, sell-off, base",False,0.62,small
+2026-10-28,NY PM,oot,"Rally, then fade",False,1.6877,big
+2026-10-29,Asia,oot,"Early high, sell-off, base",True,0.9642,big
+2026-10-29,London,oot,"Sell-off, then recover",False,0.6156,normal
+2026-10-29,NY AM,oot,"Sell-off, then recover",True,1.0201,normal
+2026-10-29,NY PM,oot,"Flat start, then late sell-off",False,1.8462,big
+2026-10-30,Asia,oot,"Early high, sell-off, base",False,1.0678,big
+2026-10-30,London,oot,"Flat start, then late sell-off",False,1.0326,big
+2026-10-30,NY AM,oot,"Flat start, then late sell-off",False,0.8672,small
+2026-10-30,NY PM,oot,"Sell-off, then recover",False,1.526,big
+2026-11-02,Asia,oot,"Early low, rally, hold",True,0.5904,small
+2026-11-02,London,oot,"Rally, then fade",False,0.3893,small
+2026-11-02,NY AM,oot,"Rally, then fade",False,0.8961,small
+2026-11-02,NY PM,oot,"Early high, sell-off, base",False,2.0397,big
+2026-11-03,Asia,oot,"Flat start, then late sell-off",False,0.7347,normal
+2026-11-03,London,oot,"Early low, rally, hold",True,0.8451,normal
+2026-11-03,NY AM,oot,"Flat start, then late rally",True,0.8733,small
+2026-11-03,NY PM,oot,"Sell-off, then recover",True,0.7493,small
+2026-11-04,Asia,oot,"Sell-off, then recover",False,2.7477,big
+2026-11-04,London,oot,"Early low, rally, hold",True,1.7117,big
+2026-11-04,NY AM,oot,"Rally, then fade",True,2.4956,big
+2026-11-04,NY PM,oot,"Flat start, then late sell-off",False,0.924,normal
+2026-11-05,Asia,oot,"Early high, sell-off, base",False,1.4362,big
+2026-11-05,London,oot,"Early low, rally, hold",True,0.7717,normal
+2026-11-05,NY AM,oot,"Early high, sell-off, base",False,5.801,big
+2026-11-05,NY PM,oot,"Flat start, then late sell-off",False,2.2467,big
+2026-11-06,Asia,oot,"Early low, rally, hold",True,2.0208,big
+2026-11-06,London,oot,"Early low, rally, hold",True,1.6546,big
+2026-11-06,NY AM,oot,"Rally, then fade",True,1.4291,small
+2026-11-06,NY PM,oot,"Rally, then fade",False,1.0315,normal
+2026-11-09,Asia,oot,"Early low, rally, hold",True,1.6194,big
+2026-11-09,London,oot,"Early low, rally, hold",True,2.3163,big
+2026-11-09,NY AM,oot,"Early low, rally, hold",True,2.8686,big
+2026-11-09,NY PM,oot,"Flat start, then late rally",True,0.8531,small
+2026-11-10,Asia,oot,"Early high, sell-off, base",False,0.8549,small
+2026-11-10,London,oot,"Flat start, then late sell-off",False,0.6227,small
+2026-11-10,NY AM,oot,"Rally, then fade",False,1.7906,normal
+2026-11-10,NY PM,oot,"Flat start, then late rally",True,1.4476,normal
+2026-11-11,Asia,oot,"Early low, rally, hold",True,1.295,normal
+2026-11-11,London,oot,"Early low, rally, hold",True,0.7773,small
+2026-11-11,NY AM,oot,"Flat start, then late rally",True,1.4821,small
+2026-11-11,NY PM,oot,"Flat start, then late sell-off",False,0.9533,small
+2026-11-12,Asia,oot,"Rally, then fade",False,0.8315,small
+2026-11-12,London,oot,"Rally, then fade",False,0.5133,small
+2026-11-12,NY AM,oot,"Early low, rally, hold",True,2.2656,big
+2026-11-12,NY PM,oot,"Early high, sell-off, base",False,0.9569,small
+2026-11-13,Asia,oot,"Flat start, then late sell-off",False,1.1762,normal
+2026-11-13,London,oot,"Flat start, then late rally",True,0.7989,small
+2026-11-13,NY AM,oot,"Early high, sell-off, base",False,3.1298,big
+2026-11-13,NY PM,oot,"Rally, then fade",True,1.2407,normal
+2026-11-16,Asia,oot,"Early high, sell-off, base",False,2.1573,big
+2026-11-16,London,oot,"Flat start, then late sell-off",False,1.0784,normal
+2026-11-16,NY AM,oot,"Early high, sell-off, base",False,1.3628,small
+2026-11-16,NY PM,oot,"Early high, sell-off, base",False,1.1605,normal
+2026-11-17,Asia,oot,"Rally, then fade",False,0.9965,small
+2026-11-17,London,oot,"Sell-off, then recover",True,1.4025,normal
+2026-11-17,NY AM,oot,"Flat start, then late sell-off",False,2.8243,big
+2026-11-17,NY PM,oot,"Flat start, then late rally",True,1.7665,normal
+2026-11-18,Asia,oot,"Early high, sell-off, base",False,1.4291,normal
+2026-11-18,London,oot,"Rally, then fade",False,0.9346,small
+2026-11-18,NY AM,oot,"Flat start, then late sell-off",False,1.4847,small
+2026-11-18,NY PM,oot,"Sell-off, then recover",True,1.061,small
+2026-11-19,Asia,oot,"Flat start, then late rally",True,1.4404,normal
+2026-11-19,London,oot,"Flat start, then late rally",True,0.733,small
+2026-11-19,NY AM,oot,"Flat start, then late sell-off",False,3.1448,big
+2026-11-19,NY PM,oot,"Early high, sell-off, base",False,2.5578,big
+2026-11-20,Asia,oot,"Early high, sell-off, base",False,1.1375,normal
+2026-11-20,London,oot,"Flat start, then late sell-off",False,1.4083,normal
+2026-11-20,NY AM,oot,"Flat start, then late sell-off",False,3.4239,big
+2026-11-20,NY PM,oot,"Flat start, then late sell-off",False,3.0558,big
+2026-11-23,Asia,oot,"Sell-off, then recover",False,1.2923,normal
+2026-11-23,London,oot,"Rally, then fade",True,1.1144,normal
+2026-11-23,NY AM,oot,"Early low, rally, hold",True,4.9545,big
+2026-11-23,NY PM,oot,"Sell-off, then recover",False,0.9705,small
+2026-11-24,Asia,oot,"Rally, then fade",True,1.2298,small
+2026-11-24,London,oot,"Early high, sell-off, base",False,2.5785,big
+2026-11-24,NY AM,oot,"Flat start, then late sell-off",False,1.9413,small
+2026-11-24,NY PM,oot,"Sell-off, then recover",True,1.2932,small

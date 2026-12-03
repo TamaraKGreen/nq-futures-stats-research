@@ -49,7 +49,11 @@ def wide():
     # prior day's NY PM shape for London <- prior NY PM is not used; Asia's predecessor is the prior NY PM
     w["shape_prevNYPM"] = w["shape_NYPM"].shift(1)
     w["period"] = w["period_NYAM"].fillna(w["period_London"]).fillna(w["period_Asia"])
-    return w.reset_index()
+    w = w.reset_index()
+    w["dir_Asia"] = w.bull_Asia.map({True: "Asia up", False: "Asia down"})
+    w["dir_London"] = w.bull_London.map({True: "London up", False: "London down"})
+    w["dir_NYAM"] = w.bull_NYAM.map({True: "NY AM up", False: "NY AM down"})
+    return w
 
 
 def boot(sess, x, B=500):
@@ -98,12 +102,8 @@ def outcomes_for(w, s, prev):
     return o
 
 
-def main():
-    w = wide()
-    w["dir_Asia"] = w.bull_Asia.map({True: "Asia up", False: "Asia down"})
-    w["dir_London"] = w.bull_London.map({True: "London up", False: "London down"})
-    w["dir_NYAM"] = w.bull_NYAM.map({True: "NY AM up", False: "NY AM down"})
-    specs = [
+def specs():
+    return [
         ("London", "Asia", [("Asia shape", "shape_Asia"), ("prior NY PM shape", "shape_prevNYPM"),
                              ("Asia vs prior NY PM range", "vs_prev_Asia"),
                              ("Asia size", "size_Asia"), ("Asia shape + Asia size", ["shape_Asia", "size_Asia"])]),
@@ -120,9 +120,14 @@ def main():
                              ("NY AM size", "size_NYAM"), ("NY AM shape + NY AM size", ["shape_NYAM", "size_NYAM"]),
                              ("London size + NY AM size", ["size_London", "size_NYAM"])]),
     ]
+
+
+def main():
+    w = wide()
+    specs_ = specs()
     out = [__doc__]
     page = {"shapes": SHAPES, "targets": []}
-    for target, prev, conds in specs:
+    for target, prev, conds in specs_:
         s = target.replace(" ", ""); pv = prev.replace(" ", "")
         oc = outcomes_for(w, s, pv)
         t = table(w, target, conds, oc, "seq")

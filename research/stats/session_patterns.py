@@ -10,7 +10,8 @@ Groups k-means (k = 6, 20 restarts) on dev sessions (to 2022). Holdout sessions 
        each put in the nearest group, so every group has: share in dev, share in holdout, share in a random walk.
        share / RW share > 1 = the shape is more common than chance.
 Output research/output/session_patterns.json (feeds the pattern page), session_patterns.txt, and
-       session_pattern_labels.csv (the shape of every dev / holdout session, used by session_sequences.py).
+       session_pattern_labels.csv (the shape of every session, used by session_sequences.py; OOT sessions, after
+       2025-07-09, are labelled with the same dev groups but used only by session_oot_check.py).
 Size   range in % of the session open, (high - low) / open x 100: mean, median and spread per session and per shape;
        plus the ATR size third (small / normal / big, from session_profiles.py: range / ATR14 against the same
        session's last 250 values) for each shape.
@@ -102,16 +103,17 @@ def main():
     prof = pd.read_parquet(OUT / "session_profiles_nq.parquet")[["sess", "name", "size"]]
     size_of = {(a, b): c for a, b, c in zip(prof.sess, prof.name, prof["size"])}
     for name, s0, s1 in SESS:
-        arr, meta = session_arrays(nq, name, s0, s1)
+        arr, meta = session_arrays(nq, name, s0, s1, include_oot=True)
         y, ok, th, tl, bull, rpct = paths(arr)
         per = meta.period.to_numpy()
         sim, _ = simulate(var_profile(arr, meta))
         ys, oks, ths, tls, bulls, _ = paths(sim)
-        dev = ok & (per == "dev"); hold = ok & (per == "holdout")
+        dev = ok & (per == "dev"); hold = ok & (per == "holdout"); oot = ok & (per == "oot")
         size = np.array([size_of.get((d, name)) for d in meta.sess], dtype=object)
         yrs = pd.DatetimeIndex(meta.sess).year.to_numpy()
         cen, lab = kmeans(y[dev], a.k)
         lab_h, lab_r = nearest(y[hold], cen), nearest(ys[oks], cen)
+        lab_o = nearest(y[oot], cen)                      # out-of-time: labelled with the same groups, used only by session_oot_check.py
         L = (s1 - s0) % 1440
         groups = []
         for j in range(a.k):
@@ -134,7 +136,7 @@ def main():
         if a.k == len(SHAPES):
             name_groups(groups)
         id2shape = {g["id"]: g.get("shape", str(g["id"])) for g in groups}
-        for msk, lb in [(dev, lab), (hold, lab_h)]:
+        for msk, lb in [(dev, lab), (hold, lab_h), (oot, lab_o)]:
             labels.append(pd.DataFrame({"sess": meta.sess.to_numpy()[msk], "session": name,
                                         "period": per[msk], "shape": [id2shape[j] for j in lb],
                                         "bull": bull[msk], "range_pct": np.round(rpct[msk], 4), "size": size[msk]}))
@@ -142,8 +144,8 @@ def main():
                           "q25": float(np.percentile(rpct[msk], 25)), "q75": float(np.percentile(rpct[msk], 75)),
                           "q90": float(np.percentile(rpct[msk], 90)), "n": int(msk.sum())}
         size_pct = {"dev": rs(dev), "holdout": rs(hold),
-                    "by_year": {int(y): {"median": float(np.median(rpct[ok & (yrs == y)])), "mean": float(np.mean(rpct[ok & (yrs == y)]))}
-                                for y in sorted(set(yrs[ok & ((per == "dev") | (per == "holdout"))]))},
+                    "by_year": {int(y): {"median": float(np.median(rpct[(dev | hold) & (yrs == y)])), "mean": float(np.mean(rpct[(dev | hold) & (yrs == y)]))}
+                                for y in sorted(set(yrs[dev | hold]))},
                     "by_third": {z: rs(dev & (size == z)) for z in ["small", "normal", "big"]}}
         result["sessions"].append({"name": name, "start": s0, "minutes": L, "n_dev": int(dev.sum()),
                                    "n_hold": int(hold.sum()), "groups": groups, "size_pct": size_pct})

@@ -46,8 +46,8 @@ RNG = np.random.default_rng(17)
 
 
 # ------------------------------------------------------------------------------------------------- data
-def session_arrays(df, name, a, b):
-    """Minute arrays (n_sessions x length) of open/high/low/close, NaN where no bar."""
+def session_arrays(df, name, a, b, include_oot=False):
+    """Minute arrays (n_sessions x length) of open/high/low/close, NaN where no bar. OOT sessions only if asked."""
     naive = df.ts.dt.tz_localize(None)
     mod = (naive.dt.hour * 60 + naive.dt.minute).to_numpy()
     m = ((mod >= a) | (mod < b)) if a > b else ((mod >= a) & (mod < b))
@@ -60,8 +60,8 @@ def session_arrays(df, name, a, b):
     for k, col in zip("ohlc", ["open", "high", "low", "close"]):
         arr[k][ids, el] = d[col].to_numpy()
     cov = (~np.isnan(arr["c"])).mean(1)
-    keep = (cov >= 0.4) & (uniq <= HOLD_END)
-    per = np.where(uniq <= DEV_END, "dev", "holdout")
+    keep = (cov >= 0.4) & ((uniq <= HOLD_END) | include_oot)
+    per = np.where(uniq <= DEV_END, "dev", np.where(uniq <= HOLD_END, "holdout", "oot"))
     return {k: v[keep] for k, v in arr.items()}, pd.DataFrame({"sess": uniq[keep], "period": per[keep]})
 
 

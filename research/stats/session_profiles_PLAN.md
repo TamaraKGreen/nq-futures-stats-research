@@ -4,7 +4,7 @@
 how the sessions relate to one another: profile to profile, size to size, direction to direction, and each
 session's prices against the earlier sessions' levels. Keep only what beats chance and holds out of sample.
 
-Status: decisions in section 8 settled; phases 1-2 done (`research/output/session_profiles_phase1_nq.txt`, `session_profiles_phase2_nq.txt`); phase 3 next.
+Status: decisions in section 8 settled; phases 1-2 done (`research/output/session_profiles_phase1_nq.txt`, `session_profiles_phase2_nq.txt`); shapes, sequences and the size forecast added (`session_patterns.py`, `session_sequences.py`, `session_size_forecast.py`). **OOT window looked at once (2026-12-03)** for every stat that had survived dev + holdout: `research/output/session_oot_check.txt` (`session_oot_check.py`). Phase 3 (day paths, day high/low, ES/gold on the newer results) not started; any new stat from here on has no untouched window left.
 
 ---
 
