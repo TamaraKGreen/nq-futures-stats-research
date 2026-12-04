@@ -1,0 +1,124 @@
+//@version=6
+indicator("Session delta test")
+per = input.int(0, "period")
+fp = request.footprint(4, 70)
+TZ = "America/New_York"
+hr = hour(time, TZ)
+int sid = hr >= 19 or hr < 2 ? 0 : hr < 8 ? 1 : hr < 12 ? 2 : hr < 17 ? 3 : -1
+var int cur = -1
+var float o = na
+var float h = na
+var float l = na
+var float c = na
+var float dl = na
+var int t0 = 0
+var bool bad = false
+var int pS = -1
+var float pO = na
+var float pH = na
+var float pL = na
+var float pC = na
+var float pD = na
+var int pT = 0
+var bool pBad = false
+var int[] cnt = array.new_int(64, 0)
+int startP = per == 0 ? timestamp(TZ, 2023, 1, 1, 0, 0) : timestamp(TZ, 2025, 7, 10, 0, 0)
+int endP = per == 0 ? timestamp(TZ, 2025, 7, 10, 0, 0) : timestamp(TZ, 2026, 11, 25, 0, 0)
+bool gap = not na(time[1]) and time - time[1] > 3 * 3600000
+if cur != -1 and (sid != cur or gap)
+    if pS != -1 and not bad and not pBad and (pS + 1) % 4 == cur and t0 - pT < 30 * 3600000 and pT >= startP and pT < endP and pC != pO and pD != 0
+        int st = (pC > pO ? 2 : 0) + (pD > 0 ? 1 : 0)
+        int b = (pS * 4 + st) * 4
+        array.set(cnt, b, array.get(cnt, b) + 1)
+        array.set(cnt, b + 1, array.get(cnt, b + 1) + (c > o ? 1 : 0))
+        array.set(cnt, b + 2, array.get(cnt, b + 2) + (h > pH ? 1 : 0))
+        array.set(cnt, b + 3, array.get(cnt, b + 3) + (l < pL ? 1 : 0))
+    pS := cur
+    pO := o
+    pH := h
+    pL := l
+    pC := c
+    pD := dl
+    pT := t0
+    pBad := bad
+    cur := -1
+if sid != -1
+    if cur == -1
+        cur := sid
+        o := open
+        h := high
+        l := low
+        dl := 0.0
+        bad := false
+        t0 := time
+    h := math.max(h, high)
+    l := math.min(l, low)
+    c := close
+    if na(fp)
+        bad := true
+    else
+        dl += fp.delta()
+plot(barstate.islast ? array.get(cnt, 0) : na, "c0")
+plot(barstate.islast ? array.get(cnt, 1) : na, "c1")
+plot(barstate.islast ? array.get(cnt, 2) : na, "c2")
+plot(barstate.islast ? array.get(cnt, 3) : na, "c3")
+plot(barstate.islast ? array.get(cnt, 4) : na, "c4")
+plot(barstate.islast ? array.get(cnt, 5) : na, "c5")
+plot(barstate.islast ? array.get(cnt, 6) : na, "c6")
+plot(barstate.islast ? array.get(cnt, 7) : na, "c7")
+plot(barstate.islast ? array.get(cnt, 8) : na, "c8")
+plot(barstate.islast ? array.get(cnt, 9) : na, "c9")
+plot(barstate.islast ? array.get(cnt, 10) : na, "c10")
+plot(barstate.islast ? array.get(cnt, 11) : na, "c11")
+plot(barstate.islast ? array.get(cnt, 12) : na, "c12")
+plot(barstate.islast ? array.get(cnt, 13) : na, "c13")
+plot(barstate.islast ? array.get(cnt, 14) : na, "c14")
+plot(barstate.islast ? array.get(cnt, 15) : na, "c15")
+plot(barstate.islast ? array.get(cnt, 16) : na, "c16")
+plot(barstate.islast ? array.get(cnt, 17) : na, "c17")
+plot(barstate.islast ? array.get(cnt, 18) : na, "c18")
+plot(barstate.islast ? array.get(cnt, 19) : na, "c19")
+plot(barstate.islast ? array.get(cnt, 20) : na, "c20")
+plot(barstate.islast ? array.get(cnt, 21) : na, "c21")
+plot(barstate.islast ? array.get(cnt, 22) : na, "c22")
+plot(barstate.islast ? array.get(cnt, 23) : na, "c23")
+plot(barstate.islast ? array.get(cnt, 24) : na, "c24")
+plot(barstate.islast ? array.get(cnt, 25) : na, "c25")
+plot(barstate.islast ? array.get(cnt, 26) : na, "c26")
+plot(barstate.islast ? array.get(cnt, 27) : na, "c27")
+plot(barstate.islast ? array.get(cnt, 28) : na, "c28")
+plot(barstate.islast ? array.get(cnt, 29) : na, "c29")
+plot(barstate.islast ? array.get(cnt, 30) : na, "c30")
+plot(barstate.islast ? array.get(cnt, 31) : na, "c31")
+plot(barstate.islast ? array.get(cnt, 32) : na, "c32")
+plot(barstate.islast ? array.get(cnt, 33) : na, "c33")
+plot(barstate.islast ? array.get(cnt, 34) : na, "c34")
+plot(barstate.islast ? array.get(cnt, 35) : na, "c35")
+plot(barstate.islast ? array.get(cnt, 36) : na, "c36")
+plot(barstate.islast ? array.get(cnt, 37) : na, "c37")
+plot(barstate.islast ? array.get(cnt, 38) : na, "c38")
+plot(barstate.islast ? array.get(cnt, 39) : na, "c39")
+plot(barstate.islast ? array.get(cnt, 40) : na, "c40")
+plot(barstate.islast ? array.get(cnt, 41) : na, "c41")
+plot(barstate.islast ? array.get(cnt, 42) : na, "c42")
+plot(barstate.islast ? array.get(cnt, 43) : na, "c43")
+plot(barstate.islast ? array.get(cnt, 44) : na, "c44")
+plot(barstate.islast ? array.get(cnt, 45) : na, "c45")
+plot(barstate.islast ? array.get(cnt, 46) : na, "c46")
+plot(barstate.islast ? array.get(cnt, 47) : na, "c47")
+plot(barstate.islast ? array.get(cnt, 48) : na, "c48")
+plot(barstate.islast ? array.get(cnt, 49) : na, "c49")
+plot(barstate.islast ? array.get(cnt, 50) : na, "c50")
+plot(barstate.islast ? array.get(cnt, 51) : na, "c51")
+plot(barstate.islast ? array.get(cnt, 52) : na, "c52")
+plot(barstate.islast ? array.get(cnt, 53) : na, "c53")
+plot(barstate.islast ? array.get(cnt, 54) : na, "c54")
+plot(barstate.islast ? array.get(cnt, 55) : na, "c55")
+plot(barstate.islast ? array.get(cnt, 56) : na, "c56")
+plot(barstate.islast ? array.get(cnt, 57) : na, "c57")
+plot(barstate.islast ? array.get(cnt, 58) : na, "c58")
+plot(barstate.islast ? array.get(cnt, 59) : na, "c59")
+plot(barstate.islast ? array.get(cnt, 60) : na, "c60")
+plot(barstate.islast ? array.get(cnt, 61) : na, "c61")
+plot(barstate.islast ? array.get(cnt, 62) : na, "c62")
+plot(barstate.islast ? array.get(cnt, 63) : na, "c63")
