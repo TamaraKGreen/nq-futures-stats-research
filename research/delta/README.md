@@ -29,3 +29,16 @@ unchanged: NY AM up + delta agrees -> NY PM takes the NY AM high 72% / 69% vs 45
 the other NY AM cells keep their direction but do not reach p < 0.05 in OOT. Among the 24 OOT comparisons, the only other
 p < 0.05 ones (London up -> NY AM takes London low, 49% vs 76%; NY AM down -> NY PM closes up, 56% vs 35%) were not
 significant in discovery, so they are not counted. Delta agrees with session direction 80.9% (discovery) / 82.7% (OOT).
+
+## TradingView volume vs the repo's NQ feed (2026-12-04)
+Daily `CME_MINI:NQ1!` volume and footprint buy / sell (TradingView, 1D) vs daily sums of
+`nq_1min_2020_2026_oot.parquet`, 2026-01-05 -> 2026-11-24 (224 sessions; the repo's partial sessions are skipped).
+- Total volume: TradingView is a steady ~+1.5% to +3% above the repo feed on normal days. Big gaps only on roll weeks
+  (Mar 13-20, Jun 11-17, Sep 10-17: TradingView's NQ1! switches contract on a different day than the repo's front month)
+  and a few holiday-adjacent sessions (e.g. 2026-01-20 +25%, 2026-02-17 +17%). So volume is reliable, with a small constant offset.
+- Delta: daily TradingView footprint delta vs the repo feed correlates 0.61 (Jan-Apr, aggressor-classified csv rows) and
+  0.64 (May-Nov, NinjaTrader up/down-tick rows); same sign on 63% / 70% of days. TradingView's buy share averages 51.2% vs
+  50.0%, so it leans ~1 point to buyers. The repo's two sources agree with each other at 0.97 (README in research/data),
+  so TradingView's classification is the odd one out: use its delta as a rough lean, not an exact number.
+- Method: a Pine script with the repo's daily totals embedded, matched on trading date and run through the TradingView
+  MCP on 1D bars (only volume and buy / sell come from TradingView).
