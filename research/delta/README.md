@@ -21,3 +21,11 @@ aligned) get exact buy - sell delta. Input `period`: 0 = 2023-01-01 -> 2025-07-0
 - London down + positive delta -> NY AM takes London high 72% vs 48% in discovery (p 0.001), OOT 58% vs 48% (p 0.38): not confirmed.
 - Asia -> London and NY PM -> Asia: nothing survives.
 - 24 comparisons per period; divergent groups are small (OOT n 24-33).
+
+## Re-run check (2026-12-04, later the same day)
+Same script, same symbol / timeframe. Discovery counts came back identical. OOT: 28 of 64 cells moved by 1-2 sessions
+(`session_delta_counts_rerun.json`), so TradingView's footprint / bar history shifts slightly between pulls. Conclusions
+unchanged: NY AM up + delta agrees -> NY PM takes the NY AM high 72% / 69% vs 45% / 47% when delta diverges (OOT p 0.022);
+the other NY AM cells keep their direction but do not reach p < 0.05 in OOT. Among the 24 OOT comparisons, the only other
+p < 0.05 ones (London up -> NY AM takes London low, 49% vs 76%; NY AM down -> NY PM closes up, 56% vs 35%) were not
+significant in discovery, so they are not counted. Delta agrees with session direction 80.9% (discovery) / 82.7% (OOT).
