@@ -4,6 +4,7 @@
 python3 research/scripts/build_15y.py        # 1-minute NQ / ES / GC to 2026-12-09 (~30 s, once)
 python3 research/pivots/validate_prior.py    # checks of the earlier pivot work (~1 min)
 python3 research/pivots/descriptive.py      # descriptive tables -> results/desc_*.csv, desc_summary.txt
+python3 research/pivots/conditional.py      # RTH touch rates by condition -> results/cond_*.csv, cond_summary.txt
 python3 research/pivots/events.py            # one row per period x level (~1 min, not committed)
 python3 research/pivots/analysis.py          # tables -> results/*.csv and results/summary.txt
 ```
@@ -12,12 +13,12 @@ Data: 1-minute NQ 2010-06 / ES 2011-12 / GC 2013-08 to 2026-12-09 (topped up fro
 `DATA.md`). Day = futures day 18:00-17:00 ET; week = Sunday 18:00 - Friday 17:00. Levels come from the prior
 day / week, as TradingView draws them. Periods that straddle a contract roll are dropped (levels from the old
 contract, prices from the new), as are holiday sessions (< 1,000 bars). Fit period (dev) = to 2022, check period
-(oot) = 2023-01 to 2026-12. Code: `core.py` (periods, rolls, formulas), `descriptive.py`, `events.py`, `analysis.py`.
+(oot) = 2023-01 to 2026-12. Code: `core.py` (periods, rolls, formulas), `descriptive.py`, `conditional.py`, `events.py`, `analysis.py`.
 
 ## 1. Descriptive statistics
 
-Plain frequencies: how often each level trades, where the period closes relative to the levels, and when the first
-touch happens. Whole futures day (18:00-17:00 ET) or week, not just RTH. Definitions:
+Plain frequencies: how often each level trades, where the period closes relative to the levels, when the first
+touch happens, and RTH touch rates by condition (1.7). Whole futures day (18:00-17:00 ET) or week, not just RTH. Definitions:
 
 - **touched**: the period's high reaches a level above the open, or its low reaches a level below the open.
 - **closed beyond**: the period's close (17:00 ET; Friday 17:00 for weeks) is on the far side of the level from the open.
@@ -328,6 +329,125 @@ Weekly, NQ (ES / GC within a few points):
 | Cam H4 / L4 | 42% / 39% | 12% / 27% | 5% / 10% | 39% / 32% | 21% / 16% |
 
 The upside / downside asymmetry (R1 47% vs S1 41% daily, 53% vs 41% weekly on NQ) is the market's upward drift.
+
+### 1.7 RTH touch rates by condition
+
+Touch rates of the daily levels in RTH only (09:30-16:00 ET), split by what is already known at the 09:30 open.
+Overnight = 18:00-09:30. Touched in RTH = the RTH high is at or above the level and the RTH low at or below it,
+whichever side of the open the level is on. Days without a full RTH (early closes) are left out: NQ 3,906, ES 3,585,
+GC 2,977 days. "Prior day" is the prior futures day (18:00-17:00), the one the levels are calculated from. Overnight
+move = 09:30 open minus 18:00 open, in units of the prior day's range. Gold's RTH is not its main session, so its
+RTH touch rates are lower throughout. ES and GC tables, 2023+ and the remaining levels: `results/cond_*.csv`,
+`results/cond_summary.txt`.
+
+**1. floor: % touched in RTH, if touched overnight / if not (all years)**
+
+| level | NQ: ON touched | RTH if ON | RTH if not | ES: ON | if ON | if not | GC: ON | if ON | if not |
+|---|---|---|---|---|---|---|---|---|---|
+| R3 | 0.6 | 60 | 4.0 | 0.8 | 69 | 3.6 | 3.6 | 60 | 4.2 |
+| R2 | 3.8 | 72 | 13 | 4.5 | 67 | 12 | 12 | 54 | 7.6 |
+| R1 | 22 | 70 | 30 | 23 | 69 | 29 | 32 | 52 | 15 |
+| PP | 57 | 69 | 40 | 61 | 67 | 38 | 71 | 51 | 22 |
+| S1 | 20 | 67 | 26 | 22 | 68 | 25 | 31 | 49 | 15 |
+| S2 | 5.5 | 72 | 13 | 6.2 | 72 | 13 | 11 | 51 | 7.1 |
+| S3 | 1.3 | 70 | 6.6 | 1.8 | 67 | 6.2 | 3.6 | 50 | 4.2 |
+
+**1. camarilla: % touched in RTH, if touched overnight / if not (all years)**
+
+| level | NQ: ON touched | RTH if ON | RTH if not | ES: ON | if ON | if not | GC: ON | if ON | if not |
+|---|---|---|---|---|---|---|---|---|---|
+| H4 | 16 | 73 | 27 | 17 | 68 | 26 | 27 | 52 | 15 |
+| H3 | 45 | 69 | 40 | 47 | 68 | 37 | 56 | 52 | 21 |
+| H2 | 62 | 69 | 43 | 62 | 68 | 39 | 70 | 50 | 22 |
+| H1 | 78 | 68 | 45 | 79 | 66 | 42 | 86 | 47 | 24 |
+| C | 91 | 66 | 44 | 91 | 64 | 39 | 96 | 46 | 17 |
+| L1 | 74 | 68 | 43 | 77 | 66 | 40 | 84 | 47 | 23 |
+| L2 | 55 | 69 | 41 | 59 | 66 | 40 | 68 | 48 | 23 |
+| L3 | 41 | 69 | 39 | 45 | 67 | 35 | 54 | 49 | 20 |
+| L4 | 16 | 68 | 26 | 19 | 66 | 25 | 28 | 50 | 14 |
+
+**2. overnight move, 18:00 open to 09:30 open, in prior-day ranges (floor, NQ, % touched in RTH)**
+
+| overnight | % of days | R3 | R2 | R1 | PP | S1 | S2 | S3 |
+|---|---|---|---|---|---|---|---|---|
+| up > 0.25 range | 25 | 13 | 38 | 70 | 43 | 17 | 7.3 | 2.1 |
+| up < 0.25 range | 31 | 2.0 | 12 | 42 | 61 | 23 | 7.4 | 2.5 |
+| down < 0.25 range | 24 | 0.8 | 4.6 | 22 | 71 | 40 | 13 | 5.0 |
+| down > 0.25 range | 19 | 0.9 | 4.2 | 14 | 49 | 69 | 46 | 25 |
+
+**2. overnight move, 18:00 open to 09:30 open, in prior-day ranges (camarilla, NQ, % touched in RTH)**
+
+| overnight | % of days | H4 | H3 | H2 | H1 | C | L1 | L2 | L3 | L4 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| up > 0.25 range | 25 | 68 | 67 | 58 | 51 | 43 | 36 | 32 | 26 | 16 |
+| up < 0.25 range | 31 | 33 | 71 | 83 | 85 | 80 | 66 | 53 | 43 | 21 |
+| down < 0.25 range | 24 | 16 | 38 | 53 | 68 | 83 | 90 | 85 | 73 | 37 |
+| down > 0.25 range | 19 | 12 | 23 | 30 | 36 | 44 | 52 | 59 | 69 | 70 |
+
+**3. RTH open vs prior week's high / low (floor, NQ, % touched in RTH)**
+
+| RTH open | % of days | R3 | R2 | R1 | PP | S1 | S2 | S3 |
+|---|---|---|---|---|---|---|---|---|
+| above high | 26 | 7.6 | 24 | 51 | 52 | 25 | 8.6 | 4.4 |
+| upper half | 38 | 4.4 | 15 | 39 | 59 | 36 | 16 | 7.4 |
+| lower half | 24 | 2.8 | 12 | 34 | 58 | 39 | 20 | 9.4 |
+| below low | 12 | 0.9 | 5.9 | 23 | 53 | 42 | 25 | 10 |
+
+**3. RTH open vs prior week's high / low (camarilla, NQ, % touched in RTH)**
+
+| RTH open | % of days | H4 | H3 | H2 | H1 | C | L1 | L2 | L3 | L4 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| above high | 26 | 41 | 59 | 65 | 65 | 64 | 60 | 51 | 44 | 26 |
+| upper half | 38 | 33 | 52 | 59 | 64 | 67 | 63 | 59 | 53 | 34 |
+| lower half | 24 | 31 | 52 | 57 | 60 | 62 | 60 | 56 | 52 | 36 |
+| below low | 12 | 26 | 44 | 55 | 60 | 62 | 59 | 55 | 53 | 38 |
+
+**4. RTH open between which daily levels (floor, NQ, % touched in RTH)**
+
+| RTH open | % of days | R3 | R2 | R1 | PP | S1 | S2 | S3 |
+|---|---|---|---|---|---|---|---|---|
+| R1-R2 | 10 | 17 | 58 | 74 | 31 | 14 | 4.7 | 1.3 |
+| PP-R1 | 49 | 2.9 | 15 | 49 | 59 | 21 | 6.2 | 2.4 |
+| S1-PP | 31 | 0.5 | 4.1 | 21 | 69 | 53 | 20 | 7.1 |
+| S2-S1 | 6.8 | 1.1 | 3.0 | 12 | 38 | 79 | 66 | 29 |
+| S3-S2 | 2.2 | 0.0 | 2.4 | 9.4 | 18 | 38 | 82 | 64 |
+
+**4. RTH open between which daily levels (camarilla, NQ, % touched in RTH)**
+
+| RTH open | % of days | H4 | H3 | H2 | H1 | C | L1 | L2 | L3 | L4 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| H4-H5 | 7.1 | 76 | 43 | 39 | 34 | 32 | 27 | 24 | 20 | 13 |
+| H3-H4 | 16 | 71 | 76 | 64 | 55 | 46 | 38 | 33 | 28 | 17 |
+| H2-H3 | 9.3 | 44 | 90 | 92 | 77 | 66 | 55 | 44 | 34 | 19 |
+| H1-H2 | 11 | 34 | 75 | 92 | 91 | 79 | 62 | 51 | 41 | 18 |
+| C-H1 | 12 | 25 | 60 | 75 | 90 | 92 | 75 | 59 | 47 | 23 |
+| L1-C | 11 | 17 | 42 | 58 | 75 | 92 | 94 | 75 | 61 | 31 |
+| L2-L1 | 8.0 | 15 | 36 | 49 | 64 | 82 | 95 | 92 | 77 | 38 |
+| L3-L2 | 6.9 | 13 | 33 | 46 | 58 | 72 | 81 | 93 | 88 | 46 |
+| L4-L3 | 10 | 13 | 29 | 37 | 46 | 54 | 65 | 75 | 86 | 73 |
+| L5-L4 | 6.0 | 9.3 | 17 | 22 | 27 | 32 | 38 | 45 | 56 | 78 |
+| <L5 | 2.2 | 6.9 | 8.1 | 10 | 11 | 14 | 18 | 20 | 22 | 43 |
+
+**5. RTH open vs prior day's high / low (floor, NQ, % touched in RTH)**
+
+| RTH open | % of days | R3 | R2 | R1 | PP | S1 | S2 | S3 |
+|---|---|---|---|---|---|---|---|---|
+| above high | 20 | 14 | 44 | 67 | 31 | 14 | 4.7 | 1.8 |
+| upper half | 40 | 2.5 | 12 | 44 | 66 | 24 | 6.8 | 2.8 |
+| lower half | 28 | 1.1 | 5.1 | 23 | 72 | 51 | 20 | 7.7 |
+| below low | 12 | 1.1 | 2.5 | 12 | 31 | 67 | 57 | 31 |
+
+**5. RTH open vs prior day's high / low (camarilla, NQ, % touched in RTH)**
+
+| RTH open | % of days | H4 | H3 | H2 | H1 | C | L1 | L2 | L3 | L4 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| above high | 20 | 58 | 63 | 64 | 57 | 49 | 41 | 34 | 27 | 16 |
+| upper half | 40 | 34 | 57 | 64 | 70 | 73 | 68 | 59 | 51 | 26 |
+| lower half | 28 | 26 | 52 | 61 | 68 | 72 | 71 | 68 | 64 | 42 |
+| below low | 12 | 12 | 23 | 30 | 36 | 44 | 52 | 57 | 61 | 64 |
+
+Overall NQ RTH touch rates for reference: PP 56, R1 / S1 39 / 35, R2 / S2 15 / 16; Camarilla H3 / L3 53 / 51,
+H4 / L4 34 / 33. ES is within a few points of NQ in every table.
 
 ## 2. Checks of the earlier work
 
