@@ -50,7 +50,8 @@ else is New York time.
 | `research/data/raw_15y/nq_1min_YYYY.parquet` | 15-year NQ export, one file per year (one week in Feb 2012 is x100 - corrected by the loader, see §10) | **New York local time**, naive `Date` + `Time` strings | 2010-06-06 → 2025-03-14 | yes |
 | `research/data/raw_15y/es_1min_YYYY.parquet` | 15-year ES export | **UTC**, naive `Date` + `Time` strings | 2011-12-04 → 2026-07-31 | yes |
 | `research/data/raw_15y/gc_1min_YYYY.parquet` | 15-year gold (GC) export | **UTC**, naive `Date` + `Time` strings | 2013-07-29 → 2026-07-31 | yes |
-| `research/data/futures_1min_15y.parquet` | NQ + ES + GC combined, built by `build_15y.py` | `America/New_York`, tz-aware `ts` | NQ 2010 → 2026-11-24, ES/GC → 2026-07-31 | **no** (187 MB; rebuild in ~30 s) |
+| `research/data/raw_nt_2026h2.parquet` | NinjaTrader 1-minute pulls (Dec 2026) that top up the 15-year set: ESU6 / ESZ6 and GCZ6 / GCG7 from 2026-07-28, NQZ6 from 2026-11-24. One row per contract per minute; `upVolume` / `downVolume` / `upTicks` / `downTicks` as delivered | **UTC**, tz-aware `ts_utc` | → 2026-12-09 | yes |
+| `research/data/futures_1min_15y.parquet` | NQ + ES + GC combined, built by `build_15y.py` | `America/New_York`, tz-aware `ts` | NQ 2010 / ES 2011 / GC 2013 → 2026-12-09 | **no** (190 MB; rebuild in ~30 s) |
 | `Vix and Volatility study/data/vol_indexes/<SYM>.csv` | Daily VIX, VIX1D, VIX9D, VIX3M, VIX6M, VXN (Cboe), VOLI, SDEX, TDEX (Nations) and S&P 500 / Nasdaq-100 breadth (S5FD, S5TW, S5FI, S5OH, S5TH, NDFD, NDFI), the last two groups via TradingView. See [its README](Vix%20and%20Volatility%20study/data/vol_indexes/README.md) | **dates only** (`YYYY-MM-DD`, US trading day, official close) | VIX 1990 →, Nations 2013-06-21 →, S5FD 2017-01-03 → 2026-11-27. VIX/VXN include a few holiday rows | yes |
 | `Vix and Volatility study/data/vix_futures/vx_settlements.csv.gz` | Daily settlement of every monthly VIX future (VX). See [its README](Vix%20and%20Volatility%20study/data/vix_futures/README.md) | **dates only** (trading day) | 2004-03-26 → 2026-11-27 | yes |
 | `research/data/<sym>_15y_1min_ET.csv` | Optional notebook-format export, built by `build_15y.py --csv` | New York local time, naive `Date` + `Time` | as above | no |
@@ -183,7 +184,7 @@ duplicates, checks OHLC consistency and price scale, adds
 `sess`, and writes `futures_1min_15y.parquet`.
 
 ```bash
-python3 research/scripts/build_15y.py                       # all symbols, NQ extended to 2026-11-24
+python3 research/scripts/build_15y.py                       # all symbols, all extended to 2026-12-09
 python3 research/scripts/build_15y.py --symbols nq es       # some symbols
 python3 research/scripts/build_15y.py --no-extend-nq        # NQ stops where the export does (2025-03-14)
 python3 research/scripts/build_15y.py --csv                 # also write notebook-format CSVs (New York time)

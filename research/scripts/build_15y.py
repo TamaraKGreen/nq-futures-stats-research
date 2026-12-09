@@ -21,6 +21,12 @@ Timezones of the raw files (checked, not assumed):
 research dataset (research/data/nq_1min_2020_2026_*.parquet, raw front-month like the export), so NQ runs to
 2026-11-24. Turn off with --no-extend-nq.
 
+--topup (default on): NinjaTrader 1-minute pulls in research/data/raw_nt_2026h2.parquet (UTC, one row per contract
+per minute) extend every symbol to the session of 2026-12-09: ES and GC from 2026-07-31, NQ from 2026-11-24
+(src = nt). One contract per window, see NT_TOPUP (rolls at the first session where the new contract trades more).
+Checked on the overlap: ES 2,640 bars and NQ 1,320 bars identical to the existing data; GC identical from the
+vendor's own roll to GCZ6 (2026-07-29 20:00 UTC). Turn off with --no-topup.
+
 Prices are as exported (unadjusted front-month for NQ; ES/GC not verified). Anything that compares prices
 across a contract roll (multi-day levels, ATR) should allow for roll gaps.
 
@@ -95,18 +101,51 @@ def nq_extension(after):
         ["symbol", "ts", "open", "high", "low", "close", "volume", "src"]]
 
 
+# NinjaTrader top-up: contract and [start, end) in New York time. End = the open of the session of 2026-12-10,
+# which was still trading when pulled.
+TOPUP = ROOT / "research" / "data" / "raw_nt_2026h2.parquet"
+TOPUP_END = "2026-12-09 18:00"
+NT_TOPUP = {
+    "es": [("ESU6", None, "2026-09-13 18:00"), ("ESZ6", "2026-09-13 18:00", TOPUP_END)],
+    "gc": [("GCZ6", None, "2026-11-24 18:00"), ("GCG7", "2026-11-24 18:00", TOPUP_END)],
+    "nq": [("NQZ6", None, TOPUP_END)],
+}
+
+
+def nt_topup(sym, after):
+    if not TOPUP.exists():
+        return None
+    t = pd.read_parquet(TOPUP)
+    t["ts"] = t.ts_utc.dt.tz_convert(NY)
+    keep = np.zeros(len(t), bool)
+    for c, s, e in NT_TOPUP.get(sym, []):
+        m = (t.contract == c).to_numpy() & (t.ts < pd.Timestamp(e, tz=NY)).to_numpy()
+        if s is not None:
+            m &= (t.ts >= pd.Timestamp(s, tz=NY)).to_numpy()
+        keep |= m
+    t = t[keep & (t.ts > after).to_numpy()]
+    wall = t.ts.dt.tz_localize(None) + pd.Timedelta(hours=6)       # session clock: weekend = Sat/Sun before 18:00
+    t = t[wall.dt.dayofweek < 5]                                     # drops stray weekend prints
+    return pd.DataFrame({"symbol": sym, "ts": t.ts, "open": t.open, "high": t.high, "low": t.low, "close": t.close,
+                         "volume": (t.upVolume + t.downVolume).astype("int64"), "src": "nt"})
+
+
 def add_session(df):
     wall = df.ts.dt.tz_localize(None)
     df["sess"] = (wall + pd.Timedelta(hours=6)).dt.normalize()     # 18:00 ET -> next calendar day
     return df
 
 
-def build(symbols=("nq", "es", "gc"), extend_nq=True, out=OUT):
+def build(symbols=("nq", "es", "gc"), extend_nq=True, topup=True, out=OUT):
     parts = []
     for sym in symbols:
         d = read_raw(sym)
         if sym == "nq" and extend_nq:
             d = pd.concat([d, nq_extension(d.ts.max())], ignore_index=True)
+        if topup and (sym != "nq" or extend_nq):
+            x = nt_topup(sym, d.ts.max())
+            if x is not None:
+                d = pd.concat([d, x], ignore_index=True)
         d = d.drop_duplicates(["ts"], keep="first").sort_values("ts")
         bad = (d.high < d[["open", "close"]].max(axis=1)) | (d.low > d[["open", "close"]].min(axis=1))
         scale = scale_errors(d)
@@ -197,11 +236,12 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--symbols", nargs="+", default=["nq", "es", "gc"])
     ap.add_argument("--no-extend-nq", action="store_true", help="stop NQ at the end of the 15y export (2025-03-14)")
+    ap.add_argument("--no-topup", action="store_true", help="leave out the NinjaTrader top-up (raw_nt_2026h2.parquet)")
     ap.add_argument("--csv", action="store_true",
                     help="also write <sym>_15y_1min_ET.csv per symbol in the original notebook format (New York time)")
     a = ap.parse_args()
     syms = tuple(s.lower() for s in a.symbols)
-    build(syms, extend_nq=not a.no_extend_nq)
+    build(syms, extend_nq=not a.no_extend_nq, topup=not a.no_topup)
     if a.csv:
         for s in syms:
             export_csv(s)
