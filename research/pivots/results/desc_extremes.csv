@@ -1,0 +1,289 @@
+symbol,kind,type,years,periods,highest_reached,high_share,lowest_reached,low_share
+nq,day,floor,all,4002,below S5,0.0000,S5,0.0040
+nq,day,floor,all,4002,S5,0.0000,S4,0.0105
+nq,day,floor,all,4002,S4,0.0000,S3,0.0662
+nq,day,floor,all,4002,S3,0.0000,S2,0.1002
+nq,day,floor,all,4002,S2,0.0010,S1,0.2329
+nq,day,floor,all,4002,S1,0.0830,PP,0.4140
+nq,day,floor,all,4002,PP,0.4485,R1,0.1704
+nq,day,floor,all,4002,R1,0.2954,R2,0.0015
+nq,day,floor,all,4002,R2,0.1224,R3,0.0002
+nq,day,floor,all,4002,R3,0.0455,R4,0.0000
+nq,day,floor,all,4002,R4,0.0037,R5,0.0000
+nq,day,floor,all,4002,R5,0.0005,above R5,0.0000
+nq,day,floor,2023+,981,below S5,0.0000,S5,0.0082
+nq,day,floor,2023+,981,S5,0.0000,S4,0.0102
+nq,day,floor,2023+,981,S4,0.0000,S3,0.0683
+nq,day,floor,2023+,981,S3,0.0000,S2,0.1050
+nq,day,floor,2023+,981,S2,0.0020,S1,0.2263
+nq,day,floor,2023+,981,S1,0.0846,PP,0.4088
+nq,day,floor,2023+,981,PP,0.4455,R1,0.1713
+nq,day,floor,2023+,981,R1,0.2905,R2,0.0020
+nq,day,floor,2023+,981,R2,0.1315,R3,0.0000
+nq,day,floor,2023+,981,R3,0.0408,R4,0.0000
+nq,day,floor,2023+,981,R4,0.0031,R5,0.0000
+nq,day,floor,2023+,981,R5,0.0020,above R5,0.0000
+nq,day,camarilla,all,4002,below L5,0.0000,L5,0.1809
+nq,day,camarilla,all,4002,L5,0.0005,L4,0.2036
+nq,day,camarilla,all,4002,L4,0.0022,L3,0.2499
+nq,day,camarilla,all,4002,L3,0.0020,L2,0.1047
+nq,day,camarilla,all,4002,L2,0.0022,L1,0.1187
+nq,day,camarilla,all,4002,L1,0.0172,C,0.1129
+nq,day,camarilla,all,4002,C,0.0860,H1,0.0202
+nq,day,camarilla,all,4002,H1,0.1004,H2,0.0045
+nq,day,camarilla,all,4002,H2,0.1092,H3,0.0010
+nq,day,camarilla,all,4002,H3,0.2879,H4,0.0020
+nq,day,camarilla,all,4002,H4,0.2429,H5,0.0010
+nq,day,camarilla,all,4002,H5,0.1494,above H5,0.0005
+nq,day,camarilla,2023+,981,below L5,0.0000,L5,0.1855
+nq,day,camarilla,2023+,981,L5,0.0020,L4,0.1988
+nq,day,camarilla,2023+,981,L4,0.0010,L3,0.2365
+nq,day,camarilla,2023+,981,L3,0.0031,L2,0.1070
+nq,day,camarilla,2023+,981,L2,0.0041,L1,0.1213
+nq,day,camarilla,2023+,981,L1,0.0204,C,0.1081
+nq,day,camarilla,2023+,981,C,0.0907,H1,0.0326
+nq,day,camarilla,2023+,981,H1,0.0968,H2,0.0031
+nq,day,camarilla,2023+,981,H2,0.1050,H3,0.0020
+nq,day,camarilla,2023+,981,H3,0.2803,H4,0.0031
+nq,day,camarilla,2023+,981,H4,0.2426,H5,0.0020
+nq,day,camarilla,2023+,981,H5,0.1539,above H5,0.0000
+nq,week,floor,all,727,below S5,0.0000,S5,0.0014
+nq,week,floor,all,727,S5,0.0000,S4,0.0041
+nq,week,floor,all,727,S4,0.0000,S3,0.0619
+nq,week,floor,all,727,S3,0.0000,S2,0.1114
+nq,week,floor,all,727,S2,0.0000,S1,0.2325
+nq,week,floor,all,727,S1,0.0605,PP,0.3755
+nq,week,floor,all,727,PP,0.4127,R1,0.2118
+nq,week,floor,all,727,R1,0.3618,R2,0.0014
+nq,week,floor,all,727,R2,0.1293,R3,0.0000
+nq,week,floor,all,727,R3,0.0358,R4,0.0000
+nq,week,floor,all,727,R4,0.0000,R5,0.0000
+nq,week,floor,all,727,R5,0.0000,above R5,0.0000
+nq,week,floor,2023+,175,below S5,0.0000,S5,0.0000
+nq,week,floor,2023+,175,S5,0.0000,S4,0.0057
+nq,week,floor,2023+,175,S4,0.0000,S3,0.0743
+nq,week,floor,2023+,175,S3,0.0000,S2,0.1200
+nq,week,floor,2023+,175,S2,0.0000,S1,0.1943
+nq,week,floor,2023+,175,S1,0.0400,PP,0.4343
+nq,week,floor,2023+,175,PP,0.4571,R1,0.1714
+nq,week,floor,2023+,175,R1,0.3714,R2,0.0000
+nq,week,floor,2023+,175,R2,0.0971,R3,0.0000
+nq,week,floor,2023+,175,R3,0.0343,R4,0.0000
+nq,week,floor,2023+,175,R4,0.0000,R5,0.0000
+nq,week,floor,2023+,175,R5,0.0000,above R5,0.0000
+nq,week,camarilla,all,727,below L5,0.0000,L5,0.1568
+nq,week,camarilla,all,727,L5,0.0000,L4,0.2366
+nq,week,camarilla,all,727,L4,0.0028,L3,0.2448
+nq,week,camarilla,all,727,L3,0.0014,L2,0.1073
+nq,week,camarilla,all,727,L2,0.0014,L1,0.1004
+nq,week,camarilla,all,727,L1,0.0220,C,0.1059
+nq,week,camarilla,all,727,C,0.0550,H1,0.0316
+nq,week,camarilla,all,727,H1,0.0894,H2,0.0083
+nq,week,camarilla,all,727,H2,0.1100,H3,0.0041
+nq,week,camarilla,all,727,H3,0.2916,H4,0.0028
+nq,week,camarilla,all,727,H4,0.3012,H5,0.0014
+nq,week,camarilla,all,727,H5,0.1252,above H5,0.0000
+nq,week,camarilla,2023+,175,below L5,0.0000,L5,0.1600
+nq,week,camarilla,2023+,175,L5,0.0000,L4,0.2514
+nq,week,camarilla,2023+,175,L4,0.0000,L3,0.2343
+nq,week,camarilla,2023+,175,L3,0.0000,L2,0.0971
+nq,week,camarilla,2023+,175,L2,0.0000,L1,0.0914
+nq,week,camarilla,2023+,175,L1,0.0114,C,0.0971
+nq,week,camarilla,2023+,175,C,0.0400,H1,0.0457
+nq,week,camarilla,2023+,175,H1,0.1029,H2,0.0114
+nq,week,camarilla,2023+,175,H2,0.1086,H3,0.0057
+nq,week,camarilla,2023+,175,H3,0.3257,H4,0.0057
+nq,week,camarilla,2023+,175,H4,0.3029,H5,0.0000
+nq,week,camarilla,2023+,175,H5,0.1086,above H5,0.0000
+es,day,floor,all,3703,below S5,0.0000,S5,0.0051
+es,day,floor,all,3703,S5,0.0000,S4,0.0130
+es,day,floor,all,3703,S4,0.0000,S3,0.0632
+es,day,floor,all,3703,S3,0.0003,S2,0.1040
+es,day,floor,all,3703,S2,0.0014,S1,0.2301
+es,day,floor,all,3703,S1,0.0789,PP,0.4191
+es,day,floor,all,3703,PP,0.4572,R1,0.1637
+es,day,floor,all,3703,R1,0.2987,R2,0.0014
+es,day,floor,all,3703,R2,0.1167,R3,0.0005
+es,day,floor,all,3703,R3,0.0421,R4,0.0000
+es,day,floor,all,3703,R4,0.0043,R5,0.0000
+es,day,floor,all,3703,R5,0.0005,above R5,0.0000
+es,day,floor,2023+,981,below S5,0.0000,S5,0.0071
+es,day,floor,2023+,981,S5,0.0000,S4,0.0173
+es,day,floor,2023+,981,S4,0.0000,S3,0.0601
+es,day,floor,2023+,981,S3,0.0010,S2,0.1050
+es,day,floor,2023+,981,S2,0.0010,S1,0.2243
+es,day,floor,2023+,981,S1,0.0887,PP,0.4210
+es,day,floor,2023+,981,PP,0.4455,R1,0.1611
+es,day,floor,2023+,981,R1,0.3089,R2,0.0041
+es,day,floor,2023+,981,R2,0.1081,R3,0.0000
+es,day,floor,2023+,981,R3,0.0408,R4,0.0000
+es,day,floor,2023+,981,R4,0.0041,R5,0.0000
+es,day,floor,2023+,981,R5,0.0020,above R5,0.0000
+es,day,camarilla,all,3703,below L5,0.0000,L5,0.1888
+es,day,camarilla,all,3703,L5,0.0014,L4,0.2020
+es,day,camarilla,all,3703,L4,0.0027,L3,0.2514
+es,day,camarilla,all,3703,L3,0.0014,L2,0.1118
+es,day,camarilla,all,3703,L2,0.0035,L1,0.1142
+es,day,camarilla,all,3703,L1,0.0157,C,0.1015
+es,day,camarilla,all,3703,C,0.0875,H1,0.0203
+es,day,camarilla,all,3703,H1,0.1110,H2,0.0030
+es,day,camarilla,all,3703,H2,0.1059,H3,0.0024
+es,day,camarilla,all,3703,H3,0.2779,H4,0.0030
+es,day,camarilla,all,3703,H4,0.2522,H5,0.0011
+es,day,camarilla,all,3703,H5,0.1410,above H5,0.0005
+es,day,camarilla,2023+,981,below L5,0.0000,L5,0.1957
+es,day,camarilla,2023+,981,L5,0.0020,L4,0.1896
+es,day,camarilla,2023+,981,L4,0.0010,L3,0.2436
+es,day,camarilla,2023+,981,L3,0.0010,L2,0.1050
+es,day,camarilla,2023+,981,L2,0.0041,L1,0.1335
+es,day,camarilla,2023+,981,L1,0.0194,C,0.0948
+es,day,camarilla,2023+,981,C,0.0907,H1,0.0255
+es,day,camarilla,2023+,981,H1,0.0999,H2,0.0020
+es,day,camarilla,2023+,981,H2,0.1081,H3,0.0031
+es,day,camarilla,2023+,981,H3,0.2762,H4,0.0041
+es,day,camarilla,2023+,981,H4,0.2548,H5,0.0031
+es,day,camarilla,2023+,981,H5,0.1427,above H5,0.0000
+es,week,floor,all,662,below S5,0.0000,S5,0.0015
+es,week,floor,all,662,S5,0.0000,S4,0.0076
+es,week,floor,all,662,S4,0.0000,S3,0.0650
+es,week,floor,all,662,S3,0.0000,S2,0.0997
+es,week,floor,all,662,S2,0.0000,S1,0.2492
+es,week,floor,all,662,S1,0.0604,PP,0.3580
+es,week,floor,all,662,PP,0.4230,R1,0.2175
+es,week,floor,all,662,R1,0.3550,R2,0.0015
+es,week,floor,all,662,R2,0.1314,R3,0.0000
+es,week,floor,all,662,R3,0.0302,R4,0.0000
+es,week,floor,all,662,R4,0.0000,R5,0.0000
+es,week,floor,all,662,R5,0.0000,above R5,0.0000
+es,week,floor,2023+,175,below S5,0.0000,S5,0.0000
+es,week,floor,2023+,175,S5,0.0000,S4,0.0057
+es,week,floor,2023+,175,S4,0.0000,S3,0.0571
+es,week,floor,2023+,175,S3,0.0000,S2,0.1257
+es,week,floor,2023+,175,S2,0.0000,S1,0.2457
+es,week,floor,2023+,175,S1,0.0400,PP,0.3600
+es,week,floor,2023+,175,PP,0.4514,R1,0.2057
+es,week,floor,2023+,175,R1,0.3600,R2,0.0000
+es,week,floor,2023+,175,R2,0.1200,R3,0.0000
+es,week,floor,2023+,175,R3,0.0286,R4,0.0000
+es,week,floor,2023+,175,R4,0.0000,R5,0.0000
+es,week,floor,2023+,175,R5,0.0000,above R5,0.0000
+es,week,camarilla,all,662,below L5,0.0000,L5,0.1798
+es,week,camarilla,all,662,L5,0.0000,L4,0.2281
+es,week,camarilla,all,662,L4,0.0030,L3,0.2236
+es,week,camarilla,all,662,L3,0.0015,L2,0.1239
+es,week,camarilla,all,662,L2,0.0015,L1,0.0891
+es,week,camarilla,all,662,L1,0.0151,C,0.1012
+es,week,camarilla,all,662,C,0.0574,H1,0.0363
+es,week,camarilla,all,662,H1,0.1057,H2,0.0121
+es,week,camarilla,all,662,H2,0.1088,H3,0.0015
+es,week,camarilla,all,662,H3,0.2840,H4,0.0030
+es,week,camarilla,all,662,H4,0.3082,H5,0.0015
+es,week,camarilla,all,662,H5,0.1148,above H5,0.0000
+es,week,camarilla,2023+,175,below L5,0.0000,L5,0.1771
+es,week,camarilla,2023+,175,L5,0.0000,L4,0.2343
+es,week,camarilla,2023+,175,L4,0.0000,L3,0.1886
+es,week,camarilla,2023+,175,L3,0.0000,L2,0.1543
+es,week,camarilla,2023+,175,L2,0.0000,L1,0.0857
+es,week,camarilla,2023+,175,L1,0.0114,C,0.0857
+es,week,camarilla,2023+,175,C,0.0457,H1,0.0514
+es,week,camarilla,2023+,175,H1,0.1086,H2,0.0171
+es,week,camarilla,2023+,175,H2,0.1314,H3,0.0000
+es,week,camarilla,2023+,175,H3,0.2914,H4,0.0057
+es,week,camarilla,2023+,175,H4,0.3429,H5,0.0000
+es,week,camarilla,2023+,175,H5,0.0686,above H5,0.0000
+gc,day,floor,all,3063,below S5,0.0000,S5,0.0039
+gc,day,floor,all,3063,S5,0.0000,S4,0.0134
+gc,day,floor,all,3063,S4,0.0000,S3,0.0581
+gc,day,floor,all,3063,S3,0.0000,S2,0.0989
+gc,day,floor,all,3063,S2,0.0010,S1,0.2360
+gc,day,floor,all,3063,S1,0.1002,PP,0.4594
+gc,day,floor,all,3063,PP,0.4770,R1,0.1290
+gc,day,floor,all,3063,R1,0.2403,R2,0.0013
+gc,day,floor,all,3063,R2,0.1045,R3,0.0000
+gc,day,floor,all,3063,R3,0.0646,R4,0.0000
+gc,day,floor,all,3063,R4,0.0091,R5,0.0000
+gc,day,floor,all,3063,R5,0.0033,above R5,0.0000
+gc,day,floor,2023+,967,below S5,0.0000,S5,0.0010
+gc,day,floor,2023+,967,S5,0.0000,S4,0.0083
+gc,day,floor,2023+,967,S4,0.0000,S3,0.0558
+gc,day,floor,2023+,967,S3,0.0000,S2,0.1013
+gc,day,floor,2023+,967,S2,0.0000,S1,0.2368
+gc,day,floor,2023+,967,S1,0.0910,PP,0.4395
+gc,day,floor,2023+,967,PP,0.4654,R1,0.1551
+gc,day,floor,2023+,967,R1,0.2575,R2,0.0021
+gc,day,floor,2023+,967,R2,0.1148,R3,0.0000
+gc,day,floor,2023+,967,R3,0.0651,R4,0.0000
+gc,day,floor,2023+,967,R4,0.0041,R5,0.0000
+gc,day,floor,2023+,967,R5,0.0021,above R5,0.0000
+gc,day,camarilla,all,3063,below L5,0.0000,L5,0.1711
+gc,day,camarilla,all,3063,L5,0.0010,L4,0.2067
+gc,day,camarilla,all,3063,L4,0.0010,L3,0.2520
+gc,day,camarilla,all,3063,L3,0.0003,L2,0.1166
+gc,day,camarilla,all,3063,L2,0.0016,L1,0.1303
+gc,day,camarilla,all,3063,L1,0.0104,C,0.1041
+gc,day,camarilla,all,3063,C,0.0881,H1,0.0118
+gc,day,camarilla,all,3063,H1,0.1280,H2,0.0033
+gc,day,camarilla,all,3063,H2,0.1195,H3,0.0020
+gc,day,camarilla,all,3063,H3,0.2697,H4,0.0016
+gc,day,camarilla,all,3063,H4,0.2178,H5,0.0007
+gc,day,camarilla,all,3063,H5,0.1626,above H5,0.0000
+gc,day,camarilla,2023+,967,below L5,0.0000,L5,0.1582
+gc,day,camarilla,2023+,967,L5,0.0000,L4,0.2192
+gc,day,camarilla,2023+,967,L4,0.0021,L3,0.2254
+gc,day,camarilla,2023+,967,L3,0.0000,L2,0.1127
+gc,day,camarilla,2023+,967,L2,0.0010,L1,0.1386
+gc,day,camarilla,2023+,967,L1,0.0124,C,0.1200
+gc,day,camarilla,2023+,967,C,0.0962,H1,0.0165
+gc,day,camarilla,2023+,967,H1,0.1107,H2,0.0041
+gc,day,camarilla,2023+,967,H2,0.1086,H3,0.0021
+gc,day,camarilla,2023+,967,H3,0.2782,H4,0.0021
+gc,day,camarilla,2023+,967,H4,0.2203,H5,0.0010
+gc,day,camarilla,2023+,967,H5,0.1706,above H5,0.0000
+gc,week,floor,all,564,below S5,0.0000,S5,0.0018
+gc,week,floor,all,564,S5,0.0000,S4,0.0053
+gc,week,floor,all,564,S4,0.0000,S3,0.0319
+gc,week,floor,all,564,S3,0.0000,S2,0.1294
+gc,week,floor,all,564,S2,0.0000,S1,0.2518
+gc,week,floor,all,564,S1,0.1312,PP,0.4326
+gc,week,floor,all,564,PP,0.4273,R1,0.1472
+gc,week,floor,all,564,R1,0.2429,R2,0.0000
+gc,week,floor,all,564,R2,0.1277,R3,0.0000
+gc,week,floor,all,564,R3,0.0621,R4,0.0000
+gc,week,floor,all,564,R4,0.0089,R5,0.0000
+gc,week,floor,all,564,R5,0.0000,above R5,0.0000
+gc,week,floor,2023+,165,below S5,0.0000,S5,0.0000
+gc,week,floor,2023+,165,S5,0.0000,S4,0.0000
+gc,week,floor,2023+,165,S4,0.0000,S3,0.0242
+gc,week,floor,2023+,165,S3,0.0000,S2,0.1212
+gc,week,floor,2023+,165,S2,0.0000,S1,0.2485
+gc,week,floor,2023+,165,S1,0.1152,PP,0.4182
+gc,week,floor,2023+,165,PP,0.4303,R1,0.1879
+gc,week,floor,2023+,165,R1,0.2303,R2,0.0000
+gc,week,floor,2023+,165,R2,0.1394,R3,0.0000
+gc,week,floor,2023+,165,R3,0.0788,R4,0.0000
+gc,week,floor,2023+,165,R4,0.0061,R5,0.0000
+gc,week,floor,2023+,165,R5,0.0000,above R5,0.0000
+gc,week,camarilla,all,564,below L5,0.0000,L5,0.1631
+gc,week,camarilla,all,564,L5,0.0000,L4,0.2181
+gc,week,camarilla,all,564,L4,0.0018,L3,0.2855
+gc,week,camarilla,all,564,L3,0.0035,L2,0.1046
+gc,week,camarilla,all,564,L2,0.0018,L1,0.0993
+gc,week,camarilla,all,564,L1,0.0142,C,0.0957
+gc,week,camarilla,all,564,C,0.1099,H1,0.0284
+gc,week,camarilla,all,564,H1,0.1330,H2,0.0035
+gc,week,camarilla,all,564,H2,0.1028,H3,0.0018
+gc,week,camarilla,all,564,H3,0.2465,H4,0.0000
+gc,week,camarilla,all,564,H4,0.2199,H5,0.0000
+gc,week,camarilla,all,564,H5,0.1667,above H5,0.0000
+gc,week,camarilla,2023+,165,below L5,0.0000,L5,0.1333
+gc,week,camarilla,2023+,165,L5,0.0000,L4,0.2424
+gc,week,camarilla,2023+,165,L4,0.0000,L3,0.2727
+gc,week,camarilla,2023+,165,L3,0.0000,L2,0.0909
+gc,week,camarilla,2023+,165,L2,0.0061,L1,0.0848
+gc,week,camarilla,2023+,165,L1,0.0303,C,0.1212
+gc,week,camarilla,2023+,165,C,0.0848,H1,0.0424
+gc,week,camarilla,2023+,165,H1,0.1273,H2,0.0061
+gc,week,camarilla,2023+,165,H2,0.1152,H3,0.0061
+gc,week,camarilla,2023+,165,H3,0.2303,H4,0.0000
+gc,week,camarilla,2023+,165,H4,0.2061,H5,0.0000
+gc,week,camarilla,2023+,165,H5,0.2000,above H5,0.0000
