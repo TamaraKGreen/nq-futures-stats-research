@@ -50,6 +50,7 @@ Details, columns, caveats and how each timezone was verified: [`DATA.md`](DATA.m
 | `research/ranges/` | 15/30/60-minute time-based ranges: retracements, which side breaks first, continuation entries |
 | `research/stats/` | Hourly stats, 8 AM range, value area / POC / gap opens, first-90-minute bias, Statmap, key levels |
 | `research/fvg/` | FVG / iFVG as a directional bias |
+| `research/pivots/` | Floor and Camarilla pivots, daily and weekly, NQ / ES / GC: checks of the earlier pivot work, placebo-controlled reaction tests, when levels are reached — [README](research/pivots/README.md) |
 | `research/strategies/` | ATR breakout and variants, Kuant Gapline ORB (overnight and day-trading versions), Statmap reversion |
 | `research/output/` | Results (text) for every study above |
 | `research/prior_work/` | Earlier notes, strategy source code, and 31 original Jupyter notebooks in `notebooks/` |
