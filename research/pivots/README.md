@@ -8,6 +8,7 @@ python3 research/pivots/conditional.py      # RTH touch rates by condition -> re
 python3 research/pivots/rth_paths.py        # RTH furthest level and moves after a touch -> results/rth_*.csv
 python3 research/pivots/rth_timing.py       # time of day the furthest RTH level is reached -> results/rth_furthest_time.csv
 python3 research/pivots/weekly_timing.py     # furthest weekly level and when in the week it is reached -> results/weekly_*.csv
+python3 research/pivots/weekly_conditional.py  # weekly touch rates by condition -> results/wcond_*.csv, wcond_summary.txt
 python3 research/pivots/events.py            # one row per period x level (~1 min, not committed)
 python3 research/pivots/analysis.py          # tables -> results/*.csv and results/summary.txt
 ```
@@ -16,14 +17,14 @@ Data: 1-minute NQ 2010-06 / ES 2011-12 / GC 2013-08 to 2026-12-09 (topped up fro
 `DATA.md`). Day = futures day 18:00-17:00 ET; week = Sunday 18:00 - Friday 17:00. Levels come from the prior
 day / week, as TradingView draws them. Periods that straddle a contract roll are dropped (levels from the old
 contract, prices from the new), as are holiday sessions (< 1,000 bars). Fit period (dev) = to 2022, check period
-(oot) = 2023-01 to 2026-12. Code: `core.py` (periods, rolls, formulas), `descriptive.py`, `conditional.py`, `rth_paths.py`, `rth_timing.py`, `weekly_timing.py`, `events.py`, `analysis.py`.
+(oot) = 2023-01 to 2026-12. Code: `core.py` (periods, rolls, formulas), `descriptive.py`, `conditional.py`, `rth_paths.py`, `rth_timing.py`, `weekly_timing.py`, `weekly_conditional.py`, `events.py`, `analysis.py`.
 
 ## 1. Descriptive statistics
 
 Plain frequencies: how often each level trades, where the period closes relative to the levels, when the first
 touch happens, RTH touch rates by condition (1.7), the furthest level
 reached in RTH (1.8) where price went after an RTH touch (1.9) the time of day the furthest level is reached (1.10) and the
-same for weekly levels (1.11). Whole futures day (18:00-17:00 ET) or week, not just RTH. Definitions:
+same for weekly levels (1.11), and weekly touch rates by condition (1.12). Whole futures day (18:00-17:00 ET) or week, not just RTH. Definitions:
 
 - **touched**: the period's high reaches a level above the open, or its low reaches a level below the open.
 - **closed beyond**: the period's close (17:00 ET; Friday 17:00 for weeks) is on the far side of the level from the open.
@@ -1186,6 +1187,203 @@ No level reached above the week's open: 6.4% of weeks; below: 7.4%.
 | Open between: H1-H2 | Mon 10:08 | 81 | Wed 15:42 | 45 |
 | Open between: C-H1 | Tue 22:21 | 48 | Tue 09:31 | 55 |
 | Open between: L1-C | Tue 09:51 | 56 | Tue 10:00 | 55 |
+
+### 1.12 Weekly touch rates by condition
+
+`weekly_conditional.py`. The weekly counterpart of 1.7: there the day is split into the overnight (known at 09:30)
+and RTH (what is counted); here the week is split into its **Monday session** (Sunday 18:00 - Monday 17:00, known at
+the Tuesday session's open, Monday 18:00) and **Tuesday to Friday** (what is counted). Touched Tue-Fri = the high
+from Monday 18:00 to Friday 17:00 is at or above the level and the low at or below it. Weeks without a Monday session
+are left out: NQ 711, ES 652, GC 555 weeks.
+
+- **Monday-session move**: Tuesday open minus the week's open, in units of the prior week's range; 0.10 of a week's
+  range is roughly a third of a typical day's range.
+- **Prior month** (condition 3, the counterpart of 1.7's prior week): the prior calendar month's high / low. Weeks
+  with a contract roll between that month's start and the Tuesday open are left out, as the month would mix two
+  contracts (NQ 381, ES 348, GC 294 weeks remain).
+- **Prior week** (condition 5, the counterpart of 1.7's prior day): the week the levels come from.
+- Cells with fewer than 20 weeks are "-". 2023+ and the rest-of-week close direction: `results/wcond_*.csv`,
+  `results/wcond_summary.txt`.
+
+**1. weekly floor: % touched Tue-Fri, if touched in the Monday session / if not (all years; - = fewer than 20 weeks)**
+
+| level | NQ: Mon touched | Tue-Fri if Mon | if not | ES: Mon | if Mon | if not | GC: Mon | if Mon | if not |
+|---|---|---|---|---|---|---|---|---|---|
+| R3 | 0.0 | - | 3.4 | 0.0 | - | 2.9 | 0.2 | - | 6.7 |
+| R2 | 0.8 | - | 16 | 0.5 | - | 16 | 1.6 | - | 18 |
+| R1 | 10 | 75 | 47 | 11 | 74 | 45 | 11 | 78 | 36 |
+| PP | 45 | 80 | 51 | 44 | 80 | 50 | 46 | 78 | 49 |
+| S1 | 13 | 83 | 32 | 13 | 80 | 34 | 10 | 72 | 36 |
+| S2 | 2.2 | - | 16 | 2.6 | - | 15 | 1.6 | - | 16 |
+| S3 | 0.1 | - | 6.3 | 0.1 | - | 7.1 | 0.5 | - | 3.4 |
+
+**1. weekly camarilla: % touched Tue-Fri, if touched in the Monday session / if not (all years; - = fewer than 20 weeks)**
+
+| level | NQ: Mon touched | Tue-Fri if Mon | if not | ES: Mon | if Mon | if not | GC: Mon | if Mon | if not |
+|---|---|---|---|---|---|---|---|---|---|
+| H5 | 0.3 | - | 12 | 0.1 | - | 11 | 1.3 | - | 15 |
+| H4 | 5.3 | 76 | 39 | 5.7 | 73 | 38 | 7.8 | 81 | 33 |
+| H3 | 32 | 79 | 58 | 31 | 83 | 57 | 26 | 78 | 49 |
+| H2 | 48 | 77 | 65 | 48 | 79 | 64 | 42 | 78 | 53 |
+| H1 | 72 | 75 | 65 | 71 | 78 | 68 | 66 | 77 | 59 |
+| C | 84 | 77 | 55 | 82 | 77 | 60 | 87 | 76 | 59 |
+| L1 | 65 | 77 | 56 | 66 | 80 | 54 | 70 | 77 | 57 |
+| L2 | 44 | 77 | 54 | 44 | 76 | 56 | 49 | 79 | 56 |
+| L3 | 30 | 79 | 48 | 28 | 78 | 48 | 30 | 75 | 53 |
+| L4 | 11 | 82 | 32 | 11 | 82 | 33 | 8.5 | 72 | 33 |
+| L5 | 1.6 | - | 14 | 2.5 | - | 16 | 2.2 | - | 15 |
+
+**2. Monday-session move, week open to Tuesday open, in prior-week ranges (floor, % touched Tue-Fri)**
+
+| | Tuesday open | weeks | R3 | R2 | R1 | PP | S1 | S2 | S3 |
+|---|---|---|---|---|---|---|---|---|---|
+| NQ | up > 0.10 range | 272 | 6.2 | 29 | 74 | 54 | 24 | 10 | 4.4 |
+| NQ | up < 0.10 | 145 | 1.4 | 10 | 41 | 63 | 35 | 12 | 4.8 |
+| NQ | down < 0.10 | 105 | 1.9 | 10 | 47 | 71 | 32 | 11 | 3.8 |
+| NQ | down > 0.10 range | 189 | 1.6 | 6.3 | 25 | 72 | 66 | 34 | 12 |
+| ES | up > 0.10 range | 253 | 4.7 | 26 | 68 | 55 | 26 | 11 | 5.5 |
+| ES | up < 0.10 | 122 | 3.3 | 11 | 45 | 64 | 36 | 13 | 4.9 |
+| ES | down < 0.10 | 99 | 2.0 | 11 | 35 | 67 | 34 | 11 | 5.1 |
+| ES | down > 0.10 range | 178 | 0.6 | 7.3 | 30 | 73 | 65 | 31 | 12 |
+| GC | up > 0.10 range | 180 | 17 | 38 | 66 | 59 | 16 | 6.7 | 1.1 |
+| GC | up < 0.10 | 85 | 0.0 | 13 | 36 | 59 | 32 | 9.4 | 2.4 |
+| GC | down < 0.10 | 100 | 3.0 | 12 | 35 | 66 | 41 | 16 | 1.0 |
+| GC | down > 0.10 range | 190 | 2.1 | 7.9 | 23 | 66 | 64 | 28 | 8.9 |
+
+**2. Monday-session move, week open to Tuesday open, in prior-week ranges (camarilla, % touched Tue-Fri)**
+
+| | Tuesday open | weeks | H5 | H4 | H3 | H2 | H1 | C | L1 | L2 | L3 | L4 | L5 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NQ | up > 0.10 range | 272 | 22 | 66 | 80 | 77 | 69 | 60 | 51 | 43 | 39 | 23 | 8.8 |
+| NQ | up < 0.10 | 145 | 6.9 | 27 | 66 | 78 | 89 | 91 | 79 | 66 | 54 | 34 | 11 |
+| NQ | down < 0.10 | 105 | 5.7 | 31 | 69 | 80 | 86 | 97 | 92 | 77 | 62 | 33 | 8.6 |
+| NQ | down > 0.10 range | 189 | 5.3 | 22 | 40 | 52 | 57 | 67 | 76 | 85 | 85 | 62 | 31 |
+| ES | up > 0.10 range | 253 | 19 | 64 | 82 | 80 | 72 | 58 | 50 | 43 | 36 | 23 | 10 |
+| ES | up < 0.10 | 122 | 8.2 | 33 | 64 | 81 | 93 | 93 | 86 | 72 | 62 | 33 | 13 |
+| ES | down < 0.10 | 99 | 8.1 | 19 | 60 | 71 | 82 | 91 | 88 | 82 | 61 | 34 | 10 |
+| ES | down > 0.10 range | 178 | 3.4 | 24 | 45 | 52 | 65 | 75 | 80 | 81 | 80 | 67 | 33 |
+| GC | up > 0.10 range | 180 | 33 | 63 | 79 | 81 | 75 | 61 | 51 | 44 | 34 | 16 | 6.7 |
+| GC | up < 0.10 | 85 | 7.1 | 31 | 58 | 73 | 88 | 93 | 82 | 69 | 58 | 27 | 11 |
+| GC | down < 0.10 | 100 | 9.0 | 28 | 53 | 64 | 78 | 91 | 89 | 82 | 68 | 34 | 14 |
+| GC | down > 0.10 range | 190 | 7.4 | 18 | 37 | 43 | 55 | 67 | 74 | 80 | 80 | 61 | 28 |
+
+**3. Tuesday open vs prior month's high / low (floor, % touched Tue-Fri)**
+
+| | Tuesday open | weeks | R3 | R2 | R1 | PP | S1 | S2 | S3 |
+|---|---|---|---|---|---|---|---|---|---|
+| NQ | above high | 116 | 3.5 | 24 | 59 | 55 | 29 | 7.8 | 6.0 |
+| NQ | upper half | 165 | 1.2 | 12 | 44 | 67 | 39 | 19 | 12 |
+| NQ | lower half | 61 | 1.6 | 11 | 46 | 62 | 51 | 26 | 3.3 |
+| NQ | below low | 39 | 0.0 | 5.1 | 33 | 62 | 56 | 23 | 5.1 |
+| ES | above high | 121 | 6.6 | 18 | 53 | 59 | 27 | 10 | 6.6 |
+| ES | upper half | 146 | 2.7 | 12 | 42 | 70 | 47 | 21 | 10 |
+| ES | lower half | 54 | 3.7 | 17 | 50 | 65 | 44 | 22 | 5.6 |
+| ES | below low | 27 | 0.0 | 3.7 | 33 | 56 | 59 | 33 | 15 |
+| GC | above high | 58 | 12 | 36 | 57 | 57 | 19 | 10 | 1.7 |
+| GC | upper half | 83 | 7.2 | 19 | 40 | 66 | 41 | 17 | 6.0 |
+| GC | lower half | 113 | 3.5 | 16 | 41 | 71 | 42 | 18 | 8.0 |
+| GC | below low | 40 | 2.5 | 7.5 | 28 | 45 | 42 | 12 | 5.0 |
+
+**3. Tuesday open vs prior month's high / low (camarilla, % touched Tue-Fri)**
+
+| | Tuesday open | weeks | H5 | H4 | H3 | H2 | H1 | C | L1 | L2 | L3 | L4 | L5 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NQ | above high | 116 | 13 | 43 | 68 | 72 | 75 | 75 | 66 | 56 | 52 | 34 | 8.6 |
+| NQ | upper half | 165 | 8.5 | 34 | 59 | 70 | 72 | 73 | 70 | 61 | 56 | 39 | 20 |
+| NQ | lower half | 61 | 13 | 41 | 57 | 67 | 66 | 64 | 61 | 67 | 62 | 38 | 23 |
+| NQ | below low | 39 | 2.6 | 31 | 49 | 59 | 62 | 72 | 69 | 72 | 69 | 56 | 18 |
+| ES | above high | 121 | 9.1 | 37 | 70 | 81 | 79 | 79 | 74 | 64 | 54 | 30 | 10 |
+| ES | upper half | 146 | 10 | 36 | 58 | 66 | 77 | 79 | 77 | 71 | 62 | 45 | 24 |
+| ES | lower half | 54 | 19 | 46 | 65 | 65 | 67 | 63 | 63 | 59 | 54 | 33 | 20 |
+| ES | below low | 27 | 3.7 | 33 | 48 | 48 | 67 | 56 | 52 | 52 | 56 | 56 | 30 |
+| GC | above high | 58 | 26 | 47 | 67 | 72 | 74 | 71 | 64 | 57 | 47 | 19 | 8.6 |
+| GC | upper half | 83 | 18 | 36 | 58 | 61 | 69 | 69 | 64 | 65 | 58 | 41 | 16 |
+| GC | lower half | 113 | 17 | 35 | 58 | 66 | 73 | 74 | 73 | 69 | 63 | 39 | 18 |
+| GC | below low | 40 | 7.5 | 28 | 45 | 50 | 62 | 80 | 78 | 70 | 60 | 32 | 12 |
+
+**4. Tuesday open between which weekly levels (zones with >= 3% of weeks) (floor, % touched Tue-Fri)**
+
+| | Tuesday open | weeks | R3 | R2 | R1 | PP | S1 | S2 | S3 |
+|---|---|---|---|---|---|---|---|---|---|
+| NQ | R1-R2 | 32 | 28 | 72 | 72 | 19 | 16 | 6.2 | 6.2 |
+| NQ | PP-R1 | 429 | 2.3 | 18 | 58 | 61 | 28 | 9.3 | 4.4 |
+| NQ | S1-PP | 201 | 2.0 | 6.0 | 36 | 81 | 55 | 24 | 7.5 |
+| NQ | S2-S1 | 39 | 0.0 | 2.6 | 21 | 49 | 90 | 62 | 18 |
+| ES | R1-R2 | 27 | 15 | 59 | 74 | 30 | 19 | 7.4 | 0.0 |
+| ES | PP-R1 | 412 | 2.4 | 17 | 55 | 61 | 29 | 9.0 | 4.4 |
+| ES | S1-PP | 169 | 1.8 | 8.9 | 37 | 80 | 57 | 25 | 9.5 |
+| ES | S2-S1 | 30 | 0.0 | 3.3 | 17 | 47 | 97 | 57 | 30 |
+| GC | R1-R2 | 29 | 41 | 76 | 86 | 31 | 0.0 | 0.0 | 0.0 |
+| GC | PP-R1 | 234 | 6.4 | 23 | 56 | 68 | 23 | 6.4 | 1.3 |
+| GC | S1-PP | 253 | 2.4 | 8.7 | 25 | 66 | 56 | 23 | 4.3 |
+| GC | S2-S1 | 28 | 0.0 | 7.1 | 14 | 43 | 79 | 43 | 11 |
+
+**4. Tuesday open between which weekly levels (zones with >= 3% of weeks) (camarilla, % touched Tue-Fri)**
+
+| | Tuesday open | weeks | H5 | H4 | H3 | H2 | H1 | C | L1 | L2 | L3 | L4 | L5 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NQ | H3-H4 | 102 | 24 | 79 | 83 | 68 | 55 | 46 | 37 | 32 | 30 | 17 | 5.9 |
+| NQ | H2-H3 | 68 | 10 | 68 | 88 | 87 | 76 | 66 | 56 | 51 | 50 | 28 | 10 |
+| NQ | H1-H2 | 106 | 18 | 46 | 81 | 93 | 92 | 79 | 68 | 56 | 44 | 31 | 12 |
+| NQ | C-H1 | 122 | 4.9 | 25 | 67 | 78 | 93 | 96 | 83 | 70 | 54 | 28 | 9.0 |
+| NQ | L1-C | 94 | 7.4 | 32 | 62 | 70 | 80 | 97 | 90 | 77 | 61 | 38 | 11 |
+| NQ | L2-L1 | 54 | 5.6 | 20 | 48 | 70 | 80 | 87 | 100 | 91 | 78 | 50 | 15 |
+| NQ | L3-L2 | 36 | 5.6 | 19 | 42 | 56 | 61 | 75 | 83 | 92 | 94 | 36 | 19 |
+| NQ | L4-L3 | 76 | 5.3 | 26 | 42 | 54 | 55 | 62 | 71 | 87 | 97 | 72 | 28 |
+| NQ | L5-L4 | 29 | 0.0 | 6.9 | 21 | 21 | 21 | 41 | 48 | 62 | 62 | 90 | 72 |
+| ES | H3-H4 | 95 | 22 | 77 | 86 | 71 | 55 | 40 | 33 | 29 | 25 | 14 | 5.3 |
+| ES | H2-H3 | 68 | 13 | 54 | 90 | 94 | 79 | 63 | 57 | 51 | 44 | 32 | 16 |
+| ES | H1-H2 | 76 | 6.6 | 47 | 78 | 93 | 96 | 79 | 64 | 49 | 41 | 30 | 14 |
+| ES | C-H1 | 120 | 11 | 38 | 66 | 82 | 93 | 94 | 87 | 76 | 62 | 30 | 12 |
+| ES | L1-C | 92 | 5.4 | 21 | 57 | 66 | 84 | 96 | 92 | 79 | 61 | 41 | 12 |
+| ES | L2-L1 | 61 | 8.2 | 26 | 57 | 66 | 79 | 84 | 95 | 90 | 74 | 33 | 16 |
+| ES | L3-L2 | 38 | 2.6 | 18 | 50 | 63 | 74 | 87 | 92 | 97 | 89 | 53 | 21 |
+| ES | L4-L3 | 56 | 1.8 | 23 | 32 | 38 | 48 | 61 | 64 | 71 | 84 | 88 | 39 |
+| ES | L5-L4 | 24 | 4.2 | 21 | 42 | 46 | 58 | 67 | 71 | 79 | 83 | 100 | 58 |
+| GC | H4-H5 | 24 | 83 | 92 | 54 | 46 | 38 | 29 | 21 | 21 | 21 | 4.2 | 0.0 |
+| GC | H3-H4 | 43 | 33 | 79 | 88 | 74 | 67 | 49 | 40 | 35 | 30 | 12 | 7.0 |
+| GC | H2-H3 | 50 | 22 | 56 | 96 | 94 | 76 | 56 | 52 | 48 | 40 | 18 | 12 |
+| GC | H1-H2 | 77 | 17 | 44 | 74 | 94 | 97 | 84 | 69 | 57 | 43 | 22 | 7.8 |
+| GC | C-H1 | 74 | 8.1 | 31 | 57 | 72 | 88 | 96 | 85 | 69 | 57 | 28 | 9.5 |
+| GC | L1-C | 91 | 6.6 | 23 | 47 | 59 | 77 | 95 | 91 | 84 | 69 | 32 | 13 |
+| GC | L2-L1 | 68 | 8.8 | 19 | 47 | 53 | 68 | 82 | 94 | 94 | 81 | 46 | 18 |
+| GC | L3-L2 | 41 | 15 | 22 | 34 | 41 | 56 | 68 | 80 | 93 | 93 | 63 | 27 |
+| GC | L4-L3 | 56 | 7.1 | 20 | 38 | 46 | 54 | 66 | 68 | 77 | 86 | 73 | 20 |
+| GC | L5-L4 | 25 | 0.0 | 16 | 20 | 20 | 24 | 32 | 36 | 44 | 52 | 72 | 72 |
+
+**5. Tuesday open vs prior week's high / low (floor, % touched Tue-Fri)**
+
+| | Tuesday open | weeks | R3 | R2 | R1 | PP | S1 | S2 | S3 |
+|---|---|---|---|---|---|---|---|---|---|
+| NQ | above high | 151 | 8.0 | 38 | 74 | 32 | 15 | 5.3 | 4.6 |
+| NQ | upper half | 320 | 2.5 | 15 | 51 | 71 | 34 | 9.4 | 4.1 |
+| NQ | lower half | 172 | 2.3 | 5.2 | 40 | 84 | 52 | 26 | 8.1 |
+| NQ | below low | 68 | 0.0 | 1.5 | 22 | 49 | 82 | 54 | 16 |
+| ES | above high | 120 | 5.0 | 38 | 69 | 28 | 12 | 3.3 | 1.7 |
+| ES | upper half | 321 | 3.1 | 13 | 49 | 71 | 36 | 12 | 5.6 |
+| ES | lower half | 158 | 1.9 | 9.5 | 41 | 82 | 54 | 23 | 8.9 |
+| ES | below low | 53 | 0.0 | 1.9 | 21 | 45 | 81 | 60 | 25 |
+| GC | above high | 86 | 22 | 56 | 79 | 36 | 10 | 3.5 | 1.2 |
+| GC | upper half | 189 | 6.9 | 18 | 48 | 77 | 27 | 7.9 | 2.1 |
+| GC | lower half | 222 | 2.7 | 10 | 28 | 69 | 53 | 22 | 2.7 |
+| GC | below low | 58 | 0.0 | 3.5 | 10 | 29 | 71 | 41 | 19 |
+
+**5. Tuesday open vs prior week's high / low (camarilla, % touched Tue-Fri)**
+
+| | Tuesday open | weeks | H5 | H4 | H3 | H2 | H1 | C | L1 | L2 | L3 | L4 | L5 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NQ | above high | 151 | 19 | 52 | 76 | 74 | 71 | 62 | 50 | 38 | 32 | 19 | 6.6 |
+| NQ | upper half | 320 | 12 | 40 | 64 | 71 | 76 | 78 | 74 | 68 | 58 | 36 | 10 |
+| NQ | lower half | 172 | 8.1 | 42 | 66 | 77 | 76 | 78 | 77 | 74 | 69 | 44 | 23 |
+| NQ | below low | 68 | 7.3 | 21 | 40 | 47 | 50 | 66 | 71 | 79 | 81 | 68 | 38 |
+| ES | above high | 120 | 14 | 52 | 77 | 80 | 70 | 57 | 42 | 36 | 28 | 14 | 5.0 |
+| ES | upper half | 321 | 9.0 | 38 | 64 | 72 | 80 | 81 | 79 | 71 | 60 | 38 | 14 |
+| ES | lower half | 158 | 15 | 43 | 67 | 72 | 77 | 77 | 75 | 72 | 65 | 44 | 22 |
+| ES | below low | 53 | 3.8 | 21 | 40 | 45 | 55 | 64 | 70 | 74 | 79 | 83 | 51 |
+| GC | above high | 86 | 38 | 71 | 79 | 78 | 72 | 57 | 45 | 38 | 30 | 12 | 7.0 |
+| GC | upper half | 189 | 16 | 37 | 66 | 71 | 75 | 78 | 75 | 69 | 60 | 31 | 10 |
+| GC | lower half | 222 | 10 | 30 | 49 | 59 | 73 | 82 | 80 | 76 | 68 | 45 | 20 |
+| GC | below low | 58 | 5.2 | 10 | 26 | 34 | 47 | 50 | 57 | 67 | 71 | 55 | 36 |
 
 ## 2. Checks of the earlier work
 
