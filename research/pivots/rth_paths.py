@@ -53,6 +53,7 @@ def day_paths(m, t, lv):
     """Per day: furthest-level flags (days x levels) and one row per first RTH touch."""
     nL = lv.shape[1]
     furthest = np.zeros(lv.shape, bool)
+    first = np.full(lv.shape, -1)
     touched = np.zeros(lv.shape, bool)
     ev = []
     for i, (k, r) in enumerate(zip(t.rk.to_numpy().astype(int), t.rr.to_numpy().astype(int))):
@@ -63,6 +64,7 @@ def day_paths(m, t, lv):
         tt = first_touch(h, l, o, p)
         tch = tt >= 0
         touched[i] = tch
+        first[i] = tt
         # furthest: touched, and the next level out (if any) not touched
         nxt_up = np.r_[tch[1:], False]
         nxt_dn = np.r_[False, tch[:-1]]
@@ -107,7 +109,7 @@ def day_paths(m, t, lv):
                        back_first[q], close_beyond[q], through[q], back[q], beyond[q]))
     ev = pd.DataFrame(ev, columns=["day", "j", "bar", "above", "has_out", "has_back", "reached_out", "reached_back",
                                    "out_first", "back_first", "close_beyond", "through", "back", "levels_beyond"])
-    return furthest, touched, ev
+    return furthest, touched, ev, first
 
 
 def agg_after(e):
@@ -141,7 +143,7 @@ def main():
             lv = fn(t.pH.to_numpy(), t.pL.to_numpy(), t.pC.to_numpy())
             on = (t.onH.to_numpy()[:, None] >= lv) & (t.onL.to_numpy()[:, None] <= lv)
             conds = dict(lab, open_zone=np.array(zone_names(names))[(lv < x[:, None]).sum(axis=1)])
-            fur, tch, ev = day_paths(m, t, lv)
+            fur, tch, ev, _ = day_paths(m, t, lv)
             above_any = lv > x[:, None]
             none_up = ~(tch & above_any).any(1)
             none_dn = ~(tch & ~above_any).any(1)
