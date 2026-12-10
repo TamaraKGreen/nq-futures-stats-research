@@ -9,6 +9,7 @@ python3 research/pivots/rth_paths.py        # RTH furthest level and moves after
 python3 research/pivots/rth_timing.py       # time of day the furthest RTH level is reached -> results/rth_furthest_time.csv
 python3 research/pivots/weekly_timing.py     # furthest weekly level and when in the week it is reached -> results/weekly_*.csv
 python3 research/pivots/weekly_conditional.py  # weekly touch rates by condition -> results/wcond_*.csv, wcond_summary.txt
+python3 research/pivots/weekly_paths.py      # weekly furthest level and moves after a touch, Tue-Fri -> results/weekly_tf_*.csv
 python3 research/pivots/events.py            # one row per period x level (~1 min, not committed)
 python3 research/pivots/analysis.py          # tables -> results/*.csv and results/summary.txt
 ```
@@ -17,14 +18,15 @@ Data: 1-minute NQ 2010-06 / ES 2011-12 / GC 2013-08 to 2026-12-09 (topped up fro
 `DATA.md`). Day = futures day 18:00-17:00 ET; week = Sunday 18:00 - Friday 17:00. Levels come from the prior
 day / week, as TradingView draws them. Periods that straddle a contract roll are dropped (levels from the old
 contract, prices from the new), as are holiday sessions (< 1,000 bars). Fit period (dev) = to 2022, check period
-(oot) = 2023-01 to 2026-12. Code: `core.py` (periods, rolls, formulas), `descriptive.py`, `conditional.py`, `rth_paths.py`, `rth_timing.py`, `weekly_timing.py`, `weekly_conditional.py`, `events.py`, `analysis.py`.
+(oot) = 2023-01 to 2026-12. Code: `core.py` (periods, rolls, formulas), `descriptive.py`, `conditional.py`, `rth_paths.py`, `rth_timing.py`, `weekly_timing.py`, `weekly_conditional.py`, `weekly_paths.py`, `events.py`, `analysis.py`.
 
 ## 1. Descriptive statistics
 
 Plain frequencies: how often each level trades, where the period closes relative to the levels, when the first
 touch happens, RTH touch rates by condition (1.7), the furthest level
 reached in RTH (1.8) where price went after an RTH touch (1.9) the time of day the furthest level is reached (1.10) and the
-same for weekly levels (1.11), and weekly touch rates by condition (1.12). Whole futures day (18:00-17:00 ET) or week, not just RTH. Definitions:
+same for weekly levels (1.11), weekly touch rates by condition (1.12), and the weekly furthest level and
+after-touch moves by condition (1.13). Whole futures day (18:00-17:00 ET) or week, not just RTH. Definitions:
 
 - **touched**: the period's high reaches a level above the open, or its low reaches a level below the open.
 - **closed beyond**: the period's close (17:00 ET; Friday 17:00 for weeks) is on the far side of the level from the open.
@@ -1384,6 +1386,457 @@ are left out: NQ 711, ES 652, GC 555 weeks.
 | GC | upper half | 189 | 16 | 37 | 66 | 71 | 75 | 78 | 75 | 69 | 60 | 31 | 10 |
 | GC | lower half | 222 | 10 | 30 | 49 | 59 | 73 | 82 | 80 | 76 | 68 | 45 | 20 |
 | GC | below low | 58 | 5.2 | 10 | 26 | 34 | 47 | 50 | 57 | 67 | 71 | 55 | 36 |
+
+### 1.13 Weekly levels, Tuesday to Friday: furthest level and after the first touch, by condition
+
+`weekly_paths.py`. The weekly counterpart of 1.8 and 1.9, with the same split and conditions as 1.12: the Monday
+session (Sunday 18:00 - Monday 17:00) is known at the Tuesday open (Monday 18:00), and Tuesday to Friday 17:00 is
+what is counted.
+
+- **Furthest level**: on each side of the Tuesday open, the last level touched Tue-Fri before stopping short of the
+  next one out. "None above / below" = no level on that side reached (or none there).
+- **After the first Tue-Fri touch**: definitions as in 1.9, to Friday 17:00. Moves are in prior-week ranges, and the
+  close is Friday's 17:00 close.
+- The outermost levels (R3 in practice, as R4 = R3 + range is almost never reached; Camarilla H5 / L5, which have no
+  next level) are "the furthest" whenever touched.
+- **"Touched on"** = the session of the first Tue-Fri touch, an extra split for the after-touch part, like 1.9's time
+  of touch.
+- Rows or cells with fewer than 20 weeks / touches are "-".
+
+2023+ and every split per measure: `results/weekly_tf_furthest.csv`, `results/weekly_tf_after.csv`,
+`results/weekly_tf_summary.txt`.
+
+#### NQ
+
+
+**floor, NQ: % of weeks each level was the furthest reached Tue-Fri (- = fewer than 20 weeks)**
+
+| Tuesday open | % of weeks | none above | R3 | R2 | R1 | PP | S1 | S2 | S3 | none below |
+|---|---|---|---|---|---|---|---|---|---|---|
+| All weeks | 100 | 33 | 3.4 | 13 | 36 | 34 | 23 | 10 | 5.9 | 40 |
+| Monday: up > 0.10 range | 38 | 23 | 6.2 | 22 | 51 | 29 | 15 | 5.1 | 4.4 | 44 |
+| Monday: up < 0.10 | 20 | 48 | 1.4 | 8.3 | 31 | 31 | 23 | 6.9 | 4.8 | 45 |
+| Monday: down < 0.10 | 15 | 41 | 1.9 | 7.6 | 37 | 38 | 21 | 7.6 | 3.8 | 42 |
+| Monday: down > 0.10 range | 27 | 32 | 1.6 | 4.8 | 19 | 42 | 37 | 21 | 10 | 31 |
+| vs prior month: above high | 30 | 38 | 3.5 | 22 | 39 | 28 | 22 | 1.7 | 5.2 | 41 |
+| vs prior month: upper half | 43 | 42 | 1.2 | 10 | 32 | 32 | 22 | 8.5 | 11 | 40 |
+| vs prior month: lower half | 16 | 26 | 1.6 | 10 | 36 | 36 | 33 | 21 | 3.3 | 33 |
+| vs prior month: below low | 10 | 31 | 0.0 | 5.1 | 31 | 38 | 33 | 15 | 5.1 | 41 |
+| vs prior week: above high | 21 | 28 | 8.0 | 28 | 48 | 17 | 9.3 | 0.7 | 4.6 | 56 |
+| vs prior week: upper half | 45 | 45 | 2.5 | 13 | 36 | 37 | 24 | 5.3 | 4.1 | 33 |
+| vs prior week: lower half | 24 | 19 | 2.3 | 2.9 | 34 | 47 | 27 | 18 | 8.1 | 42 |
+| vs prior week: below low | 10 | 24 | 0.0 | 1.5 | 21 | 26 | 41 | 34 | 12 | 37 |
+| Open between: R1-R2 | 4.5 | 28 | 28 | 44 | 53 | 3.1 | 9.4 | 0.0 | 6.2 | 28 |
+| Open between: PP-R1 | 60 | 42 | 2.3 | 16 | 40 | 33 | 19 | 4.9 | 4.4 | 39 |
+| Open between: S1-PP | 28 | 19 | 2.0 | 4.0 | 30 | 45 | 31 | 16 | 7.5 | 45 |
+| Open between: S2-S1 | 5.5 | 10 | 0.0 | 2.6 | 18 | 28 | 41 | 44 | 13 | 38 |
+
+**floor, NQ: % of weeks the level was the furthest Tue-Fri / % of its Tue-Fri touches where it was, by its own Monday touch**
+
+| | R3 | R2 | R1 | PP | S1 | S2 | S3 |
+|---|---|---|---|---|---|---|---|
+| all weeks | 3.4 / 100 | 13 / 78 | 36 / 73 | 34 / 54 | 23 / 60 | 10 / 60 | 5.9 / 93 |
+| touched Monday | - | - | 49 / 65 | 41 / 51 | 45 / 54 | - | - |
+| not touched Monday | 3.4 / 100 | 13 / 81 | 35 / 74 | 29 / 58 | 20 / 63 | 10 / 63 | 5.9 / 93 |
+
+**camarilla, NQ: % of weeks each level was the furthest reached Tue-Fri (- = fewer than 20 weeks)**
+
+| Tuesday open | % of weeks | none above | H5 | H4 | H3 | H2 | H1 | C | L1 | L2 | L3 | L4 | L5 | none below |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| All weeks | 100 | 9.1 | 12 | 30 | 26 | 12 | 9.1 | 11 | 10 | 11 | 20 | 23 | 15 | 13 |
+| Monday: up > 0.10 range | 38 | 16 | 22 | 46 | 20 | 11 | 10 | 9.2 | 7.3 | 4.8 | 16 | 14 | 8.8 | 14 |
+| Monday: up < 0.10 | 20 | 7.6 | 6.9 | 20 | 39 | 12 | 15 | 15 | 12 | 12 | 19 | 23 | 11 | 4.8 |
+| Monday: down < 0.10 | 15 | 2.9 | 5.7 | 26 | 37 | 11 | 5.7 | 11 | 14 | 15 | 29 | 25 | 8.6 | 8.6 |
+| Monday: down > 0.10 range | 27 | 4.2 | 5.3 | 16 | 19 | 12 | 4.8 | 11 | 10 | 15 | 21 | 33 | 31 | 20 |
+| vs prior month: above high | 30 | 14 | 13 | 31 | 28 | 13 | 8.6 | 10 | 11 | 4.3 | 19 | 26 | 8.6 | 13 |
+| vs prior month: upper half | 43 | 13 | 8.5 | 25 | 24 | 16 | 10 | 10 | 13 | 9.1 | 19 | 21 | 20 | 11 |
+| vs prior month: lower half | 16 | 8.2 | 13 | 30 | 16 | 15 | 11 | 10 | 6.6 | 16 | 25 | 15 | 23 | 11 |
+| vs prior month: below low | 10 | 5.1 | 2.6 | 28 | 21 | 15 | 7.7 | 26 | 5.1 | 7.7 | 15 | 33 | 18 | 15 |
+| vs prior week: above high | 21 | 16 | 19 | 34 | 28 | 11 | 11 | 12 | 13 | 5.3 | 14 | 12 | 6.6 | 17 |
+| vs prior week: upper half | 45 | 8.1 | 12 | 28 | 28 | 12 | 11 | 11 | 10 | 12 | 20 | 26 | 10 | 10 |
+| vs prior week: lower half | 24 | 6.4 | 8.1 | 34 | 24 | 12 | 5.8 | 8.7 | 9.3 | 12 | 26 | 22 | 23 | 8.7 |
+| vs prior week: below low | 10 | 5.9 | 7.3 | 13 | 19 | 7.3 | 2.9 | 16 | 4.4 | 10 | 13 | 34 | 37 | 29 |
+| Open between: H3-H4 | 14 | 21 | 24 | 56 | 16 | 13 | 8.8 | 8.8 | 4.9 | 2.0 | 14 | 11 | 5.9 | 17 |
+| Open between: H2-H3 | 10 | 12 | 10 | 57 | 21 | 10 | 10 | 10 | 4.4 | 1.5 | 22 | 18 | 10 | 13 |
+| Open between: H1-H2 | 15 | 6.6 | 18 | 28 | 35 | 12 | 12 | 11 | 12 | 11 | 13 | 19 | 12 | 8.5 |
+| Open between: C-H1 | 17 | 7.4 | 4.9 | 20 | 43 | 11 | 15 | 13 | 13 | 16 | 26 | 19 | 9.0 | 4.1 |
+| Open between: L1-C | 13 | 4.3 | 7.4 | 24 | 30 | 8.5 | 10 | 16 | 14 | 16 | 22 | 28 | 11 | 10 |
+| Open between: L2-L1 | 7.6 | 0.0 | 5.6 | 15 | 28 | 22 | 9.3 | 7.4 | 13 | 13 | 28 | 35 | 15 | 9.3 |
+| Open between: L3-L2 | 5.1 | 8.3 | 5.6 | 14 | 22 | 14 | 5.6 | 14 | 8.3 | 8.3 | 58 | 17 | 19 | 5.6 |
+| Open between: L4-L3 | 11 | 2.6 | 5.3 | 21 | 16 | 12 | 1.3 | 6.6 | 9.2 | 16 | 11 | 45 | 28 | 28 |
+| Open between: L5-L4 | 4.1 | 10 | 0.0 | 6.9 | 14 | 0.0 | 0.0 | 21 | 6.9 | 14 | 0.0 | 28 | 72 | 28 |
+
+**camarilla, NQ: % of weeks the level was the furthest Tue-Fri / % of its Tue-Fri touches where it was, by its own Monday touch**
+
+| | H5 | H4 | H3 | H2 | H1 | C | L1 | L2 | L3 | L4 | L5 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| all weeks | 12 / 100 | 30 / 72 | 26 / 40 | 12 / 16 | 9.1 / 13 | 11 / 15 | 10 / 14 | 11 / 16 | 20 / 34 | 23 / 61 | 15 / 99 |
+| touched Monday | - | 37 / 48 | 19 / 24 | 11 / 14 | 10 / 13 | 11 / 15 | 10 / 13 | 12 / 16 | 16 / 20 | 39 / 48 | - |
+| not touched Monday | 12 / 100 | 29 / 75 | 29 / 50 | 12 / 19 | 7.5 / 12 | 10 / 19 | 10 / 18 | 9.1 / 17 | 21 / 44 | 21 / 65 | 14 / 100 |
+
+**floor, NQ: after the first Tue-Fri touch, to Friday 17:00 (moves in prior-week ranges)**
+
+| level | touches | reached next out | reached next back | next out first | next back first | neither | Friday close beyond | move through: median / p75 | move back: median / p75 | was the furthest |
+|---|---|---|---|---|---|---|---|---|---|---|
+| R3 | 24 | 0.0 | 4.2 | 0.0 | 4.2 | 96 | 54 | 0.18 / 0.39 | 0.11 / 0.20 | 100 |
+| R2 | 116 | 22 | 23 | 21 | 23 | 56 | 69 | 0.27 / 0.52 | 0.17 / 0.36 | 78 |
+| R1 | 356 | 27 | 28 | 27 | 26 | 47 | 58 | 0.25 / 0.48 | 0.25 / 0.54 | 73 |
+| PP | 451 | 46 | 27 | 43 | 24 | 33 | 53 | 0.39 / 0.70 | 0.32 / 0.59 | 54 |
+| S1 | 276 | 40 | 47 | 34 | 41 | 25 | 50 | 0.33 / 0.78 | 0.42 / 0.69 | 60 |
+| S2 | 120 | 40 | 42 | 36 | 35 | 29 | 42 | 0.40 / 0.66 | 0.40 / 0.80 | 60 |
+| S3 | 45 | 6.7 | 49 | 4.4 | 49 | 47 | 42 | 0.39 / 0.69 | 0.39 / 0.93 | 93 |
+
+**floor, NQ: % of first Tue-Fri touches where the next level out came before the next level back, by condition (- = fewer than 20 touches)**
+
+| condition | R3 | R2 | R1 | PP | S1 | S2 | S3 |
+|---|---|---|---|---|---|---|---|
+| All touches | 0.0 | 21 | 27 | 43 | 34 | 36 | 4.4 |
+| Level touched Monday: yes | - | - | 33 | 45 | 36 | - | - |
+| Level touched Monday: no | 0.0 | 19 | 26 | 42 | 33 | 34 | 4.4 |
+| Touched on: Tue | - | - | 39 | 46 | 40 | 41 | - |
+| Touched on: Wed | - | 24 | 27 | 51 | 28 | 34 | - |
+| Touched on: Thu | - | 16 | 7.4 | 34 | 34 | 25 | - |
+| Touched on: Fri | - | 4.0 | 8.0 | 19 | 21 | 40 | 0.0 |
+| Monday: up > 0.10 range | - | 21 | 30 | 43 | 36 | 38 | - |
+| Monday: up < 0.10 | - | - | 24 | 51 | 33 | - | - |
+| Monday: down < 0.10 | - | - | 20 | 44 | 29 | - | - |
+| Monday: down > 0.10 range | - | - | 25 | 39 | 34 | 35 | 9.1 |
+| vs prior month: above high | - | 11 | 33 | 47 | 18 | - | - |
+| vs prior month: upper half | - | - | 27 | 50 | 42 | 50 | - |
+| vs prior month: lower half | - | - | 21 | 37 | 23 | - | - |
+| vs prior month: below low | - | - | - | 38 | 27 | - | - |
+| vs prior week: above high | - | 21 | 35 | 46 | 27 | - | - |
+| vs prior week: upper half | - | 16 | 28 | 45 | 24 | 40 | - |
+| vs prior week: lower half | - | - | 13 | 41 | 43 | 27 | - |
+| vs prior week: below low | - | - | - | 42 | 39 | 35 | - |
+
+**camarilla, NQ: after the first Tue-Fri touch, to Friday 17:00 (moves in prior-week ranges)**
+
+| level | touches | reached next out | reached next back | next out first | next back first | neither | Friday close beyond | move through: median / p75 | move back: median / p75 | was the furthest |
+|---|---|---|---|---|---|---|---|---|---|---|
+| H5 | 87 | 0.0 | 20 | - | - | - | 70 | 0.22 / 0.41 | 0.17 / 0.42 | 100 |
+| H4 | 293 | 28 | 43 | 24 | 41 | 35 | 59 | 0.26 / 0.49 | 0.23 / 0.57 | 72 |
+| H3 | 461 | 60 | 72 | 36 | 58 | 6.1 | 54 | 0.32 / 0.56 | 0.28 / 0.57 | 40 |
+| H2 | 504 | 84 | 79 | 52 | 47 | 1.0 | 54 | 0.31 / 0.61 | 0.30 / 0.57 | 16 |
+| H1 | 514 | 87 | 81 | 53 | 47 | 0.2 | 54 | 0.32 / 0.63 | 0.33 / 0.60 | 13 |
+| C | 521 | 85 | 80 | 54 | 45 | 1.1 | 53 | 0.36 / 0.66 | 0.32 / 0.60 | 15 |
+| L1 | 493 | 86 | 84 | 54 | 45 | 0.8 | 50 | 0.37 / 0.67 | 0.34 / 0.62 | 14 |
+| L2 | 455 | 84 | 85 | 51 | 49 | 0.2 | 50 | 0.38 / 0.70 | 0.34 / 0.65 | 16 |
+| L3 | 408 | 66 | 80 | 36 | 62 | 1.2 | 51 | 0.36 / 0.68 | 0.38 / 0.64 | 34 |
+| L4 | 265 | 39 | 62 | 30 | 54 | 16 | 46 | 0.35 / 0.70 | 0.39 / 0.74 | 61 |
+| L5 | 108 | 50 | 46 | - | - | - | 49 | 0.40 / 0.81 | 0.40 / 0.78 | 99 |
+
+**camarilla, NQ: % of first Tue-Fri touches where the next level out came before the next level back, by condition (- = fewer than 20 touches)**
+
+| condition | H5 | H4 | H3 | H2 | H1 | C | L1 | L2 | L3 | L4 | L5 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| All touches | - | 24 | 36 | 52 | 53 | 54 | 54 | 51 | 36 | 30 | - |
+| Level touched Monday: yes | - | 48 | 54 | 48 | 52 | 54 | 55 | 47 | 49 | 33 | - |
+| Level touched Monday: no | - | 22 | 25 | 56 | 54 | 52 | 53 | 55 | 27 | 29 | - |
+| Touched on: Tue | - | 30 | 42 | 51 | 49 | 57 | 55 | 51 | 38 | 36 | - |
+| Touched on: Wed | - | 39 | 32 | 57 | 69 | 47 | 49 | 49 | 40 | 27 | - |
+| Touched on: Thu | - | 12 | 33 | 54 | 54 | 56 | 57 | 51 | 33 | 30 | - |
+| Touched on: Fri | - | 2.4 | 11 | 46 | 50 | 40 | 43 | 56 | 18 | 16 | - |
+| Monday: up > 0.10 range | - | 28 | 50 | 50 | 51 | 55 | 51 | 48 | 27 | 29 | - |
+| Monday: up < 0.10 | - | 23 | 21 | 51 | 46 | 55 | 57 | 56 | 33 | 32 | - |
+| Monday: down < 0.10 | - | 9.1 | 25 | 50 | 52 | 52 | 55 | 52 | 18 | 23 | - |
+| Monday: down > 0.10 range | - | 22 | 26 | 57 | 64 | 54 | 54 | 49 | 51 | 31 | - |
+| vs prior month: above high | - | 22 | 35 | 48 | 47 | 49 | 49 | 54 | 27 | 21 | - |
+| vs prior month: upper half | - | 23 | 34 | 48 | 55 | 57 | 51 | 55 | 24 | 40 | - |
+| vs prior month: lower half | - | 28 | 49 | 51 | 52 | 54 | 49 | 37 | 39 | 30 | - |
+| vs prior month: below low | - | - | - | 52 | 50 | 25 | 67 | 57 | 52 | 27 | - |
+| vs prior week: above high | - | 32 | 46 | 45 | 45 | 53 | 50 | 46 | 29 | 32 | - |
+| vs prior week: upper half | - | 23 | 33 | 54 | 52 | 54 | 49 | 53 | 30 | 23 | - |
+| vs prior week: lower half | - | 19 | 35 | 53 | 56 | 59 | 66 | 48 | 36 | 32 | - |
+| vs prior week: below low | - | - | 22 | 59 | 62 | 40 | 54 | 52 | 64 | 41 | - |
+
+#### ES
+
+
+**floor, ES: % of weeks each level was the furthest reached Tue-Fri (- = fewer than 20 weeks)**
+
+| Tuesday open | % of weeks | none above | R3 | R2 | R1 | PP | S1 | S2 | S3 | none below |
+|---|---|---|---|---|---|---|---|---|---|---|
+| All weeks | 100 | 36 | 2.9 | 13 | 34 | 33 | 25 | 8.7 | 6.6 | 40 |
+| Monday: up > 0.10 range | 39 | 28 | 4.7 | 22 | 46 | 27 | 15 | 5.1 | 5.1 | 46 |
+| Monday: up < 0.10 | 19 | 48 | 3.3 | 8.2 | 34 | 34 | 23 | 8.2 | 4.9 | 38 |
+| Monday: down < 0.10 | 15 | 48 | 2.0 | 9.1 | 24 | 40 | 25 | 6.1 | 4.0 | 39 |
+| Monday: down > 0.10 range | 27 | 32 | 0.6 | 6.7 | 22 | 38 | 38 | 16 | 11 | 33 |
+| vs prior month: above high | 35 | 38 | 6.6 | 12 | 36 | 38 | 18 | 3.3 | 6.6 | 40 |
+| vs prior month: upper half | 42 | 45 | 2.7 | 10 | 29 | 35 | 25 | 10 | 10 | 32 |
+| vs prior month: lower half | 16 | 30 | 3.7 | 13 | 33 | 30 | 22 | 19 | 5.6 | 43 |
+| vs prior month: below low | 7.8 | 26 | 0.0 | 3.7 | 30 | 33 | 44 | 7.4 | 15 | 41 |
+| vs prior week: above high | 18 | 30 | 5.0 | 34 | 42 | 15 | 9.2 | 1.7 | 1.7 | 62 |
+| vs prior week: upper half | 49 | 48 | 3.1 | 10 | 35 | 37 | 25 | 5.9 | 5.3 | 31 |
+| vs prior week: lower half | 24 | 22 | 1.9 | 7.6 | 32 | 44 | 30 | 14 | 8.2 | 40 |
+| vs prior week: below low | 8.1 | 13 | 0.0 | 1.9 | 19 | 25 | 42 | 26 | 21 | 47 |
+| Open between: R1-R2 | 4.1 | 41 | 15 | 44 | 44 | 11 | 11 | 7.4 | 0.0 | 26 |
+| Open between: PP-R1 | 63 | 45 | 2.4 | 15 | 38 | 32 | 20 | 4.6 | 4.1 | 39 |
+| Open between: S1-PP | 26 | 21 | 1.8 | 7.1 | 28 | 43 | 32 | 16 | 8.9 | 43 |
+| Open between: S2-S1 | 4.6 | 3.3 | 0.0 | 3.3 | 13 | 30 | 50 | 27 | 23 | 43 |
+
+**floor, ES: % of weeks the level was the furthest Tue-Fri / % of its Tue-Fri touches where it was, by its own Monday touch**
+
+| | R3 | R2 | R1 | PP | S1 | S2 | S3 |
+|---|---|---|---|---|---|---|---|
+| all weeks | 2.9 / 100 | 13 / 84 | 34 / 70 | 33 / 53 | 25 / 62 | 8.7 / 52 | 6.6 / 91 |
+| touched Monday | - | - | 39 / 53 | 43 / 54 | 43 / 55 | - | - |
+| not touched Monday | 2.9 / 100 | 13 / 84 | 33 / 74 | 26 / 52 | 22 / 64 | 8.7 / 58 | 6.5 / 91 |
+
+**camarilla, ES: % of weeks each level was the furthest reached Tue-Fri (- = fewer than 20 weeks)**
+
+| Tuesday open | % of weeks | none above | H5 | H4 | H3 | H2 | H1 | C | L1 | L2 | L3 | L4 | L5 | none below |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| All weeks | 100 | 10 | 11 | 30 | 26 | 12 | 14 | 9.2 | 8.6 | 10 | 21 | 21 | 16 | 11 |
+| Monday: up > 0.10 range | 39 | 15 | 19 | 46 | 22 | 14 | 15 | 8.3 | 7.1 | 6.7 | 13 | 13 | 10 | 11 |
+| Monday: up < 0.10 | 19 | 5.7 | 8.2 | 25 | 31 | 17 | 14 | 8.2 | 15 | 10 | 30 | 20 | 13 | 4.1 |
+| Monday: down < 0.10 | 15 | 7.1 | 8.1 | 11 | 40 | 11 | 12 | 11 | 8.1 | 20 | 26 | 25 | 10 | 9.1 |
+| Monday: down > 0.10 range | 27 | 7.9 | 3.4 | 21 | 21 | 7.3 | 13 | 10 | 6.7 | 10 | 22 | 31 | 31 | 17 |
+| vs prior month: above high | 35 | 10 | 9.1 | 29 | 34 | 16 | 8.3 | 9.1 | 12 | 10 | 24 | 19 | 10 | 11 |
+| vs prior month: upper half | 42 | 13 | 10 | 25 | 25 | 11 | 14 | 8.2 | 7.5 | 12 | 21 | 21 | 23 | 10 |
+| vs prior month: lower half | 16 | 9.3 | 19 | 28 | 24 | 11 | 19 | 5.6 | 5.6 | 7.4 | 26 | 13 | 20 | 13 |
+| vs prior month: below low | 7.8 | 11 | 3.7 | 30 | 15 | 0.0 | 33 | 11 | 7.4 | 7.4 | 15 | 22 | 22 | 22 |
+| vs prior week: above high | 18 | 16 | 14 | 41 | 28 | 18 | 15 | 14 | 6.7 | 7.5 | 14 | 9.2 | 5.0 | 12 |
+| vs prior week: upper half | 49 | 8.1 | 9.0 | 28 | 28 | 13 | 15 | 7.8 | 11 | 12 | 22 | 25 | 14 | 7.2 |
+| vs prior week: lower half | 24 | 12 | 15 | 28 | 25 | 8.9 | 11 | 8.2 | 5.7 | 7.6 | 24 | 21 | 22 | 13 |
+| vs prior week: below low | 8.1 | 5.7 | 3.8 | 17 | 19 | 5.7 | 9.4 | 9.4 | 9.4 | 11 | 13 | 26 | 43 | 26 |
+| Open between: H3-H4 | 15 | 23 | 22 | 55 | 16 | 16 | 15 | 7.4 | 3.2 | 4.2 | 12 | 8.4 | 5.3 | 14 |
+| Open between: H2-H3 | 10 | 10 | 13 | 41 | 35 | 15 | 16 | 5.9 | 5.9 | 7.3 | 12 | 16 | 16 | 5.9 |
+| Open between: H1-H2 | 12 | 6.6 | 6.6 | 41 | 30 | 16 | 17 | 14 | 16 | 7.9 | 11 | 16 | 14 | 4.0 |
+| Open between: C-H1 | 18 | 6.7 | 11 | 27 | 28 | 16 | 12 | 7.5 | 11 | 13 | 32 | 18 | 12 | 5.8 |
+| Open between: L1-C | 14 | 4.3 | 5.4 | 15 | 36 | 10 | 17 | 12 | 13 | 18 | 20 | 29 | 12 | 7.6 |
+| Open between: L2-L1 | 9.4 | 4.9 | 8.2 | 18 | 31 | 8.2 | 13 | 4.9 | 11 | 16 | 41 | 16 | 16 | 10 |
+| Open between: L3-L2 | 5.8 | 2.6 | 2.6 | 16 | 32 | 13 | 11 | 13 | 5.3 | 5.3 | 37 | 32 | 21 | 11 |
+| Open between: L4-L3 | 8.6 | 16 | 1.8 | 21 | 8.9 | 5.4 | 11 | 12 | 3.6 | 7.1 | 12 | 48 | 39 | 12 |
+| Open between: L5-L4 | 3.7 | 0.0 | 4.2 | 17 | 21 | 4.2 | 12 | 8.3 | 4.2 | 8.3 | 4.2 | 17 | 58 | 42 |
+
+**camarilla, ES: % of weeks the level was the furthest Tue-Fri / % of its Tue-Fri touches where it was, by its own Monday touch**
+
+| | H5 | H4 | H3 | H2 | H1 | C | L1 | L2 | L3 | L4 | L5 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| all weeks | 11 / 100 | 30 / 74 | 26 / 40 | 12 / 17 | 14 / 18 | 9.2 / 12 | 8.6 / 12 | 10 / 16 | 21 / 36 | 21 / 54 | 16 / 96 |
+| touched Monday | - | 38 / 52 | 24 / 29 | 12 / 15 | 14 / 18 | 8.2 / 11 | 9.3 / 12 | 10 / 13 | 21 / 26 | 32 / 39 | - |
+| not touched Monday | 11 / 100 | 29 / 76 | 27 / 47 | 12 / 19 | 13 / 20 | 14 / 23 | 7.1 / 13 | 10 / 19 | 21 / 42 | 20 / 59 | 16 / 99 |
+
+**floor, ES: after the first Tue-Fri touch, to Friday 17:00 (moves in prior-week ranges)**
+
+| level | touches | reached next out | reached next back | next out first | next back first | neither | Friday close beyond | move through: median / p75 | move back: median / p75 | was the furthest |
+|---|---|---|---|---|---|---|---|---|---|---|
+| R2 | 104 | 16 | 26 | 14 | 24 | 62 | 58 | 0.19 / 0.41 | 0.17 / 0.41 | 84 |
+| R1 | 316 | 30 | 24 | 28 | 22 | 50 | 60 | 0.29 / 0.47 | 0.23 / 0.52 | 70 |
+| PP | 411 | 47 | 33 | 43 | 30 | 27 | 50 | 0.40 / 0.75 | 0.36 / 0.65 | 53 |
+| S1 | 259 | 38 | 49 | 32 | 43 | 25 | 44 | 0.37 / 0.78 | 0.45 / 0.74 | 62 |
+| S2 | 109 | 48 | 53 | 39 | 44 | 17 | 48 | 0.47 / 0.84 | 0.56 / 0.91 | 52 |
+| S3 | 47 | 8.5 | 43 | 8.5 | 43 | 49 | 47 | 0.38 / 0.62 | 0.42 / 0.94 | 91 |
+
+**floor, ES: % of first Tue-Fri touches where the next level out came before the next level back, by condition (- = fewer than 20 touches)**
+
+| condition | R3 | R2 | R1 | PP | S1 | S2 | S3 |
+|---|---|---|---|---|---|---|---|
+| All touches | - | 14 | 28 | 43 | 32 | 39 | 8.5 |
+| Level touched Monday: yes | - | - | 43 | 41 | 42 | - | - |
+| Level touched Monday: no | - | 14 | 25 | 46 | 28 | 32 | 8.7 |
+| Touched on: Tue | - | - | 38 | 47 | 42 | 36 | - |
+| Touched on: Wed | - | 21 | 32 | 46 | 26 | - | - |
+| Touched on: Thu | - | 15 | 16 | 30 | 24 | 38 | - |
+| Touched on: Fri | - | 2.7 | 7.3 | 12 | 17 | 35 | 0.0 |
+| Monday: up > 0.10 range | - | 12 | 30 | 47 | 32 | 44 | - |
+| Monday: up < 0.10 | - | - | 25 | 43 | 32 | - | - |
+| Monday: down < 0.10 | - | - | 29 | 39 | 26 | - | - |
+| Monday: down > 0.10 range | - | - | 25 | 42 | 33 | 38 | 9.1 |
+| vs prior month: above high | - | 32 | 28 | 34 | 21 | - | - |
+| vs prior month: upper half | - | - | 31 | 44 | 41 | 39 | - |
+| vs prior month: lower half | - | - | 33 | 51 | 33 | - | - |
+| vs prior month: below low | - | - | - | - | - | - | - |
+| vs prior week: above high | - | 6.7 | 37 | 45 | - | - | - |
+| vs prior week: upper half | - | 21 | 27 | 44 | 26 | 41 | - |
+| vs prior week: lower half | - | - | 22 | 41 | 39 | 28 | - |
+| vs prior week: below low | - | - | - | 46 | 42 | 47 | - |
+
+**camarilla, ES: after the first Tue-Fri touch, to Friday 17:00 (moves in prior-week ranges)**
+
+| level | touches | reached next out | reached next back | next out first | next back first | neither | Friday close beyond | move through: median / p75 | move back: median / p75 | was the furthest |
+|---|---|---|---|---|---|---|---|---|---|---|
+| H5 | 71 | - | 20 | - | - | - | 59 | 0.21 / 0.44 | 0.16 / 0.35 | 100 |
+| H4 | 263 | 26 | 38 | 21 | 35 | 43 | 61 | 0.27 / 0.47 | 0.22 / 0.48 | 74 |
+| H3 | 424 | 60 | 72 | 36 | 59 | 5.0 | 53 | 0.30 / 0.56 | 0.29 / 0.59 | 40 |
+| H2 | 465 | 83 | 78 | 51 | 48 | 1.5 | 54 | 0.32 / 0.58 | 0.29 / 0.62 | 17 |
+| H1 | 492 | 82 | 80 | 49 | 50 | 0.8 | 52 | 0.32 / 0.65 | 0.36 / 0.62 | 18 |
+| C | 481 | 88 | 84 | 53 | 47 | 0.4 | 49 | 0.36 / 0.68 | 0.35 / 0.69 | 12 |
+| L1 | 462 | 88 | 88 | 50 | 49 | 0.4 | 51 | 0.39 / 0.74 | 0.35 / 0.65 | 12 |
+| L2 | 423 | 84 | 86 | 50 | 49 | 0.2 | 49 | 0.38 / 0.72 | 0.36 / 0.66 | 16 |
+| L3 | 371 | 64 | 82 | 32 | 66 | 2.4 | 46 | 0.39 / 0.75 | 0.40 / 0.67 | 36 |
+| L4 | 253 | 46 | 69 | 31 | 57 | 12 | 44 | 0.40 / 0.76 | 0.43 / 0.75 | 54 |
+| L5 | 111 | 100 | 56 | - | - | - | 49 | 0.43 / 0.86 | 0.55 / 0.94 | 96 |
+
+**camarilla, ES: % of first Tue-Fri touches where the next level out came before the next level back, by condition (- = fewer than 20 touches)**
+
+| condition | H5 | H4 | H3 | H2 | H1 | C | L1 | L2 | L3 | L4 | L5 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| All touches | - | 21 | 36 | 51 | 49 | 53 | 50 | 50 | 32 | 31 | - |
+| Level touched Monday: yes | - | 44 | 48 | 48 | 48 | 55 | 50 | 52 | 42 | 41 | - |
+| Level touched Monday: no | - | 19 | 29 | 54 | 52 | 41 | 52 | 49 | 26 | 28 | - |
+| Touched on: Tue | - | 40 | 43 | 48 | 47 | 53 | 49 | 52 | 33 | 41 | - |
+| Touched on: Wed | - | 22 | 36 | 60 | 60 | 57 | 48 | 44 | 38 | 31 | - |
+| Touched on: Thu | - | 8.5 | 26 | 63 | 53 | 51 | 64 | 49 | 28 | 20 | - |
+| Touched on: Fri | - | 5.5 | 11 | 36 | 46 | 50 | 52 | 55 | 19 | 12 | - |
+| Monday: up > 0.10 range | - | 24 | 48 | 43 | 48 | 48 | 50 | 56 | 23 | 29 | - |
+| Monday: up < 0.10 | - | 18 | 33 | 59 | 47 | 59 | 43 | 49 | 18 | 30 | - |
+| Monday: down < 0.10 | - | - | 12 | 53 | 47 | 56 | 57 | 46 | 37 | 21 | - |
+| Monday: down > 0.10 range | - | 12 | 26 | 59 | 54 | 52 | 51 | 50 | 43 | 35 | - |
+| vs prior month: above high | - | 20 | 34 | 48 | 53 | 52 | 41 | 45 | 23 | 25 | - |
+| vs prior month: upper half | - | 25 | 39 | 49 | 43 | 57 | 53 | 52 | 32 | 35 | - |
+| vs prior month: lower half | - | 36 | 43 | 63 | 56 | 65 | 41 | 50 | 17 | - | - |
+| vs prior month: below low | - | - | - | - | - | - | - | - | - | - | - |
+| vs prior week: above high | - | 17 | 45 | 47 | 51 | 41 | 47 | 44 | 18 | - | - |
+| vs prior week: upper half | - | 20 | 36 | 51 | 47 | 54 | 51 | 52 | 26 | 24 | - |
+| vs prior week: lower half | - | 29 | 32 | 54 | 49 | 55 | 48 | 50 | 35 | 39 | - |
+| vs prior week: below low | - | - | 24 | 58 | 62 | 59 | 57 | 46 | 64 | 45 | - |
+
+#### GC
+
+
+**floor, GC: % of weeks each level was the furthest reached Tue-Fri (- = fewer than 20 weeks)**
+
+| Tuesday open | % of weeks | none above | R3 | R2 | R1 | PP | S1 | S2 | S3 | none below |
+|---|---|---|---|---|---|---|---|---|---|---|
+| All weeks | 100 | 37 | 5.8 | 12 | 25 | 41 | 24 | 13 | 3.4 | 38 |
+| Monday: up > 0.10 range | 32 | 30 | 14 | 21 | 37 | 39 | 9.4 | 5.6 | 1.1 | 41 |
+| Monday: up < 0.10 | 15 | 48 | 0.0 | 13 | 24 | 42 | 22 | 7.1 | 2.4 | 41 |
+| Monday: down < 0.10 | 18 | 41 | 3.0 | 9.0 | 23 | 41 | 25 | 15 | 1.0 | 42 |
+| Monday: down > 0.10 range | 34 | 37 | 2.1 | 5.8 | 15 | 41 | 37 | 21 | 7.4 | 31 |
+| vs prior month: above high | 20 | 40 | 6.9 | 24 | 33 | 38 | 8.6 | 8.6 | 1.7 | 36 |
+| vs prior month: upper half | 28 | 35 | 7.2 | 12 | 27 | 42 | 23 | 12 | 6.0 | 36 |
+| vs prior month: lower half | 38 | 35 | 3.5 | 12 | 25 | 44 | 25 | 8.8 | 6.2 | 38 |
+| vs prior month: below low | 14 | 42 | 2.5 | 5.0 | 20 | 35 | 30 | 10 | 5.0 | 50 |
+| vs prior week: above high | 16 | 23 | 17 | 34 | 42 | 26 | 7.0 | 2.3 | 1.2 | 44 |
+| vs prior week: upper half | 34 | 47 | 5.8 | 11 | 31 | 52 | 19 | 5.8 | 2.1 | 25 |
+| vs prior week: lower half | 40 | 31 | 2.7 | 7.2 | 18 | 42 | 30 | 19 | 2.7 | 48 |
+| vs prior week: below low | 10 | 52 | 0.0 | 3.5 | 6.9 | 19 | 40 | 28 | 14 | 31 |
+| Open between: R1-R2 | 5.2 | 24 | 31 | 34 | 55 | 31 | 0.0 | 0.0 | 0.0 | 14 |
+| Open between: PP-R1 | 42 | 44 | 5.6 | 17 | 32 | 45 | 16 | 5.1 | 1.3 | 32 |
+| Open between: S1-PP | 46 | 34 | 2.4 | 6.3 | 16 | 41 | 32 | 19 | 3.2 | 44 |
+| Open between: S2-S1 | 5.1 | 21 | 0.0 | 7.1 | 7.1 | 29 | 36 | 32 | 11 | 57 |
+
+**floor, GC: % of weeks the level was the furthest Tue-Fri / % of its Tue-Fri touches where it was, by its own Monday touch**
+
+| | R3 | R2 | R1 | PP | S1 | S2 | S3 |
+|---|---|---|---|---|---|---|---|
+| all weeks | 5.8 / 84 | 12 / 64 | 25 / 61 | 41 / 65 | 24 / 60 | 13 / 79 | 3.4 / 86 |
+| touched Monday | - | - | 43 / 55 | 50 / 64 | 31 / 43 | - | - |
+| not touched Monday | 5.8 / 86 | 12 / 67 | 23 / 62 | 32 / 66 | 23 / 64 | 13 / 81 | 2.9 / 84 |
+
+**camarilla, GC: % of weeks each level was the furthest reached Tue-Fri (- = fewer than 20 weeks)**
+
+| Tuesday open | % of weeks | none above | H5 | H4 | H3 | H2 | H1 | C | L1 | L2 | L3 | L4 | L5 | none below |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| All weeks | 100 | 11 | 16 | 22 | 23 | 11 | 14 | 12 | 8.5 | 11 | 25 | 21 | 16 | 10 |
+| Monday: up > 0.10 range | 32 | 12 | 32 | 34 | 25 | 14 | 14 | 10 | 7.2 | 9.4 | 19 | 8.9 | 6.7 | 7.2 |
+| Monday: up < 0.10 | 15 | 11 | 7.1 | 24 | 26 | 15 | 19 | 14 | 13 | 12 | 31 | 16 | 11 | 2.4 |
+| Monday: down < 0.10 | 18 | 7.0 | 9.0 | 19 | 25 | 11 | 14 | 15 | 8.0 | 13 | 35 | 20 | 14 | 10 |
+| Monday: down > 0.10 range | 34 | 13 | 7.4 | 11 | 19 | 6.8 | 12 | 12 | 7.9 | 11 | 22 | 36 | 28 | 16 |
+| vs prior month: above high | 20 | 10 | 24 | 26 | 31 | 12 | 16 | 8.6 | 8.6 | 14 | 26 | 10 | 8.6 | 5.2 |
+| vs prior month: upper half | 28 | 13 | 17 | 20 | 29 | 12 | 16 | 8.4 | 4.8 | 10 | 17 | 25 | 16 | 12 |
+| vs prior month: lower half | 38 | 10 | 17 | 19 | 23 | 12 | 13 | 12 | 8.0 | 10 | 25 | 23 | 17 | 12 |
+| vs prior month: below low | 14 | 7.5 | 7.5 | 20 | 20 | 10 | 18 | 18 | 10 | 12 | 30 | 22 | 12 | 12 |
+| vs prior week: above high | 16 | 14 | 35 | 41 | 21 | 13 | 16 | 12 | 7.0 | 8.1 | 19 | 4.7 | 7.0 | 3.5 |
+| vs prior week: upper half | 34 | 10 | 16 | 21 | 30 | 10 | 12 | 12 | 10 | 12 | 30 | 21 | 10 | 8.5 |
+| vs prior week: lower half | 40 | 9.0 | 10 | 19 | 20 | 13 | 16 | 14 | 8.6 | 11 | 23 | 25 | 20 | 10 |
+| vs prior week: below low | 10 | 19 | 5.2 | 5.2 | 16 | 8.6 | 12 | 3.5 | 6.9 | 12 | 22 | 33 | 34 | 22 |
+| Open between: H4-H5 | 4.3 | 17 | 83 | 38 | 8.3 | 8.3 | 8.3 | 8.3 | 0.0 | 0.0 | 17 | 4.2 | 0.0 | 8.3 |
+| Open between: H3-H4 | 7.8 | 21 | 33 | 47 | 14 | 7.0 | 19 | 9.3 | 4.7 | 4.7 | 19 | 4.7 | 7.0 | 12 |
+| Open between: H2-H3 | 9.0 | 4.0 | 22 | 34 | 40 | 18 | 20 | 4.0 | 4.0 | 8.0 | 22 | 6.0 | 12 | 6.0 |
+| Open between: H1-H2 | 14 | 6.5 | 17 | 27 | 30 | 19 | 13 | 16 | 12 | 14 | 21 | 14 | 7.8 | 2.6 |
+| Open between: C-H1 | 13 | 12 | 8.1 | 23 | 26 | 15 | 16 | 11 | 16 | 12 | 28 | 19 | 9.5 | 4.0 |
+| Open between: L1-C | 16 | 6.6 | 6.6 | 16 | 24 | 12 | 18 | 16 | 7.7 | 14 | 37 | 19 | 13 | 8.8 |
+| Open between: L2-L1 | 12 | 5.9 | 8.8 | 10 | 28 | 5.9 | 15 | 15 | 12 | 13 | 35 | 28 | 18 | 5.9 |
+| Open between: L3-L2 | 7.4 | 7.3 | 15 | 7.3 | 12 | 7.3 | 15 | 12 | 12 | 12 | 29 | 37 | 27 | 7.3 |
+| Open between: L4-L3 | 10 | 14 | 7.1 | 12 | 18 | 8.9 | 7.1 | 12 | 1.8 | 8.9 | 8.9 | 54 | 20 | 27 |
+| Open between: L5-L4 | 4.5 | 28 | 0.0 | 16 | 4.0 | 0.0 | 4.0 | 8.0 | 4.0 | 8.0 | 8.0 | 20 | 72 | 28 |
+
+**camarilla, GC: % of weeks the level was the furthest Tue-Fri / % of its Tue-Fri touches where it was, by its own Monday touch**
+
+| | H5 | H4 | H3 | H2 | H1 | C | L1 | L2 | L3 | L4 | L5 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| all weeks | 16 / 97 | 22 / 60 | 23 / 41 | 11 / 18 | 14 / 20 | 12 / 16 | 8.5 / 12 | 11 / 16 | 25 / 41 | 21 / 59 | 16 / 99 |
+| touched Monday | - | 33 / 40 | 22 / 29 | 14 / 18 | 14 / 18 | 12 / 16 | 7.7 / 10 | 11 / 14 | 22 / 29 | 34 / 47 | - |
+| not touched Monday | 15 / 100 | 21 / 64 | 23 / 47 | 9.3 / 18 | 15 / 25 | 12 / 21 | 10 / 18 | 10 / 18 | 26 / 49 | 20 / 61 | 15 / 100 |
+
+**floor, GC: after the first Tue-Fri touch, to Friday 17:00 (moves in prior-week ranges)**
+
+| level | touches | reached next out | reached next back | next out first | next back first | neither | Friday close beyond | move through: median / p75 | move back: median / p75 | was the furthest |
+|---|---|---|---|---|---|---|---|---|---|---|
+| R3 | 38 | 16 | 26 | 16 | 26 | 58 | 53 | 0.39 / 0.72 | 0.34 / 0.62 | 84 |
+| R2 | 106 | 36 | 42 | 33 | 35 | 32 | 50 | 0.40 / 0.68 | 0.31 / 0.68 | 64 |
+| R1 | 227 | 39 | 30 | 36 | 26 | 37 | 52 | 0.36 / 0.64 | 0.34 / 0.57 | 61 |
+| PP | 347 | 35 | 32 | 35 | 28 | 38 | 47 | 0.28 / 0.61 | 0.34 / 0.68 | 65 |
+| S1 | 219 | 40 | 29 | 35 | 27 | 38 | 49 | 0.38 / 0.66 | 0.28 / 0.57 | 60 |
+| S2 | 90 | 21 | 30 | 21 | 30 | 49 | 40 | 0.29 / 0.48 | 0.28 / 0.58 | 79 |
+| S3 | 22 | 14 | 18 | 14 | 18 | 68 | 50 | 0.60 / 0.84 | 0.13 / 0.48 | 86 |
+
+**floor, GC: % of first Tue-Fri touches where the next level out came before the next level back, by condition (- = fewer than 20 touches)**
+
+| condition | R3 | R2 | R1 | PP | S1 | S2 | S3 |
+|---|---|---|---|---|---|---|---|
+| All touches | 16 | 33 | 36 | 35 | 35 | 21 | 14 |
+| Level touched Monday: yes | - | - | 41 | 36 | 55 | - | - |
+| Level touched Monday: no | 14 | 31 | 35 | 33 | 30 | 19 | - |
+| Touched on: Tue | - | 40 | 41 | 42 | 46 | 30 | - |
+| Touched on: Wed | - | 48 | 36 | 31 | 36 | 28 | - |
+| Touched on: Thu | - | 40 | 43 | 8.1 | 20 | 12 | - |
+| Touched on: Fri | - | 7.1 | 10 | 10 | 4.5 | - | - |
+| Monday: up > 0.10 range | 19 | 41 | 40 | 34 | 34 | - | - |
+| Monday: up < 0.10 | - | - | 32 | 26 | 30 | - | - |
+| Monday: down < 0.10 | - | - | 34 | 36 | 39 | - | - |
+| Monday: down > 0.10 range | - | - | 30 | 38 | 34 | 26 | - |
+| vs prior month: above high | - | 29 | 36 | 33 | - | - | - |
+| vs prior month: upper half | - | - | 30 | 35 | 41 | - | - |
+| vs prior month: lower half | - | - | 35 | 38 | 36 | 50 | - |
+| vs prior month: below low | - | - | - | - | - | - | - |
+| vs prior week: above high | - | 33 | 43 | 29 | - | - | - |
+| vs prior week: upper half | - | 38 | 34 | 32 | 22 | - | - |
+| vs prior week: lower half | - | 27 | 32 | 39 | 39 | 12 | - |
+| vs prior week: below low | - | - | - | - | 44 | 33 | - |
+
+**camarilla, GC: after the first Tue-Fri touch, to Friday 17:00 (moves in prior-week ranges)**
+
+| level | touches | reached next out | reached next back | next out first | next back first | neither | Friday close beyond | move through: median / p75 | move back: median / p75 | was the furthest |
+|---|---|---|---|---|---|---|---|---|---|---|
+| H5 | 89 | 100 | 35 | - | - | - | 55 | 0.34 / 0.72 | 0.26 / 0.58 | 97 |
+| H4 | 202 | 40 | 51 | 34 | 45 | 21 | 54 | 0.35 / 0.67 | 0.30 / 0.62 | 60 |
+| H3 | 315 | 59 | 80 | 34 | 64 | 2.5 | 50 | 0.33 / 0.67 | 0.30 / 0.55 | 41 |
+| H2 | 354 | 82 | 86 | 47 | 51 | 2.0 | 51 | 0.31 / 0.62 | 0.30 / 0.60 | 18 |
+| H1 | 392 | 80 | 85 | 48 | 52 | 0.8 | 48 | 0.32 / 0.59 | 0.31 / 0.62 | 20 |
+| C | 406 | 84 | 81 | 52 | 48 | 0.0 | 50 | 0.32 / 0.59 | 0.34 / 0.61 | 16 |
+| L1 | 392 | 88 | 81 | 53 | 47 | 0.0 | 51 | 0.31 / 0.59 | 0.32 / 0.62 | 12 |
+| L2 | 372 | 84 | 82 | 50 | 49 | 0.8 | 49 | 0.30 / 0.65 | 0.32 / 0.59 | 16 |
+| L3 | 331 | 59 | 80 | 33 | 66 | 1.2 | 49 | 0.32 / 0.70 | 0.34 / 0.59 | 41 |
+| L4 | 200 | 41 | 54 | 34 | 48 | 18 | 48 | 0.37 / 0.62 | 0.32 / 0.58 | 59 |
+| L5 | 89 | 50 | 31 | - | - | - | 39 | 0.27 / 0.50 | 0.32 / 0.58 | 99 |
+
+**camarilla, GC: % of first Tue-Fri touches where the next level out came before the next level back, by condition (- = fewer than 20 touches)**
+
+| condition | H5 | H4 | H3 | H2 | H1 | C | L1 | L2 | L3 | L4 | L5 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| All touches | - | 34 | 34 | 47 | 48 | 52 | 53 | 50 | 33 | 34 | - |
+| Level touched Monday: yes | - | 49 | 52 | 44 | 48 | 51 | 54 | 52 | 47 | 44 | - |
+| Level touched Monday: no | - | 31 | 23 | 50 | 46 | 56 | 49 | 48 | 25 | 31 | - |
+| Touched on: Tue | - | 34 | 38 | 48 | 50 | 52 | 52 | 49 | 37 | 49 | - |
+| Touched on: Wed | - | 29 | 31 | 40 | 44 | 52 | 48 | 58 | 34 | 25 | - |
+| Touched on: Thu | - | 52 | 31 | 58 | 44 | 53 | 53 | 68 | 9.1 | 20 | - |
+| Touched on: Fri | - | 18 | 19 | 38 | - | - | - | 27 | - | - | - |
+| Monday: up > 0.10 range | - | 39 | 45 | 43 | 49 | 55 | 48 | 51 | 24 | 29 | - |
+| Monday: up < 0.10 | - | 15 | 33 | 44 | 45 | 55 | 50 | 41 | 27 | 35 | - |
+| Monday: down < 0.10 | - | 32 | 19 | 52 | 50 | 48 | 53 | 46 | 22 | 41 | - |
+| Monday: down > 0.10 range | - | 32 | 23 | 54 | 46 | 50 | 57 | 56 | 43 | 32 | - |
+| vs prior month: above high | - | 37 | 38 | 40 | 42 | 59 | 51 | 55 | 22 | - | - |
+| vs prior month: upper half | - | 37 | 23 | 41 | 46 | 68 | 49 | 50 | 48 | 35 | - |
+| vs prior month: lower half | - | 35 | 34 | 45 | 51 | 47 | 63 | 50 | 32 | 36 | - |
+| vs prior month: below low | - | - | - | 40 | 56 | 44 | 52 | 54 | 46 | - | - |
+| vs prior week: above high | - | 34 | 51 | 43 | 44 | 41 | 41 | 42 | 23 | - | - |
+| vs prior week: upper half | - | 36 | 30 | 52 | 54 | 55 | 47 | 49 | 21 | 21 | - |
+| vs prior week: lower half | - | 29 | 31 | 44 | 44 | 49 | 60 | 51 | 39 | 39 | - |
+| vs prior week: below low | - | - | - | 50 | 44 | 72 | 52 | 56 | 49 | 34 | - |
 
 ## 2. Checks of the earlier work
 
