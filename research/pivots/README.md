@@ -7,6 +7,7 @@ python3 research/pivots/descriptive.py      # descriptive tables -> results/desc
 python3 research/pivots/conditional.py      # RTH touch rates by condition -> results/cond_*.csv, cond_summary.txt
 python3 research/pivots/rth_paths.py        # RTH furthest level and moves after a touch -> results/rth_*.csv
 python3 research/pivots/rth_timing.py       # time of day the furthest RTH level is reached -> results/rth_furthest_time.csv
+python3 research/pivots/weekly_timing.py     # furthest weekly level and when in the week it is reached -> results/weekly_*.csv
 python3 research/pivots/events.py            # one row per period x level (~1 min, not committed)
 python3 research/pivots/analysis.py          # tables -> results/*.csv and results/summary.txt
 ```
@@ -15,13 +16,14 @@ Data: 1-minute NQ 2010-06 / ES 2011-12 / GC 2013-08 to 2026-12-09 (topped up fro
 `DATA.md`). Day = futures day 18:00-17:00 ET; week = Sunday 18:00 - Friday 17:00. Levels come from the prior
 day / week, as TradingView draws them. Periods that straddle a contract roll are dropped (levels from the old
 contract, prices from the new), as are holiday sessions (< 1,000 bars). Fit period (dev) = to 2022, check period
-(oot) = 2023-01 to 2026-12. Code: `core.py` (periods, rolls, formulas), `descriptive.py`, `conditional.py`, `rth_paths.py`, `rth_timing.py`, `events.py`, `analysis.py`.
+(oot) = 2023-01 to 2026-12. Code: `core.py` (periods, rolls, formulas), `descriptive.py`, `conditional.py`, `rth_paths.py`, `rth_timing.py`, `weekly_timing.py`, `events.py`, `analysis.py`.
 
 ## 1. Descriptive statistics
 
 Plain frequencies: how often each level trades, where the period closes relative to the levels, when the first
 touch happens, RTH touch rates by condition (1.7), the furthest level
-reached in RTH (1.8) where price went after an RTH touch (1.9) and the time of day the furthest level is reached (1.10). Whole futures day (18:00-17:00 ET) or week, not just RTH. Definitions:
+reached in RTH (1.8) where price went after an RTH touch (1.9) the time of day the furthest level is reached (1.10) and the
+same for weekly levels (1.11). Whole futures day (18:00-17:00 ET) or week, not just RTH. Definitions:
 
 - **touched**: the period's high reaches a level above the open, or its low reaches a level below the open.
 - **closed beyond**: the period's close (17:00 ET; Friday 17:00 for weeks) is on the far side of the level from the open.
@@ -905,6 +907,285 @@ and its RTH high / low cluster less at the close than the indices'.
 | Open between: L3-L2 | 10:35 | 48 | 73 | 09:52 | 71 | 87 |
 | Open between: L4-L3 | 10:52 | 40 | 67 | 10:12 | 59 | 80 |
 | Open between: L5-L4 | 10:32 | 48 | 72 | 09:50 | 72 | 90 |
+
+### 1.11 Weekly levels: the furthest level reached in the week, and when
+
+`weekly_timing.py`. Weekly floor / Camarilla levels from the prior week, over the whole futures week (Sunday 18:00 -
+Friday 17:00, overnight included). On each side of the week's open (Sunday 18:00), the furthest level is the last
+one the week touched before stopping short of the next one out; its time is its first touch. The week's high / low
+is given for comparison.
+
+- **by Mon close ... by Thu close**: share already reached by 17:00 on that day.
+- **Time-of-day columns** (18-03 Asia, 03-08 London, 08-09:30, 09:30-12, 12-16, 16-17) pool all five days.
+- **Weekday rows** are sessions: Mon = Sunday 18:00 - Monday 17:00.
+- **Median times** are calendar day and clock, so "Tue 22:00" is in the Wednesday session.
+- **Conditions** known at the week's open: the open vs the prior week's high / low (the week opens near Friday's
+  close, so "above high" / "below low" are rare), the opening zone, and whether the prior week closed up or down.
+  "Already touched on Monday" is an after-Monday split, the weekly counterpart of "touched overnight"; its
+  "by Tue close" is 100% by construction.
+- Rows with fewer than 20 weeks are left out or shown as "-".
+
+2023+, every condition and per side: `results/weekly_furthest_time.csv`, `results/weekly_furthest.csv`,
+`results/weekly_furthest_time_matrix.csv`, `results/weekly_timing_summary.txt`.
+
+#### NQ
+
+**NQ: first touch of the furthest weekly level, and the week's high / low for reference (%)**
+
+| | weeks | median | by Mon close | by Tue close | by Wed close | by Thu close | 18-03 Asia | 03-08 London | 08-09:30 | 09:30-12 | 12-16 | 16-17 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| floor furthest level, either side | 935 | Wed 09:34 | 24 | 44 | 63 | 82 | 19 | 10 | 5.5 | 34 | 26 | 5.2 |
+| camarilla furthest level, either side | 1,363 | Tue 14:19 | 32 | 53 | 69 | 84 | 22 | 13 | 6.7 | 34 | 21 | 3.6 |
+| week high | 727 | Thu 03:46 | 19 | 34 | 47 | 62 | 16 | 12 | 7.3 | 29 | 25 | 11 |
+| week low | 727 | Tue 16:27 | 33 | 50 | 62 | 76 | 24 | 9.1 | 3.7 | 33 | 24 | 6.5 |
+
+**NQ: furthest-level first touches by weekday and time of day, floor and Camarilla pooled (% of all)**
+
+| | 18-03 Asia | 03-08 London | 08-09:30 | 09:30-12 | 12-16 | 16-17 | day total |
+|---|---|---|---|---|---|---|---|
+| Mon | 10 | 2.8 | 1.0 | 8.7 | 4.4 | 0.8 | 28 |
+| Tue | 3.3 | 2.9 | 1.2 | 7.8 | 4.6 | 0.8 | 21 |
+| Wed | 2.4 | 2.0 | 0.9 | 6.2 | 5.0 | 1.2 | 18 |
+| Thu | 3.1 | 1.8 | 1.0 | 5.5 | 4.4 | 1.2 | 17 |
+| Fri | 2.0 | 1.5 | 1.9 | 5.9 | 5.1 | 0.4 | 17 |
+
+**floor, NQ: by which level was the furthest (either side of the week's open)**
+
+| furthest level | % of weeks | median time | by Mon close | by Tue close | by Wed close | by Thu close |
+|---|---|---|---|---|---|---|
+| R3 | 3.6 | Thu 15:07 | 0.0 | 3.9 | 19 | 58 |
+| R2 | 13 | Thu 03:02 | 3.2 | 13 | 45 | 74 |
+| R1 | 36 | Wed 09:47 | 13 | 41 | 62 | 83 |
+| PP | 35 | Mon 15:38 | 52 | 74 | 85 | 93 |
+| S1 | 23 | Wed 09:33 | 25 | 46 | 67 | 85 |
+| S2 | 11 | Wed 16:24 | 14 | 31 | 51 | 73 |
+| S3 | 6.2 | Thu 16:00 | 2.2 | 11 | 22 | 51 |
+
+No level reached above the week's open: 34% of weeks; below: 38%.
+
+**camarilla, NQ: by which level was the furthest (either side of the week's open)**
+
+| furthest level | % of weeks | median time | by Mon close | by Tue close | by Wed close | by Thu close |
+|---|---|---|---|---|---|---|
+| H5 | 13 | Thu 01:42 | 2.2 | 13 | 41 | 69 |
+| H4 | 30 | Wed 13:48 | 7.8 | 34 | 55 | 82 |
+| H3 | 30 | Tue 11:59 | 32 | 54 | 73 | 82 |
+| H2 | 11 | Tue 08:32 | 40 | 67 | 76 | 84 |
+| H1 | 9.1 | Mon 09:33 | 74 | 89 | 92 | 97 |
+| C | 10 | Sun 18:42 | 81 | 85 | 89 | 95 |
+| L1 | 10 | Mon 09:43 | 64 | 79 | 92 | 97 |
+| L2 | 11 | Mon 16:04 | 53 | 77 | 86 | 94 |
+| L3 | 24 | Tue 07:42 | 39 | 66 | 78 | 87 |
+| L4 | 24 | Wed 10:01 | 22 | 42 | 64 | 84 |
+| L5 | 16 | Wed 16:19 | 10 | 27 | 51 | 74 |
+
+No level reached above the week's open: 4.3% of weeks; below: 8.2%.
+
+**floor, NQ: first touch of the furthest level above / below the week's open, by condition (median; % by Tue close)**
+
+| condition | above: median | by Tue close | below: median | by Tue close |
+|---|---|---|---|---|
+| All weeks | Wed 10:17 | 40 | Wed 03:26 | 48 |
+| Furthest level already touched on Monday: yes | Mon 09:30 | 100 | Mon 09:36 | 100 |
+| Furthest level already touched on Monday: no | Wed 15:34 | 27 | Wed 16:18 | 27 |
+| Open vs prior week: above high | - | - | - | - |
+| Open vs prior week: upper half | Wed 15:39 | 28 | Tue 18:02 | 50 |
+| Open vs prior week: lower half | Tue 15:24 | 53 | Wed 08:20 | 46 |
+| Open vs prior week: below low | - | - | - | - |
+| Prior week: up | Wed 11:49 | 36 | Wed 08:30 | 47 |
+| Prior week: down | Wed 04:22 | 45 | Tue 16:00 | 51 |
+| Open between: PP-R1 | Wed 14:09 | 31 | Wed 03:24 | 49 |
+| Open between: S1-PP | Tue 16:32 | 50 | Wed 05:42 | 47 |
+
+**camarilla, NQ: first touch of the furthest level above / below the week's open, by condition (median; % by Tue close)**
+
+| condition | above: median | by Tue close | below: median | by Tue close |
+|---|---|---|---|---|
+| All weeks | Tue 22:00 | 48 | Tue 10:34 | 57 |
+| Furthest level already touched on Monday: yes | Mon 09:30 | 100 | Mon 05:10 | 100 |
+| Furthest level already touched on Monday: no | Wed 15:42 | 29 | Wed 12:19 | 32 |
+| Open vs prior week: above high | Tue 09:36 | 57 | Wed 10:14 | 45 |
+| Open vs prior week: upper half | Wed 04:53 | 46 | Tue 11:46 | 56 |
+| Open vs prior week: lower half | Tue 15:17 | 52 | Tue 09:30 | 61 |
+| Open vs prior week: below low | - | - | Mon 13:29 | 65 |
+| Prior week: up | Tue 22:16 | 47 | Tue 11:48 | 55 |
+| Prior week: down | Tue 18:26 | 50 | Tue 09:30 | 61 |
+| Open between: H1-H2 | Tue 18:14 | 50 | Tue 12:02 | 59 |
+| Open between: C-H1 | Tue 15:56 | 51 | Tue 10:54 | 56 |
+| Open between: L1-C | Wed 03:50 | 46 | Tue 12:11 | 55 |
+| Open between: L2-L1 | Tue 18:00 | 49 | Mon 12:24 | 74 |
+
+#### ES
+
+**ES: first touch of the furthest weekly level, and the week's high / low for reference (%)**
+
+| | weeks | median | by Mon close | by Tue close | by Wed close | by Thu close | 18-03 Asia | 03-08 London | 08-09:30 | 09:30-12 | 12-16 | 16-17 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| floor furthest level, either side | 841 | Wed 09:34 | 25 | 44 | 61 | 81 | 22 | 13 | 7.1 | 26 | 28 | 4.4 |
+| camarilla furthest level, either side | 1,237 | Tue 15:50 | 32 | 51 | 67 | 84 | 24 | 14 | 8.0 | 28 | 24 | 2.7 |
+| week high | 662 | Thu 07:31 | 19 | 32 | 44 | 61 | 17 | 13 | 7.1 | 25 | 28 | 11 |
+| week low | 662 | Wed 04:08 | 33 | 49 | 60 | 76 | 26 | 11 | 3.6 | 27 | 27 | 5.6 |
+
+**ES: furthest-level first touches by weekday and time of day, floor and Camarilla pooled (% of all)**
+
+| | 18-03 Asia | 03-08 London | 08-09:30 | 09:30-12 | 12-16 | 16-17 | day total |
+|---|---|---|---|---|---|---|---|
+| Mon | 12 | 3.4 | 1.4 | 6.4 | 5.2 | 0.5 | 29 |
+| Tue | 2.9 | 3.2 | 1.2 | 6.5 | 4.1 | 1.0 | 19 |
+| Wed | 2.6 | 1.6 | 1.4 | 5.1 | 5.4 | 0.7 | 17 |
+| Thu | 3.4 | 2.5 | 1.7 | 4.5 | 5.6 | 0.8 | 19 |
+| Fri | 2.2 | 2.5 | 1.9 | 4.5 | 5.5 | 0.6 | 17 |
+
+**floor, ES: by which level was the furthest (either side of the week's open)**
+
+| furthest level | % of weeks | median time | by Mon close | by Tue close | by Wed close | by Thu close |
+|---|---|---|---|---|---|---|
+| R3 | 3.0 | Thu 04:22 | 0.0 | 5.0 | 45 | 60 |
+| R2 | 13 | Thu 12:04 | 1.1 | 13 | 31 | 59 |
+| R1 | 36 | Wed 10:24 | 16 | 39 | 61 | 84 |
+| PP | 32 | Mon 14:08 | 55 | 76 | 87 | 95 |
+| S1 | 25 | Wed 09:31 | 25 | 44 | 66 | 87 |
+| S2 | 10 | Thu 02:25 | 14 | 38 | 46 | 75 |
+| S3 | 6.5 | Fri 06:29 | 0.0 | 4.7 | 14 | 42 |
+
+No level reached above the week's open: 36% of weeks; below: 37%.
+
+**camarilla, ES: by which level was the furthest (either side of the week's open)**
+
+| furthest level | % of weeks | median time | by Mon close | by Tue close | by Wed close | by Thu close |
+|---|---|---|---|---|---|---|
+| H5 | 11 | Thu 10:35 | 1.3 | 12 | 36 | 59 |
+| H4 | 31 | Wed 19:05 | 10 | 27 | 49 | 74 |
+| H3 | 28 | Tue 09:56 | 34 | 59 | 74 | 89 |
+| H2 | 11 | Tue 07:32 | 42 | 61 | 73 | 82 |
+| H1 | 11 | Mon 09:22 | 66 | 74 | 81 | 89 |
+| C | 10 | Sun 20:16 | 73 | 80 | 88 | 94 |
+| L1 | 9.1 | Mon 03:42 | 73 | 90 | 95 | 98 |
+| L2 | 12 | Mon 15:36 | 52 | 80 | 94 | 99 |
+| L3 | 22 | Tue 11:56 | 34 | 58 | 72 | 88 |
+| L4 | 23 | Wed 09:54 | 24 | 41 | 62 | 85 |
+| L5 | 18 | Wed 22:58 | 13 | 34 | 48 | 78 |
+
+No level reached above the week's open: 4.1% of weeks; below: 9.1%.
+
+**floor, ES: first touch of the furthest level above / below the week's open, by condition (median; % by Tue close)**
+
+| condition | above: median | by Tue close | below: median | by Tue close |
+|---|---|---|---|---|
+| All weeks | Wed 10:40 | 41 | Wed 05:11 | 47 |
+| Furthest level already touched on Monday: yes | Mon 09:34 | 100 | Mon 06:06 | 100 |
+| Furthest level already touched on Monday: no | Wed 19:46 | 24 | Wed 20:58 | 27 |
+| Open vs prior week: above high | - | - | - | - |
+| Open vs prior week: upper half | Wed 18:15 | 28 | Tue 22:00 | 49 |
+| Open vs prior week: lower half | Tue 13:06 | 55 | Wed 12:05 | 42 |
+| Open vs prior week: below low | - | - | - | - |
+| Prior week: up | Wed 16:58 | 30 | Wed 05:11 | 48 |
+| Prior week: down | Tue 14:40 | 52 | Wed 05:11 | 46 |
+| Open between: PP-R1 | Wed 17:04 | 28 | Wed 03:32 | 48 |
+| Open between: S1-PP | Tue 13:56 | 54 | Wed 11:03 | 44 |
+
+**camarilla, ES: first touch of the furthest level above / below the week's open, by condition (median; % by Tue close)**
+
+| condition | above: median | by Tue close | below: median | by Tue close |
+|---|---|---|---|---|
+| All weeks | Wed 07:58 | 46 | Tue 11:32 | 57 |
+| Furthest level already touched on Monday: yes | Mon 08:14 | 100 | Mon 03:26 | 100 |
+| Furthest level already touched on Monday: no | Wed 21:42 | 24 | Wed 14:35 | 32 |
+| Open vs prior week: above high | Tue 09:39 | 56 | Wed 06:08 | 45 |
+| Open vs prior week: upper half | Wed 08:53 | 45 | Tue 12:36 | 55 |
+| Open vs prior week: lower half | Wed 03:37 | 46 | Tue 10:34 | 59 |
+| Open vs prior week: below low | Tue 22:00 | 48 | Sun 22:48 | 82 |
+| Prior week: up | Wed 10:01 | 43 | Tue 11:54 | 56 |
+| Prior week: down | Tue 19:10 | 49 | Tue 10:48 | 57 |
+| Open between: H1-H2 | Mon 19:56 | 77 | Tue 21:48 | 50 |
+| Open between: C-H1 | Wed 06:00 | 46 | Tue 11:32 | 56 |
+| Open between: L1-C | Wed 09:20 | 43 | Tue 12:20 | 55 |
+| Open between: L2-L1 | Wed 11:52 | 38 | Mon 14:03 | 68 |
+
+#### GC
+
+**GC: first touch of the furthest weekly level, and the week's high / low for reference (%)**
+
+| | weeks | median | by Mon close | by Tue close | by Wed close | by Thu close | 18-03 Asia | 03-08 London | 08-09:30 | 09:30-12 | 12-16 | 16-17 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| floor furthest level, either side | 714 | Wed 01:34 | 27 | 47 | 65 | 83 | 33 | 16 | 17 | 22 | 12 | 1.0 |
+| camarilla furthest level, either side | 1,050 | Tue 10:06 | 34 | 54 | 71 | 86 | 31 | 18 | 18 | 21 | 11 | 1.1 |
+| week high | 564 | Wed 10:24 | 27 | 41 | 54 | 72 | 32 | 14 | 13 | 21 | 16 | 3.7 |
+| week low | 564 | Wed 05:41 | 29 | 44 | 58 | 77 | 29 | 17 | 19 | 21 | 13 | 1.1 |
+
+**GC: furthest-level first touches by weekday and time of day, floor and Camarilla pooled (% of all)**
+
+| | 18-03 Asia | 03-08 London | 08-09:30 | 09:30-12 | 12-16 | 16-17 | day total |
+|---|---|---|---|---|---|---|---|
+| Mon | 16 | 5.2 | 2.7 | 3.7 | 2.5 | 0.3 | 31 |
+| Tue | 5.2 | 3.9 | 3.6 | 5.6 | 1.7 | 0.2 | 20 |
+| Wed | 3.6 | 2.0 | 3.3 | 4.0 | 3.7 | 0.3 | 17 |
+| Thu | 3.9 | 3.1 | 3.6 | 4.3 | 1.7 | 0.2 | 17 |
+| Fri | 3.3 | 2.5 | 4.0 | 3.9 | 1.7 | 0.1 | 16 |
+
+**floor, GC: by which level was the furthest (either side of the week's open)**
+
+| furthest level | % of weeks | median time | by Mon close | by Tue close | by Wed close | by Thu close |
+|---|---|---|---|---|---|---|
+| R3 | 6.2 | Thu 10:11 | 2.9 | 8.6 | 29 | 57 |
+| R2 | 13 | Thu 08:30 | 4.2 | 22 | 40 | 64 |
+| R1 | 24 | Wed 06:01 | 18 | 42 | 66 | 82 |
+| PP | 41 | Mon 08:59 | 57 | 75 | 87 | 95 |
+| S1 | 25 | Wed 03:56 | 19 | 48 | 65 | 87 |
+| S2 | 13 | Wed 23:14 | 4.1 | 21 | 47 | 78 |
+
+No level reached above the week's open: 37% of weeks; below: 36%.
+
+**camarilla, GC: by which level was the furthest (either side of the week's open)**
+
+| furthest level | % of weeks | median time | by Mon close | by Tue close | by Wed close | by Thu close |
+|---|---|---|---|---|---|---|
+| H5 | 17 | Wed 20:12 | 7.4 | 21 | 48 | 72 |
+| H4 | 22 | Wed 08:37 | 12 | 36 | 66 | 80 |
+| H3 | 25 | Tue 09:53 | 31 | 55 | 68 | 84 |
+| H2 | 10 | Mon 19:22 | 49 | 66 | 73 | 85 |
+| H1 | 13 | Mon 06:07 | 67 | 89 | 93 | 96 |
+| C | 12 | Sun 18:02 | 84 | 88 | 93 | 99 |
+| L1 | 10 | Mon 04:47 | 66 | 86 | 95 | 98 |
+| L2 | 11 | Mon 14:12 | 52 | 72 | 73 | 80 |
+| L3 | 29 | Tue 08:27 | 38 | 62 | 80 | 93 |
+| L4 | 22 | Wed 08:30 | 16 | 38 | 63 | 89 |
+| L5 | 16 | Thu 02:44 | 13 | 29 | 46 | 77 |
+
+No level reached above the week's open: 6.4% of weeks; below: 7.4%.
+
+**floor, GC: first touch of the furthest level above / below the week's open, by condition (median; % by Tue close)**
+
+| condition | above: median | by Tue close | below: median | by Tue close |
+|---|---|---|---|---|
+| All weeks | Wed 04:28 | 44 | Tue 20:10 | 49 |
+| Furthest level already touched on Monday: yes | Mon 02:24 | 100 | Mon 02:22 | 100 |
+| Furthest level already touched on Monday: no | Wed 18:07 | 25 | Wed 14:00 | 30 |
+| Open vs prior week: above high | - | - | - | - |
+| Open vs prior week: upper half | Wed 10:29 | 35 | Tue 09:38 | 58 |
+| Open vs prior week: lower half | Tue 13:20 | 52 | Wed 11:05 | 37 |
+| Open vs prior week: below low | - | - | - | - |
+| Prior week: up | Wed 08:30 | 41 | Tue 10:12 | 54 |
+| Prior week: down | Tue 21:36 | 48 | Wed 09:31 | 43 |
+| Open between: PP-R1 | Wed 09:48 | 37 | Tue 09:46 | 57 |
+| Open between: S1-PP | Tue 13:20 | 51 | Wed 11:05 | 37 |
+
+**camarilla, GC: first touch of the furthest level above / below the week's open, by condition (median; % by Tue close)**
+
+| condition | above: median | by Tue close | below: median | by Tue close |
+|---|---|---|---|---|
+| All weeks | Tue 10:25 | 54 | Tue 09:58 | 55 |
+| Furthest level already touched on Monday: yes | Mon 00:38 | 100 | Mon 03:44 | 100 |
+| Furthest level already touched on Monday: no | Wed 13:02 | 30 | Wed 12:34 | 31 |
+| Open vs prior week: above high | - | - | - | - |
+| Open vs prior week: upper half | Tue 10:12 | 55 | Tue 10:08 | 55 |
+| Open vs prior week: lower half | Tue 13:02 | 51 | Tue 09:36 | 56 |
+| Open vs prior week: below low | - | - | - | - |
+| Prior week: up | Tue 10:12 | 55 | Tue 09:04 | 58 |
+| Prior week: down | Tue 11:10 | 52 | Tue 11:02 | 52 |
+| Open between: H1-H2 | Mon 10:08 | 81 | Wed 15:42 | 45 |
+| Open between: C-H1 | Tue 22:21 | 48 | Tue 09:31 | 55 |
+| Open between: L1-C | Tue 09:51 | 56 | Tue 10:00 | 55 |
 
 ## 2. Checks of the earlier work
 
