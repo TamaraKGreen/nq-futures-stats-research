@@ -627,9 +627,9 @@ time of the first touch, an extra split for this part).
 
 `rth_timing.py`. The furthest level on each side of the open as in 1.8; its time is that of its first touch in RTH
 (half-hour columns = share of those touches starting in that half hour; 09:30 = 09:30-09:59). The RTH high / low is
-given for comparison; it can come later than the furthest level, out beyond it. A level that is already at the
-open's doorstep is touched in the first minutes, which is much of the 09:30 column. ES / GC, 2023+, half-hour
-columns by condition and per side: `results/rth_furthest_time.csv`, `results/rth_timing_summary.txt`.
+given for comparison; it can come later than the furthest level, out beyond it. NQ first, then ES and GC. A level that is already at the
+open's doorstep is touched in the first minutes, which is much of the 09:30 column. 2023+, half-hour columns by
+condition and per side: `results/rth_furthest_time.csv`, `results/rth_timing_summary.txt`.
 
 **NQ: share of furthest-level touches (and of the RTH high / low) in each half hour, %**
 
@@ -719,6 +719,192 @@ columns by condition and per side: `results/rth_furthest_time.csv`, `results/rth
 | Open between: L3-L2 | 11:03 | 41 | 64 | 10:00 | 64 | 78 |
 | Open between: L4-L3 | 11:29 | 32 | 57 | 09:55 | 66 | 82 |
 | Open between: L5-L4 | 12:00 | 35 | 50 | 09:40 | 78 | 89 |
+
+#### ES
+
+**ES: share of furthest-level touches (and of the RTH high / low) in each half hour, %**
+
+| | days | median | 09:30 | 10:00 | 10:30 | 11:00 | 11:30 | 12:00 | 12:30 | 13:00 | 13:30 | 14:00 | 14:30 | 15:00 | 15:30 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| floor furthest level, either side | 4,292 | 10:43 | 33 | 12 | 8.7 | 5.6 | 5.4 | 4.3 | 4.0 | 4.0 | 3.3 | 4.2 | 3.8 | 4.7 | 7.0 |
+| camarilla furthest level, either side | 5,946 | 10:41 | 33 | 13 | 8.4 | 5.8 | 5.2 | 4.1 | 3.6 | 3.5 | 3.1 | 4.6 | 3.7 | 4.6 | 7.3 |
+| RTH high (for reference) | 3,585 | 12:06 | 25 | 9.3 | 5.9 | 5.7 | 3.4 | 3.3 | 2.8 | 3.1 | 3.7 | 3.7 | 5.2 | 6.8 | 23 |
+| RTH low (for reference) | 3,585 | 11:08 | 29 | 11 | 7.8 | 5.3 | 4.6 | 3.5 | 3.0 | 3.5 | 3.4 | 4.5 | 4.1 | 5.4 | 14 |
+
+**floor, ES: when the furthest level is first touched, by which level it was (either side of the open)**
+
+| furthest level | days | median time | % by 10:00 | by 10:30 | by 11:00 | by 12:00 | by 14:00 |
+|---|---|---|---|---|---|---|---|
+| R3 | 134 | 12:21 | 16 | 25 | 32 | 45 | 67 |
+| R2 | 381 | 11:56 | 20 | 31 | 40 | 51 | 70 |
+| R1 | 1,001 | 10:33 | 37 | 49 | 57 | 68 | 83 |
+| PP | 1,352 | 10:08 | 44 | 58 | 67 | 78 | 88 |
+| S1 | 791 | 10:54 | 31 | 42 | 51 | 63 | 80 |
+| S2 | 354 | 11:42 | 22 | 33 | 42 | 54 | 71 |
+| S3 | 211 | 12:28 | 19 | 29 | 37 | 44 | 69 |
+
+**camarilla, ES: when the furthest level is first touched, by which level it was (either side of the open)**
+
+| furthest level | days | median time | % by 10:00 | by 10:30 | by 11:00 | by 12:00 | by 14:00 |
+|---|---|---|---|---|---|---|---|
+| H4 | 785 | 10:59 | 31 | 43 | 50 | 62 | 78 |
+| H3 | 791 | 10:36 | 36 | 48 | 57 | 69 | 83 |
+| H2 | 420 | 10:22 | 40 | 52 | 62 | 72 | 82 |
+| H1 | 427 | 10:20 | 38 | 53 | 58 | 70 | 81 |
+| C | 411 | 10:11 | 44 | 56 | 65 | 73 | 84 |
+| L1 | 386 | 10:16 | 41 | 55 | 62 | 69 | 82 |
+| L2 | 379 | 10:35 | 33 | 48 | 58 | 68 | 80 |
+| L3 | 719 | 10:33 | 34 | 49 | 57 | 68 | 84 |
+| L4 | 639 | 11:11 | 26 | 39 | 48 | 60 | 77 |
+
+**floor, ES: when the furthest level above / below the open is first touched, by condition (median time; % by 10:30; % by 12:00)**
+
+| condition | above the open: median | by 10:30 | by 12:00 | below the open: median | by 10:30 | by 12:00 |
+|---|---|---|---|---|---|---|
+| All days | 10:43 | 46 | 65 | 10:44 | 44 | 64 |
+| Furthest level touched overnight: yes | 09:48 | 68 | 82 | 09:49 | 69 | 86 |
+| Furthest level touched overnight: no | 11:47 | 30 | 53 | 12:07 | 26 | 49 |
+| Overnight: up > 0.25 range | 10:20 | 53 | 70 | 10:38 | 47 | 67 |
+| Overnight: up < 0.25 | 11:04 | 39 | 62 | 11:22 | 37 | 58 |
+| Overnight: down < 0.25 | 11:00 | 42 | 60 | 10:44 | 43 | 63 |
+| Overnight: down > 0.25 range | 10:39 | 48 | 67 | 10:30 | 50 | 69 |
+| vs prior week: above high | 10:47 | 46 | 64 | 10:50 | 44 | 64 |
+| vs prior week: upper half | 10:35 | 48 | 66 | 10:40 | 44 | 65 |
+| vs prior week: lower half | 10:49 | 43 | 65 | 10:45 | 45 | 65 |
+| vs prior week: below low | 10:53 | 44 | 63 | 10:36 | 46 | 67 |
+| vs prior day: above high | 10:30 | 50 | 67 | 10:59 | 40 | 63 |
+| vs prior day: upper half | 10:51 | 44 | 62 | 10:39 | 46 | 66 |
+| vs prior day: lower half | 10:36 | 47 | 67 | 11:15 | 38 | 58 |
+| vs prior day: below low | 11:04 | 40 | 63 | 10:14 | 55 | 72 |
+| Open between: R1-R2 | 10:41 | 43 | 64 | 10:12 | 53 | 73 |
+| Open between: PP-R1 | 10:55 | 43 | 61 | 10:43 | 45 | 65 |
+| Open between: S1-PP | 10:28 | 50 | 69 | 11:13 | 37 | 59 |
+| Open between: S2-S1 | 10:41 | 46 | 66 | 10:29 | 50 | 69 |
+
+**camarilla, ES: when the furthest level above / below the open is first touched, by condition (median time; % by 10:30; % by 12:00)**
+
+| condition | above the open: median | by 10:30 | by 12:00 | below the open: median | by 10:30 | by 12:00 |
+|---|---|---|---|---|---|---|
+| All days | 10:47 | 45 | 64 | 10:36 | 48 | 67 |
+| Furthest level touched overnight: yes | 10:00 | 61 | 76 | 09:54 | 67 | 82 |
+| Furthest level touched overnight: no | 11:44 | 30 | 53 | 11:45 | 29 | 53 |
+| Overnight: up > 0.25 range | 10:10 | 58 | 76 | 11:05 | 38 | 59 |
+| Overnight: up < 0.25 | 10:28 | 50 | 69 | 10:51 | 44 | 65 |
+| Overnight: down < 0.25 | 11:14 | 38 | 58 | 10:23 | 52 | 71 |
+| Overnight: down > 0.25 range | 11:54 | 31 | 51 | 10:04 | 61 | 79 |
+| vs prior week: above high | 10:36 | 48 | 67 | 10:44 | 44 | 65 |
+| vs prior week: upper half | 10:44 | 46 | 65 | 10:30 | 50 | 71 |
+| vs prior week: lower half | 10:55 | 42 | 62 | 10:30 | 50 | 68 |
+| vs prior week: below low | 11:17 | 42 | 60 | 10:22 | 52 | 68 |
+| vs prior day: above high | 10:08 | 58 | 74 | 11:05 | 38 | 61 |
+| vs prior day: upper half | 10:38 | 47 | 66 | 10:42 | 45 | 66 |
+| vs prior day: lower half | 11:09 | 39 | 60 | 10:28 | 51 | 69 |
+| vs prior day: below low | 11:44 | 33 | 52 | 09:56 | 69 | 83 |
+| Open between: H4-H5 | 10:04 | 68 | 84 | 10:56 | 41 | 64 |
+| Open between: H3-H4 | 10:21 | 52 | 72 | 11:22 | 35 | 58 |
+| Open between: H2-H3 | 10:02 | 59 | 75 | 10:58 | 43 | 63 |
+| Open between: H1-H2 | 10:25 | 51 | 71 | 10:59 | 42 | 64 |
+| Open between: C-H1 | 10:43 | 46 | 66 | 10:36 | 48 | 66 |
+| Open between: L1-C | 11:10 | 39 | 59 | 10:32 | 49 | 68 |
+| Open between: L2-L1 | 10:56 | 42 | 59 | 10:25 | 53 | 71 |
+| Open between: L3-L2 | 11:23 | 35 | 58 | 09:59 | 60 | 74 |
+| Open between: L4-L3 | 12:01 | 28 | 49 | 10:11 | 57 | 80 |
+| Open between: L5-L4 | 12:02 | 30 | 50 | 09:58 | 68 | 82 |
+
+#### GC
+
+09:30-16:00 is the middle of gold's day (its range starts forming in London), so its RTH levels are reached earlier
+and its RTH high / low cluster less at the close than the indices'.
+
+**GC: share of furthest-level touches (and of the RTH high / low) in each half hour, %**
+
+| | days | median | 09:30 | 10:00 | 10:30 | 11:00 | 11:30 | 12:00 | 12:30 | 13:00 | 13:30 | 14:00 | 14:30 | 15:00 | 15:30 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| floor furthest level, either side | 3,064 | 10:13 | 40 | 17 | 10 | 6.4 | 4.5 | 3.8 | 2.8 | 3.2 | 2.3 | 3.6 | 3.0 | 2.2 | 1.6 |
+| camarilla furthest level, either side | 4,382 | 10:17 | 39 | 16 | 9.3 | 7.2 | 4.8 | 3.3 | 3.5 | 3.5 | 2.7 | 3.8 | 2.4 | 2.5 | 2.1 |
+| RTH high (for reference) | 2,977 | 10:45 | 33 | 12 | 8.0 | 7.1 | 5.0 | 3.9 | 3.6 | 4.5 | 3.4 | 3.9 | 3.6 | 4.0 | 7.7 |
+| RTH low (for reference) | 2,977 | 10:41 | 32 | 14 | 8.7 | 6.5 | 4.6 | 4.1 | 3.8 | 3.8 | 3.7 | 4.3 | 3.2 | 4.2 | 7.0 |
+
+**floor, GC: when the furthest level is first touched, by which level it was (either side of the open)**
+
+| furthest level | days | median time | % by 10:00 | by 10:30 | by 11:00 | by 12:00 | by 14:00 |
+|---|---|---|---|---|---|---|---|
+| R3 | 156 | 11:00 | 31 | 46 | 50 | 59 | 83 |
+| R2 | 255 | 10:27 | 36 | 51 | 62 | 74 | 87 |
+| R1 | 602 | 10:06 | 43 | 60 | 70 | 80 | 90 |
+| PP | 996 | 10:01 | 47 | 65 | 73 | 83 | 93 |
+| S1 | 578 | 10:21 | 36 | 54 | 65 | 79 | 90 |
+| S2 | 248 | 10:34 | 34 | 49 | 61 | 74 | 88 |
+| S3 | 150 | 10:47 | 31 | 46 | 55 | 65 | 81 |
+
+**camarilla, GC: when the furthest level is first touched, by which level it was (either side of the open)**
+
+| furthest level | days | median time | % by 10:00 | by 10:30 | by 11:00 | by 12:00 | by 14:00 |
+|---|---|---|---|---|---|---|---|
+| H4 | 503 | 10:18 | 37 | 54 | 64 | 77 | 90 |
+| H3 | 557 | 10:20 | 40 | 53 | 62 | 76 | 89 |
+| H2 | 305 | 10:06 | 44 | 59 | 67 | 77 | 89 |
+| H1 | 363 | 10:06 | 44 | 59 | 66 | 76 | 89 |
+| C | 341 | 10:01 | 47 | 62 | 69 | 80 | 92 |
+| L1 | 342 | 10:13 | 39 | 56 | 67 | 80 | 92 |
+| L2 | 306 | 10:26 | 36 | 51 | 62 | 71 | 87 |
+| L3 | 520 | 10:15 | 39 | 57 | 66 | 76 | 91 |
+| L4 | 491 | 10:26 | 32 | 52 | 60 | 75 | 87 |
+
+**floor, GC: when the furthest level above / below the open is first touched, by condition (median time; % by 10:30; % by 12:00)**
+
+| condition | above the open: median | by 10:30 | by 12:00 | below the open: median | by 10:30 | by 12:00 |
+|---|---|---|---|---|---|---|
+| All days | 10:10 | 58 | 78 | 10:16 | 56 | 77 |
+| Furthest level touched overnight: yes | 09:51 | 71 | 88 | 09:57 | 69 | 86 |
+| Furthest level touched overnight: no | 11:06 | 37 | 62 | 10:57 | 37 | 65 |
+| Overnight: up > 0.25 range | 10:01 | 64 | 82 | 10:10 | 59 | 79 |
+| Overnight: up < 0.25 | 10:25 | 52 | 74 | 10:40 | 47 | 69 |
+| Overnight: down < 0.25 | 10:23 | 53 | 72 | 10:15 | 56 | 78 |
+| Overnight: down > 0.25 range | 10:06 | 59 | 81 | 10:14 | 57 | 80 |
+| vs prior week: above high | 10:10 | 58 | 77 | 10:14 | 58 | 78 |
+| vs prior week: upper half | 10:10 | 57 | 78 | 10:16 | 54 | 76 |
+| vs prior week: lower half | 10:11 | 57 | 77 | 10:22 | 54 | 77 |
+| vs prior week: below low | 10:15 | 58 | 79 | 10:20 | 54 | 73 |
+| vs prior day: above high | 10:08 | 60 | 79 | 10:10 | 59 | 79 |
+| vs prior day: upper half | 10:08 | 58 | 76 | 10:13 | 58 | 78 |
+| vs prior day: lower half | 10:12 | 57 | 77 | 10:34 | 48 | 71 |
+| vs prior day: below low | 10:12 | 58 | 81 | 10:14 | 57 | 81 |
+| Open between: R1-R2 | 10:23 | 53 | 76 | 10:00 | 66 | 85 |
+| Open between: PP-R1 | 10:18 | 55 | 75 | 10:13 | 58 | 76 |
+| Open between: S1-PP | 10:06 | 59 | 78 | 10:34 | 47 | 74 |
+| Open between: S2-S1 | 10:04 | 62 | 81 | 10:23 | 53 | 80 |
+| Open between: S3-S2 | 10:08 | 61 | 83 | 10:15 | 59 | 75 |
+
+**camarilla, GC: when the furthest level above / below the open is first touched, by condition (median time; % by 10:30; % by 12:00)**
+
+| condition | above the open: median | by 10:30 | by 12:00 | below the open: median | by 10:30 | by 12:00 |
+|---|---|---|---|---|---|---|
+| All days | 10:14 | 55 | 77 | 10:19 | 55 | 76 |
+| Furthest level touched overnight: yes | 10:00 | 64 | 82 | 10:02 | 63 | 81 |
+| Furthest level touched overnight: no | 10:56 | 39 | 67 | 11:04 | 35 | 64 |
+| Overnight: up > 0.25 range | 09:54 | 67 | 85 | 10:43 | 45 | 69 |
+| Overnight: up < 0.25 | 10:06 | 59 | 80 | 10:27 | 51 | 72 |
+| Overnight: down < 0.25 | 10:28 | 51 | 74 | 10:06 | 61 | 80 |
+| Overnight: down > 0.25 range | 10:36 | 47 | 71 | 10:02 | 65 | 84 |
+| vs prior week: above high | 10:11 | 55 | 75 | 10:23 | 53 | 74 |
+| vs prior week: upper half | 10:10 | 58 | 78 | 10:20 | 53 | 74 |
+| vs prior week: lower half | 10:19 | 54 | 76 | 10:21 | 55 | 76 |
+| vs prior week: below low | 10:28 | 50 | 77 | 10:13 | 57 | 76 |
+| vs prior day: above high | 09:58 | 65 | 85 | 10:30 | 50 | 71 |
+| vs prior day: upper half | 10:08 | 59 | 78 | 10:25 | 52 | 73 |
+| vs prior day: lower half | 10:23 | 52 | 75 | 10:18 | 54 | 76 |
+| vs prior day: below low | 10:36 | 47 | 70 | 09:52 | 72 | 88 |
+| Open between: H4-H5 | 09:52 | 70 | 88 | 10:34 | 48 | 70 |
+| Open between: H3-H4 | 10:00 | 64 | 83 | 10:43 | 47 | 71 |
+| Open between: H2-H3 | 09:50 | 69 | 86 | 10:56 | 41 | 69 |
+| Open between: H1-H2 | 10:09 | 59 | 79 | 10:32 | 49 | 73 |
+| Open between: C-H1 | 10:09 | 56 | 79 | 10:21 | 54 | 72 |
+| Open between: L1-C | 10:22 | 53 | 74 | 10:23 | 51 | 72 |
+| Open between: L2-L1 | 10:34 | 50 | 73 | 10:03 | 67 | 83 |
+| Open between: L3-L2 | 10:35 | 48 | 73 | 09:52 | 71 | 87 |
+| Open between: L4-L3 | 10:52 | 40 | 67 | 10:12 | 59 | 80 |
+| Open between: L5-L4 | 10:32 | 48 | 72 | 09:50 | 72 | 90 |
 
 ## 2. Checks of the earlier work
 
