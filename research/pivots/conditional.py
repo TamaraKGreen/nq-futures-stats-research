@@ -59,10 +59,10 @@ def day_table(m):
         k = s + np.searchsorted(el[s:e], ON_END)
         r = s + np.searchsorted(el[s:e], RTH_END)
         if k == s or r - k < 300 or el[k] != ON_END:      # need an overnight, a 09:30 bar and a full RTH
-            rows.append((np.nan,) * 7)
+            rows.append((np.nan,) * 9)
             continue
-        rows.append((m.h[s:k].max(), m.l[s:k].min(), m.o[s], m.o[k], m.h[k:r].max(), m.l[k:r].min(), m.c[r - 1]))
-    t[["onH", "onL", "onO", "rthO", "rthH", "rthL", "rthC"]] = np.array(rows)
+        rows.append((m.h[s:k].max(), m.l[s:k].min(), m.o[s], m.o[k], m.h[k:r].max(), m.l[k:r].min(), m.c[r - 1], k, r))
+    t[["onH", "onL", "onO", "rthO", "rthH", "rthL", "rthC", "rk", "rr"]] = np.array(rows)
     t = t.dropna(subset=["rthO"]).copy()
 
     # prior week's high / low, and whether a roll sits between the prior week's start and this day
@@ -78,6 +78,19 @@ def day_table(m):
     return t
 
 
+ON_DIR = ["bearish > 0.25 rng", "bearish < 0.25 rng", "bullish < 0.25 rng", "bullish > 0.25 rng"]
+
+
+def labels(t):
+    """Day-level conditions 2, 3 and 5 (condition 4, the opening zone, depends on the level type)."""
+    x = t.rthO.to_numpy()
+    on_move = (t.rthO - t.onO).to_numpy() / t.pR.to_numpy()
+    on_dir = np.select([on_move < -0.25, on_move < 0, on_move <= 0.25], ON_DIR[:3], ON_DIR[3])
+    vs_week = np.where(t.week_ok, half_zone(x, t.pwH.to_numpy(), t.pwL.to_numpy()), "")
+    vs_day = half_zone(x, t.pH.to_numpy(), t.pL.to_numpy())
+    return {"on_dir": on_dir, "vs_week": vs_week, "vs_day": vs_day}
+
+
 def rates(sel, touched):
     return touched[sel].mean(axis=0) if sel.any() else np.full(touched.shape[1], np.nan)
 
@@ -87,11 +100,8 @@ def main():
     for sym in SYMBOLS:
         t = day_table(Market(sym))
         x = t.rthO.to_numpy()
-        on_move = (t.rthO - t.onO).to_numpy() / t.pR.to_numpy()
-        on_dir = np.select([on_move < -0.25, on_move < 0, on_move <= 0.25],
-                           ["bearish > 0.25 rng", "bearish < 0.25 rng", "bullish < 0.25 rng"], "bullish > 0.25 rng")
-        vs_week = np.where(t.week_ok, half_zone(x, t.pwH.to_numpy(), t.pwL.to_numpy()), "")
-        vs_day = half_zone(x, t.pH.to_numpy(), t.pL.to_numpy())
+        lab = labels(t)
+        on_dir, vs_week, vs_day = lab["on_dir"], lab["vs_week"], lab["vs_day"]
         for typ, (names, fn) in TYPES.items():
             lv = fn(t.pH.to_numpy(), t.pL.to_numpy(), t.pC.to_numpy())
             rth = (t.rthH.to_numpy()[:, None] >= lv) & (t.rthL.to_numpy()[:, None] <= lv)

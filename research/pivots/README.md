@@ -5,6 +5,7 @@ python3 research/scripts/build_15y.py        # 1-minute NQ / ES / GC to 2026-12-
 python3 research/pivots/validate_prior.py    # checks of the earlier pivot work (~1 min)
 python3 research/pivots/descriptive.py      # descriptive tables -> results/desc_*.csv, desc_summary.txt
 python3 research/pivots/conditional.py      # RTH touch rates by condition -> results/cond_*.csv, cond_summary.txt
+python3 research/pivots/rth_paths.py        # RTH furthest level and moves after a touch -> results/rth_*.csv
 python3 research/pivots/events.py            # one row per period x level (~1 min, not committed)
 python3 research/pivots/analysis.py          # tables -> results/*.csv and results/summary.txt
 ```
@@ -13,12 +14,13 @@ Data: 1-minute NQ 2010-06 / ES 2011-12 / GC 2013-08 to 2026-12-09 (topped up fro
 `DATA.md`). Day = futures day 18:00-17:00 ET; week = Sunday 18:00 - Friday 17:00. Levels come from the prior
 day / week, as TradingView draws them. Periods that straddle a contract roll are dropped (levels from the old
 contract, prices from the new), as are holiday sessions (< 1,000 bars). Fit period (dev) = to 2022, check period
-(oot) = 2023-01 to 2026-12. Code: `core.py` (periods, rolls, formulas), `descriptive.py`, `conditional.py`, `events.py`, `analysis.py`.
+(oot) = 2023-01 to 2026-12. Code: `core.py` (periods, rolls, formulas), `descriptive.py`, `conditional.py`, `rth_paths.py`, `events.py`, `analysis.py`.
 
 ## 1. Descriptive statistics
 
 Plain frequencies: how often each level trades, where the period closes relative to the levels, when the first
-touch happens, and RTH touch rates by condition (1.7). Whole futures day (18:00-17:00 ET) or week, not just RTH. Definitions:
+touch happens, RTH touch rates by condition (1.7), the furthest level
+reached in RTH (1.8) and where price went after an RTH touch (1.9). Whole futures day (18:00-17:00 ET) or week, not just RTH. Definitions:
 
 - **touched**: the period's high reaches a level above the open, or its low reaches a level below the open.
 - **closed beyond**: the period's close (17:00 ET; Friday 17:00 for weeks) is on the far side of the level from the open.
@@ -448,6 +450,177 @@ RTH touch rates are lower throughout. ES and GC tables, 2023+ and the remaining 
 
 Overall NQ RTH touch rates for reference: PP 56, R1 / S1 39 / 35, R2 / S2 15 / 16; Camarilla H3 / L3 53 / 51,
 H4 / L4 34 / 33. ES is within a few points of NQ in every table.
+
+### 1.8 Furthest level reached in RTH, by condition
+
+`rth_paths.py`; same days and conditions as 1.7. On each side of the 09:30 open, the furthest level is the last
+level RTH touched before stopping short of the next one: above the open, the furthest level the RTH high reached;
+below it, the furthest level the RTH low reached. A day has at most one furthest level on each side. "None above"
+means RTH did not reach any level above the open (or there was none, e.g. an open below L5 for "none below").
+Each row's levels plus "none" add to 100% on each side. ES, GC and 2023+: `results/rth_furthest.csv`,
+`results/rth_paths_summary.txt`.
+
+**floor, NQ: % of days each level was the furthest reached in RTH**
+
+| RTH open | % of days | none above | R3 | R2 | R1 | PP | S1 | S2 | S3 | none below |
+|---|---|---|---|---|---|---|---|---|---|---|
+| All days | 100 | 41 | 4.0 | 11 | 27 | 37 | 22 | 10 | 6.1 | 40 |
+| Overnight: up > 0.25 range | 25 | 34 | 12 | 27 | 45 | 26 | 9.4 | 5.2 | 1.7 | 39 |
+| Overnight: up < 0.25 | 31 | 46 | 2.0 | 10 | 30 | 40 | 16 | 4.8 | 2.2 | 50 |
+| Overnight: down < 0.25 | 24 | 52 | 0.8 | 3.9 | 17 | 47 | 27 | 7.9 | 4.4 | 38 |
+| Overnight: down > 0.25 range | 19 | 29 | 0.9 | 3.3 | 10 | 35 | 41 | 26 | 20 | 30 |
+| vs prior week: above high | 26 | 41 | 6.9 | 17 | 34 | 33 | 17 | 4.1 | 3.3 | 42 |
+| vs prior week: upper half | 38 | 42 | 4.2 | 11 | 27 | 38 | 22 | 9.4 | 5.8 | 38 |
+| vs prior week: lower half | 24 | 39 | 2.8 | 9.1 | 24 | 39 | 25 | 12 | 8.1 | 42 |
+| vs prior week: below low | 12 | 38 | 0.9 | 5.0 | 17 | 40 | 28 | 17 | 8.7 | 44 |
+| vs prior day: above high | 20 | 36 | 13 | 31 | 40 | 17 | 9.2 | 2.9 | 1.4 | 47 |
+| vs prior day: upper half | 40 | 53 | 2.4 | 10 | 31 | 43 | 17 | 4.0 | 2.5 | 37 |
+| vs prior day: lower half | 28 | 30 | 1.1 | 4.0 | 18 | 51 | 30 | 13 | 6.8 | 45 |
+| vs prior day: below low | 12 | 36 | 1.1 | 1.5 | 10 | 19 | 40 | 33 | 24 | 30 |
+| Open between: R1-R2 | 10 | 42 | 16 | 41 | 42 | 18 | 9.2 | 3.4 | 0.8 | 26 |
+| Open between: PP-R1 | 49 | 51 | 2.9 | 12 | 34 | 38 | 15 | 3.7 | 2.2 | 41 |
+| Open between: S1-PP | 31 | 31 | 0.5 | 3.6 | 17 | 48 | 34 | 13 | 6.2 | 47 |
+| Open between: S2-S1 | 6.8 | 21 | 1.1 | 1.9 | 8.6 | 26 | 41 | 37 | 25 | 34 |
+| Open between: S3-S2 | 2.2 | 18 | 0.0 | 2.4 | 7.1 | 8.2 | 20 | 45 | 49 | 36 |
+
+**floor, NQ: % of days the level was the furthest / % of its RTH touches where it was the furthest, by the level's own overnight touch**
+
+| | R3 | R2 | R1 | PP | S1 | S2 | S3 |
+|---|---|---|---|---|---|---|---|
+| all days | 4.0 / 93 | 11 / 74 | 27 / 69 | 37 / 66 | 22 / 64 | 10 / 60 | 6.1 / 82 |
+| touched overnight | 40 / 67 | 37 / 52 | 40 / 58 | 44 / 65 | 37 / 56 | 38 / 53 | 40 / 57 |
+| not touched overnight | 3.8 / 95 | 10 / 79 | 23 / 76 | 27 / 68 | 18 / 68 | 8.0 / 62 | 5.6 / 86 |
+
+**camarilla, NQ: % of days each level was the furthest reached in RTH**
+
+| RTH open | % of days | none above | H4 | H3 | H2 | H1 | C | L1 | L2 | L3 | L4 | none below |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| All days | 100 | 16 | 22 | 23 | 12 | 11 | 12 | 10 | 9.3 | 20 | 19 | 17 |
+| Overnight: up > 0.25 range | 25 | 32 | 38 | 14 | 7.7 | 8.1 | 6.5 | 4.9 | 5.5 | 10 | 10 | 23 |
+| Overnight: up < 0.25 | 31 | 9.4 | 25 | 37 | 16 | 13 | 16 | 13 | 10 | 22 | 15 | 8.8 |
+| Overnight: down < 0.25 | 24 | 7.6 | 12 | 23 | 15 | 15 | 16 | 14 | 14 | 35 | 23 | 8.9 |
+| Overnight: down > 0.25 range | 19 | 18 | 9.0 | 11 | 6.9 | 6.6 | 7.4 | 9.0 | 7.4 | 13 | 33 | 32 |
+| vs prior week: above high | 26 | 20 | 26 | 22 | 13 | 12 | 11 | 12 | 8.3 | 17 | 17 | 15 |
+| vs prior week: upper half | 38 | 15 | 21 | 24 | 11 | 11 | 13 | 10 | 9.5 | 21 | 19 | 17 |
+| vs prior week: lower half | 24 | 15 | 20 | 25 | 10 | 9.4 | 11 | 11 | 10 | 21 | 20 | 17 |
+| vs prior week: below low | 12 | 13 | 22 | 19 | 16 | 11 | 12 | 10 | 8.2 | 21 | 21 | 21 |
+| vs prior day: above high | 20 | 30 | 34 | 17 | 11 | 8.7 | 8.4 | 7.0 | 6.8 | 11 | 10 | 21 |
+| vs prior day: upper half | 40 | 13 | 22 | 27 | 13 | 13 | 14 | 12 | 10 | 23 | 17 | 13 |
+| vs prior day: lower half | 28 | 11 | 19 | 25 | 13 | 12 | 12 | 11 | 11 | 26 | 24 | 12 |
+| vs prior day: below low | 12 | 18 | 8.7 | 11 | 7.2 | 5.7 | 8.3 | 8.7 | 6.8 | 13 | 30 | 35 |
+| Open between: H4-H5 | 7.1 | 39 | 33 | 4.0 | 5.1 | 2.5 | 5.1 | 3.3 | 3.3 | 7.6 | 8.0 | 24 |
+| Open between: H3-H4 | 16 | 29 | 45 | 12 | 9.2 | 10 | 7.3 | 5.0 | 5.6 | 11 | 11 | 24 |
+| Open between: H2-H3 | 9.3 | 10 | 32 | 46 | 15 | 11 | 11 | 11 | 9.1 | 15 | 12 | 7.7 |
+| Open between: H1-H2 | 11 | 8.1 | 24 | 41 | 17 | 12 | 17 | 11 | 9.2 | 23 | 13 | 9.2 |
+| Open between: C-H1 | 12 | 10 | 20 | 34 | 16 | 15 | 18 | 16 | 11 | 25 | 16 | 7.9 |
+| Open between: L1-C | 11 | 8.4 | 14 | 25 | 16 | 17 | 16 | 19 | 14 | 30 | 22 | 5.9 |
+| Open between: L2-L1 | 8.0 | 5.5 | 12 | 21 | 13 | 15 | 18 | 13 | 15 | 39 | 23 | 8.0 |
+| Open between: L3-L2 | 6.9 | 7.1 | 9.0 | 19 | 13 | 12 | 14 | 10 | 12 | 42 | 29 | 12 |
+| Open between: L4-L3 | 10 | 14 | 11 | 15 | 8.8 | 8.8 | 8.1 | 11 | 10 | 11 | 42 | 27 |
+| Open between: L5-L4 | 6.0 | 22 | 5.9 | 7.6 | 5.5 | 4.7 | 5.1 | 5.9 | 6.8 | 11 | 22 | 26 |
+| Open between: <L5 | 2.2 | 26 | 2.3 | 1.1 | 2.3 | 1.1 | 2.3 | 4.6 | 1.1 | 2.3 | 21 | 100 |
+
+**camarilla, NQ: % of days the level was the furthest / % of its RTH touches where it was the furthest, by the level's own overnight touch**
+
+| | H4 | H3 | H2 | H1 | C | L1 | L2 | L3 | L4 |
+|---|---|---|---|---|---|---|---|---|---|
+| all days | 22 / 65 | 23 / 43 | 12 / 20 | 11 / 18 | 12 / 18 | 10 / 17 | 9.3 / 16 | 20 / 40 | 19 / 58 |
+| touched overnight | 34 / 47 | 21 / 31 | 12 / 17 | 11 / 16 | 12 / 18 | 11 / 16 | 9.4 / 14 | 20 / 29 | 28 / 41 |
+| not touched overnight | 20 / 74 | 24 / 61 | 12 / 28 | 11 / 24 | 9.0 / 20 | 8.5 / 20 | 9.2 / 22 | 20 / 52 | 17 / 66 |
+
+The R3 / S3 "touched overnight" cells rest on few days (NQ: 23 and 51).
+
+### 1.9 After the first RTH touch of a level
+
+For each level, from its first touch in RTH to 16:00:
+
+- **next out / next back**: the next level away from the open / toward it (for PP above the open: R1 / S1; for H3:
+  H4 / H2). The two are not the same distance away: for Camarilla H3 the next level out (H4) is 3x as far as the
+  next level back (H2), and for L3 / H3 / L4 / H4 and the outermost floor levels the gaps differ too. So "next out
+  first" is not 50% even for a random price path; the move-through / move-back columns compare the two sides directly.
+- **reached next out / back**: at any time before 16:00; **next out first / next back first / neither**: which came
+  first after the touch (a touch bar that already reaches the next level out counts as out first).
+- **RTH close beyond**: RTH close on the far side of the level from the open.
+- **move through / move back**: the largest move beyond the level after the touch, and the largest move back
+  from it, in prior-day ranges (median and 75th percentile).
+- **was the furthest**: no further level out was touched afterwards (same as 1.8's "% of its RTH touches").
+
+Splits by every condition, for ES and GC and for 2023+: `results/rth_after.csv` (condition `touch_session` = the
+time of the first touch, an extra split for this part).
+
+**floor, NQ: after the first RTH touch (moves in prior-day ranges)**
+
+| level | RTH touches | reached next out | reached next back | next out first | next back first | neither | RTH close beyond | move through: median / p75 | move back: median / p75 | was the furthest |
+|---|---|---|---|---|---|---|---|---|---|---|
+| R3 | 170 | 7.1 | 19 | 6.5 | 19 | 75 | 61 | 0.25 / 0.52 | 0.15 / 0.40 | 93 |
+| R2 | 601 | 26 | 25 | 24 | 23 | 53 | 59 | 0.26 / 0.55 | 0.18 / 0.45 | 74 |
+| R1 | 1,515 | 31 | 27 | 29 | 24 | 47 | 55 | 0.28 / 0.56 | 0.25 / 0.52 | 69 |
+| PP | 2,196 | 34 | 25 | 33 | 23 | 45 | 49 | 0.30 / 0.59 | 0.29 / 0.52 | 66 |
+| S1 | 1,348 | 36 | 34 | 34 | 30 | 36 | 48 | 0.35 / 0.67 | 0.33 / 0.61 | 64 |
+| S2 | 632 | 40 | 39 | 37 | 34 | 29 | 47 | 0.39 / 0.73 | 0.36 / 0.75 | 60 |
+| S3 | 288 | 18 | 39 | 16 | 37 | 47 | 48 | 0.38 / 0.78 | 0.38 / 0.77 | 82 |
+
+**floor, NQ: % of first RTH touches where the next level out came before the next level back, by condition (- = fewer than 30 touches)**
+
+| condition | R3 | R2 | R1 | PP | S1 | S2 | S3 |
+|---|---|---|---|---|---|---|---|
+| All touches | 6.5 | 24 | 29 | 33 | 34 | 37 | 16 |
+| Level touched overnight: yes | - | 41 | 39 | 33 | 39 | 44 | 34 |
+| Level touched overnight: no | 4.5 | 20 | 23 | 32 | 30 | 35 | 14 |
+| Touched at: 09:30-10:30 | 16 | 35 | 37 | 37 | 41 | 48 | 29 |
+| Touched at: 10:30-12:00 | 13 | 19 | 22 | 27 | 35 | 37 | 18 |
+| Touched at: 12:00-14:00 | 0.0 | 19 | 19 | 21 | 21 | 31 | 9.1 |
+| Touched at: 14:00-16:00 | 0.0 | 7.7 | 9.2 | 14 | 12 | 14 | 1.7 |
+| Overnight: up > 0.25 range | 8.3 | 28 | 33 | 38 | 42 | 25 | - |
+| Overnight: up < 0.25 | - | 15 | 28 | 34 | 31 | 33 | 10 |
+| Overnight: down < 0.25 | - | 16 | 19 | 32 | 30 | 35 | 11 |
+| Overnight: down > 0.25 range | - | 19 | 28 | 25 | 36 | 42 | 18 |
+| vs prior week: above high | 8.7 | 26 | 32 | 35 | 29 | 49 | 22 |
+| vs prior week: upper half | 5.2 | 24 | 28 | 33 | 34 | 39 | 21 |
+| vs prior week: lower half | - | 22 | 28 | 31 | 35 | 40 | 12 |
+| vs prior week: below low | - | - | 24 | 25 | 33 | 28 | 16 |
+| vs prior day: above high | 8.0 | 26 | 37 | 43 | 31 | 32 | - |
+| vs prior day: upper half | 5.0 | 20 | 28 | 33 | 27 | 39 | 11 |
+| vs prior day: lower half | - | 22 | 19 | 28 | 37 | 37 | 10 |
+| vs prior day: below low | - | - | 19 | 36 | 37 | 38 | 21 |
+
+**camarilla, NQ: after the first RTH touch (moves in prior-day ranges)**
+
+| level | RTH touches | reached next out | reached next back | next out first | next back first | neither | RTH close beyond | move through: median / p75 | move back: median / p75 | was the furthest |
+|---|---|---|---|---|---|---|---|---|---|---|
+| H4 | 1,320 | 35 | 41 | 31 | 37 | 33 | 55 | 0.28 / 0.57 | 0.22 / 0.53 | 65 |
+| H3 | 2,056 | 57 | 69 | 38 | 56 | 6.1 | 54 | 0.28 / 0.55 | 0.27 / 0.53 | 43 |
+| H2 | 2,315 | 80 | 81 | 48 | 50 | 1.9 | 52 | 0.28 / 0.54 | 0.28 / 0.52 | 20 |
+| H1 | 2,453 | 82 | 83 | 49 | 49 | 1.6 | 52 | 0.29 / 0.54 | 0.28 / 0.52 | 18 |
+| C | 2,498 | 82 | 85 | 47 | 52 | 1.2 | 49 | 0.28 / 0.56 | 0.29 / 0.52 | 18 |
+| L1 | 2,401 | 83 | 84 | 50 | 50 | 0.7 | 49 | 0.30 / 0.57 | 0.29 / 0.51 | 17 |
+| L2 | 2,199 | 84 | 84 | 50 | 50 | 0.9 | 49 | 0.32 / 0.61 | 0.30 / 0.53 | 16 |
+| L3 | 1,987 | 60 | 77 | 36 | 61 | 2.9 | 48 | 0.31 / 0.62 | 0.31 / 0.55 | 40 |
+| L4 | 1,292 | 42 | 55 | 34 | 48 | 18 | 47 | 0.34 / 0.69 | 0.34 / 0.64 | 58 |
+
+**camarilla, NQ: % of first RTH touches where the next level out came before the next level back, by condition (- = fewer than 30 touches)**
+
+| condition | H4 | H3 | H2 | H1 | C | L1 | L2 | L3 | L4 |
+|---|---|---|---|---|---|---|---|---|---|
+| All touches | 31 | 38 | 48 | 49 | 47 | 50 | 50 | 36 | 34 |
+| Level touched overnight: yes | 46 | 50 | 49 | 50 | 47 | 50 | 51 | 48 | 46 |
+| Level touched overnight: no | 23 | 22 | 45 | 46 | 51 | 50 | 47 | 22 | 27 |
+| Touched at: 09:30-10:30 | 41 | 43 | 49 | 50 | 47 | 50 | 50 | 39 | 40 |
+| Touched at: 10:30-12:00 | 24 | 30 | 50 | 52 | 46 | 49 | 50 | 36 | 33 |
+| Touched at: 12:00-14:00 | 16 | 33 | 39 | 49 | 41 | 45 | 49 | 28 | 27 |
+| Touched at: 14:00-16:00 | 7.4 | 20 | 37 | 41 | 48 | 54 | 44 | 23 | 15 |
+| Overnight: up > 0.25 range | 40 | 69 | 52 | 52 | 50 | 54 | 49 | 26 | 30 |
+| Overnight: up < 0.25 | 23 | 25 | 47 | 50 | 47 | 48 | 50 | 24 | 25 |
+| Overnight: down < 0.25 | 16 | 19 | 46 | 47 | 45 | 50 | 49 | 25 | 32 |
+| Overnight: down > 0.25 range | 19 | 25 | 44 | 49 | 45 | 50 | 50 | 67 | 41 |
+| vs prior week: above high | 31 | 44 | 45 | 47 | 46 | 47 | 49 | 34 | 30 |
+| vs prior week: upper half | 33 | 37 | 51 | 51 | 46 | 50 | 49 | 36 | 34 |
+| vs prior week: lower half | 30 | 33 | 49 | 51 | 50 | 51 | 49 | 37 | 36 |
+| vs prior week: below low | 15 | 35 | 45 | 47 | 45 | 45 | 53 | 38 | 37 |
+| vs prior day: above high | 37 | 60 | 50 | 53 | 51 | 52 | 48 | 25 | 29 |
+| vs prior day: upper half | 31 | 35 | 47 | 48 | 44 | 49 | 50 | 27 | 29 |
+| vs prior day: lower half | 20 | 28 | 48 | 50 | 48 | 49 | 49 | 38 | 34 |
+| vs prior day: below low | 24 | 24 | 45 | 49 | 49 | 54 | 51 | 63 | 42 |
 
 ## 2. Checks of the earlier work
 
