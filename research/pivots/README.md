@@ -11,7 +11,7 @@ python3 research/pivots/weekly_timing.py     # furthest weekly level and when in
 python3 research/pivots/weekly_conditional.py  # weekly touch rates by condition -> results/wcond_*.csv, wcond_summary.txt
 python3 research/pivots/weekly_paths.py      # weekly furthest level and moves after a touch, Tue-Fri -> results/weekly_tf_*.csv
 python3 research/pivots/weekly_tf_timing.py  # when the furthest Tue-Fri weekly level is reached -> results/weekly_tf_time.csv
-python3 research/pivots/pdhl_sweeps.py       # prior day high / low: taken, swept, when, how many times -> results/pdhl_*.csv
+python3 research/pivots/pdhl_sweeps.py       # prior day high / low: taken, swept, overnight vs RTH, how many times -> results/pdhl_*.csv
 python3 research/pivots/events.py            # one row per period x level (~1 min, not committed)
 python3 research/pivots/analysis.py          # tables -> results/*.csv and results/summary.txt
 ```
@@ -2127,54 +2127,73 @@ given for comparison.
 | Open between: L3-L2 | Wed 12:40 | 39 | 55 | Tue 17:44 | 50 | 66 |
 | Open between: L4-L3 | Thu 08:24 | 25 | 40 | Wed 08:14 | 44 | 66 |
 
-### 1.15 Prior day's high / low: taken, swept back, when, and how many times
+### 1.15 Prior day's high / low: taken, swept back, overnight vs RTH, and how many times
 
-`pdhl_sweeps.py`. Same days as 1.7 (usable futures days with a full RTH). Two versions:
-
-- **Futures day**: the whole futures day (18:00-17:00) against the prior futures day's high / low.
-- **RTH**: today's 09:30-16:00 against the prior day's RTH high / low.
+`pdhl_sweeps.py`. The futures day (18:00-17:00 ET) against the prior futures day's high / low (PDH / PDL), same
+days as 1.7. When it happens is split into **overnight** (18:00-09:30), **RTH** (09:30-16:00) and 16:00-17:00.
 
 Definitions (PDH; PDL is the mirror image):
 
-- **taken**: a bar traded above PDH (by at least a tick).
-- **opened beyond**: the window opened above PDH. Those days are left out of the other PDH numbers, as there is
-  nothing to sweep from below; this is common in RTH (a gap above the prior RTH high), rare for the futures day.
-- **taken, closed back inside**: PDH was taken, but the window closed back below it (a sweep that failed to hold).
-  **Closed beyond** = the window closed above PDH.
+- **taken**: a bar traded above PDH (by at least a tick). The day opens above PDH on about 2% of days; those days
+  are left out of the PDH numbers.
+- **taken, closed back inside**: PDH was taken, but the day closed (17:00) back below it, i.e. the sweep didn't
+  hold. **Closed beyond** = the day closed above PDH.
 - **visit**: one trip above PDH. It starts at the first bar trading above PDH and ends at the first 1-minute close
   back below it (the same bar, if that bar closes back below).
   - A new visit counts only once price has traded back at least **0.25 x the prior day's range** below PDH, so
     chop around the level is one visit.
   - With a 0.05 reset the count mostly measures that chop: about 5 trips per day taken.
-  - Counts at 0.10 and 0 (every re-cross) are in `results/pdhl_summary.csv`.
+  - Counts at 0.10, 0.05 and 0 (every re-cross) are in `results/pdhl_summary.csv`.
 - **Moves** are in prior-day ranges.
 
-Splits by weekday and opening position, and 2023+: `results/pdhl_summary.csv`, `pdhl_timing.csv`,
-`pdhl_episodes.csv`, `pdhl_summary.txt`.
+Splits by weekday and opening position, and 2023+: `results/pdhl_summary.csv`, `pdhl_sessions.csv`,
+`pdhl_timing.csv`, `pdhl_episodes.csv`, `pdhl_summary.txt`.
 
-**Futures day (18:00-17:00) vs the prior futures day's high / low: how often taken, and what the day did (% of days)**
+**How often taken, and how the day closed (% of days)**
 
-| | days | opened beyond | taken | taken, closed back inside | closed beyond | closed beyond, of days taken | both PDH and PDL taken | taken first, of those |
-|---|---|---|---|---|---|---|---|---|
-| NQ PDH | 3,826 | 2.1 | 56 | 26 | 31 | 54 | 13 | 59 |
-| NQ PDL | 3,828 | 2.0 | 43 | 24 | 20 | 45 | 13 | 42 |
-| ES PDH | 3,509 | 2.1 | 55 | 25 | 29 | 54 | 12 | 59 |
-| ES PDL | 3,506 | 2.2 | 43 | 23 | 20 | 45 | 12 | 41 |
-| GC PDH | 2,925 | 1.8 | 48 | 24 | 24 | 51 | 10 | 53 |
-| GC PDL | 2,957 | 0.7 | 46 | 24 | 23 | 49 | 10 | 47 |
+| | days | taken | taken, closed back inside | closed beyond | closed beyond, of days taken | both PDH and PDL taken | taken first, of those |
+|---|---|---|---|---|---|---|---|
+| NQ PDH | 3,826 | 56 | 26 | 31 | 54 | 13 | 59 |
+| NQ PDL | 3,828 | 43 | 24 | 20 | 45 | 13 | 42 |
+| ES PDH | 3,509 | 55 | 25 | 29 | 54 | 12 | 59 |
+| ES PDL | 3,506 | 43 | 23 | 20 | 45 | 12 | 41 |
+| GC PDH | 2,925 | 48 | 24 | 24 | 51 | 10 | 53 |
+| GC PDL | 2,957 | 46 | 24 | 23 | 49 | 10 | 47 |
 
-**Futures day (18:00-17:00) vs the prior futures day's high / low: number of separate visits beyond the level, on days it was taken (% of those days)**
+**Taken overnight vs in RTH (% of days)**
 
-| | 1 visit | 2 | 3+ | mean | (reset 0.05:) 1 | 2 | 3+ | mean |
-|---|---|---|---|---|---|---|---|---|
-| NQ PDH | 65 | 23 | 12 | 1.53 | 20 | 14 | 66 | 5.23 |
-| NQ PDL | 59 | 26 | 15 | 1.63 | 15 | 13 | 71 | 5.98 |
-| ES PDH | 64 | 24 | 12 | 1.54 | 20 | 15 | 65 | 5.00 |
-| ES PDL | 56 | 27 | 17 | 1.72 | 15 | 11 | 74 | 6.25 |
-| GC PDH | 65 | 24 | 10 | 1.50 | 21 | 14 | 65 | 4.84 |
-| GC PDL | 63 | 25 | 12 | 1.55 | 18 | 16 | 66 | 5.15 |
+| | taken | overnight only | RTH only | both | only 16:00-17:00 | first taken overnight / in RTH (% of days taken) |
+|---|---|---|---|---|---|---|
+| NQ PDH | 56 | 5.3 | 18 | 32 | 1.1 | 67 / 31 |
+| NQ PDL | 43 | 4.8 | 17 | 21 | 0.6 | 60 / 39 |
+| ES PDH | 55 | 5.2 | 17 | 32 | 0.6 | 68 / 31 |
+| ES PDL | 43 | 5.1 | 16 | 22 | 0.4 | 62 / 37 |
+| GC PDH | 48 | 10 | 8.3 | 30 | 0.1 | 83 / 17 |
+| GC PDL | 46 | 10 | 9.2 | 27 | 0.3 | 80 / 20 |
 
-**Futures day (18:00-17:00) vs the prior futures day's high / low: when - first time taken, and start of the second visit (% of those events; time-of-day windows)**
+**RTH, given the overnight (%)**
+
+| | taken overnight (% of days) | RTH trades beyond it, if taken overnight | RTH opens beyond it, if taken overnight | RTH takes it again, if taken overnight and RTH opens back inside (days) | RTH takes it, if not taken overnight |
+|---|---|---|---|---|---|
+| NQ PDH | 38 | 86 | 51 | 71 (711) | 28 |
+| NQ PDL | 26 | 82 | 43 | 68 (563) | 23 |
+| ES PDH | 37 | 86 | 51 | 71 (644) | 27 |
+| ES PDL | 27 | 81 | 43 | 66 (533) | 22 |
+| GC PDH | 40 | 75 | 52 | 47 (553) | 14 |
+| GC PDL | 37 | 72 | 47 | 48 (583) | 15 |
+
+**Visits: how many, and where (on days the level is taken)**
+
+| | 1 visit | 2 | 3+ | mean | share of all visits starting in RTH | 2nd visit starts in RTH | closed beyond, if first taken overnight / in RTH |
+|---|---|---|---|---|---|---|---|
+| NQ PDH | 65 | 23 | 12 | 1.53 | 47 | 73 | 53 / 56 |
+| NQ PDL | 59 | 26 | 15 | 1.63 | 54 | 74 | 43 / 49 |
+| ES PDH | 64 | 24 | 12 | 1.54 | 45 | 69 | 52 / 57 |
+| ES PDL | 56 | 27 | 17 | 1.72 | 53 | 71 | 44 / 47 |
+| GC PDH | 65 | 24 | 10 | 1.50 | 28 | 44 | 51 / 50 |
+| GC PDL | 63 | 25 | 12 | 1.55 | 31 | 43 | 48 / 51 |
+
+**When: first time taken, and start of the second visit (% of those events)**
 
 | | events | median | 18-03 Asia | 03-08 London | 08-09:30 | 09:30-12 | 12-16 | 16-17 | by 03:00 | by 09:30 | by 12:00 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -2191,99 +2210,26 @@ Splits by weekday and opening position, and 2023+: `results/pdhl_summary.csv`, `
 | GC PDL first taken | 1,373 | 03:30 | 47 | 19 | 13 | 14 | 5.5 | 0.6 | 47 | 80 | 94 |
 | GC PDL 2nd visit | 508 | 09:00 | 13 | 22 | 20 | 27 | 16 | 1.4 | 13 | 55 | 82 |
 
-**Futures day (18:00-17:00) vs the prior futures day's high / low: each visit beyond the level - how long until a 1-minute close back inside, and how far it went**
+**Each visit beyond the level, by where it starts: how long until a 1-minute close back inside, how far it went**
 
-| | visit | visits | back inside within 5 min | within 30 min | never (held to the close) | minutes to close back: median / p75 | furthest beyond, prior-day ranges: median / p75 |
+| | starts | visits | back inside within 5 min | within 30 min | still beyond at 17:00 | minutes to close back: median / p75 | furthest beyond, prior-day ranges: median / p75 |
 |---|---|---|---|---|---|---|---|
-| NQ PDH | 1 | 2,154 | 60 | 77 | 5.1 | 3 / 15 | 0.035 / 0.101 |
-| NQ PDH | 2 | 753 | 76 | 89 | 5.8 | 2 / 3 | 0.023 / 0.074 |
-| NQ PDH | 3+ | 391 | 72 | 86 | 6.1 | 2 / 5 | 0.038 / 0.125 |
-| NQ PDL | 1 | 1,656 | 64 | 82 | 4.6 | 2 / 11 | 0.041 / 0.128 |
-| NQ PDL | 2 | 680 | 72 | 87 | 4.7 | 2 / 5 | 0.037 / 0.118 |
-| NQ PDL | 3+ | 363 | 81 | 90 | 6.1 | 1 / 3 | 0.034 / 0.103 |
-| ES PDH | 1 | 1,927 | 54 | 73 | 6.4 | 4 / 22 | 0.045 / 0.125 |
-| ES PDH | 2 | 684 | 68 | 86 | 5.3 | 2 / 7 | 0.039 / 0.100 |
-| ES PDH | 3+ | 351 | 72 | 89 | 6.8 | 2 / 5 | 0.047 / 0.122 |
-| ES PDL | 1 | 1,504 | 60 | 79 | 4.6 | 3 / 13 | 0.057 / 0.138 |
-| ES PDL | 2 | 657 | 72 | 85 | 3.5 | 2 / 6 | 0.038 / 0.106 |
-| ES PDL | 3+ | 425 | 75 | 86 | 7.3 | 2 / 4 | 0.050 / 0.131 |
-| GC PDH | 1 | 1,403 | 63 | 79 | 7.1 | 2 / 9 | 0.056 / 0.154 |
-| GC PDH | 2 | 489 | 74 | 88 | 4.9 | 2 / 5 | 0.032 / 0.093 |
-| GC PDH | 3+ | 212 | 68 | 82 | 7.5 | 2 / 6 | 0.044 / 0.163 |
-| GC PDL | 1 | 1,373 | 65 | 81 | 6.3 | 2 / 9 | 0.070 / 0.185 |
-| GC PDL | 2 | 508 | 74 | 87 | 6.5 | 2 / 4 | 0.036 / 0.105 |
-| GC PDL | 3+ | 253 | 79 | 90 | 4.7 | 2 / 3 | 0.033 / 0.119 |
-
-**RTH (09:30-16:00) vs the prior day's RTH high / low: how often taken, and what the day did (% of days)**
-
-| | days | opened beyond | taken | taken, closed back inside | closed beyond | closed beyond, of days taken | both PDH and PDL taken | taken first, of those |
-|---|---|---|---|---|---|---|---|---|
-| NQ PDH | 2,882 | 25 | 41 | 18 | 23 | 57 | 7.1 | 63 |
-| NQ PDL | 3,268 | 15 | 34 | 18 | 16 | 47 | 6.3 | 37 |
-| ES PDH | 2,618 | 25 | 41 | 18 | 22 | 55 | 6.8 | 59 |
-| ES PDL | 2,956 | 15 | 33 | 18 | 16 | 47 | 6.0 | 41 |
-| GC PDH | 2,095 | 28 | 30 | 15 | 15 | 49 | 5.6 | 53 |
-| GC PDL | 2,218 | 23 | 30 | 15 | 15 | 50 | 5.3 | 48 |
-
-**RTH (09:30-16:00) vs the prior day's RTH high / low: number of separate visits beyond the level, on days it was taken (% of those days)**
-
-| | 1 visit | 2 | 3+ | mean | (reset 0.05:) 1 | 2 | 3+ | mean |
-|---|---|---|---|---|---|---|---|---|
-| NQ PDH | 65 | 25 | 10 | 1.48 | 18 | 14 | 67 | 5.02 |
-| NQ PDL | 61 | 27 | 12 | 1.57 | 15 | 14 | 71 | 5.54 |
-| ES PDH | 69 | 22 | 9.1 | 1.44 | 22 | 16 | 62 | 4.41 |
-| ES PDL | 59 | 28 | 13 | 1.62 | 15 | 13 | 72 | 5.56 |
-| GC PDH | 69 | 21 | 10 | 1.46 | 24 | 17 | 59 | 4.26 |
-| GC PDL | 64 | 24 | 12 | 1.54 | 21 | 15 | 64 | 4.59 |
-
-**RTH (09:30-16:00) vs the prior day's RTH high / low: when - first time taken, and start of the second visit (% of those events; half hours)**
-
-| | events | median | 09:30 | 10:00 | 10:30 | 11:00 | 11:30 | 12:00 | 12:30 | 13:00 | 13:30 | 14:00 | 14:30 | 15:00 | 15:30 | by 10:00 | by 10:30 | by 12:00 | by 14:00 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NQ PDH first taken | 1,182 | 10:01 | 49 | 12 | 8.0 | 6.7 | 3.9 | 3.1 | 1.5 | 2.2 | 3.1 | 3.5 | 2.4 | 1.7 | 2.9 | 49 | 61 | 80 | 90 |
-| NQ PDH 2nd visit | 413 | 11:59 | 10 | 11 | 12 | 8.7 | 8.0 | 6.0 | 5.6 | 4.8 | 5.1 | 9.4 | 6.0 | 6.8 | 6.0 | 10 | 21 | 50 | 72 |
-| NQ PDL first taken | 1,115 | 10:12 | 41 | 15 | 9.4 | 6.1 | 4.9 | 3.3 | 2.4 | 2.4 | 2.9 | 3.2 | 3.1 | 3.0 | 3.1 | 41 | 56 | 76 | 87 |
-| NQ PDL 2nd visit | 436 | 12:12 | 6.7 | 13 | 8.3 | 12 | 8.3 | 5.5 | 7.8 | 4.4 | 5.3 | 8.0 | 6.0 | 6.2 | 8.7 | 6.7 | 20 | 48 | 71 |
-| ES PDH first taken | 1,064 | 10:13 | 42 | 13 | 8.3 | 6.4 | 4.8 | 2.8 | 3.1 | 2.5 | 3.3 | 3.4 | 2.4 | 2.7 | 4.9 | 42 | 55 | 75 | 87 |
-| ES PDH 2nd visit | 328 | 12:35 | 7.0 | 8.8 | 11 | 10 | 6.4 | 6.1 | 7.6 | 4.0 | 4.9 | 12 | 6.4 | 7.0 | 9.2 | 7.0 | 16 | 43 | 66 |
-| ES PDL first taken | 987 | 10:29 | 36 | 14 | 10 | 6.4 | 5.6 | 3.6 | 3.1 | 2.9 | 3.4 | 4.0 | 3.3 | 3.1 | 4.6 | 36 | 50 | 72 | 85 |
-| ES PDL 2nd visit | 406 | 12:37 | 5.9 | 8.6 | 13 | 5.9 | 7.9 | 7.9 | 4.7 | 6.2 | 4.2 | 11 | 7.9 | 4.7 | 13 | 5.9 | 15 | 41 | 64 |
-| GC PDH first taken | 624 | 10:07 | 41 | 17 | 11 | 7.0 | 3.7 | 2.6 | 1.4 | 2.6 | 2.6 | 5.0 | 2.1 | 2.4 | 1.4 | 41 | 59 | 80 | 89 |
-| GC PDH 2nd visit | 194 | 11:37 | 11 | 19 | 11 | 8.8 | 5.7 | 8.2 | 7.7 | 3.1 | 2.6 | 14 | 5.1 | 1.6 | 2.6 | 11 | 30 | 55 | 77 |
-| GC PDL first taken | 668 | 10:10 | 39 | 20 | 10 | 6.4 | 4.8 | 2.7 | 2.5 | 3.3 | 1.5 | 5.1 | 2.2 | 1.7 | 1.2 | 39 | 59 | 80 | 90 |
-| GC PDL 2nd visit | 239 | 11:48 | 6.3 | 18 | 15 | 7.1 | 8.4 | 8.0 | 5.4 | 5.4 | 2.9 | 10 | 6.7 | 4.2 | 3.4 | 6.3 | 24 | 54 | 76 |
-
-**RTH (09:30-16:00) vs the prior day's RTH high / low: each visit beyond the level - how long until a 1-minute close back inside, and how far it went**
-
-| | visit | visits | back inside within 5 min | within 30 min | never (held to the close) | minutes to close back: median / p75 | furthest beyond, prior-day ranges: median / p75 |
-|---|---|---|---|---|---|---|---|
-| NQ PDH | 1 | 1,182 | 73 | 86 | 7.8 | 2 / 4 | 0.038 / 0.108 |
-| NQ PDH | 2 | 413 | 76 | 89 | 5.6 | 2 / 4 | 0.029 / 0.094 |
-| NQ PDH | 3+ | 154 | 71 | 82 | 11 | 2 / 4 | 0.045 / 0.149 |
-| NQ PDL | 1 | 1,115 | 69 | 86 | 6.4 | 2 / 6 | 0.051 / 0.171 |
-| NQ PDL | 2 | 436 | 75 | 88 | 6.0 | 2 / 4 | 0.038 / 0.114 |
-| NQ PDL | 3+ | 201 | 82 | 92 | 4.0 | 1 / 3 | 0.039 / 0.086 |
-| ES PDH | 1 | 1,064 | 64 | 80 | 9.3 | 2 / 7 | 0.054 / 0.146 |
-| ES PDH | 2 | 328 | 70 | 84 | 11 | 2 / 5 | 0.043 / 0.107 |
-| ES PDH | 3+ | 140 | 72 | 88 | 7.1 | 2 / 4 | 0.053 / 0.129 |
-| ES PDL | 1 | 987 | 65 | 83 | 6.8 | 2 / 7 | 0.071 / 0.191 |
-| ES PDL | 2 | 406 | 71 | 87 | 6.4 | 2 / 5 | 0.052 / 0.140 |
-| ES PDL | 3+ | 204 | 71 | 85 | 7.3 | 2 / 5 | 0.061 / 0.161 |
-| GC PDH | 1 | 624 | 69 | 84 | 10 | 2 / 5 | 0.066 / 0.217 |
-| GC PDH | 2 | 194 | 75 | 88 | 6.7 | 2 / 4 | 0.066 / 0.152 |
-| GC PDH | 3+ | 91 | 69 | 82 | 12 | 2 / 5 | 0.073 / 0.185 |
-| GC PDL | 1 | 668 | 74 | 85 | 7.8 | 2 / 4 | 0.060 / 0.205 |
-| GC PDL | 2 | 239 | 77 | 90 | 6.3 | 1 / 3 | 0.048 / 0.132 |
-| GC PDL | 3+ | 121 | 72 | 84 | 9.1 | 2 / 4 | 0.059 / 0.198 |
-
-**RTH, NQ: by where RTH opens against the prior day's RTH range (% of days)**
-
-| RTH open | PDH taken | PDH taken, closed back inside | PDL taken | PDL taken, closed back inside |
-|---|---|---|---|---|
-| above high | - | - | 13 | 7.6 |
-| upper half | 66 | 29 | 26 | 12 |
-| lower half | 24 | 10 | 66 | 35 |
-| below low | 10 | 4.9 | - | - |
+| NQ PDH | overnight | 1,631 | 58 | 76 | 3.3 | 3 / 21 | 0.034 / 0.100 |
+| NQ PDH | RTH | 1,565 | 72 | 87 | 6.3 | 2 / 5 | 0.030 / 0.092 |
+| NQ PDH | 16-17 | 102 | 62 | 75 | 25 | 2 / 3 | 0.050 / 0.128 |
+| NQ PDL | overnight | 1,173 | 62 | 80 | 3.3 | 2 / 13 | 0.036 / 0.112 |
+| NQ PDL | RTH | 1,464 | 73 | 88 | 5.5 | 2 / 4 | 0.041 / 0.127 |
+| NQ PDL | 16-17 | 62 | 76 | 82 | 18 | 1 / 2 | 0.035 / 0.173 |
+| ES PDH | overnight | 1,546 | 53 | 74 | 4.3 | 4 / 26 | 0.043 / 0.124 |
+| ES PDH | RTH | 1,343 | 66 | 82 | 8.0 | 2 / 7 | 0.045 / 0.120 |
+| ES PDH | 16-17 | 73 | 86 | 88 | 12 | 2 / 2 | 0.029 / 0.060 |
+| ES PDL | overnight | 1,161 | 61 | 79 | 2.1 | 3 / 16 | 0.050 / 0.118 |
+| ES PDL | RTH | 1,381 | 69 | 85 | 6.5 | 2 / 6 | 0.051 / 0.152 |
+| ES PDL | 16-17 | 44 | 80 | 82 | 18 | 1 / 2 | 0.026 / 0.067 |
+| GC PDH | overnight | 1,498 | 65 | 80 | 5.4 | 2 / 9 | 0.050 / 0.138 |
+| GC PDH | RTH | 595 | 70 | 85 | 9.4 | 2 / 5 | 0.046 / 0.136 |
+| GC PDL | overnight | 1,460 | 67 | 82 | 4.9 | 2 / 9 | 0.059 / 0.167 |
+| GC PDL | RTH | 657 | 74 | 86 | 8.4 | 2 / 4 | 0.047 / 0.141 |
 
 ## 2. Checks of the earlier work
 
