@@ -47,7 +47,7 @@ Details, columns, caveats and how each timezone was verified: [`DATA.md`](DATA.m
 | `research/data/` | NQ research dataset (dev/OOT parquet), original CSVs, NinjaTrader pulls, roll table — [README](research/data/README.md) |
 | `research/data/raw_15y/` | 15-year NQ / ES / GC, one parquet file per year — [README](research/data/raw_15y/README.md) |
 | `research/scripts/` | `load.py` (NQ research dataset), `build_15y.py` (combine / resample / ticks → bars / CSV export), dataset build scripts |
-| `research/ranges/` | 15/30/60-minute time-based ranges: retracements, which side breaks first, continuation entries |
+| `research/ranges/` | 15/30/60-minute time-based ranges: retracements, which side breaks first, continuation entries; `descriptive.py`: range-size statistics for NQ/ES/GC (distribution, time of day, weekday, regime, persistence, sessions) - [results](research/output/range_descriptive/README.md) |
 | `research/stats/` | Hourly stats, 8 AM range, value area / POC / gap opens, first-90-minute bias, Statmap, key levels |
 | `research/fvg/` | FVG / iFVG as a directional bias |
 | `research/strategies/` | ATR breakout and variants, Kuant Gapline ORB (overnight and day-trading versions), Statmap reversion |
