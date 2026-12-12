@@ -97,7 +97,7 @@ def main():
     keym = [c for c in KEYM if c in s]
     imp = pd.read_csv(SRC / "importance.csv.gz")
     meta = {"keys": KEYS, "full": full, "key": keym, "files": {}, "horizons": {}, "buckets": BUCKET_ORDER,
-            "width_pts": {}, "imp": {}, "pairs": (SRC / "pair_contexts.txt").read_text().split()}
+            "width_pts": {}, "pairs": (SRC / "pair_contexts.txt").read_text().split()}
     order = {"h1": 0, "h2": 1, "h4": 2, "n1": 3, "n2": 4}
     for (sym, tf), d in s.groupby(["symbol", "tf"]):
         js = {"full": {"cols": KEYS + full}, "key": {"cols": KEYS + keym}}
@@ -105,15 +105,16 @@ def main():
         js["full"]["base"] = pack(d[(d.kind == "baseline") & (d.period == "all")], full)
         js["key"]["dev"] = pack(d[(d.kind == "real") & (d.period == "dev")], keym)
         js["key"]["test"] = pack(d[(d.kind == "real") & (d.period == "test")], keym)
+        im = imp[(imp.symbol == sym) & (imp.tf == tf)]
+        js["imp"] = [[r.horizon, r[3], r.measure, r.context, round(r.beyond, 2), round(r.raw, 2), (round(r.holds) if r.holds == r.holds else None), int(r.n)]
+                     for r in im.itertuples(index=False)]
         (DST / f"{sym}_{tf}.json").write_text(json.dumps(js, separators=(",", ":")))
         meta["files"].setdefault(sym, []).append(tf)
         hz = d.drop_duplicates("horizon")[["hkey", "horizon"]]
         meta["horizons"][f"{sym}_{tf}"] = [h for _, h in sorted(zip(hz.hkey.map(order.get), hz.horizon))]
-        im = imp[(imp.symbol == sym) & (imp.tf == tf)]
-        meta["imp"][f"{sym}_{tf}"] = [[r.horizon, r["def"], r.measure, r.context, round(r.beyond, 2), round(r.raw, 2),
-                                       round(r.holds), int(r.n)] for _, r in im.iterrows()]
     for f in sorted(SRC.glob("pairs_*.csv.gz")):
         p = pd.read_csv(f, low_memory=False)
+        p = p.rename(columns={"p_mid": "p_ret_mid", "p_far": "p_ret_far"})
         pc = [c for c in p.columns if c.startswith("p_") or c in ("n", "n_brk", "ext_p50", "dep_p50")]
         for (sym, tf), d in p.groupby(["symbol", "tf"]):
             rows = []

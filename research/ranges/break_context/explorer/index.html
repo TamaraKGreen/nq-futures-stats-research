@@ -55,7 +55,9 @@ footer{padding:22px 0 40px;color:var(--mute);font-size:13px}
 .grid td,.grid th{text-align:center;min-width:86px}.grid td:first-child,.grid th:first-child{text-align:left;min-width:120px}
 .grid td b{display:block;font:600 15px "Space Grotesk",sans-serif}.grid td small{display:block;font-size:12px;color:var(--mute)}.grid td.thin{color:var(--mute)}
 optgroup{font-style:normal;font-weight:600}
-@media(max-width:760px){.over{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(70px,96px) minmax(0,1fr) 70px;}.row .n{display:none}dl{grid-template-columns:minmax(0,1fr)}}
+#imr .row{grid-template-columns:minmax(120px,240px) minmax(0,1fr) 72px 92px}
+.more{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;margin-top:10px;border:1px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+@media(max-width:760px){#imr .row{grid-template-columns:minmax(90px,130px) minmax(0,1fr) 64px}.over{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(70px,96px) minmax(0,1fr) 70px;}.row .n{display:none}dl{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}}
 </style>
 </head>
@@ -95,7 +97,7 @@ optgroup{font-style:normal;font-weight:600}
 <div class="note" id="imn"></div>
 <div class="controls" style="border:0;padding:0 0 6px"><label class="ctl"><span>Measure</span><select id="imm"></select></label><div class="ctl"><span>Show</span><div class="seg" id="img"></div></div></div>
 <div class="legend"><span><i style="background:var(--ink)"></i>beyond geometry</span><span><i style="background:var(--base)"></i>raw spread (includes geometry)</span><span>Right-hand column: share holding the same direction in 2010–21 and 2022–26</span></div>
-<div class="rows" id="imr"></div>
+<div class="rows" id="imr"></div><button type="button" class="more" id="imx"></button>
 </section>
 
 <section>
@@ -209,7 +211,7 @@ async function getData(sym,tf){const k=sym+'_'+tf;if(cache[k])return cache[k];
  for(;;){const {done,value}=await reader.read();if(done)break;chunks.push(value);got+=value.length;$('load').textContent=`Loading ${sym.toUpperCase()} ${tf}… ${(got/1e6).toFixed(1)} MB`}
  const txt=await new Blob(chunks).text();
  const j=JSON.parse(txt);const tab=(cols,rows)=>{const ci=Object.fromEntries(cols.map((c,i)=>[c,i]));const idx=new Map();for(const r of rows)idx.set(r.slice(0,4).join('|'),r);return {ci,idx}};
- cache[k]={real:tab(j.full.cols,j.full.real),baseline:tab(j.full.cols,j.full.base),dev:tab(j.key.cols,j.key.dev),test:tab(j.key.cols,j.key.test)};
+ cache[k]={imp:j.imp||[],real:tab(j.full.cols,j.full.real),baseline:tab(j.full.cols,j.full.base),dev:tab(j.key.cols,j.key.dev),test:tab(j.key.cols,j.key.test)};
  $('load').textContent='';return cache[k]}
 
 function get(D,kind,per,ctx,bk){const T=kind==='baseline'?D.baseline:per==='all'?D.real:D[per];const r=T.idx.get([st.hz,st.def,ctx,bk].join('|'));if(!r)return null;
@@ -245,13 +247,14 @@ function importance(){
  seg($('img'),[['all','All'],['close','At the range close'],['break','At the break']],'img');
  $('imm').innerHTML=opt(IMM,st.imm);
  const u=['ext_p50','dep_p50'].includes(st.imm)?'w':'pt';
- const rows=(meta.imp[st.sym+'_'+st.tf]||[]).filter(r=>r[0]===st.hz&&r[1]===st.def&&r[2]===st.imm&&CTXL[r[3]]&&(st.img==='all'||(st.img==='break')===BRK.has(r[3])))
+ const D=cache[st.sym+'_'+st.tf];const rows=(D?D.imp:[]).filter(r=>r[0]===st.hz&&r[1]===st.def&&r[2]===st.imm&&CTXL[r[3]]&&(st.img==='all'||(st.img==='break')===BRK.has(r[3])))
   .sort((a,b)=>b[4]-a[4]);
- $('imn').textContent=`Each variable’s average gap from the overall rate, after taking away the gap the geometry baseline shows for the same buckets (weighted by breaks; buckets with at least 50 breaks). ${u==='w'?'In widths.':'In percentage points.'} Click a row to open it above.`;
+ $('imn').textContent=`Each variable’s average gap from the overall rate, after taking away the gap the geometry baseline shows for the same buckets (weighted by breaks; buckets with at least 50 breaks). ${u==='w'?'In widths.':'In percentage points.'} Click a row to open it above. For “at the break” variables that track volatility (speed, volume), the baseline overstates the gap: a fast baseline path signals a volatile day the range size can’t see. Compare their buckets with each other, or use the pairwise grid with range size.`;
  if(!rows.length){$('imr').innerHTML='<p class="note">No ranking for this combination.</p>';return}
  const mx=Math.max(...rows.map(r=>Math.max(r[4],r[5])),u==='w'?0.02:1)*1.05;const sc=v=>Math.max(0,Math.min(100,100*v/mx));
  const f=v=>u==='w'?v.toFixed(2)+' w':v.toFixed(1)+' pt';
- $('imr').innerHTML=rows.map(r=>`<button type="button" class="row" data-c="${esc(r[3])}" aria-pressed="${st.ctx===r[3]}"><span class="lab">${esc(CTXL[r[3]])}</span><span class="track"><span class="bar" style="width:${sc(r[5])}%;background:var(--base)"></span><span class="bar" style="width:${sc(r[4])}%"></span></span><span class="val">${f(r[4])}</span><span class="n">${Math.round(r[6])}% hold</span></button>`).join('');
+ const all=rows.length;$('imx').hidden=all<=15;$('imx').textContent=st.imall?'Show top 15':`Show all ${all}`;$('imx').onclick=()=>{st.imall=!st.imall;save();importance()};
+ $('imr').innerHTML=(st.imall?rows:rows.slice(0,15)).map(r=>`<button type="button" class="row" data-c="${esc(r[3])}" aria-pressed="${st.ctx===r[3]}"><span class="lab">${esc(CTXL[r[3]])}</span><span class="track"><span class="bar" style="width:${sc(r[5])}%;background:var(--base)"></span><span class="bar" style="width:${sc(r[4])}%"></span></span><span class="val">${f(r[4])}</span><span class="n">${r[6]==null?'–':Math.round(r[6])+'% hold'}</span></button>`).join('');
  $('imr').onclick=e=>{const b=e.target.closest('.row');if(!b)return;st.ctx=b.dataset.c;st.bk='all';refresh().then(()=>$('byt').scrollIntoView({behavior:'smooth'}))};
 }
 
@@ -262,7 +265,7 @@ async function pairsView(){
  $('pm').innerHTML=opt(PM.map(m=>[m[0],m[1]]),st.pm);
  seg($('pv'),[['diff','Actual vs baseline'],['val','Actual']],'pv');
  const T=await getPairs(st.sym,st.tf);
- $('pan').textContent='The two variables ranked most informative across symbols and ranges, crossed. Each cell is breaks in both buckets; full sample. Shading shows the gap from the geometry baseline for the same cell (or from the overall rate); cells with fewer than 50 breaks are greyed.';
+ $('pan').textContent='Any two of the six variables ranked most informative across symbols and ranges, crossed. Each cell is breaks in both buckets; full sample. Shading shows the gap from the geometry baseline for the same cell (or from the overall rate); cells with fewer than 50 breaks are greyed.';
  if(!T){$('pt').innerHTML='<tr><td>No pairwise file for this range.</td></tr>';return}
  const i=P.indexOf(st.pa),j=P.indexOf(st.pb),swap=i>j,A=swap?st.pb:st.pa,B=swap?st.pa:st.pb;
  const u=(PM.find(m=>m[0]===st.pm)||[])[2]||'%';const ci=T.ci[st.pm];

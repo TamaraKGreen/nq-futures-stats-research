@@ -186,6 +186,84 @@ slightly *below* the geometry baseline.
 
 ---
 
+## Stage 4: more context (levels, VWAP, averages, structure, flow, break-time)
+
+Added 32 range-close variables and 8 measured at the break (full list and buckets in the explorer's context menu).
+Range-close variables:
+- location vs prior day / week / month, Asia / London / overnight and the prior-day value area
+- the 18:00, midnight, RTH and weekly opens, and displacement from the 18:00 open
+- session and RTH VWAP z-scores
+- 20/50 EMA on the range's own timeframe; daily 20/50/200 SMA position, distance and slope
+- inside / outside, NR4 / NR7, net move over the last 10 ranges, and how the previous range(s) broke
+- range volume vs normal; NQ order-flow imbalance; VIX ÷ VIX3M
+
+At-the-break variables:
+- how soon the break comes
+- 5-minute speed and volume into the break vs that minute-of-day's normal
+- hour
+- room to the next key level, and what that level is
+- room to the next VWAP band
+- whether the other index (NQ ↔ ES) has already broken
+
+New outcome measures: the "room to run" set (reaches the next key level, before the mid or not, how far past it,
+and whether a 1-minute close comes back on the near side).
+
+Outputs: `importance.csv.gz` ranks every variable per symbol × range × look-forward × break definition × measure.
+`pairs_<sym>.csv.gz` crosses the six top-ranked variables. Both are in the explorer as "What matters most" and "Two
+contexts at once".
+
+### 8. Most new location variables change direction, not outcomes
+
+On NQ 1h (2×, touch), the mid comes back on 52–55% of breaks and 1 w extension follows on 30–35%, whichever side
+of VWAP, the 20/50 EMAs, the daily SMAs or the prior-week range the range closed on. The baseline paths for the
+same buckets swing by up to 10 points, so these variables show a large "beyond geometry" score that comes from the
+baseline moving, not from the real data. Year agreement for them is often near 50%.
+
+Read them as: real outcomes are flatter across location than geometry would suggest. What they do move is the
+direction of the first break, and that is the same in the baseline (for example NQ 1h above +2 sd session VWAP:
+90% up, baseline 91%). NQ order-flow imbalance behaves the same way: strong buy imbalance → 82% first break up,
+baseline 81%. It is a proxy for where the range closed.
+
+### 9. Range volume and compression are mostly range size
+
+NR7 / NR4 and inside ranges show big raw effects (NQ 1h NR7: 1 w extension 45% vs 28% for no compression). The
+baseline matches them almost exactly, because these are small ranges. Range volume vs normal ranks highly on its own
+too. Once range size is held fixed (pairwise grid), volume moves the mid-return rate by only 0–8 points.
+
+### 10. Key levels are neither magnets nor walls
+
+The next structural level beyond the broken edge is reached at the same rate as on the baseline paths (mostly within ±2
+points, at most ±4). Distance sets it:
+
+| NQ 1h, 2×, touch | reaches level | baseline |
+|---|---|---|
+| < 0.25 w away | 89% | 86% |
+| 0.25–0.5 w | 66% | 65% |
+| 0.5–1 w | 45% | 45% |
+| 1–2 w | 21% | 25% |
+| ≥ 2 w | 3% | 4% |
+
+Levels very close to the edge are reached slightly more often and earlier (before the mid +4–6 points). Far ones
+are reached slightly less. After reaching a level, a 1-minute close back on the near side happens on 80–95% of
+breaks, but 1–5 points *less* often than on the baseline paths. A level that trades tends to hold slightly better
+than a random price at the same distance, not worse. Room to the next level barely changes the mid-return or
+extension rates of the break itself.
+
+### 11. At the break: speed matters for extension, timing is geometry
+
+- **Break speed / volume.** These look like the strongest break-time variables against the baseline, but the
+  baseline is not a fair comparison here: a fast baseline path means a volatile day that this range's size cannot
+  see. Compare buckets with each other instead, within a range-size bucket. On NQ 1h with ranges at 0.8–1.0× normal,
+  1 w extension rises from 30% (slow) to 52% (2–3× normal speed), while the mid comes back on 51–58% across speeds.
+  Fast breaks run further without adding the extra retracement a purely more-volatile path would.
+- **How soon the break comes.** Early breaks (first 25% of the range's length) see more mid returns and more 1 w
+  extension (NQ 1h 60% / 37%) than breaks after 1× (25% / 13%). That is mostly time left in the window, matched
+  by the baseline.
+- **NQ vs ES.** NQ breaks after ES has already broken the same way on 50% of NQ 1h breaks, before ES on 45%,
+  opposite on 5%. Raw outcomes differ by only 1–3 points between these groups.
+
+---
+
 ## Caveats
 
 - These are descriptive statistics on overlapping events. Intraday ranges in the same session aren't independent,
@@ -194,5 +272,8 @@ slightly *below* the geometry baseline.
   agreement. Size vs normal, size vs implied move, time of day and day's range used are the stable ones.
 - The baseline pairs ranges within the same calendar year and slot. It controls for volatility level and geometry,
   not for news-day clustering at specific dates.
+- Stage-4 importance: read "beyond geometry" together with "raw" and "hold". A high beyond score with a
+  small raw spread means the baseline moves, not the real data. For break-time volatility variables use the
+  pairwise grid with range size.
 - "Width" is the range's own size. To read in points, multiply by the recent median width shown in the explorer.
 - GC "RTH" is COMEX hours. VIX is used as the regime index for all three (VXN for NQ's implied move).
