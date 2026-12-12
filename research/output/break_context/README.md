@@ -295,6 +295,20 @@ less extension). At 4× the range length the difference has gone. Close-confirme
 Read it as: higher-timeframe direction tells you nothing about which side breaks, and only a little about how far
 a break runs once it has happened.
 
+**Retracements back into the range** barely depend on higher-timeframe direction on NQ / ES. On NQ 15m (2×,
+touch), breaks with vs against the HTF:
+- come back to the broken edge 91.3% / 91.6%
+- to the near quarter 69.9 / 69.8
+- to the mid 50.7 / 50.1
+- to the far quarter 35.2 / 34.2
+- to the far edge 25.0 / 24.1
+
+Median depth is 0.50 w in both cases, and median depth before a 1 w extension 0.11 w in both. NQ 1h against the
+prior 4h: mid 53.8% with the 4h vs 52.9% against it. The one consistent difference is gold: breaks against the HTF
+retrace less (GC 15m: mid 47.9% vs 51.2%, far edge 22.7% vs 25.0%, median depth 0.46 vs 0.50 w; 86–100% of years
+agree, in both periods). Against-HTF gold breaks are simply quieter after the break. The general stage-3 pattern
+holds in every bucket: real retracements past the mid stop short of the baseline (far edge about 24–25% vs 29–30%).
+
 ---
 
 ## Caveats
