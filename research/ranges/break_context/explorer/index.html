@@ -144,8 +144,9 @@ const CG=[
  ['VWAP and moving averages',{vwap_z:'Close vs session VWAP (sd bands)',rvwap_z:'Close vs RTH VWAP (sd bands)',ema_pos:'Close vs 20 / 50 EMA (range timeframe)',ema20_dist:'Distance from the 20 EMA (ATR)',ema20_slope:'20 EMA slope',sma_above:'Close vs daily 20 / 50 / 200 SMA',sma200:'Close vs daily 200 SMA',sma20_dist:'Distance from the daily 20 SMA (daily ATR)',sma50_slope:'Daily 50 SMA slope'}],
  ['Range shape and recent ranges',{close_pos:'Where the range closed',candle:'Range candle direction',trend10:'Net move over the last 10 ranges (ATR)',prev_brk:'How the previous range broke',brk_run:'How the last 3 ranges broke'}],
  ['Volume and order flow',{vol_rel:'Range volume vs its normal',flow:'Order flow: delta ÷ volume (NQ only)'}],
+ ['Higher timeframe (1h / 30m / 15m ranges)',{htf_align:'Prior 4h and 1h direction (aligned or mixed)',h4_dir:'Prior 4h candle',h1_dir:'Prior 1h candle',htf_own:'Higher timeframe vs this range’s candle'}],
  ['Calendar',{tod:'Time of day',weekday:'Weekday'}],
- ['At the break',{tb_rel:'How soon the break comes',speed:'Speed into the break (5 min vs normal)',bvol:'Volume into the break (5 min vs normal)',bhour:'Hour of the break',room:'Room to the next key level',lvl_type:'What the next key level is',room_vwap:'Room to the next VWAP band',other:'NQ vs ES: has the other broken yet?'}],
+ ['At the break',{tb_rel:'How soon the break comes',speed:'Speed into the break (5 min vs normal)',bvol:'Volume into the break (5 min vs normal)',bhour:'Hour of the break',room:'Room to the next key level',lvl_type:'What the next key level is',room_vwap:'Room to the next VWAP band',other:'NQ vs ES: has the other broken yet?',htf_side:'Break with / against the higher timeframe',h4_side:'Break with / against the prior 4h',h1_side:'Break with / against the prior 1h'}],
 ];
 const CTXL=Object.assign({all:'None (all ranges)'},...CG.map(g=>g[1]));
 const BRK=new Set(Object.keys(CG[CG.length-1][1]));
@@ -359,6 +360,7 @@ const DEFS=[
 ['At the break','Variables marked “at the break” are measured at the break minute, so they split breaks rather than ranges: break probability is 100% within a bucket and is hidden. Their baseline uses the same variable measured on the baseline path.'],
 ['Next key level','The nearest prior-day, prior-week or prior-month high or low, or Asia / London / overnight high or low (once that session is over), beyond the broken edge. VWAP bands are kept separate as “room to the next VWAP band”.'],
 ['What matters most','For each variable: the n-weighted average of |(bucket − all) − (baseline bucket − baseline all)|. A variable that only moves the baseline (geometry) scores near zero. “Hold” = share of breaks in buckets whose direction matches in 2010–21 and 2022–26.'],
+['Higher timeframe','The last 4h block and the last 1h bar that had closed when the range started (no overlap). Bull = close − open above 10% of the bar’s width, bear = below −10%, otherwise doji. For 30m / 15m ranges “HTF” means the 4h and 1h agree; for 1h ranges it is the 4h alone. “Break with HTF” = first break in that direction.'],
 ['VWAP, EMA, SMA','Session VWAP from 18:00 and RTH VWAP from the open, with volume-weighted standard-deviation bands. EMAs on the range’s own timeframe (session ranges use the 1-hour EMA). SMAs on prior daily closes; ATR is a 14-period average of widths.'],
 ['Periods','2010–21 is the development period, 2022–26 the later check. A pattern worth trusting shows up in both.'],
 ];

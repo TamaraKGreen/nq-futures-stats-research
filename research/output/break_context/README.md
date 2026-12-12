@@ -262,6 +262,39 @@ extension rates of the break itself.
 - **NQ vs ES.** NQ breaks after ES has already broken the same way on 50% of NQ 1h breaks, before ES on 45%,
   opposite on 5%. Raw outcomes differ by only 1–3 points between these groups.
 
+### 12. Higher-timeframe alignment: no directional edge, a small follow-through edge
+
+For every 1h, 30m and 15m range: the last 4h block and the last 1h bar that had closed before the range started
+(`htf.py`). Bull / bear = body above / below 10% of the bar's width, otherwise doji. The 4h and 1h agree on 44% of
+NQ 15m ranges (25% both bull, 19% both bear).
+
+**Direction.** When the prior 4h and 1h agree, the next 15m / 30m range breaks first *in their direction* only
+47–49% of the time on all three symbols. Requiring strong candles (body > 50% or > 70% of the range) doesn't change
+this. The geometry baseline gives the same figure. What decides the first break is where the small range itself
+closed:
+- NQ 15m, HTF bull, range candle up: 71.5% break up (baseline 72.6%)
+- HTF bear, range candle up: 72.9% break up
+- HTF bull, range candle down: 29.7% break up
+
+**Follow-through after the break** (2×, touch, share reaching 1 w beyond / back to the mid):
+
+| | with HTF | against HTF | baseline with / against |
+|---|---|---|---|
+| NQ 15m | 31.1% / 50.7% | 29.5% / 50.1% | 32.6 / 32.5 · 52.0 / 52.0 |
+| NQ 15m, strong HTF bars (> 50%) | 30.4 / 50.7 | 28.1 / 50.9 | 31.9 / 31.8 |
+| ES 15m | 32.3 / 51.0 | 30.9 / 49.5 | 31.7 / 31.4 |
+| GC 15m | 31.3 / 51.1 | 28.4 / 47.9 | 30.4 / 30.0 |
+| GC 15m, strong HTF bars | 30.6 / 51.8 | 26.0 / 47.4 | 27.9 / 28.0 |
+
+Breaks against the higher timeframe extend a little less than breaks with it: 1–3 points normally, 2–6 points when
+both higher-timeframe bars were strong. The gap is largest on gold. Year agreement for this is 70–100%. Mid
+returns hardly change on NQ / ES. On GC, against-HTF breaks are quieter in both directions (fewer mid returns and
+less extension). At 4× the range length the difference has gone. Close-confirmed breaks show the same 2-point gap
+(41.3% vs 39.2% on NQ 15m).
+
+Read it as: higher-timeframe direction tells you nothing about which side breaks, and only a little about how far
+a break runs once it has happened.
+
 ---
 
 ## Caveats

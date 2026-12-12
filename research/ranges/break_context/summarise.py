@@ -25,8 +25,10 @@ CTX = ["rel", "w_imp", "vix", "rv", "prev_rel", "on_rel", "used", "tod", "weekda
        "pd_taken", "pd_clv", "pw_loc", "pm_loc", "on_loc", "asia_loc", "lon_loc", "va_loc", "day_pos", "day_ext",
        "open18", "open00", "openRTH", "openWk", "displace", "vwap_z", "rvwap_z", "ema_pos", "ema20_dist", "ema20_slope",
        "sma_above", "sma200", "sma20_dist", "sma50_slope", "inside", "compress", "trend10", "prev_brk", "brk_run",
-       "vol_rel", "flow", "vix_ts"]
-BREAK_CTX = ["tb_rel", "speed", "bvol", "bhour", "room", "lvl_type", "room_vwap", "other"]   # known at the break
+       "vol_rel", "flow", "vix_ts",
+       # higher-timeframe alignment (htf.py; 1h / 30m / 15m only)
+       "h4_dir", "h1_dir", "htf_align", "htf_own"]
+BREAK_CTX = ["tb_rel", "speed", "bvol", "bhour", "room", "lvl_type", "room_vwap", "other", "htf_side", "h1_side", "h4_side"]   # known at the break
 EXT_GRID = (0.1, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0)
 DEP_GRID = (0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0)
 KEY_P = ("up", "mid", "ext1", "far")          # proportions that get a cluster SE and a year-consistency score
@@ -153,7 +155,10 @@ def year_consistency(f, ctx, col):
     return 100 * b.groupby(ctx, observed=True).agree.mean()
 
 
-def summarise_symbol(sym):
+def summarise_symbol(sym, tfs=TF_ORDER, ctx=None, bctx=None, with_all=True):
+    """ctx / bctx: range-close / break-time contexts to summarise (default: all); with_all: include the 'all' rows."""
+    ctx = CTX if ctx is None else ctx
+    bctx = BREAK_CTX if bctx is None else bctx
     t0 = time.time()
     ev = pd.read_parquet(OUT / f"events_{sym}.parquet")
     ev["tf"] = ev.tf.astype(str)
@@ -165,11 +170,11 @@ def summarise_symbol(sym):
     ev["ctx_tod"] = np.where(ev.tf.isin(["4h", "1h", "30m", "15m"]),
                              (mins // 60).astype(str).str.zfill(2) + ":" + (mins % 60).astype(str).str.zfill(2), np.nan)
     rows = []
-    for tf in TF_ORDER:
+    for tf in tfs:
         e = ev[ev.tf == tf]
         if e.empty:
             continue
-        ctxcols = {c: e[f"ctx_{c}"] for c in CTX if f"ctx_{c}" in e}
+        ctxcols = {c: e[f"ctx_{c}"] for c in ctx if f"ctx_{c}" in e}
         for h in HORIZONS:
             if e[f"hlen_{h}"].notna().mean() < 0.2:
                 continue
@@ -182,7 +187,7 @@ def summarise_symbol(sym):
                     f["sess"], f["year"], f["period"] = e.sess.to_numpy(), e.year.to_numpy(), e.period.to_numpy()
                     for c, s in ctxcols.items():
                         f[c] = s.to_numpy()
-                    for c in BREAK_CTX:
+                    for c in bctx:
                         col = f"{'null_' if null else ''}ctxb_{c}_{d}"
                         if col in e:
                             f[c] = e[col].to_numpy()
@@ -190,17 +195,17 @@ def summarise_symbol(sym):
                     periods = [("all", f)] if null else [("all", f), ("dev", f[f.period == "dev"]),
                                                          ("test", f[f.period == "test"])]
                     for pname, fp in periods:
-                        for ctx in ["all"] + [c for c in CTX + BREAK_CTX if c in fp]:
-                            if fp[ctx].isna().all():
+                        for cx in (["all"] if with_all else []) + [c for c in ctx + bctx if c in fp]:
+                            if fp[cx].isna().all():
                                 continue
-                            a = aggregate(fp, [ctx])
+                            a = aggregate(fp, [cx])
                             if not null and pname == "all":
                                 for col in KEY_P:
-                                    a[f"se_{col}"] = cluster_se(fp, [ctx], col)
-                                    if ctx != "all":
-                                        a[f"yc_{col}"] = year_consistency(fp, ctx, col)
-                            a = a.reset_index().rename(columns={ctx: "bucket"})
-                            a.insert(0, "context", ctx)
+                                    a[f"se_{col}"] = cluster_se(fp, [cx], col)
+                                    if cx != "all":
+                                        a[f"yc_{col}"] = year_consistency(fp, cx, col)
+                            a = a.reset_index().rename(columns={cx: "bucket"})
+                            a.insert(0, "context", cx)
                             a.insert(0, "period", pname)
                             a.insert(0, "kind", "baseline" if null else "real")
                             a.insert(0, "def", d)

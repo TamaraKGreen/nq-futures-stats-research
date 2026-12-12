@@ -76,6 +76,12 @@ BUCKET_ORDER = {
     "room": ["< 0.25 w", "0.25-0.5 w", "0.5-1 w", "1-2 w", ">= 2 w", "no level"],
     "room_vwap": ["< 0.25 w", "0.25-0.5 w", "0.5-1 w", "1-2 w", ">= 2 w"],
     "lvl_type": ["prior day", "prior week / month", "session high / low", "no level"],
+    "htf_align": ["4h & 1h bull", "mixed", "4h & 1h bear"],
+    "h4_dir": ["bull", "doji", "bear"], "h1_dir": ["bull", "doji", "bear"],
+    "htf_own": ["HTF bull, range up", "HTF bull, range down", "HTF mixed", "HTF bear, range up", "HTF bear, range down"],
+    "htf_side": ["break with HTF", "break against HTF", "HTF mixed"],
+    "h4_side": ["break with 4h", "break against 4h", "4h doji"],
+    "h1_side": ["break with 1h", "break against 1h", "1h doji"],
     "other": ["other broke same side first", "other not yet broken", "other broke opposite first"],
 }
 
