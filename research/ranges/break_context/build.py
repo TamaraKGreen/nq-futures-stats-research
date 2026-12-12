@@ -21,6 +21,7 @@ import pandas as pd
 
 from research.scripts.build_15y import load_15y
 from research.ranges.break_context.engine import scan_breaks, scan_excursion, RET_NAMES, HORIZONS
+from research.ranges.break_context.context2 import extra_context, bucket_extra, room, LEVEL_GROUP, LEVELS, KEY_LEVELS
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "research" / "output" / "break_context"
@@ -43,7 +44,7 @@ def load_symbol(sym):
     wall = df.ts.dt.tz_localize(None)
     mod = (wall.dt.hour * 60 + wall.dt.minute).to_numpy()
     keep = (mod < 1020) | (mod >= 1080)                               # drop the 17:00-17:59 prints
-    df = df.loc[keep, ["ts", "open", "high", "low", "close", "sess"]].reset_index(drop=True)
+    df = df.loc[keep, ["ts", "open", "high", "low", "close", "volume", "sess"]].reset_index(drop=True)
     df["mod"] = mod[keep].astype(np.int16)
     df["since"] = since_of(df["mod"]).astype(np.int16)
     sess_list = np.sort(df.sess.unique())
@@ -236,6 +237,23 @@ def bucketise(w):
     return c.add_prefix("ctx_")
 
 
+def order_flow(df, w):
+    """NQ only, 2020+: range delta / range volume from the research dataset (aggressor buy - sell)."""
+    from research.scripts.load import load
+    of = load("all")[["ts", "delta", "volume"]]
+    m = df[["ts"]].merge(of, on="ts", how="left")
+    dlt, vol = np.nan_to_num(m.delta.to_numpy()), np.nan_to_num(m.volume.to_numpy())
+    has = m.delta.notna().to_numpy().astype(float)
+    cd, cv, ch = (np.r_[0, np.cumsum(x)] for x in (dlt, vol, has))
+    i0, i1 = w.i0.to_numpy(), w.i1.to_numpy() + 1
+    cov = (ch[i1] - ch[i0]) / (i1 - i0)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        imb = (cd[i1] - cd[i0]) / (cv[i1] - cv[i0])
+    imb = np.where(cov >= 0.9, imb, np.nan)
+    return pd.cut(pd.Series(imb), [-np.inf, -.1, -.03, .03, .1, np.inf],
+                  labels=["strong sell (< -10%)", "sell (-10 to -3%)", "balanced", "buy (+3 to +10%)", "strong buy (> +10%)"])
+
+
 def pick_donors(w, rng):
     """Same tf, slot and calendar year; a random other session. Returns donor row positions (-1 if none)."""
     donor = np.full(len(w), -1, np.int64)
@@ -266,7 +284,31 @@ def run_symbol(sym):
     w["full_window"] = (w.nb >= 0.85 * nmed) | w.tf.isin(list(INTRADAY))
     w = w.reset_index(drop=True)
     hend, endclk, hlen = horizons(w, df, sess_list)
+    vix3m = pd.read_csv(VOL / "VIX3M.csv", parse_dates=["date"]).set_index("date").close.sort_index()
+    vixs = pd.read_csv(VOL / "VIX.csv", parse_dates=["date"]).set_index("date").close.sort_index()
+    ts_ratio = (vixs / vix3m).dropna()
+    ix = ts_ratio.index.searchsorted(w.sess.to_numpy(), side="left") - 1
+    vix_ts = np.where(ix >= 0, ts_ratio.to_numpy()[np.clip(ix, 0, None)], np.nan)
+    R, M = extra_context(w, df, sym, sess_list, TICK[sym], since_of(RTH[sym][0]), vix_ts)
+    # room to run: nearest STRUCTURAL level (prior day / week / month and session highs and lows) beyond each edge;
+    # the nearest VWAP level (session / RTH VWAP and +-1 / +-2 sd bands) is kept as a separate context
+    ki = [LEVELS.index(k) for k in KEY_LEVELS]
+    vi = [i for i, k in enumerate(LEVELS) if "vwap" in k]
+    hw = (w.high.to_numpy(), w.low.to_numpy(), w.width.to_numpy())
+    r_up, r_dn, t_up, t_dn = room(M[:, ki], *hw, TICK[sym], names=KEY_LEVELS)
+    v_up, v_dn, _, _ = room(M[:, vi], *hw, TICK[sym], names=[LEVELS[i] for i in vi])
+    if sym == "nq":
+        R["flow"] = order_flow(df, w)
     print(f"{sym}: {len(w):,} ranges built in {time.time() - t0:.0f}s", flush=True)
+    # normal 1-minute range and volume at each minute of the day (prior 20 sessions) for break speed / volume
+    bar_rng = (df.high - df.low).to_numpy()
+    tmp = pd.DataFrame({"mod": df["mod"].to_numpy(), "r": bar_rng, "v": df.volume.to_numpy().astype(float)})
+    norm_rng = tmp.groupby("mod").r.transform(lambda x: x.shift(1).rolling(20, min_periods=10).mean()).to_numpy()
+    norm_vol = tmp.groupby("mod").v.transform(lambda x: x.shift(1).rolling(20, min_periods=10).mean()).to_numpy()
+    c_r, c_nr = np.r_[0, np.cumsum(bar_rng)], np.r_[0, np.cumsum(np.nan_to_num(norm_rng))]
+    c_v, c_nv = np.r_[0, np.cumsum(tmp.v.to_numpy())], np.r_[0, np.cumsum(np.nan_to_num(norm_vol))]
+    mod_arr = df["mod"].to_numpy()
+    print(f"{sym}: minute norms in {time.time() - t0:.0f}s", flush=True)
 
     H, L, C = (df[c].to_numpy().astype(np.float64) for c in ("high", "low", "close"))
     clk = df.clk.to_numpy().astype(np.float64)
@@ -299,8 +341,8 @@ def run_symbol(sym):
             out[f"exc_up_{h}"], out[f"exc_dn_{h}"], out[f"pos_{h}"] = up_h[:, k], dn_h[:, k], pos_h[:, k]
         out["t_up1"], out["t_dn1"] = t_up1, t_dn1
         for dname, cdef in (("touch", 0), ("close", 1)):
-            side, tb, rej, t_ext, t_ret, t_opp, ext_h, dep_h, eam, dae = scan_breaks(
-                H, L, C, clk, isend, hi, lo, ro, rc, ec, st, he, pc, s, cdef, conf)
+            side, tb, rej, t_ext, t_ret, t_opp, ext_h, dep_h, eam, dae, jb, t_lvl, t_lvl_back = scan_breaks(
+                H, L, C, clk, isend, hi, lo, ro, rc, ec, st, he, pc, s, cdef, conf, r_up, r_dn)
             p = f"{dname}_"
             out[p + "side"], out[p + "tb"], out[p + "t_opp"] = side, tb, t_opp
             if cdef == 0:
@@ -312,6 +354,33 @@ def run_symbol(sym):
             for k, h in enumerate(HORIZONS):
                 out[p + f"ext_{h}"], out[p + f"dep_{h}"] = ext_h[:, k], dep_h[:, k]
             out[p + "ext_at_mid"], out[p + "dep_at_ext1"] = eam, dae
+            out[p + "t_lvl"], out[p + "t_lvl_back"] = t_lvl, t_lvl_back
+            rr = np.where(side == 1, r_up, np.where(side == -1, r_dn, np.nan))
+            out[p + "room"] = rr.astype(np.float32)
+            # ---- context known at the break (oriented by the break side)
+            okb = (jb >= 4) & np.isin(side, (1, -1))
+            j0, j1 = np.clip(jb - 4, 0, None), np.clip(jb + 1, 0, None)
+            with np.errstate(invalid="ignore", divide="ignore"):
+                spd = (c_r[j1] - c_r[j0]) / (c_nr[j1] - c_nr[j0])
+                bv = (c_v[j1] - c_v[j0]) / (c_nv[j1] - c_nv[j0])
+            dur = (w.we - w.ws).to_numpy()
+            bt = {"tb_rel": pd.cut(tb / dur, [0, .05, .25, .5, 1, 2, np.inf], right=True,
+                                   labels=["first 5% of length", "5-25%", "25-50%", "0.5-1x", "1-2x", "after 2x"]),
+                  "speed": pd.cut(spd, [0, .75, 1.25, 2, 3, np.inf], labels=["< 0.75x normal", "0.75-1.25x", "1.25-2x", "2-3x", "> 3x normal"]),
+                  "bvol": pd.cut(bv, [0, .75, 1.25, 2, 3, np.inf], labels=["< 0.75x normal", "0.75-1.25x", "1.25-2x", "2-3x", "> 3x normal"]),
+                  "bhour": pd.Series(np.where(okb, (mod_arr[np.clip(jb, 0, None)] // 60).astype(int), -1)).map(lambda h: f"{h:02d}:00" if h >= 0 else None),
+                  "room": pd.cut(rr, [0, .25, .5, 1, 2, np.inf], labels=["< 0.25 w", "0.25-0.5 w", "0.5-1 w", "1-2 w", ">= 2 w"]).astype("string"),
+                  "lvl_type": pd.Series(np.where(side == 1, t_up, np.where(side == -1, t_dn, None))).map(LEVEL_GROUP),
+                  "room_vwap": pd.cut(np.where(side == 1, v_up, np.where(side == -1, v_dn, np.nan)), [0, .25, .5, 1, 2, np.inf],
+                                      labels=["< 0.25 w", "0.25-0.5 w", "0.5-1 w", "1-2 w", ">= 2 w"])}
+            bt["room"] = pd.Series(bt["room"]).where(~(np.isin(side, (1, -1)) & np.isnan(rr)), "no level")
+            bt["lvl_type"] = pd.Series(bt["lvl_type"]).where(~(np.isin(side, (1, -1)) & np.isnan(rr)), "no level")
+            for k, v in bt.items():
+                v = pd.Series(v).astype("string")
+                v[~np.isin(side, (1, -1))] = pd.NA
+                if k in ("speed", "bvol", "bhour"):
+                    v[~okb] = pd.NA
+                out[f"ctxb_{k}_{dname}"] = v.to_numpy()
         print(f"{sym} {kind}: scanned in {time.time() - t0:.0f}s", flush=True)
 
     base_cols = ["tf", "sess", "slot", "ws", "we", "open", "high", "low", "close", "width", "pct", "trail_med", "rel",
@@ -324,7 +393,24 @@ def run_symbol(sym):
     # null horizon length must be read against the null's own clock; it equals the real one by construction
     # (same tf and slot) except where the donor's horizon is missing
     ev["donor"] = donor
-    ev = pd.concat([ev, bucketise(w)], axis=1)
+    ev = pd.concat([ev, bucketise(w), bucket_extra(R, w)], axis=1)
+    if "flow" in R:
+        ev["ctx_flow"] = R["flow"].astype("string")
+    ev["r_up"], ev["r_dn"] = r_up.astype(np.float32), r_dn.astype(np.float32)
+    # previous range's break (same timeframe series): known when this range closes
+    ts_ = pd.DataFrame({"tf": w.tf.astype(str), "sess": w.sess, "slot": w.slot,
+                        "side": res["real"]["touch_side"], "tb": res["real"]["touch_tb"], "h1": hlen[:, 0]})
+    ts_["b"] = np.where(np.isin(ts_.side, (1, -1)) & (ts_.tb <= ts_.h1), ts_.side, 0)
+    ts_ = ts_.sort_values(["tf", "sess", "slot"])
+    gb = ts_.groupby("tf").b
+    p1, p2, p3 = gb.shift(1), gb.shift(2), gb.shift(3)
+    ts_["prev_brk"] = p1.map({1: "previous broke up", -1: "previous broke down", 0: "previous no break"})
+    ts_["brk_run"] = np.select([(p1 == 1) & (p2 == 1) & (p3 == 1), (p1 == -1) & (p2 == -1) & (p3 == -1), p3.isna()],
+                               ["last 3 broke up", "last 3 broke down", ""], "mixed")
+    ts_["brk_run"] = ts_.brk_run.replace("", pd.NA)
+    ts_ = ts_.sort_index()
+    ev["ctx_prev_brk"] = ts_.prev_brk.astype("string").to_numpy()
+    ev["ctx_brk_run"] = ts_.brk_run.astype("string").to_numpy()
     real = pd.DataFrame(res["real"])
     null = pd.DataFrame(res["null"]).add_prefix("null_")
     ev = pd.concat([ev, real, null], axis=1)

@@ -52,6 +52,9 @@ pre,.scroll{overflow-x:auto}
 dl{display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr);gap:6px 18px;font-size:15px;margin:0}dt{font-weight:600}dd{margin:0;color:var(--mute)}
 .load{color:var(--mute);font-size:14px;min-height:20px}
 footer{padding:22px 0 40px;color:var(--mute);font-size:13px}
+.grid td,.grid th{text-align:center;min-width:86px}.grid td:first-child,.grid th:first-child{text-align:left;min-width:120px}
+.grid td b{display:block;font:600 15px "Space Grotesk",sans-serif}.grid td small{display:block;font-size:12px;color:var(--mute)}.grid td.thin{color:var(--mute)}
+optgroup{font-style:normal;font-weight:600}
 @media(max-width:760px){.over{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(70px,96px) minmax(0,1fr) 70px;}.row .n{display:none}dl{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}}
 </style>
@@ -88,6 +91,22 @@ footer{padding:22px 0 40px;color:var(--mute);font-size:13px}
 </section>
 
 <section>
+<h2>What matters most</h2>
+<div class="note" id="imn"></div>
+<div class="controls" style="border:0;padding:0 0 6px"><label class="ctl"><span>Measure</span><select id="imm"></select></label><div class="ctl"><span>Show</span><div class="seg" id="img"></div></div></div>
+<div class="legend"><span><i style="background:var(--ink)"></i>beyond geometry</span><span><i style="background:var(--base)"></i>raw spread (includes geometry)</span><span>Right-hand column: share holding the same direction in 2010–21 and 2022–26</span></div>
+<div class="rows" id="imr"></div>
+</section>
+
+<section>
+<h2>Two contexts at once</h2>
+<div class="note" id="pan"></div>
+<div class="controls" style="border:0;padding:0 0 6px"><label class="ctl"><span>Rows</span><select id="pa"></select></label><label class="ctl"><span>Columns</span><select id="pb"></select></label><label class="ctl"><span>Measure</span><select id="pm"></select></label><div class="ctl"><span>Cells show</span><div class="seg" id="pv"></div></div></div>
+<div class="scroll"><table id="pt" class="grid"></table></div>
+<div class="legend" id="plg"></div>
+</section>
+
+<section>
 <h2 id="ldt">Extension and retracement ladders</h2>
 <div class="note" id="ldn"></div>
 <div class="two">
@@ -116,8 +135,20 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SYMS=[['nq','NQ'],['es','ES'],['gc','GC']];
 const TFL={daily:'Daily (18:00–17:00)',asia:'Asia (18:00–02:00)',london:'London (02:00–08:00)',overnight:'Overnight (18:00–RTH open)',rth:'RTH session',"4h":'4-hour blocks',"1h":'1-hour bars',"30m":'30-minute bars',"15m":'15-minute bars'};
-const CTXL={all:'None (all ranges)',rel:'Range size vs its recent normal',w_imp:'Range size vs implied move (quintile)',vix:'Prior-day VIX',rv:'Realised volatility regime (quintile)',prev_rel:'Previous range vs its normal',on_rel:'Overnight range vs normal',used:'Day’s range used so far',tod:'Time of day',weekday:'Weekday',close_pos:'Where the range closed',candle:'Range candle direction',pd_loc:'Close vs prior-day range'};
-const BL={w_imp:{"1.0":'1 (smallest)',"2.0":'2',"3.0":'3',"4.0":'4',"5.0":'5 (largest)'},rv:{"1.0":'1 (calmest)',"2.0":'2',"3.0":'3',"4.0":'4',"5.0":'5 (most volatile)'}};
+const CG=[
+ ['Range size and volatility',{rel:'Range size vs its recent normal',prev_rel:'Previous range vs its normal',on_rel:'Overnight range vs normal',w_imp:'Range size vs implied move (quintile)',rv:'Realised volatility regime (quintile)',vix:'Prior-day VIX',vix_ts:'VIX ÷ VIX3M (term structure)',used:'Day’s range used so far',compress:'Compression (NR4 / NR7 / narrowing)',inside:'Inside / outside vs previous range'}],
+ ['Location vs prior day, week, month',{pd_loc:'Close vs prior-day range',pd_taken:'Prior-day high / low taken yet',pd_clv:'Where the prior day closed in its range',va_loc:'Close vs prior-day value area',pw_loc:'Close vs prior-week range',pm_loc:'Close vs prior-month range'}],
+ ['Sessions and opens',{on_loc:'Close vs overnight range',asia_loc:'Close vs Asia range',lon_loc:'Close vs London range',day_pos:'Close within the day’s range so far',day_ext:'Range made a new day high / low',open18:'Close vs 18:00 open',open00:'Close vs midnight open',openRTH:'Close vs RTH open',openWk:'Close vs weekly open',displace:'Distance from the 18:00 open (daily ATR)'}],
+ ['VWAP and moving averages',{vwap_z:'Close vs session VWAP (sd bands)',rvwap_z:'Close vs RTH VWAP (sd bands)',ema_pos:'Close vs 20 / 50 EMA (range timeframe)',ema20_dist:'Distance from the 20 EMA (ATR)',ema20_slope:'20 EMA slope',sma_above:'Close vs daily 20 / 50 / 200 SMA',sma200:'Close vs daily 200 SMA',sma20_dist:'Distance from the daily 20 SMA (daily ATR)',sma50_slope:'Daily 50 SMA slope'}],
+ ['Range shape and recent ranges',{close_pos:'Where the range closed',candle:'Range candle direction',trend10:'Net move over the last 10 ranges (ATR)',prev_brk:'How the previous range broke',brk_run:'How the last 3 ranges broke'}],
+ ['Volume and order flow',{vol_rel:'Range volume vs its normal',flow:'Order flow: delta ÷ volume (NQ only)'}],
+ ['Calendar',{tod:'Time of day',weekday:'Weekday'}],
+ ['At the break',{tb_rel:'How soon the break comes',speed:'Speed into the break (5 min vs normal)',bvol:'Volume into the break (5 min vs normal)',bhour:'Hour of the break',room:'Room to the next key level',lvl_type:'What the next key level is',room_vwap:'Room to the next VWAP band',other:'NQ vs ES: has the other broken yet?'}],
+];
+const CTXL=Object.assign({all:'None (all ranges)'},...CG.map(g=>g[1]));
+const BRK=new Set(Object.keys(CG[CG.length-1][1]));
+const HIDE_BRK=new Set(['p_brk','p_amb','exc_max_p50','exc_up_p50','exc_dn_p50','p_up1_first','p_dn1_first','p_both1']);
+const BL={w_imp:{"1":'1 (smallest)',"5":'5 (largest)',"1.0":'1 (smallest)',"2.0":'2',"3.0":'3',"4.0":'4',"5.0":'5 (largest)'},rv:{"1.0":'1 (calmest)',"2.0":'2',"3.0":'3',"4.0":'4',"5.0":'5 (most volatile)'}};
 const PERL=[['all','All years'],['dev','2010–21'],['test','2022–26']];
 // key, label, unit, group, note
 const M=[
@@ -144,6 +175,12 @@ const M=[
 ['p_both','Other side also breaks','%','Opposite side',''],['opp_ext_p50','Then extends beyond the far edge, median','w','Opposite side','Among breaks where the far edge also breaks'],
 ['p_end_beyond','Ends beyond the broken edge','%','End of window','Last close of the window, oriented to the break'],['p_end_inside','Ends inside the range','%','End of window',''],['p_end_far','Ends beyond the far edge','%','End of window',''],
 ['end_pos_p50','End position, median','w','End of window','0 = far edge, 1 = broken edge, above 1 = beyond it'],
+['room_w_p50','Room to the next key level, median','w','Next key level (room to run)','Distance from the broken edge to the nearest prior-day / week / month or session high or low beyond it'],
+['p_lvl','Reaches that level','%','Next key level (room to run)','Among breaks with a level beyond the edge'],
+['p_lvl_before_mid','Reaches it before the mid','%','Next key level (room to run)',''],
+['ext_past_lvl_p50','Runs past the level, median','w','Next key level (room to run)','Extension beyond the level, among breaks that reach it; negative = stopped short of it later'],
+['ext_past_lvl_p75','Runs past the level, 75th pct','w','Next key level (room to run)',''],
+['p_lvl_back','Closes back on the near side after reaching it','%','Next key level (room to run)','A 1-minute close back below (up breaks) / above (down breaks) the level'],
 ['exc_max_p50','Largest move from the range close, median','w','From the range close','Every range, broken or not: the bigger of the up and down excursion'],
 ['exc_up_p50','Up excursion from close, median','w','From the range close',''],['exc_dn_p50','Down excursion from close, median','w','From the range close',''],
 ['p_up1_first','+1 w from close comes first','%','From the range close',''],['p_dn1_first','−1 w from close comes first','%','From the range close',''],['p_both1','Both ±1 w by the end','%','From the range close',''],
@@ -152,16 +189,18 @@ const M=[
 const MI=Object.fromEntries(M.map(m=>[m[0],m]));
 const SE={p_up:'se_up',p_ret_mid:'se_mid',p_ext1:'se_ext1',p_ret_far:'se_far'};
 const YC={p_up:'yc_up',p_ret_mid:'yc_mid',p_ext1:'yc_ext1',p_ret_far:'yc_far'};
-const CHART=['p_brk','p_up','p_ext1','p_ret_mid','p_ret_far','p_both','ext_p50','dep_p50','p_mid_first','p_ext1_first','p_rej','tb_p50','t_mid_p50','p_end_beyond','exc_max_p50','ext_before_mid_p50','dep_before_ext1_p50'];
+const CHART=['p_brk','p_up','p_ext1','p_ret_mid','p_ret_far','p_both','ext_p50','dep_p50','p_mid_first','p_ext1_first','p_lvl','p_lvl_before_mid','p_lvl_back','room_w_p50','p_rej','tb_p50','t_mid_p50','p_end_beyond','exc_max_p50','ext_before_mid_p50','dep_before_ext1_p50'];
+const IMM=[['p_ret_mid','Back to the mid'],['p_ext1','Reaches 1 w beyond'],['p_ret_far','Back to the far edge'],['p_both','Other side also breaks'],['p_up','First break is up'],['p_mid_first','Mid before 1 w'],['p_lvl','Reaches the next key level'],['p_lvl_back','Closes back after the level'],['ext_p50','Median extension'],['dep_p50','Median depth']];
+const PM=[['p_ret_mid','Back to the mid','%'],['p_ext1','Reaches 1 w beyond','%'],['p_ret_far','Back to the far edge','%'],['p_both','Other side also breaks','%'],['p_up','First break is up','%'],['p_brk','Breaks either side','%'],['p_mid_first','Mid before 1 w','%'],['p_ext1_first','1 w before mid','%'],['p_lvl','Reaches the next key level','%'],['p_lvl_back','Closes back after the level','%'],['ext_p50','Median extension','w'],['dep_p50','Median depth','w']];
 const XG=[0.1,0.25,0.5,0.75,1.0,1.5,2.0,3.0],DG=[0.0,0.25,0.5,0.75,1.0,1.25,1.5,2.0];
 const xcol=x=>'p_ext_ge'+(Number.isInteger(x)?x.toFixed(1):x),dcol=x=>'p_dep_ge'+(Number.isInteger(x)?x.toFixed(1):x);
 let meta=null;const cache={};
-const st={sym:'nq',tf:'1h',hz:'2x',def:'touch',ctx:'rel',per:'all',met:'p_ret_mid',bk:'all'};
+const st={sym:'nq',tf:'1h',hz:'2x',def:'touch',ctx:'rel',per:'all',met:'p_ret_mid',bk:'all',imm:'p_ret_mid',img:'all',pa:'',pb:'',pm:'p_ret_mid',pv:'diff'};
 try{Object.assign(st,JSON.parse(localStorage.getItem('rbc')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('rbc',JSON.stringify(st))}catch(e){}};
 
 function seg(el,opts,key){el.innerHTML=opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${st[key]===v}">${l}</button>`).join('');
- el.onclick=e=>{const b=e.target.closest('button');if(!b)return;st[key]=b.dataset.v;if(key!=='per')st.bk='all';refresh()}}
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;st[key]=b.dataset.v;if(key==='img'){save();importance();return}if(key==='pv'){save();pairsView();return}if(key!=='per')st.bk='all';refresh()}}
 const opt=(arr,cur)=>arr.map(([v,l])=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(l)}</option>`).join('');
 
 async function getData(sym,tf){const k=sym+'_'+tf;if(cache[k])return cache[k];
@@ -169,14 +208,19 @@ async function getData(sym,tf){const k=sym+'_'+tf;if(cache[k])return cache[k];
  const r=await fetch(`data/${k}.json`);const reader=r.body.getReader();let got=0,chunks=[];
  for(;;){const {done,value}=await reader.read();if(done)break;chunks.push(value);got+=value.length;$('load').textContent=`Loading ${sym.toUpperCase()} ${tf}… ${(got/1e6).toFixed(1)} MB`}
  const txt=await new Blob(chunks).text();
- const j=JSON.parse(txt);const ci=Object.fromEntries(j.cols.map((c,i)=>[c,i]));const idx=new Map();
- for(const r of j.rows)idx.set(r.slice(0,6).join('|'),r);
- cache[k]={ci,idx};$('load').textContent='';return cache[k]}
+ const j=JSON.parse(txt);const tab=(cols,rows)=>{const ci=Object.fromEntries(cols.map((c,i)=>[c,i]));const idx=new Map();for(const r of rows)idx.set(r.slice(0,4).join('|'),r);return {ci,idx}};
+ cache[k]={real:tab(j.full.cols,j.full.real),baseline:tab(j.full.cols,j.full.base),dev:tab(j.key.cols,j.key.dev),test:tab(j.key.cols,j.key.test)};
+ $('load').textContent='';return cache[k]}
 
-function get(D,kind,per,ctx,bk){const r=D.idx.get([st.hz,st.def,kind,per,ctx,bk].join('|'));if(!r)return null;
- return new Proxy({},{get:(_,c)=>{const i=D.ci[c];return i===undefined?null:r[i]}})}
-function buckets(D,ctx){const s=new Set();for(const k of D.idx.keys()){const p=k.split('|');if(p[0]===st.hz&&p[1]===st.def&&p[2]==='real'&&p[3]===st.per&&p[4]===ctx)s.add(p[5])}
- const ord=meta.buckets[ctx];let a=[...s];if(ord)a.sort((x,y)=>ord.indexOf(x)-ord.indexOf(y));else a.sort();return a}
+function get(D,kind,per,ctx,bk){const T=kind==='baseline'?D.baseline:per==='all'?D.real:D[per];const r=T.idx.get([st.hz,st.def,ctx,bk].join('|'));if(!r)return null;
+ return new Proxy({},{get:(_,c)=>{const i=T.ci[c];return i===undefined?null:r[i]}})}
+function sortB(ctx,a){const ord=meta.buckets[ctx];if(ord){const o=x=>{const i=ord.indexOf(x);return i<0?99:i};a.sort((x,y)=>o(x)-o(y)||(x<y?-1:1))}else a.sort((x,y)=>{const nx=parseFloat(x),ny=parseFloat(y);return (isNaN(nx)||isNaN(ny))?(x<y?-1:1):nx-ny});return a}
+function buckets(D,ctx){const s=new Set();const T=st.per==='all'?D.real:D[st.per];for(const k of T.idx.keys()){const p=k.split('|');if(p[0]===st.hz&&p[1]===st.def&&p[2]===ctx)s.add(p[3])}
+ return sortB(ctx,[...s])}
+const pcache={};
+async function getPairs(sym,tf){const k=sym+'_'+tf;if(k in pcache)return pcache[k];
+ try{const j=await (await fetch(`data/${k}_pairs.json`)).json();const ci=Object.fromEntries(j.cols.map((c,i)=>[c,i]));const idx=new Map();
+  for(const r of j.rows)idx.set(r.slice(0,7).join('|'),r);pcache[k]={ci,idx}}catch(e){pcache[k]=null}return pcache[k]}
 const blab=(ctx,b)=>(BL[ctx]&&BL[ctx][b])||b;
 function fmt(v,u){if(v==null||Number.isNaN(v))return '–';if(u==='%')return v.toFixed(1)+'%';if(u==='w')return v.toFixed(2)+' w';if(u==='min')return Math.round(v)+' min';return Math.round(v).toLocaleString()}
 const pts=w=>{const m=meta.width_pts[st.sym]&&meta.width_pts[st.sym][st.tf];return m&&w!=null?` ≈ ${Math.round(w*m).toLocaleString()} pts`:''};
@@ -189,11 +233,55 @@ async function refresh(){
  const hzs=meta.horizons[st.sym+'_'+st.tf]||[];if(!hzs.includes(st.hz))st.hz=hzs.includes('2x')?'2x':hzs[0];
  $('hz').innerHTML=opt(hzs.map(h=>[h,/x$/.test(h)?h+' the range length':'to '+h]),st.hz);
  let D;try{D=await getData(st.sym,st.tf)}catch(e){$('load').textContent='Could not load the data file.';return}
- const ctxs=Object.keys(CTXL).filter(c=>c==='all'||buckets(D,c).length>1);if(!ctxs.includes(st.ctx))st.ctx='rel';
- $('ctx').innerHTML=opt(ctxs.map(c=>[c,CTXL[c]]),st.ctx);
- $('met').innerHTML=opt(CHART.map(k=>[k,MI[k][1]]),st.met);
+ const has=c=>c==='all'||buckets(D,c).length>1;if(!has(st.ctx))st.ctx='rel';
+ $('ctx').innerHTML=opt([['all',CTXL.all]],st.ctx)+CG.map(([g,o])=>{const k=Object.keys(o).filter(has);return k.length?`<optgroup label="${esc(g)}">${opt(k.map(c=>[c,o[c]]),st.ctx)}</optgroup>`:''}).join('');
+ const mets=CHART.filter(k=>!(BRK.has(st.ctx)&&HIDE_BRK.has(k))&&!(k==='p_rej'&&st.def!=='touch'));if(!mets.includes(st.met))st.met='p_ret_mid';
+ $('met').innerHTML=opt(mets.map(k=>[k,MI[k][1]]),st.met);
  const bks=st.ctx==='all'?['all']:buckets(D,st.ctx);if(st.bk!=='all'&&!bks.includes(st.bk))st.bk='all';
- overview(D);byctx(D,bks);ladders(D);detail(D);
+ overview(D);byctx(D,bks);ladders(D);detail(D);importance();pairsView();
+}
+
+function importance(){
+ seg($('img'),[['all','All'],['close','At the range close'],['break','At the break']],'img');
+ $('imm').innerHTML=opt(IMM,st.imm);
+ const u=['ext_p50','dep_p50'].includes(st.imm)?'w':'pt';
+ const rows=(meta.imp[st.sym+'_'+st.tf]||[]).filter(r=>r[0]===st.hz&&r[1]===st.def&&r[2]===st.imm&&CTXL[r[3]]&&(st.img==='all'||(st.img==='break')===BRK.has(r[3])))
+  .sort((a,b)=>b[4]-a[4]);
+ $('imn').textContent=`Each variable’s average gap from the overall rate, after taking away the gap the geometry baseline shows for the same buckets (weighted by breaks; buckets with at least 50 breaks). ${u==='w'?'In widths.':'In percentage points.'} Click a row to open it above.`;
+ if(!rows.length){$('imr').innerHTML='<p class="note">No ranking for this combination.</p>';return}
+ const mx=Math.max(...rows.map(r=>Math.max(r[4],r[5])),u==='w'?0.02:1)*1.05;const sc=v=>Math.max(0,Math.min(100,100*v/mx));
+ const f=v=>u==='w'?v.toFixed(2)+' w':v.toFixed(1)+' pt';
+ $('imr').innerHTML=rows.map(r=>`<button type="button" class="row" data-c="${esc(r[3])}" aria-pressed="${st.ctx===r[3]}"><span class="lab">${esc(CTXL[r[3]])}</span><span class="track"><span class="bar" style="width:${sc(r[5])}%;background:var(--base)"></span><span class="bar" style="width:${sc(r[4])}%"></span></span><span class="val">${f(r[4])}</span><span class="n">${Math.round(r[6])}% hold</span></button>`).join('');
+ $('imr').onclick=e=>{const b=e.target.closest('.row');if(!b)return;st.ctx=b.dataset.c;st.bk='all';refresh().then(()=>$('byt').scrollIntoView({behavior:'smooth'}))};
+}
+
+async function pairsView(){
+ const P=meta.pairs||[];if(P.length<2){$('pt').innerHTML='';return}
+ if(!P.includes(st.pa))st.pa=P[0];if(!P.includes(st.pb)||st.pb===st.pa)st.pb=P.find(c=>c!==st.pa);
+ $('pa').innerHTML=opt(P.map(c=>[c,CTXL[c]||c]),st.pa);$('pb').innerHTML=opt(P.filter(c=>c!==st.pa).map(c=>[c,CTXL[c]||c]),st.pb);
+ $('pm').innerHTML=opt(PM.map(m=>[m[0],m[1]]),st.pm);
+ seg($('pv'),[['diff','Actual vs baseline'],['val','Actual']],'pv');
+ const T=await getPairs(st.sym,st.tf);
+ $('pan').textContent='The two variables ranked most informative across symbols and ranges, crossed. Each cell is breaks in both buckets; full sample. Shading shows the gap from the geometry baseline for the same cell (or from the overall rate); cells with fewer than 50 breaks are greyed.';
+ if(!T){$('pt').innerHTML='<tr><td>No pairwise file for this range.</td></tr>';return}
+ const i=P.indexOf(st.pa),j=P.indexOf(st.pb),swap=i>j,A=swap?st.pb:st.pa,B=swap?st.pa:st.pb;
+ const u=(PM.find(m=>m[0]===st.pm)||[])[2]||'%';const ci=T.ci[st.pm];
+ const look=(kind,ab,bb)=>T.idx.get([st.hz,st.def,kind,A,B,swap?bb:ab,swap?ab:bb].join('|'));
+ const ra=new Set(),rb=new Set();for(const k of T.idx.keys()){const p=k.split('|');if(p[0]===st.hz&&p[1]===st.def&&p[2]==='real'&&p[3]===A&&p[4]===B){ra.add(swap?p[6]:p[5]);rb.add(swap?p[5]:p[6])}}
+ const rowsB=sortB(st.pa,[...ra]),colsB=sortB(st.pb,[...rb]);
+ const D=cache[st.sym+'_'+st.tf];const all=D?get(D,'real','all','all','all'):null;const ov=all?all[st.pm]:null;
+ const lim=u==='w'?0.3:15;
+ const tint=d=>{if(d==null)return '';const a=Math.min(1,Math.abs(d)/lim)*.75;return d>0?`background:rgba(43,182,115,${a.toFixed(2)})`:`background:rgba(214,69,65,${(a*.8).toFixed(2)})`};
+ const f=v=>v==null?'–':u==='w'?v.toFixed(2):v.toFixed(0)+'%',fd=d=>d==null?'':(d>0?'+':'')+(u==='w'?d.toFixed(2):d.toFixed(1));
+ let h=`<thead><tr><th>${esc(CTXL[st.pa])} ↓ · ${esc(CTXL[st.pb])} →</th>${colsB.map(c=>`<th>${esc(blab(st.pb,c))}</th>`).join('')}</tr></thead><tbody>`;
+ for(const a of rowsB){h+=`<tr><td>${esc(blab(st.pa,a))}</td>`;
+  for(const b of colsB){const r=look('real',a,b),bs=look('baseline',a,b);const n=r?r[T.ci.n_brk]:0;const v=r?r[ci]:null,bv=bs?bs[ci]:null;
+   if(!r||v==null){h+='<td class="thin">–</td>';continue}
+   const thin=n<50;const d=st.pv==='diff'?(bv!=null?v-bv:null):(ov!=null?v-ov:null);
+   h+=`<td class="${thin?'thin':''}" style="${thin?'':tint(d)}" title="${Math.round(n)} breaks"><b>${f(v)}</b><small>${st.pv==='diff'?'base '+f(bv):fd(d)+' vs all'} · ${Math.round(n).toLocaleString()}</small></td>`}
+  h+='</tr>'}
+ $('pt').innerHTML=h+'</tbody>';
+ $('plg').innerHTML=`<span><i style="background:rgba(43,182,115,.7)"></i>above ${st.pv==='diff'?'baseline':'overall'}</span><span><i style="background:rgba(214,69,65,.6)"></i>below</span><span>Full shade = ${u==='w'?'0.3 w':'15 pt'} gap. Small line: ${st.pv==='diff'?'baseline value':'gap vs all ranges'} · breaks.</span>`;
 }
 
 function overview(D){
@@ -247,7 +335,7 @@ function detail(D){
  $('dtt').textContent='Every measure'+(bk==='all'?'':` · ${blab(st.ctx,bk)}`);
  $('dtn').textContent=`Actual is ${PERL.find(p=>p[0]===st.per)[1].toLowerCase()}. Baseline is full-sample. Difference = actual − baseline, in points of % or in widths.`;
  let g='',h=`<thead><tr><th>Measure</th>${cols.map(c=>`<th>${c[0]}</th>`).join('')}<th>Difference</th></tr></thead><tbody>`;
- for(const [k,l,u,gr,nt] of M){if(k==='p_rej'&&st.def!=='touch')continue;if(gr!==g){g=gr;h+=`<tr class="g"><td colspan="6">${esc(gr)}</td></tr>`}
+ for(const [k,l,u,gr,nt] of M){if(k==='p_rej'&&st.def!=='touch')continue;if(bk!=='all'&&BRK.has(st.ctx)&&HIDE_BRK.has(k))continue;if(gr!==g){g=gr;h+=`<tr class="g"><td colspan="6">${esc(gr)}</td></tr>`}
   const v=cols.map(c=>c[1]?c[1][k]:null);const d=v[0]!=null&&v[1]!=null&&u!=='n'?v[0]-v[1]:null;
   const cls=d==null?'':(Math.abs(d)<(u==='%'?2:0.05)?'':(d>0?'pos':'neg'));
   h+=`<tr><td title="${esc(nt)}">${esc(l)}</td>${v.map(x=>`<td>${fmt(x,u)}</td>`).join('')}<td class="${cls}">${d==null?'':(d>0?'+':'')+(u==='%'?d.toFixed(1):u==='min'?Math.round(d):d.toFixed(2))}</td></tr>`}
@@ -265,6 +353,10 @@ const DEFS=[
 ['Range size vs normal','Width ÷ median of the previous 20 ranges at the same clock slot. Known when the range closes.'],
 ['Day’s range used','The session’s high minus low so far ÷ the median daily range of the previous 20 sessions.'],
 ['Error bars, years','±2 cluster-robust standard errors (clustered by session). “% yrs” = share of years in which the bucket differs from that year’s overall rate in the same direction as the full sample.'],
+['At the break','Variables marked “at the break” are measured at the break minute, so they split breaks rather than ranges: break probability is 100% within a bucket and is hidden. Their baseline uses the same variable measured on the baseline path.'],
+['Next key level','The nearest prior-day, prior-week or prior-month high or low, or Asia / London / overnight high or low (once that session is over), beyond the broken edge. VWAP bands are kept separate as “room to the next VWAP band”.'],
+['What matters most','For each variable: the n-weighted average of |(bucket − all) − (baseline bucket − baseline all)|. A variable that only moves the baseline (geometry) scores near zero. “Hold” = share of breaks in buckets whose direction matches in 2010–21 and 2022–26.'],
+['VWAP, EMA, SMA','Session VWAP from 18:00 and RTH VWAP from the open, with volume-weighted standard-deviation bands. EMAs on the range’s own timeframe (session ranges use the 1-hour EMA). SMAs on prior daily closes; ATR is a 14-period average of widths.'],
 ['Periods','2010–21 is the development period, 2022–26 the later check. A pattern worth trusting shows up in both.'],
 ];
 $('defs').innerHTML=DEFS.map(([t,d])=>`<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('');
@@ -273,6 +365,8 @@ $('tf').onchange=e=>{st.tf=e.target.value;st.bk='all';refresh()};
 $('hz').onchange=e=>{st.hz=e.target.value;refresh()};
 $('ctx').onchange=e=>{st.ctx=e.target.value;st.bk='all';refresh()};
 $('met').onchange=e=>{st.met=e.target.value;refresh()};
+$('imm').onchange=e=>{st.imm=e.target.value;save();importance()};
+$('pa').onchange=e=>{st.pa=e.target.value;save();pairsView()};$('pb').onchange=e=>{st.pb=e.target.value;save();pairsView()};$('pm').onchange=e=>{st.pm=e.target.value;save();pairsView()};
 const ro=new ResizeObserver(()=>{const k=st.sym+'_'+st.tf;if(cache[k])ladders(cache[k])});ro.observe($('lx'));
 
 fetch('data/meta.json').then(r=>r.json()).then(m=>{meta=m;$('foot').textContent+=` Data to ${Object.entries(m.last_session).map(([s,d])=>s.toUpperCase()+' '+d).join(', ')}.`;refresh()}).catch(()=>{$('load').textContent='Could not load meta.json.'});

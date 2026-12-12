@@ -28,6 +28,9 @@ range from the broken edge, so depth 0.5 = mid, 1.0 = far edge, > 1 = beyond the
   exc_up/dn_h*   max excursion above / below the RANGE CLOSE at each checkpoint (no break needed)
   t_up1, t_dn1   first time +1 w / -1 w from the range close
   pos_h*         close at the checkpoint, position in the range (0 = low, 1 = high), unoriented
+  t_lvl          first time the NEXT LEVEL beyond the broken edge trades (room to run; r_up / r_dn, in widths)
+  t_lvl_back     after reaching it, first 1-minute close back on the near side of that level
+  jb             bar index of the break (for break-time features)
 All times are trading minutes after the range end, counting the bar (a hit on the first bar = 1).
 """
 import numpy as np
@@ -44,7 +47,7 @@ RET_NAMES = ("edge", "q75", "mid", "q25", "far", "open", "close")
 
 
 @njit(parallel=True, cache=True)
-def scan_breaks(H, L, C, clk, isend, hi, lo, ro, rc, endclk, start, hend, pc, s, cdef, conf):
+def scan_breaks(H, L, C, clk, isend, hi, lo, ro, rc, endclk, start, hend, pc, s, cdef, conf, r_up, r_dn):
     n = hi.shape[0]
     side = np.zeros(n, np.int8)
     tb = np.full(n, np.nan, np.float32)
@@ -56,6 +59,9 @@ def scan_breaks(H, L, C, clk, isend, hi, lo, ro, rc, endclk, start, hend, pc, s,
     dep_h = np.full((n, 5), np.nan, np.float32)
     ext_at_mid = np.full(n, np.nan, np.float32)
     dep_at_ext1 = np.full(n, np.nan, np.float32)
+    jbo = np.full(n, -1, np.int64)
+    t_lvl = np.full(n, np.nan, np.float32)
+    t_lvl_back = np.full(n, np.nan, np.float32)
     elv = np.array([0.25, 0.5, 1.0, 2.0])
     for e in prange(n):
         st = start[e]
@@ -106,6 +112,7 @@ def scan_breaks(H, L, C, clk, isend, hi, lo, ro, rc, endclk, start, hend, pc, s,
         side[e] = sd
         if jb < 0:
             continue
+        jbo[e] = jb
         tb[e] = clk[jb] - endclk[e] + 1
         if sd == 2:
             continue
@@ -124,6 +131,8 @@ def scan_breaks(H, L, C, clk, isend, hi, lo, ro, rc, endclk, start, hend, pc, s,
                     cl = c0 + (C[j] - p0) * sc
                     rej[e] = 1.0 if (cl <= hi[e] and cl >= lo[e]) else 0.0
                     break
+        rl = r_up[e] if sd == 1 else r_dn[e]          # distance to the next level beyond the broken edge (w)
+        has_l = np.isfinite(rl)
         cb = c0 + (C[jb] - p0) * sc
         run_dep = (hi[e] - cb) / w if sd == 1 else (cb - lo[e]) / w
         run_ext = -1e9
@@ -146,6 +155,15 @@ def scan_breaks(H, L, C, clk, isend, hi, lo, ro, rc, endclk, start, hend, pc, s,
                     t_ext[e, q] = t
                     if q == 2:
                         dep_at_ext1[e] = run_dep
+            if has_l:
+                if np.isnan(t_lvl[e]):
+                    if run_ext >= rl:
+                        t_lvl[e] = t
+                elif np.isnan(t_lvl_back[e]):
+                    cc = c0 + (C[j] - p0) * sc
+                    oc = (cc - hi[e]) / w if sd == 1 else (lo[e] - cc) / w
+                    if oc < rl:
+                        t_lvl_back[e] = t
             if j > jb:
                 for q in range(7):
                     if np.isnan(t_ret[e, q]) and dp >= rlv[q]:
@@ -158,7 +176,7 @@ def scan_breaks(H, L, C, clk, isend, hi, lo, ro, rc, endclk, start, hend, pc, s,
                 if hend[e, k] == j:
                     ext_h[e, k] = run_ext
                     dep_h[e, k] = run_dep
-    return side, tb, rej, t_ext, t_ret, t_opp, ext_h, dep_h, ext_at_mid, dep_at_ext1
+    return side, tb, rej, t_ext, t_ret, t_opp, ext_h, dep_h, ext_at_mid, dep_at_ext1, jbo, t_lvl, t_lvl_back
 
 
 @njit(parallel=True, cache=True)

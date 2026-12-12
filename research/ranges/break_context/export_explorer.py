@@ -1,6 +1,9 @@
 """
-Export the summaries to compact JSON for the explorer page: explorer/data/<sym>_<tf>.json plus explorer/data/meta.json.
-Run from the repo root after summarise.py:  python3 research/ranges/break_context/export_explorer.py
+Export summaries, importance and pairs to compact JSON for the explorer page (explorer/data/):
+  <sym>_<tf>.json        full measures for actual (all years) and baseline; key measures for 2010-21 / 2022-26
+  <sym>_<tf>_pairs.json  two-way splits of the most informative variables
+  meta.json              labels, bucket order, horizons, importance ranking, recent widths
+Run from the repo root after summarise.py and rank.py:  python3 research/ranges/break_context/export_explorer.py
 """
 import json
 import sys
@@ -14,53 +17,121 @@ ROOT = Path(__file__).resolve().parents[3]
 SRC = ROOT / "research" / "output" / "break_context"
 DST = ROOT / "research" / "ranges" / "break_context" / "explorer" / "data"
 DST.mkdir(parents=True, exist_ok=True)
-KEYS = ["horizon", "def", "kind", "period", "context", "bucket"]
+KEYS = ["horizon", "def", "context", "bucket"]
 TF_ORDER = ["daily", "asia", "london", "overnight", "rth", "4h", "1h", "30m", "15m"]
+FULL = ["n", "n_brk", "p_brk", "p_amb", "p_up", "tb_p25", "tb_p50", "tb_p75", "p_rej",
+        "ext_p25", "ext_p50", "ext_p75", "ext_p90", "p_ext025", "p_ext05", "p_ext1", "p_ext2",
+        "p_ext_ge0.1", "p_ext_ge0.25", "p_ext_ge0.5", "p_ext_ge0.75", "p_ext_ge1.0", "p_ext_ge1.5", "p_ext_ge2.0", "p_ext_ge3.0",
+        "p_ret_edge", "p_ret_q75", "p_ret_mid", "p_ret_q25", "p_ret_far", "p_ret_open", "p_ret_close", "t_mid_p50",
+        "dep_p50", "dep_p75", "dep_p90",
+        "p_dep_ge0.0", "p_dep_ge0.25", "p_dep_ge0.5", "p_dep_ge0.75", "p_dep_ge1.0", "p_dep_ge1.25", "p_dep_ge1.5", "p_dep_ge2.0",
+        "p_mid_first", "p_ext1_first", "p_same_bar", "p_neither", "ext_before_mid_p50", "ext_before_mid_p75",
+        "dep_before_ext1_p50", "dep_before_ext1_p75", "p_both", "opp_ext_p50",
+        "p_end_beyond", "p_end_inside", "p_end_far", "end_pos_p50",
+        "room_w_p50", "p_lvl", "p_lvl_before_mid", "ext_past_lvl_p50", "ext_past_lvl_p75", "p_lvl_back",
+        "exc_max_p50", "exc_up_p50", "exc_dn_p50", "p_up1_first", "p_dn1_first", "p_both1",
+        "se_up", "se_mid", "se_ext1", "se_far", "yc_up", "yc_mid", "yc_ext1", "yc_far"]
+KEYM = ["n", "n_brk", "p_brk", "p_up", "ext_p50", "p_ext1", "p_ret_mid", "p_ret_far", "dep_p50", "p_mid_first",
+        "p_ext1_first", "p_both", "p_lvl", "p_lvl_back", "p_rej", "tb_p50", "exc_max_p50", "p_end_beyond"]
 
 BUCKET_ORDER = {
     "rel": ["<0.6x", "0.6-0.8x", "0.8-1.0x", "1.0-1.25x", "1.25-1.6x", ">=1.6x"],
     "on_rel": ["<0.6x", "0.6-0.8x", "0.8-1.0x", "1.0-1.25x", "1.25-1.6x", ">=1.6x"],
-    "w_imp": ["1.0", "2.0", "3.0", "4.0", "5.0"],
-    "rv": ["1.0", "2.0", "3.0", "4.0", "5.0"],
+    "vol_rel": ["<0.6x", "0.6-0.8x", "0.8-1.0x", "1.0-1.25x", "1.25-1.6x", ">=1.6x"],
+    "w_imp": ["1", "2", "3", "4", "5", "1.0", "2.0", "3.0", "4.0", "5.0"], "rv": ["1.0", "2.0", "3.0", "4.0", "5.0"],
     "vix": ["<13", "13-16", "16-20", "20-25", "25-30", "30+"],
     "prev_rel": ["<0.6x", "0.6-1x", "1-1.6x", "1.6-2.2x", ">=2.2x"],
     "used": ["<25%", "25-50%", "50-75%", "75-100%", "100-150%", ">=150%"],
     "weekday": ["Mon", "Tue", "Wed", "Thu", "Fri"],
-    "close_pos": ["low third", "mid third", "high third"],
-    "candle": ["down", "flat", "up"],
+    "close_pos": ["low third", "mid third", "high third"], "candle": ["down", "flat", "up"],
     "pd_loc": ["below PDL", "lower half PD", "upper half PD", "above PDH"],
+    "pw_loc": ["below PWL", "lower half PW", "upper half PW", "above PWH"],
+    "pm_loc": ["below PML", "lower half PM", "upper half PM", "above PMH"],
+    "on_loc": ["below ONL", "lower half ON", "upper half ON", "above ONH"],
+    "asia_loc": ["below Asia L", "lower half Asia", "upper half Asia", "above Asia H"],
+    "lon_loc": ["below London L", "lower half London", "upper half London", "above London H"],
+    "va_loc": ["below VAL", "VA lower half", "VA upper half", "above VAH"],
+    "pd_taken": ["neither taken", "PDH taken", "PDL taken", "both taken"],
+    "pd_clv": ["closed low third", "closed mid third", "closed high third"],
+    "day_pos": ["low third of day", "middle third", "top third of day"],
+    "day_ext": ["inside day range", "made day high", "made day low", "made day high and low"],
+    "open18": ["below", "above"], "open00": ["below", "above"], "openRTH": ["below", "above"], "openWk": ["below", "above"],
+    "displace": ["< -1 ATR", "-1 to -0.5", "-0.5 to -0.15", "near open", "+0.15 to +0.5", "+0.5 to +1", "> +1 ATR"],
+    "vwap_z": ["<-2sd", "-2 to -1sd", "-1 to 0sd", "0 to +1sd", "+1 to +2sd", ">+2sd"],
+    "rvwap_z": ["<-2sd", "-2 to -1sd", "-1 to 0sd", "0 to +1sd", "+1 to +2sd", ">+2sd"],
+    "ema_pos": ["below both", "between", "above both"],
+    "ema20_dist": ["< -2 ATR", "-2 to -1", "-1 to -0.25", "near", "+0.25 to +1", "+1 to +2", "> +2 ATR"],
+    "sma20_dist": ["< -2 ATR", "-2 to -1", "-1 to -0.25", "near", "+0.25 to +1", "+1 to +2", "> +2 ATR"],
+    "ema20_slope": ["falling", "flat", "rising"], "sma50_slope": ["falling", "flat", "rising"],
+    "sma_above": ["below all 3", "above 1 of 3", "above 2 of 3", "above all 3"], "sma200": ["below 200", "above 200"],
+    "inside": ["inside", "outside", "higher", "lower"], "compress": ["none", "3 narrowing", "NR4", "NR7"],
+    "trend10": ["down > 3 ATR", "down 1-3", "flat", "up 1-3", "up > 3 ATR"],
+    "prev_brk": ["previous broke down", "previous no break", "previous broke up"],
+    "brk_run": ["last 3 broke down", "mixed", "last 3 broke up"],
+    "flow": ["strong sell (< -10%)", "sell (-10 to -3%)", "balanced", "buy (+3 to +10%)", "strong buy (> +10%)"],
+    "vix_ts": ["< 0.85 (steep contango)", "0.85-0.92", "0.92-1.00", ">= 1.00 (inverted)"],
+    "tb_rel": ["first 5% of length", "5-25%", "25-50%", "0.5-1x", "1-2x", "after 2x"],
+    "speed": ["< 0.75x normal", "0.75-1.25x", "1.25-2x", "2-3x", "> 3x normal"],
+    "bvol": ["< 0.75x normal", "0.75-1.25x", "1.25-2x", "2-3x", "> 3x normal"],
+    "room": ["< 0.25 w", "0.25-0.5 w", "0.5-1 w", "1-2 w", ">= 2 w", "no level"],
+    "room_vwap": ["< 0.25 w", "0.25-0.5 w", "0.5-1 w", "1-2 w", ">= 2 w"],
+    "lvl_type": ["prior day", "prior week / month", "session high / low", "no level"],
+    "other": ["other broke same side first", "other not yet broken", "other broke opposite first"],
 }
+
+
+def pack(d, cols):
+    v = d[cols].astype(float).to_numpy()
+    out = []
+    for k, r in zip(d[KEYS].itertuples(index=False, name=None), v):
+        out.append(list(k) + [None if not np.isfinite(x) else (round(x, 2) if abs(x) < 100 else round(x, 1) if abs(x) < 1e4 else round(x))
+                              for x in r])
+    return out
 
 
 def main():
     s = pd.read_parquet(SRC / "summary.parquet")
     s["kind"] = s["kind"].fillna("baseline").replace({"null": "baseline"})
     s["bucket"] = s.bucket.astype(str)
-    drop = [c for c in s.columns if c in ("hkey",)]
-    metrics = [c for c in s.columns if c not in KEYS + ["symbol", "tf"] + drop]
-    meta = {"metrics": metrics, "keys": KEYS, "files": {}, "horizons": {}, "buckets": BUCKET_ORDER, "width_pts": {}}
+    full = [c for c in FULL if c in s]
+    keym = [c for c in KEYM if c in s]
+    imp = pd.read_csv(SRC / "importance.csv.gz")
+    meta = {"keys": KEYS, "full": full, "key": keym, "files": {}, "horizons": {}, "buckets": BUCKET_ORDER,
+            "width_pts": {}, "imp": {}, "pairs": (SRC / "pair_contexts.txt").read_text().split()}
+    order = {"h1": 0, "h2": 1, "h4": 2, "n1": 3, "n2": 4}
     for (sym, tf), d in s.groupby(["symbol", "tf"]):
-        d = d.copy()
-        vals = d[metrics].astype(float).round(4)
-        rows = [list(k) + [None if not np.isfinite(v) else (round(v, 3) if abs(v) < 1000 else round(v)) for v in r]
-                for k, r in zip(d[KEYS].itertuples(index=False, name=None), vals.to_numpy())]
-        name = f"{sym}_{tf}.json"
-        (DST / name).write_text(json.dumps({"cols": KEYS + metrics, "rows": rows}, separators=(",", ":")))
+        js = {"full": {"cols": KEYS + full}, "key": {"cols": KEYS + keym}}
+        js["full"]["real"] = pack(d[(d.kind == "real") & (d.period == "all")], full)
+        js["full"]["base"] = pack(d[(d.kind == "baseline") & (d.period == "all")], full)
+        js["key"]["dev"] = pack(d[(d.kind == "real") & (d.period == "dev")], keym)
+        js["key"]["test"] = pack(d[(d.kind == "real") & (d.period == "test")], keym)
+        (DST / f"{sym}_{tf}.json").write_text(json.dumps(js, separators=(",", ":")))
         meta["files"].setdefault(sym, []).append(tf)
-        hz = d.drop_duplicates("horizon")[["hkey", "horizon"]] if "hkey" in d else d.drop_duplicates("horizon")[["horizon"]]
-        order = {"h1": 0, "h2": 1, "h4": 2, "n1": 3, "n2": 4}
-        meta["horizons"][f"{sym}_{tf}"] = [h for _, h in sorted(zip(hz.get("hkey", hz.horizon).map(order.get), hz.horizon))]
-    # recent median width in points, to translate widths
+        hz = d.drop_duplicates("horizon")[["hkey", "horizon"]]
+        meta["horizons"][f"{sym}_{tf}"] = [h for _, h in sorted(zip(hz.hkey.map(order.get), hz.horizon))]
+        im = imp[(imp.symbol == sym) & (imp.tf == tf)]
+        meta["imp"][f"{sym}_{tf}"] = [[r.horizon, r["def"], r.measure, r.context, round(r.beyond, 2), round(r.raw, 2),
+                                       round(r.holds), int(r.n)] for _, r in im.iterrows()]
+    for f in sorted(SRC.glob("pairs_*.csv.gz")):
+        p = pd.read_csv(f, low_memory=False)
+        pc = [c for c in p.columns if c.startswith("p_") or c in ("n", "n_brk", "ext_p50", "dep_p50")]
+        for (sym, tf), d in p.groupby(["symbol", "tf"]):
+            rows = []
+            for k, r in zip(d[["horizon", "def", "kind", "a_ctx", "b_ctx", "a_bucket", "b_bucket"]].astype(str).itertuples(index=False, name=None),
+                            d[pc].astype(float).to_numpy()):
+                rows.append(list(k) + [None if not np.isfinite(x) else round(x, 2) for x in r])
+            (DST / f"{sym}_{tf}_pairs.json").write_text(json.dumps(
+                {"cols": ["horizon", "def", "kind", "a_ctx", "b_ctx", "a_bucket", "b_bucket"] + pc, "rows": rows}, separators=(",", ":")))
     for sym in ("nq", "es", "gc"):
         ev = pd.read_parquet(SRC / f"events_{sym}.parquet", columns=["tf", "sess", "width", "valid_sess"])
         ev = ev[ev.valid_sess & (ev.sess > ev.sess.max() - pd.Timedelta(days=365))]
         meta["width_pts"][sym] = {str(k): round(float(v), 2) for k, v in ev.groupby("tf", observed=True).width.median().items()}
-        meta["last_session"] = meta.get("last_session", {}) | {sym: str(ev.sess.max().date())}
+        meta.setdefault("last_session", {})[sym] = str(ev.sess.max().date())
     for sym in meta["files"]:
         meta["files"][sym] = [t for t in TF_ORDER if t in meta["files"][sym]]
     (DST / "meta.json").write_text(json.dumps(meta, separators=(",", ":")))
-    sizes = sorted((p.stat().st_size for p in DST.glob("*.json")), reverse=True)
-    print(f"{len(sizes)} files, largest {sizes[0] / 1e6:.2f} MB, total {sum(sizes) / 1e6:.1f} MB")
+    sizes = sorted(((p.stat().st_size, p.name) for p in DST.glob("*.json")), reverse=True)
+    print(f"{len(sizes)} files, largest {sizes[0][0] / 1e6:.2f} MB ({sizes[0][1]}), total {sum(x for x, _ in sizes) / 1e6:.1f} MB")
 
 
 if __name__ == "__main__":

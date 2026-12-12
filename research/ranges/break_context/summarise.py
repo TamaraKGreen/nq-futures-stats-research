@@ -20,7 +20,13 @@ from research.ranges.break_context.engine import HORIZONS, RET_NAMES, NATURAL
 OUT = Path(__file__).resolve().parents[3] / "research" / "output" / "break_context"
 DEV_END = pd.Timestamp("2022-01-01")
 TF_ORDER = ["daily", "asia", "london", "overnight", "rth", "4h", "1h", "30m", "15m"]
-CTX = ["rel", "w_imp", "vix", "rv", "prev_rel", "on_rel", "used", "tod", "weekday", "close_pos", "candle", "pd_loc"]
+CTX = ["rel", "w_imp", "vix", "rv", "prev_rel", "on_rel", "used", "tod", "weekday", "close_pos", "candle", "pd_loc",
+       # added: levels, VWAP, averages, structure, volume / flow, regime
+       "pd_taken", "pd_clv", "pw_loc", "pm_loc", "on_loc", "asia_loc", "lon_loc", "va_loc", "day_pos", "day_ext",
+       "open18", "open00", "openRTH", "openWk", "displace", "vwap_z", "rvwap_z", "ema_pos", "ema20_dist", "ema20_slope",
+       "sma_above", "sma200", "sma20_dist", "sma50_slope", "inside", "compress", "trend10", "prev_brk", "brk_run",
+       "vol_rel", "flow", "vix_ts"]
+BREAK_CTX = ["tb_rel", "speed", "bvol", "bhour", "room", "lvl_type", "room_vwap", "other"]   # known at the break
 EXT_GRID = (0.1, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0)
 DEP_GRID = (0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0)
 KEY_P = ("up", "mid", "ext1", "far")          # proportions that get a cluster SE and a year-consistency score
@@ -85,6 +91,16 @@ def derive(ev, h, d, null):
     o["up1_first"] = A(bu & (~bd | (tu < td)))
     o["dn1_first"] = A(bd & (~bu | (td < tu)))
     o["both1"] = A(bu & bd)
+    # next structural level beyond the broken edge (room to run)
+    rr = ev[f"{p}{d}_room"].to_numpy()
+    t_lvl, t_back = ev[f"{p}{d}_t_lvl"].to_numpy(), ev[f"{p}{d}_t_lvl_back"].to_numpy()
+    hasr = br & np.isfinite(rr)
+    hl_ = by(t_lvl)
+    o["room_w"] = np.where(hasr, rr, np.nan)
+    o["lvl"] = np.where(hasr, hl_, np.nan)
+    o["lvl_before_mid"] = np.where(hasr, hl_ & (~hm | (t_lvl < t_mid)), np.nan)
+    o["ext_past_lvl"] = np.where(hasr & hl_, ext - rr, np.nan)
+    o["lvl_back"] = np.where(hasr & hl_, by(t_back), np.nan)
     o["n"] = np.where(np.isfinite(hl), 1.0, np.nan)
     return pd.DataFrame(o, index=ev.index)
 
@@ -92,10 +108,10 @@ def derive(ev, h, d, null):
 MEANS = (["n", "brk", "amb", "up", "both", "rej"] + [f"ext_ge{x}" for x in EXT_GRID] + [f"dep_ge{x}" for x in DEP_GRID]
          + ["ext025", "ext05", "ext1", "ext2"] + [f"ret_{n}" for n in RET_NAMES]
          + ["mid_first", "ext1_first", "same_bar", "neither", "end_beyond", "end_inside", "end_far",
-            "up1_first", "dn1_first", "both1"])
+            "up1_first", "dn1_first", "both1", "lvl", "lvl_before_mid", "lvl_back"])
 QUANTS = {"tb": (.25, .5, .75), "ext": (.1, .25, .5, .75, .9), "dep": (.25, .5, .75, .9), "t_mid": (.25, .5, .75),
           "ext_before_mid": (.5, .75, .9), "dep_before_ext1": (.5, .75, .9), "opp_ext": (.5, .75),
-          "end_pos": (.25, .5, .75), "exc_up": (.5, .75, .9), "exc_dn": (.5, .75, .9), "exc_max": (.25, .5, .75, .9)}
+          "end_pos": (.25, .5, .75), "room_w": (.5,), "ext_past_lvl": (.5, .75), "exc_up": (.5, .75, .9), "exc_dn": (.5, .75, .9), "exc_max": (.25, .5, .75, .9)}
 
 
 def aggregate(f, keys):
@@ -153,7 +169,7 @@ def summarise_symbol(sym):
         e = ev[ev.tf == tf]
         if e.empty:
             continue
-        ctxcols = {c: e[f"ctx_{c}"] for c in CTX}
+        ctxcols = {c: e[f"ctx_{c}"] for c in CTX if f"ctx_{c}" in e}
         for h in HORIZONS:
             if e[f"hlen_{h}"].notna().mean() < 0.2:
                 continue
@@ -166,11 +182,15 @@ def summarise_symbol(sym):
                     f["sess"], f["year"], f["period"] = e.sess.to_numpy(), e.year.to_numpy(), e.period.to_numpy()
                     for c, s in ctxcols.items():
                         f[c] = s.to_numpy()
+                    for c in BREAK_CTX:
+                        col = f"{'null_' if null else ''}ctxb_{c}_{d}"
+                        if col in e:
+                            f[c] = e[col].to_numpy()
                     f["all"] = "all"
                     periods = [("all", f)] if null else [("all", f), ("dev", f[f.period == "dev"]),
                                                          ("test", f[f.period == "test"])]
                     for pname, fp in periods:
-                        for ctx in ["all"] + CTX:
+                        for ctx in ["all"] + [c for c in CTX + BREAK_CTX if c in fp]:
                             if fp[ctx].isna().all():
                                 continue
                             a = aggregate(fp, [ctx])
