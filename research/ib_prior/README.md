@@ -37,7 +37,7 @@ Tables: `results/cells.csv` (every cell), `results/report.txt` (readable). The p
    prior low 66 / 70 / 68%, prior high 40 / 44 / 44%. (No random-walk baseline for these; they are distance
    counts.) The first break side still matches the walk in both halves.
 3. **The filters that "work" are the IB describing itself.** If today's IB ends up higher than the prior IB, the
-   low came first on 74–80% of days (high first 20 / 28 / 26%); lower IB, high first 77 / 75 / 76%. Same with
+   low came first on 72–80% of days (high first 20 / 28 / 26%); lower IB, high first 77 / 75 / 76%. Same with
    the value area: IB above the VA, high first 11–28%; below it, 71–80%. These are not forecasts; the IB's own
    shape decides them. What follows the IB is not: higher-IB days break up first 66 / 64 / 56% and the walk gets
    63.5 / 62 / 55, because the IB close sits nearer the high.
