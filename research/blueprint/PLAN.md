@@ -227,6 +227,58 @@ mean). Each trigger is also compared with T0 within its setup.
 Pass: full-Dev edge t >= 3.0, net > 0 in both Dev halves, and the setup's walk-forward choice (best trigger x target
 picked on prior years, scored on the next year, 2022-2025) net > 0.
 
+## 14. Phase 3 specification: exits (fixed 2026-12-16, before running)
+
+Candidates (the two cells that passed §13; entry rule unchanged):
+- **C1** S1 ORB continuation → T3 close back across EMA9 (1m), in the break direction, 09:45-10:59.
+- **C2** S4 IB fade (narrow IB, < Dev 33rd pct of IB/ATR) → T4 EMA9/21 cross (1m), toward IB mid, 10:30-15:44.
+
+Grid per candidate, 3 × 5 × 3 = **45 variants** (90 in all):
+
+| Stop | Target | Time stop |
+|---|---|---|
+| structural: 10-bar extreme ± 1 tick, floor 0.02 ATR (the §13 stop) | 1.0R | 10 min |
+| 0.05 × ATR from the fill | 1.5R | 20 min |
+| 0.08 × ATR from the fill | 2.0R | 30 min |
+| | setup target (C1 ORB edge ± 1 ORB width; C2 IB mid) | |
+| | scale: 3 of 5 contracts at 1R, 2 at the setup target; stop to break-even once 1R fills | |
+
+Dropped from §7, with reasons: T2 "next level" (C2's setup target already is a level; C1's isn't, and a "first
+level beyond x R" rule was never defined); T3 "EV-optimal level" (phase 1 found no level-race model better than
+geometry, so the P(hit) it needs doesn't exist). All §1 caps, costs and fill rules unchanged. Scale-out: the $6.50 round
+trip is charged once for the 5-lot; slippage per contract on market exits.
+
+Selection, Dev only (§9 "last 2 Dev years out of fold"): **fit** = Dev sessions to 2023-07-09, **hold-out** =
+2023-07-10 → 2025-07-09. Per candidate, pick the variant with the highest **total net points in fit** (needs ≥ 30 fit
+trades). Keep it if its hold-out net/trade > 0; otherwise fall back to the §13 exit (C1: structural / 1.5R / 30 min;
+C2: structural / IB mid / 30 min). The full-Dev grid is reported but not used to choose.
+Running count of cells tested: 216 (phase 2) + 154 (2b) + 90 = **460**.
+
+## 15. Phase 4 specification: meta-label filter (fixed 2026-12-16, before running)
+
+- C1 only. C2 has ≈ 90 Dev trades, too few to fit and test a classifier; it goes to phase 5 unfiltered.
+- Label: the trade's net > 0 under the exit frozen in phase 3.
+- Features, all known at the signal bar's close: minutes since 09:30; ORB width / ATR; stop distance / ATR; minutes
+  from the ORB break to the signal; gap (RTH open − prior RTH close) / ATR, signed by trade side; overnight range /
+  ATR; entry vs RTH VWAP / ATR, signed; entry vs daily (18:00) VWAP / ATR, signed; 5-bar move into the signal / ATR,
+  signed. No order-flow features, so the filter can also run on the lockbox.
+- Model: logistic regression, standardised, L2 (C = 1). Walk-forward: test years 2022, 2023, 2024, 2025 H1; train on
+  all earlier Dev trades with a 5-session embargo.
+- Rule: skip a trade when its predicted P is below the **33rd percentile of the training set's own predictions**.
+  Trades are re-simulated after filtering (one position at a time).
+- Keep the filter only if, over the out-of-fold years together, filtered beats unfiltered on **both** net/trade and
+  total net points, and still gives ≥ 4 trades / month. Otherwise C1 goes to phase 5 unfiltered.
+
+## 16. Phase 5 specification: freeze → OOT → lockbox (fixed 2026-12-16, before running)
+
+- Frozen before any OOT run: the code commit, the narrow-IB threshold (Dev value) and the phase 3/4 choices,
+  recorded in the change log.
+- **OOT** = 2025-07-10 → 2026-11-24 as in §2 (the later top-up to 9 Dec is not used). Run once.
+- **Lockbox** = NQ 2012-01-01 → 2019-12-31, run once, after OOT, whatever the OOT result. Reported on actual costs and
+  on **vol-scaled costs**: commission and every slippage tick multiplied by (session ATR at 09:30 / median Dev ATR).
+- Pass/fail per system by the §9 table (Dev column from the phase 3 hold-out; "beats control" = the direction-neutral
+  control of §12, paired t). Deflated Sharpe on Dev with 460 trials. Results reported whatever they are.
+
 ## Change log
 
 | Date | Change | Reason |
@@ -237,3 +289,4 @@ picked on prior years, scored on the next year, 2022-2025) net > 0.
 | 2026-11-28 | §12 phase 2 spec: bias agreement redefined (A1/A2) and E4 ungated, per phase 1 findings; 0.02 ATR stop floor; one position at a time | Before phase 2 was run |
 | 2026-11-28 | Phase 2 control replaced (see §12): the +/-60 min random-entry control looked ahead (pre-signal entries capture the move that forms the signal). First run aborted; its edge numbers discarded. Net-after-cost results were unaffected | Bug in control design found mid-run |
 | 2026-11-28 | §13 phase 2b setup x trigger grid added (user request: indicators as entry triggers inside ORB / IB / level setups); 30-min rule kept, longer holds as comparison only | Before phase 2b was run |
+| 2026-12-16 | §14-16 phase 3-5 specs added; T2 / T3 exits dropped (reasons in §14) | Before phase 3 was run |
