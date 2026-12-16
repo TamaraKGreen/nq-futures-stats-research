@@ -1,0 +1,302 @@
+
+Session profile study - phase 2: transitions (plan 4.2) and levels between sessions (plan 4.4).
+
+    python3 research/stats/session_profiles_p2.py [--symbol nq]
+
+Uses the session table from session_profiles.py (rebuilt if the cache is missing). Discovery on dev (to 2022);
+holdout (2023 -> 2025-07-09) shown next to it for every row. OOT is not used.
+
+Every stat is the average "excess" over a benchmark, per session:
+  transitions      1[next shape = X] - P(X) for that session in dev          (benchmark: the session's own base rate)
+  level touches    1[touched] - mirror, mirror = 0.5 x 1[up move >= d] + 0.5 x 1[down move >= d]: the same session's
+                   up and down moves from its open, applied to the level's distance d with the direction taken away.
+                   Excess > 0 = price went to the level more often than its size alone explains (a pull).
+                   Note NQ's upward drift adds a little to every level above the open.
+  break vs sweep   1[closed beyond the level | touched it] - 0.5. For a driftless random walk, a price that has
+                   touched a level closes beyond it half the time.
+95% CI by block bootstrap (blocks of 20 trading days).
+
+A row is a CANDIDATE if: dev n >= 100, |dev excess| >= 5 points, the dev CI excludes 0, holdout n >= 40 and the holdout
+excess has the same sign. The count of rows tested is printed with the candidates, so luck can be judged.
+
+
+==================================================================================================================================
+4.2 TRANSITIONS - next session's shape given the previous session's shape
+
+Cells: P(next shape | previous shape) in dev, in %. Bold idea: compare each cell with the 'base' row (the next session's own rate). Lifts that pass the candidate rules are listed at the end.
+
+NY PM -> Asia  (dev)
+shape           trend up  trend down  inside  expansion  rejection up  rejection down  rotation     n
+p_shape                                                                                              
+trend up            17.5        12.8    26.6        1.0           2.6             4.4      35.1   587
+trend down          19.7        12.5    29.9        0.0           6.5             1.8      29.6   385
+inside              17.8        13.9    28.7        1.1           4.5             3.6      30.4   359
+expansion           21.7        13.2    46.5        0.0           0.8             1.6      16.3   129
+rejection up        17.8        14.9    24.7        1.1           3.4             6.3      31.6   174
+rejection down      19.1        17.0    20.2        0.0           7.4             1.1      35.1    94
+rotation            17.8        11.6    36.3        0.8           3.4             1.9      28.2  1022
+base                18.3        12.8    31.5        0.7           3.8             2.9      30.0  2750
+
+Asia -> London  (dev)
+shape           trend up  trend down  inside  expansion  rejection up  rejection down  rotation     n
+p_shape                                                                                              
+trend up            13.7        15.8     9.5        6.7           5.0             5.3      43.9   524
+trend down          18.5        11.8     6.9       11.0           6.1             2.2      43.5   363
+inside              18.3        11.8     3.2       21.2           4.0             3.3      38.1   867
+expansion           20.0         5.0    20.0        0.0           5.0             5.0      45.0    20
+rejection up        20.9        10.9     4.5        9.1           5.5             4.5      44.5   110
+rejection down      22.1        10.5     2.3       17.4           4.7             3.5      39.5    86
+rotation            20.9        10.2     8.9       14.4           5.3             2.5      37.8   875
+base                18.5        11.9     6.7       14.4           4.9             3.4      40.1  2845
+
+London -> NY AM  (dev)
+shape           trend up  trend down  inside  expansion  rejection up  rejection down  rotation     n
+p_shape                                                                                              
+trend up            20.2        12.0     4.8       17.0           3.0             3.4      39.6   525
+trend down          20.7        14.5     2.7       11.2           6.8             1.5      42.6   338
+inside              19.3        10.9     2.1       31.2           5.2             2.1      29.2   192
+expansion           17.3        13.9     4.4       19.8           6.1             1.5      37.1   410
+rejection up        24.3        13.6     1.4       22.9           5.0             2.1      30.7   140
+rejection down      17.9        13.7     1.1       20.0           6.3             2.1      38.9    95
+rotation            20.2        14.5     4.5       20.4           4.2             2.2      34.1  1139
+base                19.9        13.6     3.9       19.4           4.8             2.2      36.2  2839
+
+NY AM -> NY PM  (dev)
+shape           trend up  trend down  inside  expansion  rejection up  rejection down  rotation     n
+p_shape                                                                                              
+trend up            21.3        10.1     7.9        3.7           6.1             6.2      44.8   545
+trend down          17.0        16.4    10.2        3.1           8.1             1.8      43.3   383
+inside              38.5        12.1     6.6       13.2           2.2             6.6      20.9    91
+expansion           23.9        13.2    17.4        4.2           7.2             2.2      31.9   545
+rejection up        25.6        15.8     6.0        3.0           6.8             3.8      39.1   133
+rejection down      14.8        18.0     4.9        8.2           4.9             4.9      44.3    61
+rotation            20.1        15.3    16.5        5.5           5.7             2.7      34.2  1000
+base                21.4        14.0    13.0        4.7           6.3             3.4      37.1  2758
+
+----------------------------------------------------------------------------------------------------------------------------------
+SIZE -> SIZE  (P(next size | previous size), dev, %)
+
+NY PM -> Asia
+size    small  normal   big    n
+p_size                          
+small    49.9    29.7  20.4  876
+normal   32.3    38.0  29.7  882
+big      19.5    32.2  48.3  882
+
+Asia -> London
+size    small  normal   big    n
+p_size                          
+small    52.5    28.7  18.8  930
+normal   33.1    35.6  31.3  905
+big      19.7    32.1  48.2  898
+
+London -> NY AM
+size    small  normal   big    n
+p_size                          
+small    51.9    29.9  18.2  962
+normal   31.3    37.7  31.1  876
+big      14.5    34.5  51.0  890
+
+NY AM -> NY PM
+size    small  normal   big    n
+p_size                          
+small    55.2    30.0  14.8  826
+normal   31.2    39.2  29.6  916
+big      14.8    30.8  54.4  903
+
+----------------------------------------------------------------------------------------------------------------------------------
+HOW STRONGLY IS THE NEXT SESSION TIED TO THE PREVIOUS ONE?  Cramer's V (0 = unrelated), dev, vs the 99th percentile of 200 shuffles
+           link  shape->shape  shape->shape 99% null  size->size  size->size 99% null  direction->direction  direction->direction 99% null
+  NY PM -> Asia         0.072                  0.059       0.212                0.046                 0.024                          0.048
+ Asia -> London         0.088                  0.060       0.222                0.049                 0.032                          0.052
+London -> NY AM         0.064                  0.061       0.256                0.046                 0.019                          0.051
+ NY AM -> NY PM         0.095                  0.062       0.287                0.048                 0.042                          0.052
+
+==================================================================================================================================
+4.4 LEVELS BETWEEN SESSIONS
+
+A. The PREVIOUS session's levels. touch % = actual; mirror % = what the same-size move with the direction removed would give; excess = touch - mirror.
+   close beyond % = of the sessions that touched the level, share that closed beyond it (random walk: 50%).
+                                                           what  dev n  touch %  mirror %  close beyond %  dev excess    dev 95% CI  hold n  hold excess
+                               NY PM -> Asia: touches prev high   2750     32.1      32.5             NaN        -0.4  [-1.3, +0.7]     624         -1.0
+                                NY PM -> Asia: touches prev low   2750     25.0      25.2             NaN        -0.2  [-1.2, +0.8]     624          0.2
+                                NY PM -> Asia: touches prev mid   2750     43.5      44.8             NaN        -1.3  [-2.6, -0.0]     624          0.6
+                               NY PM -> Asia: touches prev open   2750     31.9      32.7             NaN        -0.7  [-1.6, +0.3]     624         -1.4
+  NY PM -> Asia: took prev high from inside -> closes beyond it    740      NaN       NaN            50.1         0.1  [-4.1, +3.8]     130          0.0
+   NY PM -> Asia: took prev low from inside -> closes beyond it    555      NaN       NaN            43.6        -6.4 [-10.9, -2.1]      92         -4.3
+                              Asia -> London: touches prev high   2845     64.4      63.1             NaN         1.3  [+0.0, +2.5]     651         -0.6
+                               Asia -> London: touches prev low   2845     54.1      56.0             NaN        -1.9  [-3.2, -0.6]     651         -0.1
+                               Asia -> London: touches prev mid   2845     78.1      77.2             NaN         0.9  [-0.2, +2.0]     651          0.5
+                              Asia -> London: touches prev open   2845     62.2      61.2             NaN         1.0  [-0.3, +2.3]     651          1.6
+ Asia -> London: took prev high from inside -> closes beyond it   1778      NaN       NaN            51.6         1.6  [-0.5, +3.8]     428          2.6
+  Asia -> London: took prev low from inside -> closes beyond it   1505      NaN       NaN            42.5        -7.5  [-9.7, -5.1]     372         -5.1
+                             London -> NY AM: touches prev high   2839     64.6      66.2             NaN        -1.6  [-2.9, -0.3]     649         -0.5
+                              London -> NY AM: touches prev low   2839     59.6      58.8             NaN         0.8  [-0.5, +2.0]     649         -0.3
+                              London -> NY AM: touches prev mid   2839     79.6      79.1             NaN         0.5  [-0.5, +1.4]     649          2.5
+                             London -> NY AM: touches prev open   2839     66.0      65.0             NaN         1.0  [-0.2, +2.2]     649         -0.2
+London -> NY AM: took prev high from inside -> closes beyond it   1808      NaN       NaN            52.0         2.0  [-0.3, +4.3]     443          3.0
+ London -> NY AM: took prev low from inside -> closes beyond it   1676      NaN       NaN            45.6        -4.4  [-7.0, -1.9]     409         -5.3
+                              NY AM -> NY PM: touches prev high   2758     51.5      51.3             NaN         0.2  [-0.9, +1.4]     624         -0.6
+                               NY AM -> NY PM: touches prev low   2758     40.7      41.6             NaN        -0.9  [-2.0, +0.2]     624          1.1
+                               NY AM -> NY PM: touches prev mid   2758     62.9      63.6             NaN        -0.7  [-2.0, +0.5]     624         -1.0
+                              NY AM -> NY PM: touches prev open   2758     47.1      47.5             NaN        -0.3  [-1.6, +0.9]     624          0.1
+ NY AM -> NY PM: took prev high from inside -> closes beyond it   1398      NaN       NaN            55.8         5.8  [+3.2, +8.2]     328          2.4
+  NY AM -> NY PM: took prev low from inside -> closes beyond it   1115      NaN       NaN            47.2        -2.8  [-5.9, -0.0]     287         -5.7
+
+A2. Same, split by the PREVIOUS session's shape (excess over mirror, or over 50% for close-beyond), dev | holdout
+           link     prev shape    n  prev high touch-mirror dev  prev high hold  prev low touch-mirror dev  prev low hold  prev mid touch-mirror dev  prev mid hold
+  NY PM -> Asia       trend up  587                         2.5             0.8                       -1.3            0.8                       -2.6            0.4
+  NY PM -> Asia     trend down  385                        -1.3             0.0                        4.0           -0.6                       -2.2           -0.6
+  NY PM -> Asia         inside  359                        -3.2             0.8                       -0.3           -3.4                       -1.0            4.2
+  NY PM -> Asia      expansion  129                        -3.5            -2.0                       -4.7            0.0                        2.3           -1.0
+  NY PM -> Asia   rejection up  174                        -1.1            -7.5                       -2.0            0.0                       -0.6           -5.0
+  NY PM -> Asia rejection down   94                        -1.1             2.8                        1.1          -13.9                        1.6            8.3
+  NY PM -> Asia       rotation 1022                        -0.0            -1.5                       -0.3            2.1                       -1.2            0.8
+ Asia -> London       trend up  524                        -3.1            -3.1                        1.5            4.9                        2.2            2.2
+ Asia -> London     trend down  363                         1.1             0.0                       -1.2           -4.1                        2.3            4.1
+ Asia -> London         inside  867                         2.8            -1.0                       -4.2           -0.2                       -0.6            1.0
+ Asia -> London      expansion   20                        -2.5            10.0                       -2.5            0.0                       -5.0            0.0
+ Asia -> London   rejection up  110                         2.7             4.5                       -5.0           -4.5                       -2.3          -11.4
+ Asia -> London rejection down   86                         3.5            -9.4                        1.2            0.0                        9.3           -6.2
+ Asia -> London       rotation  875                         2.4             1.2                       -1.9           -0.6                        0.7           -1.2
+London -> NY AM       trend up  525                         0.5             0.0                        0.8           -0.9                        0.2            4.4
+London -> NY AM     trend down  338                        -0.4             1.1                        1.6           -2.8                       -2.4            6.1
+London -> NY AM         inside  192                         0.3            -5.9                        2.1            0.0                        0.5           -5.9
+London -> NY AM      expansion  410                        -0.1            -3.3                       -0.1            2.9                        1.2            2.0
+London -> NY AM   rejection up  140                         0.4            -1.0                        3.9           -4.1                        2.5           -3.1
+London -> NY AM rejection down   95                        -9.5            13.3                       -2.1           -3.3                       -2.6           13.3
+London -> NY AM       rotation 1139                        -3.2            -0.4                        0.7            0.2                        1.2            1.4
+ NY AM -> NY PM       trend up  545                         3.5             5.2                        0.6            0.4                       -4.0           -3.6
+ NY AM -> NY PM     trend down  383                        -2.9            -4.8                       -1.4           -3.2                       -0.8           -1.1
+ NY AM -> NY PM         inside   91                        12.6            11.1                      -12.1           -5.6                       -2.7            5.6
+ NY AM -> NY PM      expansion  545                         0.2            -1.9                       -2.4            3.5                        0.0            4.8
+ NY AM -> NY PM   rejection up  133                         4.9             2.9                        0.4           -2.9                       -3.8           -2.9
+ NY AM -> NY PM rejection down   61                        -3.3             7.5                        0.0           -5.0                        3.3           10.0
+ NY AM -> NY PM       rotation 1000                        -1.8            -3.5                        0.2            3.5                        1.1           -5.1
+
+B. EARLIER SESSIONS OF THE SAME DAY: does a later session go to an earlier session's high / low more than its size explains?
+                      what  dev n  touch %  mirror %  dev excess   dev 95% CI  hold n  hold excess
+  NY AM: touches Asia high   2840     60.9      60.8         0.1 [-1.3, +1.2]     649          1.1
+   NY AM: touches Asia low   2840     55.0      53.9         1.1 [-0.2, +2.2]     649          1.0
+  NY PM: touches Asia high   2749     40.9      41.1        -0.2 [-1.6, +1.2]     624         -1.8
+   NY PM: touches Asia low   2749     40.5      38.5         2.0 [+0.8, +3.3]     624          2.5
+NY PM: touches London high   2748     42.5      42.6        -0.1 [-1.3, +1.1]     624          0.1
+ NY PM: touches London low   2748     40.8      40.2         0.6 [-0.7, +1.7]     624          0.8
+
+C. COMBINED PATTERNS: what the previous session did to ITS previous session -> where the next session goes (touch - mirror, points)
+
+NY AM after London vs Asia:
+                      pattern       level  dev n  touch %  excess       95% CI  hold n  hold excess
+London took high only of Asia London high   1174     70.9    -2.7 [-4.9, -0.7]     258          1.7
+ London took low only of Asia London high    879     56.7    -1.4 [-3.5, +0.7]     204         -2.0
+     London took both of Asia London high    555     60.7    -0.5 [-2.8, +1.7]     162         -1.2
+        London inside of Asia London high    231     72.7     0.6 [-4.7, +6.3]      25         -8.0
+London took high only of Asia  London low   1174     53.2     1.0 [-0.9, +3.1]     258         -2.5
+ London took low only of Asia  London low    879     67.6     1.5 [-0.5, +3.6]     204          0.7
+     London took both of Asia  London low    555     56.4    -0.5 [-2.5, +1.5]     162          1.5
+        London inside of Asia  London low    231     69.7     0.9 [-3.5, +4.3]      25          2.0
+London took high only of Asia   Asia high   1174     73.5     0.8 [-0.9, +2.6]     258          2.9
+ London took low only of Asia   Asia high    879     40.6    -1.0 [-3.0, +0.7]     204         -1.2
+     London took both of Asia   Asia high    555     66.8     0.0 [-2.6, +2.7]     162          1.2
+        London inside of Asia   Asia high    231     60.2     0.6 [-3.4, +4.6]      25          0.0
+London took high only of Asia    Asia low   1174     37.9     1.5 [-0.3, +3.2]     258         -1.6
+ London took low only of Asia    Asia low    879     72.0     0.2 [-2.2, +2.5]     204          1.0
+     London took both of Asia    Asia low    555     64.5     0.7 [-1.3, +3.2]     162          4.9
+        London inside of Asia    Asia low    231     54.1     3.0 [-1.5, +7.7]      25          2.0
+
+NY PM after NY AM vs London:
+                       pattern       level  dev n  touch %  excess        95% CI  hold n  hold excess
+NY AM took high only of London  NY AM high   1022     64.1     0.3  [-1.5, +2.2]     219          1.1
+ NY AM took low only of London  NY AM high    907     38.7    -1.0  [-3.1, +0.8]     178         -3.4
+     NY AM took both of London  NY AM high    709     47.1    -0.1  [-2.3, +2.4]     213         -0.5
+        NY AM inside of London  NY AM high    110     70.0    11.4 [+5.9, +16.0]      14          3.6
+NY AM took high only of London   NY AM low   1022     31.1     0.6  [-0.9, +2.1]     219         -0.5
+ NY AM took low only of London   NY AM low    907     53.4    -0.7  [-3.0, +1.2]     178          1.1
+     NY AM took both of London   NY AM low    709     38.9    -1.8  [-4.0, +0.6]     213          2.8
+        NY AM inside of London   NY AM low    110     36.4   -10.9 [-15.4, -6.0]      14          0.0
+NY AM took high only of London London high   1022     52.3     0.3  [-1.6, +2.3]     219         -2.3
+ NY AM took low only of London London high    907     23.5    -2.2  [-4.0, -0.3]     178         -2.0
+     NY AM took both of London London high    709     51.1     0.4  [-1.8, +2.5]     213          4.5
+        NY AM inside of London London high    110     54.5    10.9 [+7.0, +14.2]      14         -3.6
+NY AM took high only of London  London low   1022     20.5     1.9  [+0.3, +3.4]     219          0.7
+ NY AM took low only of London  London low    907     58.4    -0.8  [-3.0, +1.5]     178         -0.6
+     NY AM took both of London  London low    709     50.5     2.2  [-0.2, +4.9]     213          2.6
+        NY AM inside of London  London low    110     20.9   -10.9 [-16.8, -2.3]      14         -7.1
+
+==================================================================================================================================
+CANDIDATES: 56 of 562 rows tested pass (dev n>=100, |excess|>=5 pts, CI excludes 0, holdout same sign with n>=40)
+
+
+[4.2 size]  18 of 36 tested
+                                      what  dev n  dev excess     dev 95% CI  hold n  hold excess
+  NY AM -> NY PM: prev small -> next small    826        23.4 [+19.4, +27.4]     216         20.6
+      NY AM -> NY PM: prev big -> next big    903        22.3 [+18.6, +26.5]     224         16.2
+ London -> NY AM: prev small -> next small    962        20.1 [+16.6, +24.1]     237         22.7
+     London -> NY AM: prev big -> next big    890        19.3 [+15.0, +23.4]     210         16.8
+  Asia -> London: prev small -> next small    930        18.6 [+14.7, +22.5]     222         16.1
+   NY PM -> Asia: prev small -> next small    876        17.4 [+13.4, +21.3]     222         18.8
+    NY AM -> NY PM: prev small -> next big    826       -17.3 [-19.6, -14.9]     216         -8.9
+   London -> NY AM: prev big -> next small    890       -17.3 [-19.4, -14.7]     210        -15.6
+    NY AM -> NY PM: prev big -> next small    903       -16.9 [-19.8, -13.9]     224        -11.2
+      Asia -> London: prev big -> next big    898        16.9 [+13.0, +20.8]     227         21.1
+       NY PM -> Asia: prev big -> next big    882        16.8 [+12.0, +22.2]     211         17.3
+    Asia -> London: prev big -> next small    898       -14.2 [-17.0, -11.4]     227        -11.9
+   London -> NY AM: prev small -> next big    962       -13.5 [-16.0, -11.0]     237        -10.6
+     NY PM -> Asia: prev big -> next small    882       -13.0  [-16.1, -9.8]     211         -9.3
+    Asia -> London: prev small -> next big    930       -12.5 [-14.9, -10.3]     222        -14.2
+     NY PM -> Asia: prev small -> next big    876       -11.1  [-14.1, -8.0]     222        -11.7
+NY AM -> NY PM: prev normal -> next normal    916         7.1  [+3.8, +10.3]     184          4.9
+ NY PM -> Asia: prev normal -> next normal    882         5.9   [+2.9, +9.0]     191          4.1
+
+[4.2 shape->size]  14 of 84 tested
+                                         what  dev n  dev excess     dev 95% CI  hold n  hold excess
+  NY AM -> NY PM: prev trend down -> next big    365        20.6 [+14.5, +25.6]      94         11.6
+   NY PM -> Asia: prev trend down -> next big    371        15.9 [+10.2, +21.6]      78         23.6
+  NY AM -> NY PM: prev trend up -> next small    532        13.9 [+10.4, +17.1]     125         16.2
+NY AM -> NY PM: prev trend down -> next small    365       -13.4  [-16.8, -9.8]      94         -9.4
+    NY AM -> NY PM: prev trend up -> next big    532       -10.4  [-13.8, -7.4]     125         -7.3
+  Asia -> London: prev trend down -> next big    346         9.7  [+1.6, +18.1]      85         12.2
+  Asia -> London: prev trend up -> next small    505         8.1  [+3.9, +12.6]     113         11.2
+   NY PM -> Asia: prev trend up -> next small    560         8.0  [+3.9, +12.3]     121         18.7
+Asia -> London: prev trend down -> next small    346        -7.9  [-13.4, -3.0]      85         -9.2
+ NY PM -> Asia: prev expansion -> next normal    126         7.6  [+2.9, +13.9]      49          4.7
+ London -> NY AM: prev trend down -> next big    322         7.4  [+0.6, +13.9]      90          6.0
+ NY PM -> Asia: prev trend down -> next small    371        -7.2  [-11.5, -2.7]      78        -14.6
+     NY PM -> Asia: prev trend up -> next big    560        -5.6   [-9.4, -1.7]     121        -10.9
+ London -> NY AM: prev trend up -> next small    505         5.1   [+0.9, +9.0]     114          6.8
+
+[4.2 shape]  11 of 196 tested
+                                              what  dev n  dev excess    dev 95% CI  hold n  hold excess
+      NY PM -> Asia: prev expansion -> next inside    129        15.0 [+6.6, +22.8]      49          9.3
+    NY PM -> Asia: prev expansion -> next rotation    129       -13.8 [-18.6, -8.8]      49         -9.6
+London -> NY AM: prev trend down -> next expansion    338        -8.2 [-12.0, -4.3]      90         -8.3
+   Asia -> London: prev trend up -> next expansion    524        -7.7  [-9.6, -5.4]     113         -4.7
+    NY AM -> NY PM: prev trend up -> next rotation    545         7.6 [+2.7, +12.2]     125         10.9
+   NY PM -> Asia: prev rejection up -> next inside    174        -6.8 [-13.7, -0.4]      40         -4.0
+     Asia -> London: prev inside -> next expansion    867         6.8  [+4.0, +9.3]     246         13.2
+ London -> NY AM: prev trend down -> next rotation    338         6.4 [+0.8, +11.7]      90          1.6
+  NY AM -> NY PM: prev trend down -> next rotation    383         6.2 [+1.1, +11.6]      94         11.8
+      NY AM -> NY PM: prev trend up -> next inside    545        -5.1  [-6.8, -3.6]     125         -6.6
+     NY PM -> Asia: prev trend up -> next rotation    587         5.1  [+0.8, +9.5]     121          1.4
+
+[4.2 direction]  1 of 16 tested
+                                                       what  dev n  dev excess    dev 95% CI  hold n  hold excess
+NY AM -> NY PM: prev trend up -> next closes same direction    545        10.6 [+6.7, +15.5]     125          7.6
+
+[4.2 size->shape]  9 of 84 tested
+                                         what  dev n  dev excess    dev 95% CI  hold n  hold excess
+ Asia -> London: prev small -> next expansion    930         8.9 [+5.6, +12.4]     222         19.8
+  London -> NY AM: prev big -> next expansion    890        -8.4 [-10.4, -6.5]     210         -5.6
+   Asia -> London: prev big -> next expansion    898        -8.1  [-9.9, -6.0]     227         -6.5
+London -> NY AM: prev small -> next expansion    962         7.4 [+4.6, +10.4]     237         16.0
+     NY PM -> Asia: prev small -> next inside    876        -7.3 [-10.9, -3.8]     222         -0.9
+       NY PM -> Asia: prev big -> next inside    882         6.0  [+2.6, +9.1]     211         16.8
+ London -> NY AM: prev small -> next rotation    962        -5.5  [-8.5, -2.7]     237        -10.9
+  Asia -> London: prev small -> next rotation    930        -5.2  [-8.8, -1.5]     222        -13.5
+    Asia -> London: prev small -> next inside    930        -5.0  [-6.0, -4.0]     222         -6.3
+
+[4.4A break]  3 of 8 tested
+                                                          what  dev n  dev excess    dev 95% CI  hold n  hold excess
+ Asia -> London: took prev low from inside -> closes beyond it   1505        -7.5  [-9.7, -5.1]     372         -5.1
+  NY PM -> Asia: took prev low from inside -> closes beyond it    555        -6.4 [-10.9, -2.1]      92         -4.3
+NY AM -> NY PM: took prev high from inside -> closes beyond it   1398         5.8  [+3.2, +8.2]     328          2.4

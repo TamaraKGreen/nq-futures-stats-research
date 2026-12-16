@@ -1,0 +1,25 @@
+symbol,type,grid,confluence,touches,k10_n,k10_rev,k25_n,k25_rev,hold
+es,camarilla,placebo,near weekly level,53910,53329,0.5017,49977,0.5029,0.4976
+es,camarilla,placebo,not near,29014,28733,0.5063,27432,0.5085,0.5041
+es,camarilla,real,near weekly level,13778,13636,0.5065,12785,0.4990,0.4995
+es,camarilla,real,not near,7222,7154,0.5186,6819,0.5127,0.5030
+es,floor,placebo,near weekly level,17172,16877,0.5079,15572,0.4935,0.4935
+es,floor,placebo,not near,11339,11127,0.5119,10470,0.5049,0.5056
+es,floor,real,near weekly level,4167,4075,0.4937,3779,0.4874,0.4867
+es,floor,real,not near,2751,2708,0.5037,2514,0.4865,0.5067
+gc,camarilla,placebo,near weekly level,43957,43634,0.5198,40447,0.5041,0.5080
+gc,camarilla,placebo,not near,23789,23616,0.5243,22609,0.5046,0.5075
+gc,camarilla,real,near weekly level,11336,11241,0.5217,10465,0.5056,0.5110
+gc,camarilla,real,not near,5907,5851,0.5100,5593,0.4958,0.5030
+gc,floor,placebo,near weekly level,13812,13621,0.5191,12580,0.4998,0.5087
+gc,floor,placebo,not near,9590,9437,0.5273,9025,0.5088,0.4984
+gc,floor,real,near weekly level,3367,3329,0.5335,3077,0.5050,0.4990
+gc,floor,real,not near,2294,2255,0.5251,2149,0.4844,0.4987
+nq,camarilla,placebo,near weekly level,58241,57646,0.4942,54155,0.4989,0.4980
+nq,camarilla,placebo,not near,31062,30776,0.4978,29344,0.5091,0.5022
+nq,camarilla,real,near weekly level,15139,14982,0.4937,14114,0.4989,0.5006
+nq,camarilla,real,not near,7710,7631,0.4946,7243,0.5103,0.4955
+nq,floor,placebo,near weekly level,18628,18297,0.4891,16964,0.4819,0.4901
+nq,floor,placebo,not near,12123,11865,0.4896,11056,0.4930,0.4971
+nq,floor,real,near weekly level,4464,4372,0.4785,4033,0.4652,0.4810
+nq,floor,real,not near,2968,2899,0.4991,2717,0.4925,0.4953

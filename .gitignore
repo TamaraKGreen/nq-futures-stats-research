@@ -1,0 +1,24 @@
+# market data lives in the private repo TamaraKGreen/nq-research-data, cloned into research/data/
+research/data/
+__pycache__/
+research/output/*.parquet
+oos/cache/
+oos/results/*.parquet
+research/output/range_descriptive/*.parquet
+research/output/break_context/*.parquet
+research/output/pullback_4h/*.parquet
+research/output/charm/
+research/output/gex/
+research/pivots/results/events.parquet
+research/blueprint/cache/
+# break_context per-slot explorer files and slot summaries: regenerate with rebuild.py summ + export_explorer.py
+research/ranges/break_context/explorer/data/*_s[0-9][0-9][0-9][0-9].gzb64.txt
+research/output/break_context/summary_slots_*.csv.gz
+
+# price files built from the market data; kept in the private data repo under derived/
+research/volatility/vol_signals/daily_futures.parquet
+research/volatility/vol_signals/nt_daily_topup.csv
+research/volatility/vol_signals/results/ib_sessions.parquet
+research/volatility/vol_signals/results/intraday_sessions.parquet
+research/volatility/vol_signals/results/statmap_candles_cond.parquet
+research/volatility/vol_signals/results/statmap_paths.parquet

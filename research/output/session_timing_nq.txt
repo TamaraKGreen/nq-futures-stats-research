@@ -1,0 +1,321 @@
+
+Session timing: which extreme forms first, in which quarter, and nqstats' Noon Curve and IB Breaks applied to each
+session (Asia 19:00-02:00, London 02:00-08:00, NY AM 08:00-12:00, NY PM 12:00-17:00). NQ.
+
+    python3 research/stats/session_timing.py
+
+Reference rows: "NY 08-16" (nqstats Noon Curve window) and "RTH 09:30-16" with the 09:30-10:30 IB (nqstats IB Breaks),
+to check the replication against nqstats' published numbers (2016-2025).
+
+Per session (minute = minutes since the session start, bars stamped at their open):
+  order / quarters  minute of the first bar at the session high and at the session low; quarter = which quarter of the
+                    session's minutes. Sessions where both extremes are in the same bar are dropped from order stats.
+  Noon Curve        split the session at its halfway minute: high and low in opposite halves / both first / both
+                    second. Q2 signal at the halfway point: Q2 broke the Q1 high only / low only / both / neither.
+                    nqstats' outcome (AM low + PM high, among opposite-half sessions) is only known at the close; the
+                    known-at-halfway outcome is P(second half makes a new session high / new low).
+  IB                first 60 minutes of the session (first 30 minutes as a check); kept only if the first bar after
+                    the IB opens inside it (nqstats filter). Break = trades beyond the IB high / low by >= 1 tick, by
+                    the session's halfway point and by its end. Conditions: IB close vs IB mid; which IB extreme was
+                    printed last; both.
+Benchmark "RW": a random walk with NO direction or memory but with the session's real intraday volatility pattern
+  (each minute's share of the session's variance, from dev data), 4 sub-steps per minute so bars have highs and lows,
+  20,000 paths per session, run through exactly the same rules. A real stat matters only by how far it beats RW:
+  many of these patterns (extremes at the start and end, close-above-mid -> high breaks) appear in a random walk too.
+Periods: dev to 2022-12-31 and holdout 2023-01-01 -> 2025-07-09. The repo's OOT window is not used.
+
+
+========================================================================================================================
+0. REPLICATION CHECK vs nqstats (2016-2025, their numbers in brackets)
+
+Noon Curve 08-16, our 2016 -> 2025-07: opposite halves 72.1% [72.8], both AM 22.6% [21.8], both PM 5.3% [5.4]
+  Q2 broke Q1 high only: 81.6% [82.1]  n=772
+  Q2 broke Q1 low only: 73.0% [72.4]  n=622
+IB 09:30-10:30, our: high by noon 51.4% [47.0]... note: our 'half' for RTH is 12:45, nqstats uses noon - by close: high 63.1% [62.9], low 55.2% [54.9], either 96.2% [96.1]
+  close above mid -> high by close 82.1% [82.3];  below mid -> low by close 76.6% [76.5]
+
+========================================================================================================================
+1. WHICH EXTREME FORMS FIRST, AND THE SESSION'S DIRECTION
+
+session    data     n  low first %  bullish | low first %  bullish | high first %  close top third | low first %  close bottom third | high first %  bullish overall %
+   Asia     dev  3210         54.2                   88.6                    13.8                           65.2                               51.2               54.3
+   Asia holdout   651         53.1                   89.3                    16.4                           66.8                               52.5               55.1
+   Asia      RW 20000         50.7                   88.5                    11.1                           64.1                               63.9               50.3
+ London     dev  3218         53.4                   88.7                    14.1                           67.0                               52.9               54.0
+ London holdout   651         51.6                   90.8                    15.6                           68.2                               52.4               54.4
+ London      RW 20000         49.7                   88.5                    10.6                           63.2                               63.7               49.3
+  NY AM     dev  3220         51.4                   90.4                    13.2                           72.8                               55.8               52.9
+  NY AM holdout   649         51.5                   92.2                    12.4                           76.9                               54.6               53.5
+  NY AM      RW 20000         49.4                   88.6                    11.3                           64.0                               64.2               49.4
+  NY PM     dev  3126         55.5                   90.4                    12.4                           69.3                               56.5               55.6
+  NY PM holdout   624         55.1                   90.4                     9.6                           67.2                               57.9               54.2
+  NY PM      RW 20000         49.2                   89.2                    11.5                           64.8                               63.7               49.8
+
+Read: RW has no direction, so its 'bullish | low first' is pure geometry (if the low came first, the close is usually above the open). Only the gap between data and RW is information.
+
+========================================================================================================================
+2. IN WHICH QUARTER ARE THE HIGH AND THE LOW MADE?  (% of sessions)
+
+
+Asia  (quarters of 105 minutes)
+     dev       holdout          RW      
+    high   low    high   low  high   low
+Q1  36.9  45.7    38.6  46.1  36.5  36.9
+Q2  22.9  21.9    19.2  20.6  18.8  19.4
+Q3  14.1  13.3    13.5   9.8  14.2  14.0
+Q4  26.1  19.1    28.7  23.5  30.4  29.7
+
+London  (quarters of 90 minutes)
+     dev       holdout          RW      
+    high   low    high   low  high   low
+Q1  34.6  38.8    30.0  37.3  35.2  34.5
+Q2  18.2  22.3    21.7  22.0  18.4  18.9
+Q3  16.8  15.8    14.0  14.4  15.4  14.8
+Q4  30.5  23.1    34.4  26.3  31.0  31.8
+
+NY AM  (quarters of 60 minutes)
+     dev       holdout          RW      
+    high   low    high   low  high   low
+Q1  18.8  20.8    20.0  24.5  22.3  21.7
+Q2  25.0  28.0    24.5  26.0  25.4  24.6
+Q3  23.4  24.9    20.6  24.3  22.4  22.9
+Q4  32.8  26.3    34.8  25.1  30.0  30.8
+
+NY PM  (quarters of 75 minutes)
+     dev       holdout          RW      
+    high   low    high   low  high   low
+Q1  30.5  40.3    30.4  41.3  34.1  33.5
+Q2  16.0  18.1    17.1  18.6  17.1  16.8
+Q3  20.9  17.8    22.1  18.3  20.1  20.1
+Q4  32.5  23.8    30.3  21.8  28.6  29.5
+
+Joint quarter of high (rows) x low (columns), dev, % of sessions - and the same for RW:
+
+Asia  dev | RW
+         dev                     RW                
+q_low      1     2    3     4     1    2    3     4
+q_high                                             
+1        5.7  10.5  8.7  12.0   1.6  7.2  8.6  19.1
+2       11.9   2.2  3.3   5.4   7.4  0.7  2.7   8.0
+3       10.0   2.6  0.3   1.2   9.1  2.7  0.2   2.3
+4       18.1   6.6  1.0   0.4  18.9  8.7  2.5   0.3
+
+London  dev | RW
+         dev                    RW                
+q_low      1    2    3     4     1    2    3     4
+q_high                                            
+1        2.4  8.9  9.7  13.5   1.3  6.1  8.8  19.0
+2        7.1  1.4  3.2   6.4   5.8  0.8  2.8   9.0
+3       10.7  3.3  0.5   2.3   9.0  2.9  0.3   3.2
+4       18.6  8.6  2.4   0.9  18.4  9.0  3.0   0.5
+
+NY AM  dev | RW
+         dev                     RW                 
+q_low      1     2    3     4     1     2    3     4
+q_high                                              
+1        0.4   2.9  7.0   8.5   0.0   2.6  8.1  11.6
+2        2.0   2.0  9.7  11.2   2.7   1.6  7.8  13.2
+3        7.0   8.1  2.0   6.3   7.9   7.3  1.7   5.5
+4       11.5  15.0  6.1   0.3  11.1  13.0  5.4   0.4
+
+NY PM  dev | RW
+         dev                    RW                 
+q_low      1    2    3     4     1    2     3     4
+q_high                                             
+1        2.0  6.3  9.2  12.9   1.0  4.8  11.5  16.7
+2        5.1  0.7  3.6   6.5   4.5  0.5   3.8   8.3
+3       13.1  3.8  0.8   3.3  11.5  3.6   0.9   4.2
+4       20.0  7.2  4.2   1.2  16.6  7.9   3.8   0.3
+
+========================================================================================================================
+3. NOON CURVE BY SESSION - halves, and the Q2 signal
+
+ session    data     n  opposite halves %  both 1st half %  both 2nd half %
+    Asia     dev  3210               66.7             30.3              3.0
+    Asia holdout   651               69.1             27.6              3.2
+    Asia      RW 20000               77.8             17.0              5.3
+  London     dev  3218               74.0             19.9              6.1
+  London holdout   651               74.0             18.4              7.5
+  London      RW 20000               79.1             14.0              7.0
+   NY AM     dev  3222               77.9              7.3             14.7
+   NY AM holdout   649               79.4              7.9             12.8
+   NY AM      RW 20000               80.1              6.9             13.0
+   NY PM     dev  3127               76.4             14.3              9.4
+   NY PM holdout   624               74.8             16.3              8.8
+   NY PM      RW 20000               79.9             10.8              9.2
+NY 08-16     dev  3216               72.4             22.5              5.1
+NY 08-16 holdout   649               72.0             22.0              6.0
+NY 08-16      RW 20000               77.4             17.9              4.7
+
+Q2 signal (at the halfway point). nqstats outcome = among opposite-half sessions, % where the 1st half made the LOW and the 2nd half the HIGH (known only at the close). Known at halfway = % where the 2nd half makes a new session high / new low.
+ session                 Q2    data    n  share %  nqstats: 1st low/2nd high %  2nd half new HIGH %  2nd half new LOW %
+    Asia broke Q1 high only     dev 1290     40.2                         80.3                 56.9                15.7
+    Asia  broke Q1 low only     dev 1088     33.9                         26.1                 19.9                51.7
+    Asia         broke both     dev  295      9.2                         49.8                 39.7                40.0
+    Asia      broke neither     dev  537     16.7                         60.4                 41.7                29.1
+    Asia broke Q1 high only holdout  262     40.2                         77.9                 60.3                19.8
+    Asia  broke Q1 low only holdout  209     32.1                         26.9                 19.6                49.3
+    Asia         broke both holdout   43      6.6                         60.6                 51.2                34.9
+    Asia      broke neither holdout  137     21.0                         53.8                 39.4                34.3
+    Asia broke Q1 high only      RW 8023     40.1                         78.6                 65.2                21.3
+    Asia  broke Q1 low only      RW 7969     39.8                         22.1                 21.7                64.8
+    Asia         broke both      RW 2069     10.3                         53.1                 53.3                48.0
+    Asia      broke neither      RW 1939      9.7                         50.5                 45.4                44.7
+  London broke Q1 high only     dev 1279     39.7                         80.0                 66.8                21.3
+  London  broke Q1 low only     dev 1190     37.0                         29.8                 26.2                54.7
+  London         broke both     dev  321     10.0                         53.6                 49.8                44.2
+  London      broke neither     dev  428     13.3                         50.9                 45.1                43.7
+  London broke Q1 high only holdout  283     43.5                         72.4                 65.0                30.0
+  London  broke Q1 low only holdout  223     34.3                         30.7                 28.3                54.3
+  London         broke both holdout   75     11.5                         49.2                 44.0                45.3
+  London      broke neither holdout   70     10.8                         59.6                 50.0                35.7
+  London broke Q1 high only      RW 7874     39.4                         76.7                 66.8                24.5
+  London  broke Q1 low only      RW 8142     40.7                         23.7                 24.9                66.3
+  London         broke both      RW 2187     10.9                         49.3                 51.6                52.7
+  London      broke neither      RW 1797      9.0                         51.0                 48.2                46.7
+   NY AM broke Q1 high only     dev  932     28.9                         76.5                 74.2                31.5
+   NY AM  broke Q1 low only     dev  879     27.3                         30.5                 35.5                65.9
+   NY AM         broke both     dev 1345     41.7                         51.8                 58.1                55.3
+   NY AM      broke neither     dev   66      2.0                         44.4                 40.9                48.5
+   NY AM broke Q1 high only holdout  224     34.5                         75.4                 75.4                34.8
+   NY AM  broke Q1 low only holdout  184     28.4                         35.9                 35.9                58.2
+   NY AM         broke both holdout  218     33.6                         46.6                 52.3                57.8
+   NY AM      broke neither holdout   23      3.5                         53.3                 47.8                43.5
+   NY AM broke Q1 high only      RW 6459     32.3                         71.7                 68.8                33.7
+   NY AM  broke Q1 low only      RW 6588     32.9                         27.3                 33.2                70.0
+   NY AM         broke both      RW 6788     33.9                         48.9                 55.0                56.8
+   NY AM      broke neither      RW  165      0.8                         53.3                 64.8                60.0
+   NY PM broke Q1 high only     dev 1351     43.2                         79.4                 71.7                24.9
+   NY PM  broke Q1 low only     dev 1061     33.9                         29.9                 29.8                59.4
+   NY PM         broke both     dev  268      8.6                         53.6                 55.6                50.0
+   NY PM      broke neither     dev  447     14.3                         55.5                 53.2                45.2
+   NY PM broke Q1 high only holdout  269     43.1                         81.1                 71.4                22.3
+   NY PM  broke Q1 low only holdout  211     33.8                         25.5                 26.5                61.1
+   NY PM         broke both holdout   68     10.9                         54.0                 55.9                50.0
+   NY PM      broke neither holdout   76     12.2                         62.5                 53.9                35.5
+   NY PM broke Q1 high only      RW 7992     40.0                         75.1                 68.7                28.3
+   NY PM  broke Q1 low only      RW 8043     40.2                         23.9                 27.3                68.9
+   NY PM         broke both      RW 1958      9.8                         48.3                 53.0                55.8
+   NY PM      broke neither      RW 2007     10.0                         50.2                 51.5                51.2
+NY 08-16 broke Q1 high only     dev 1334     41.5                         79.0                 65.8                21.6
+NY 08-16  broke Q1 low only     dev 1172     36.4                         28.1                 22.6                52.3
+NY 08-16         broke both     dev  475     14.8                         56.6                 50.3                40.4
+NY 08-16      broke neither     dev  235      7.3                         52.5                 40.0                36.6
+NY 08-16 broke Q1 high only holdout  277     42.7                         81.8                 66.4                18.4
+NY 08-16  broke Q1 low only holdout  238     36.7                         21.4                 19.7                60.1
+NY 08-16         broke both holdout   83     12.8                         65.5                 56.6                34.9
+NY 08-16      broke neither holdout   51      7.9                         43.8                 39.2                47.1
+NY 08-16 broke Q1 high only      RW 7855     39.3                         76.6                 63.2                22.2
+NY 08-16  broke Q1 low only      RW 8100     40.5                         23.3                 21.9                62.9
+NY 08-16         broke both      RW 2533     12.7                         51.2                 49.2                47.3
+NY 08-16      broke neither      RW 1512      7.6                         49.5                 43.7                44.4
+
+========================================================================================================================
+4. IB BREAKS BY SESSION - IB = the session's first 60 minutes; sessions whose next bar opens inside the IB
+
+     session    data     n  high by half %  low by half %  high by end %  low by end %  either by end %  both by end %  first break HIGH %
+        Asia     dev  3137            68.2           63.1           76.4          69.8             99.3           46.9                52.4
+        Asia holdout   638            64.6           61.1           74.0          70.2             99.4           44.8                51.3
+        Asia      RW 20000            67.5           67.9           75.4          75.5             99.9           51.0                49.6
+      London     dev  3196            68.4           68.1           77.5          76.0             99.6           53.9                48.4
+      London holdout   651            71.3           63.6           79.6          75.9             99.8           55.6                53.1
+      London      RW 20000            67.7           68.8           76.3          76.9            100.0           53.2                49.6
+       NY AM     dev  3208            70.7           69.0           81.2          79.2             99.6           60.8                51.0
+       NY AM holdout   649            68.1           61.9           80.0          75.5             99.2           56.2                53.9
+       NY AM      RW 20000            66.4           67.0           77.8          78.3            100.0           56.1                49.9
+       NY PM     dev  3121            58.8           48.7           73.3          64.2             99.1           38.5                55.5
+       NY PM holdout   623            61.8           51.8           73.4          62.3             98.9           36.8                57.0
+       NY PM      RW 20000            56.2           56.3           69.5          70.1             99.6           40.1                50.3
+RTH 09:30-16     dev  3205            51.2           43.2           63.5          55.0             95.4           23.1                55.1
+RTH 09:30-16 holdout   649            51.9           43.9           62.7          56.4             97.2           21.9                52.3
+RTH 09:30-16      RW 20000            49.0           49.0           60.8          60.8             97.4           24.2                50.1
+
+Conditions -> which side breaks FIRST (% high first, among sessions that break one side first) and break of that side by the end:
+                                             n                  first break HIGH %               high by end %               low by end %                         edge vs RW                      
+data                                       dev holdout       RW                dev holdout    RW           dev holdout    RW          dev holdout    RW first break HIGH dev first break HIGH hold
+session      condition                                                                                                                                                                            
+Asia         close above mid            1625.0   341.0   9878.0               72.8    74.5  76.4          86.7    90.3  88.7         58.8    57.2  62.1                 -3.6                  -1.9
+             close below mid            1367.0   289.0  10107.0               28.3    23.5  23.4          65.1    55.7  62.5         83.8    86.2  88.7                  4.9                   0.1
+             low first (high set last)  1636.0   326.0   9907.0               67.1    67.8  70.4          84.6    86.2  86.4         61.4    62.0  64.4                 -3.2                  -2.6
+             high first (low set last)  1476.0   308.0  10078.0               36.0    33.8  29.2          68.4    62.0  64.7         80.2    79.9  86.6                  6.8                   4.6
+             above mid + high set last  1281.0   268.0   7964.0               74.3    75.7  79.1          87.5    90.7  89.7         56.6    56.7  59.4                 -4.8                  -3.4
+             below mid + low set last   1079.0   233.0   8164.0               25.6    21.9  20.8          63.2    53.2  60.0         84.6    86.3  89.6                  4.8                   1.1
+London       close above mid            1633.0   335.0  10039.0               69.0    76.4  75.6          86.7    88.1  88.9         65.9    62.4  64.7                 -6.6                   0.9
+             close below mid            1472.0   312.0   9955.0               25.9    27.9  23.5          67.8    70.8  63.6         87.5    90.4  89.2                  2.4                   4.4
+             low first (high set last)  1684.0   351.0   9943.0               62.7    71.5  70.2          84.4    86.9  86.6         68.6    65.5  66.4                 -7.5                   1.3
+             high first (low set last)  1496.0   299.0  10051.0               32.4    31.4  29.3          70.4    71.2  66.1         85.0    88.3  87.3                  3.1                   2.1
+             above mid + high set last  1292.0   284.0   8063.0               71.2    78.2  78.5          87.2    87.7  89.9         63.2    60.6  62.0                 -7.3                  -0.4
+             below mid + low set last   1121.0   247.0   8075.0               23.4    23.9  20.9          65.6    67.2  61.5         87.7    91.5  90.2                  2.4                   2.9
+NY AM        close above mid            1603.0   326.0   9983.0               73.5    84.7  77.4          89.6    93.9  90.5         70.8    61.7  66.4                 -3.9                   7.2
+             close below mid            1553.0   317.0  10015.0               27.4    22.1  22.4          73.0    66.9  65.1         88.8    91.2  90.2                  5.0                  -0.3
+             low first (high set last)  1596.0   329.0  10033.0               67.8    74.8  71.1          87.7    90.3  87.7         72.8    66.6  68.7                 -3.3                   3.7
+             high first (low set last)  1594.0   310.0   9964.0               34.1    31.3  28.5          75.3    70.3  67.8         86.3    86.8  88.0                  5.6                   2.8
+             above mid + high set last  1260.0   273.0   8117.0               76.0    85.7  80.1          90.6    94.1  91.3         69.1    60.8  64.3                 -4.1                   5.6
+             below mid + low set last   1236.0   260.0   8099.0               25.6    22.3  19.9          72.2    66.2  63.4         88.9    90.4  90.9                  5.7                   2.4
+NY PM        close above mid            1722.0   360.0   9982.0               77.8    80.8  77.3          87.1    89.7  86.1         50.9    47.8  53.9                  0.4                   3.5
+             close below mid            1335.0   255.0   9938.0               26.9    23.1  23.1          57.2    52.2  53.4         82.5    84.3  86.9                  3.8                   0.0
+             low first (high set last)  1655.0   333.0   9927.0               71.5    77.8  71.7          84.3    87.7  83.3         54.9    49.5  56.8                 -0.2                   6.1
+             high first (low set last)  1437.0   283.0   9993.0               37.1    32.5  29.1          62.2    58.3  56.5         76.2    78.8  83.9                  8.0                   3.5
+             above mid + high set last  1352.0   289.0   8082.0               80.0    84.4  80.0          88.5    91.7  87.4         49.3    45.3  51.1                 -0.0                   4.4
+             below mid + low set last   1051.0   211.0   8093.0               25.5    20.9  20.4          54.9    50.2  50.8         83.1    85.8  88.0                  5.1                   0.5
+RTH 09:30-16 close above mid            1690.0   340.0   9789.0               79.7    78.2  77.6          84.7    84.7  83.3         39.9    37.1  41.8                  2.1                   0.6
+             close below mid            1348.0   291.0   9698.0               24.3    22.0  22.3          43.8    40.9  41.3         79.6    82.5  83.3                  1.9                  -0.3
+             low first (high set last)  1581.0   311.0   9863.0               75.1    76.2  71.7          82.3    84.6  79.5         42.4    38.9  45.9                  3.4                   4.5
+             high first (low set last)  1476.0   320.0   9624.0               33.5    29.1  28.0          49.7    45.0  44.9         73.9    76.6  79.4                  5.6                   1.1
+             above mid + high set last  1340.0   265.0   8011.0               82.0    84.2  80.5          85.7    87.9  85.1         37.4    32.8  38.9                  1.5                   3.6
+             below mid + low set last   1115.0   245.0   7846.0               21.7    20.4  19.6          39.7    36.3  38.0         81.5    84.1  85.0                  2.1                   0.8
+
+========================================================================================================================
+4b. IB BREAKS BY SESSION - IB = the session's first 30 minutes; sessions whose next bar opens inside the IB
+
+     session    data     n  high by half %  low by half %  high by end %  low by end %  either by end %  both by end %  first break HIGH %
+        Asia     dev  3129            78.0           73.5           83.4          78.2             99.8           61.8                52.2
+        Asia holdout   645            74.0           71.8           80.3          77.4             99.7           58.0                52.4
+        Asia      RW 20000            77.3           77.8           82.6          82.9            100.0           65.5                49.7
+      London     dev  3170            78.0           75.9           84.2          81.8             99.9           66.1                52.0
+      London holdout   648            79.9           71.8           86.1          80.2            100.0           66.4                54.2
+      London      RW 20000            76.9           77.7           82.8          83.4            100.0           66.2                49.6
+       NY AM     dev  3203            81.7           80.7           88.0          87.0            100.0           75.0                50.7
+       NY AM holdout   646            83.6           79.3           89.0          86.4             99.8           75.5                53.8
+       NY AM      RW 20000            79.4           79.6           86.2          86.5            100.0           72.7                50.3
+       NY PM     dev  3120            71.9           63.6           81.0          74.3             99.9           55.4                54.2
+       NY PM holdout   623            74.8           67.1           82.2          73.7            100.0           55.9                54.3
+       NY PM      RW 20000            69.4           68.8           78.4          78.1            100.0           56.5                50.7
+RTH 09:30-16     dev  3197            64.4           57.9           72.5          66.7             99.3           39.8                53.6
+RTH 09:30-16 holdout   644            64.1           58.4           71.0          67.4             99.5           38.8                53.2
+RTH 09:30-16      RW 20000            62.7           62.5           70.6          70.6             99.6           41.6                50.4
+
+Conditions -> which side breaks FIRST (% high first, among sessions that break one side first) and break of that side by the end:
+                                             n                  first break HIGH %               high by end %               low by end %                         edge vs RW                      
+data                                       dev holdout       RW                dev holdout    RW           dev holdout    RW          dev holdout    RW first break HIGH dev first break HIGH hold
+session      condition                                                                                                                                                                            
+Asia         close above mid            1532.0   339.0   9898.0               71.3    73.5  77.5          90.3    91.2  92.6         69.1    69.6  73.0                 -6.1                  -4.0
+             close below mid            1426.0   302.0  10102.0               31.8    29.1  22.5          75.6    68.9  72.8         87.7    86.4  92.6                  9.3                   6.7
+             low first (high set last)  1568.0   327.0   9966.0               66.2    66.1  71.3          89.0    86.5  90.6         71.7    70.6  74.5                 -5.1                  -5.2
+             high first (low set last)  1541.0   315.0  10034.0               38.0    38.1  28.2          78.0    74.3  74.6         85.3    85.1  91.2                  9.7                   9.9
+             above mid + high set last  1193.0   266.0   8024.0               73.6    74.1  80.4          90.5    91.0  93.2         67.2    66.5  70.9                 -6.9                  -6.4
+             below mid + low set last   1124.0   242.0   8160.0               29.8    28.5  19.9          73.6    69.0  71.1         87.9    86.0  93.4                  9.9                   8.6
+London       close above mid            1616.0   362.0   9955.0               73.5    76.0  77.0          92.3    92.3  92.3         73.5    69.6  73.8                 -3.5                  -1.0
+             close below mid            1462.0   284.0  10045.0               28.2    26.4  22.5          75.3    78.2  73.5         91.0    93.7  92.9                  5.7                   3.9
+             low first (high set last)  1636.0   340.0   9968.0               67.1    71.8  70.9          90.2    93.2  90.6         76.7    72.6  75.5                 -3.8                   0.9
+             high first (low set last)  1522.0   307.0  10029.0               35.7    34.5  28.5          77.8    78.2  75.1         87.5    88.6  91.2                  7.2                   6.0
+             above mid + high set last  1276.0   282.0   8019.0               75.4    78.4  79.6          92.4    93.6  92.9         72.1    68.8  71.9                 -4.3                  -1.3
+             below mid + low set last   1151.0   227.0   8095.0               26.4    22.9  19.6          73.5    74.9  71.7         90.3    94.3  93.5                  6.8                   3.3
+NY AM        close above mid            1584.0   310.0   9979.0               71.0    76.5  74.0          92.8    97.1  93.3         81.3    79.4  79.6                 -3.0                   2.4
+             close below mid            1492.0   277.0   9940.0               28.6    28.9  26.4          82.3    78.0  79.0         92.3    91.7  93.3                  2.2                   2.5
+             low first (high set last)  1579.0   310.0   9956.0               64.9    68.4  69.2          91.9    93.2  92.1         82.0    81.0  81.1                 -4.2                  -0.8
+             high first (low set last)  1567.0   274.0   9963.0               36.3    37.6  31.4          83.7    82.8  80.2         91.8    90.5  91.8                  5.0                   6.2
+             above mid + high set last  1236.0   244.0   8076.0               72.9    78.3  76.6          92.7    96.7  93.8         80.0    78.7  78.7                 -3.8                   1.6
+             below mid + low set last   1185.0   209.0   8060.0               27.5    27.8  23.9          80.7    78.0  77.7         93.2    92.8  93.8                  3.6                   3.8
+NY PM        close above mid            1643.0   347.0   9999.0               77.4    79.8  78.5          91.4    90.8  91.0         63.1    61.1  66.1                 -1.1                   1.3
+             close below mid            1421.0   271.0   9996.0               27.6    21.4  22.9          69.2    71.2  65.8         87.5    89.3  90.3                  4.7                  -1.5
+             low first (high set last)  1572.0   328.0  10034.0               71.6    75.3  71.8          89.2    89.9  88.7         64.9    63.4  68.1                 -0.2                   3.5
+             high first (low set last)  1542.0   295.0   9960.0               36.4    30.8  29.4          72.7    73.6  68.0         84.0    85.1  88.3                  6.9                   1.4
+             above mid + high set last  1288.0   274.0   8089.0               79.7    84.3  81.1          92.3    93.4  91.9         60.6    58.0  63.6                 -1.4                   3.2
+             below mid + low set last   1152.0   218.0   8051.0               25.9    19.3  20.4          67.7    70.6  63.5         88.2    89.0  91.1                  5.5                  -1.1
+RTH 09:30-16 close above mid            1719.0   346.0   9987.0               78.1    79.5  77.4          87.8    88.7  87.2         50.5    51.7  54.7                  0.7                   2.1
+             close below mid            1443.0   295.0   9937.0               24.5    22.4  23.3          55.4    50.8  54.5         86.8    86.4  87.0                  1.2                  -0.9
+             low first (high set last)  1605.0   328.0  10072.0               74.2    74.1  71.5          86.2    84.5  83.9         52.4    55.5  58.1                  2.8                   2.6
+             high first (low set last)  1568.0   313.0   9852.0               32.4    31.3  28.8          59.4    57.5  57.6         82.2    80.5  83.9                  3.6                   2.5
+             above mid + high set last  1373.0   273.0   8107.0               81.4    82.4  79.8          89.4    89.7  88.1         46.9    50.2  52.5                  1.7                   2.6
+             below mid + low set last   1214.0   240.0   7972.0               23.2    20.0  19.8          53.2    49.2  51.6         87.2    87.5  88.5                  3.4                   0.2

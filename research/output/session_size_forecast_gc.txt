@@ -1,0 +1,221 @@
+
+Size forecast: how wide will the next session be, given what the earlier sessions did? NQ, range in % of price.
+
+    python3 research/stats/session_profiles.py      # first, if the parquet cache is missing
+    python3 research/stats/session_size_forecast.py
+
+Range    (high - low) / session open x 100, per session (Asia 19-02, London 02-08, NY AM 08-12, NY PM 12-17 ET).
+Usual    the same session's median range over its previous 20 sessions (known before it starts).
+Ratio    range / usual: 1.0 = a normal-sized session, 2.0 = twice its usual size.
+Inputs   all known when the target session starts:
+           usual (20-session median of the target), ATR14 of the futures day in % (days finished before),
+           the ratio of each of the last four sessions (e.g. for NY AM: London, Asia, prior NY PM, prior NY AM),
+           for Asia only (the one session after a break): the gap from the prior close (|gap| in % of price), Monday.
+Model    one per target session, ordinary least squares on log(range), fitted on dev (2010-06 -> 2022).
+         Forecast = exp(fit); the band is the dev residuals' 10th / 25th / 75th / 90th percentile around it.
+Checked  on holdout (2023 -> 2025-07-09), never used for fitting. OOT (2025-07-10 ->) not looked at.
+Scores   R2 of log range; median absolute error in % of the forecast; band coverage (should be 50% and 80%);
+         against two baselines that need no model: "usual" alone (last 20 sessions' median) and usual x ATR fit.
+Also     a lookup table: the earlier sessions' ratios in thirds (below / around / above usual) -> the target's
+         median ratio and the share of sessions bigger than usual; and per-year holdout scores.
+Output   research/output/session_size_forecast.txt and session_size_forecast.json (coefficients, bands, lookup and
+         the latest usual values, for the page's calculator).
+
+
+==============================================================================================================
+Asia  (dev n=2103, holdout n=643)  usual range now: 0.86%  [lags: prior NY PM, prior NY AM, prior London, prior Asia]
+
+How well each forecast does (holdout = 2023 -> 2025-07, not used for fitting):
+                        R2  median abs error %  in 50% band  in 80% band
+usual alone dev      0.150                26.1         50.0         79.9
+usual alone holdout  0.316                26.8         48.5         81.0
+usual + ATR dev      0.239                26.0         50.0         79.9
+usual + ATR holdout  0.342                26.7         47.6         79.5
+full model dev       0.340                24.0         50.0         79.9
+full model holdout   0.455                25.8         46.8         78.8
+
+Full model coefficients (log range), 95% block-bootstrap range:
+                           coef     lo     hi
+const                    -0.631 -0.772 -0.511
+log usual                 0.406  0.272  0.531
+log ATR %                 0.409  0.287  0.540
+prior NY PM ratio (log)   0.149  0.109  0.185
+prior NY AM ratio (log)   0.009 -0.034  0.053
+prior London ratio (log)  0.083  0.039  0.133
+prior Asia ratio (log)    0.130  0.082  0.173
+gap %                     0.468  0.337  0.571
+monday                    0.056  0.009  0.098
+Read: a coefficient of 0.2 on a session's log ratio means that if it was twice its usual size, the target's forecast goes up by 2^0.2 - 1 = 15%.
+
+Holdout, sessions split by forecast (x their usual range):
+                   n  forecast  actual_median  share_bigger_than_usual
+forecast small   215      0.83           0.86                    33.02
+forecast normal  214      1.01           1.00                    50.00
+forecast big     214      1.20           1.25                    66.82
+
+Lookup: prior NY AM and prior NY PM vs their usual (thirds of dev; cut points prior NY AM 0.84/1.21, prior NY PM 0.81/1.23) -> Asia range as a multiple of its usual:
+                           n dev  median dev  bigger dev  n holdout  median holdout  bigger holdout
+prior NY AM  prior NY PM                                                                           
+below usual  below usual     304        0.89       38.49         95            0.96           44.21
+             around usual    204        0.92       41.18         78            0.89           42.31
+             above usual     192        1.09       57.81         49            0.99           48.98
+around usual below usual     242        0.90       33.88         66            0.94           43.94
+             around usual    247        0.95       45.34         87            0.96           48.28
+             above usual     214        1.08       55.14         56            1.16           58.93
+above usual  below usual     154        0.94       40.91         44            0.92           43.18
+             around usual    252        0.95       46.03         71            0.96           45.07
+             above usual     294        1.18       64.63         97            1.25           69.07
+
+Holdout by year:
+          n  MAE full %  MAE usual %  in 80% band
+year                                             
+2023  255.0        25.7         25.6         80.8
+2024  255.0        26.4         27.3         79.6
+2025  133.0        25.5         28.3         73.7
+
+==============================================================================================================
+London  (dev n=2166, holdout n=650)  usual range now: 0.64%  [lags: Asia, prior NY PM, prior NY AM, prior London]
+
+How well each forecast does (holdout = 2023 -> 2025-07, not used for fitting):
+                        R2  median abs error %  in 50% band  in 80% band
+usual alone dev      0.234                26.6         50.0         80.0
+usual alone holdout  0.170                25.0         52.9         82.9
+usual + ATR dev      0.291                25.8         50.0         80.0
+usual + ATR holdout  0.227                24.7         52.5         82.2
+full model dev       0.357                24.8         50.0         80.0
+full model holdout   0.284                24.4         50.5         80.9
+
+Full model coefficients (log range), 95% block-bootstrap range:
+                           coef     lo     hi
+const                    -0.439 -0.539 -0.346
+log usual                 0.468  0.357  0.579
+log ATR %                 0.479  0.349  0.607
+Asia ratio (log)          0.212  0.165  0.253
+prior NY PM ratio (log)   0.088  0.058  0.118
+prior NY AM ratio (log)  -0.015 -0.057  0.025
+prior London ratio (log)  0.073  0.031  0.118
+Read: a coefficient of 0.2 on a session's log ratio means that if it was twice its usual size, the target's forecast goes up by 2^0.2 - 1 = 15%.
+
+Holdout, sessions split by forecast (x their usual range):
+                   n  forecast  actual_median  share_bigger_than_usual
+forecast small   217      0.92           0.90                    38.71
+forecast normal  216      1.04           0.96                    43.52
+forecast big     217      1.22           1.17                    64.98
+
+Lookup: prior NY PM and Asia vs their usual (thirds of dev; cut points prior NY PM 0.80/1.21, Asia 0.82/1.17) -> London range as a multiple of its usual:
+                           n dev  median dev  bigger dev  n holdout  median holdout  bigger holdout
+prior NY PM  Asia                                                                                  
+below usual  below usual     292        0.87       38.36         73            0.86           35.62
+             around usual    246        0.95       41.87         67            0.97           40.30
+             above usual     183        1.00       48.63         64            1.07           57.81
+around usual below usual     252        0.91       42.06         83            0.87           38.55
+             around usual    266        0.95       46.62         76            0.95           42.11
+             above usual     206        1.03       55.83         73            1.02           56.16
+above usual  below usual     177        0.92       37.85         55            0.95           47.27
+             around usual    212        1.06       54.25         58            1.01           51.72
+             above usual     332        1.20       66.57        101            1.26           67.33
+
+Holdout by year:
+          n  MAE full %  MAE usual %  in 80% band
+year                                             
+2023  257.0        23.3         22.4         83.3
+2024  259.0        24.8         28.8         79.9
+2025  134.0        26.8         23.6         78.4
+
+==============================================================================================================
+NY AM  (dev n=2173, holdout n=650)  usual range now: 0.80%  [lags: London, Asia, prior NY PM, prior NY AM]
+
+How well each forecast does (holdout = 2023 -> 2025-07, not used for fitting):
+                        R2  median abs error %  in 50% band  in 80% band
+usual alone dev      0.158                28.8         50.0         79.9
+usual alone holdout -0.022                27.5         51.4         81.2
+usual + ATR dev      0.199                27.5         50.0         79.9
+usual + ATR holdout  0.004                27.7         50.2         81.2
+full model dev       0.235                27.4         50.0         79.9
+full model holdout   0.031                27.2         51.2         81.4
+
+Full model coefficients (log range), 95% block-bootstrap range:
+                          coef     lo     hi
+const                   -0.267 -0.355 -0.200
+log usual                0.419  0.232  0.557
+log ATR %                0.449  0.302  0.637
+London ratio (log)       0.165  0.115  0.212
+Asia ratio (log)         0.102  0.054  0.148
+prior NY PM ratio (log)  0.026 -0.009  0.071
+prior NY AM ratio (log) -0.052 -0.104 -0.010
+Read: a coefficient of 0.2 on a session's log ratio means that if it was twice its usual size, the target's forecast goes up by 2^0.2 - 1 = 15%.
+
+Holdout, sessions split by forecast (x their usual range):
+                   n  forecast  actual_median  share_bigger_than_usual
+forecast small   217      0.87           0.94                    43.78
+forecast normal  216      0.99           0.97                    47.22
+forecast big     217      1.13           1.07                    58.99
+
+Lookup: Asia and London vs their usual (thirds of dev; cut points Asia 0.82/1.17, London 0.84/1.18) -> NY AM range as a multiple of its usual:
+                           n dev  median dev  bigger dev  n holdout  median holdout  bigger holdout
+Asia         London                                                                                
+below usual  below usual     310        0.90       41.94         85            0.95           47.06
+             around usual    245        0.98       48.16         71            1.00           49.30
+             above usual     169        1.02       50.89         55            0.91           43.64
+around usual below usual     243        0.92       43.21         64            0.99           50.00
+             around usual    239        0.96       44.35         78            0.89           37.18
+             above usual     243        1.01       51.03         61            0.95           44.26
+above usual  below usual     171        0.94       46.20         53            0.98           49.06
+             around usual    241        1.02       53.94         77            0.97           48.05
+             above usual     312        1.10       62.50        106            1.20           70.75
+
+Holdout by year:
+          n  MAE full %  MAE usual %  in 80% band
+year                                             
+2023  257.0        27.8         29.2         81.3
+2024  259.0        26.6         26.7         80.3
+2025  134.0        25.0         25.6         83.6
+
+==============================================================================================================
+NY PM  (dev n=2113, holdout n=643)  usual range now: 0.46%  [lags: NY AM, London, Asia, prior NY PM]
+
+How well each forecast does (holdout = 2023 -> 2025-07, not used for fitting):
+                        R2  median abs error %  in 50% band  in 80% band
+usual alone dev      0.131                31.1         50.0         79.9
+usual alone holdout  0.092                26.7         57.7         83.4
+usual + ATR dev      0.183                31.3         50.0         79.9
+usual + ATR holdout  0.142                27.1         56.5         82.4
+full model dev       0.259                28.7         50.0         79.9
+full model holdout   0.239                25.3         53.8         82.3
+
+Full model coefficients (log range), 95% block-bootstrap range:
+                          coef     lo     hi
+const                   -0.507 -0.664 -0.384
+log usual                0.492  0.346  0.594
+log ATR %                0.367  0.249  0.487
+NY AM ratio (log)        0.235  0.189  0.278
+London ratio (log)       0.116  0.055  0.175
+Asia ratio (log)         0.105  0.048  0.162
+prior NY PM ratio (log)  0.083  0.040  0.124
+Read: a coefficient of 0.2 on a session's log ratio means that if it was twice its usual size, the target's forecast goes up by 2^0.2 - 1 = 15%.
+
+Holdout, sessions split by forecast (x their usual range):
+                   n  forecast  actual_median  share_bigger_than_usual
+forecast small   215      0.90           0.79                    28.84
+forecast normal  214      1.06           0.99                    48.13
+forecast big     214      1.25           1.20                    68.22
+
+Lookup: London and NY AM vs their usual (thirds of dev; cut points London 0.85/1.18, NY AM 0.84/1.21) -> NY PM range as a multiple of its usual:
+                           n dev  median dev  bigger dev  n holdout  median holdout  bigger holdout
+London       NY AM                                                                                 
+below usual  below usual     269        0.85       34.94         75            0.82           30.67
+             around usual    220        0.89       41.36         68            0.90           42.65
+             above usual     215        1.05       53.49         67            1.06           58.21
+around usual below usual     247        0.86       40.89         85            0.95           44.71
+             around usual    236        0.92       42.37         69            0.95           43.48
+             above usual     222        1.08       56.76         62            1.10           62.90
+above usual  below usual     188        0.93       42.02         62            0.83           32.26
+             around usual    249        1.04       53.41         72            0.99           48.61
+             above usual     267        1.25       72.66         83            1.30           69.88
+
+Holdout by year:
+          n  MAE full %  MAE usual %  in 80% band
+year                                             
+2023  255.0        27.1         26.4         81.6
+2024  255.0        24.8         26.0         80.0
+2025  133.0        25.0         31.1         88.0

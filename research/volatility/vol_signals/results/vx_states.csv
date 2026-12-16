@@ -1,0 +1,7 @@
+state,pct_days,episodes,median_len,pct_1day,pct_5plus,pct_20plus,max_len
+VX1 > VIX (spot below front),75.44,453,4.00,28.92,46.80,13.91,104
+VX2 > VX1,83.31,164,5.50,22.56,53.66,32.32,273
+full contango: VIX < VX1 < VX2,70.42,420,4.00,28.57,46.90,14.05,104
+VIX/VX1 >= 1 (spot above front),24.56,453,2.00,45.70,16.11,1.10,68
+VX1/VX2 >= 1,16.69,165,2.00,33.33,27.27,6.67,63
+VIX/VIX3M >= 1,7.81,104,2.00,47.12,15.38,1.92,43

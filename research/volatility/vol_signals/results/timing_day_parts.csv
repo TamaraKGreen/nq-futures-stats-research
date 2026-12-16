@@ -1,0 +1,385 @@
+regime,period,what,part,share,n
+calm,dev,high_part,RTH 10:30-16,0.3597,1860
+calm,dev,high_part,Asia 18-02,0.1710,1860
+calm,dev,high_part,close 16-17,0.1505,1860
+calm,dev,high_part,RTH 1st hour,0.1376,1860
+calm,dev,high_part,London 02-08,0.1312,1860
+calm,dev,high_part,pre-NY 08-09:30,0.0500,1860
+calm,dev,low_part,RTH 10:30-16,0.3833,1860
+calm,dev,low_part,Asia 18-02,0.2280,1860
+calm,dev,low_part,RTH 1st hour,0.1651,1860
+calm,dev,low_part,London 02-08,0.1242,1860
+calm,dev,low_part,close 16-17,0.0608,1860
+calm,dev,low_part,pre-NY 08-09:30,0.0387,1860
+calm,dev,joint high|low,Asia 18-02 | Asia 18-02,0.0038,1860
+calm,dev,joint high|low,Asia 18-02 | London 02-08,0.0108,1860
+calm,dev,joint high|low,Asia 18-02 | RTH 10:30-16,0.1038,1860
+calm,dev,joint high|low,Asia 18-02 | RTH 1st hour,0.0328,1860
+calm,dev,joint high|low,Asia 18-02 | close 16-17,0.0177,1860
+calm,dev,joint high|low,Asia 18-02 | pre-NY 08-09:30,0.0022,1860
+calm,dev,joint high|low,London 02-08 | Asia 18-02,0.0070,1860
+calm,dev,joint high|low,London 02-08 | London 02-08,0.0016,1860
+calm,dev,joint high|low,London 02-08 | RTH 10:30-16,0.0860,1860
+calm,dev,joint high|low,London 02-08 | RTH 1st hour,0.0204,1860
+calm,dev,joint high|low,London 02-08 | close 16-17,0.0134,1860
+calm,dev,joint high|low,London 02-08 | pre-NY 08-09:30,0.0027,1860
+calm,dev,joint high|low,RTH 10:30-16 | Asia 18-02,0.1242,1860
+calm,dev,joint high|low,RTH 10:30-16 | London 02-08,0.0747,1860
+calm,dev,joint high|low,RTH 10:30-16 | RTH 10:30-16,0.0645,1860
+calm,dev,joint high|low,RTH 10:30-16 | RTH 1st hour,0.0651,1860
+calm,dev,joint high|low,RTH 10:30-16 | close 16-17,0.0118,1860
+calm,dev,joint high|low,RTH 10:30-16 | pre-NY 08-09:30,0.0194,1860
+calm,dev,joint high|low,RTH 1st hour | Asia 18-02,0.0306,1860
+calm,dev,joint high|low,RTH 1st hour | London 02-08,0.0081,1860
+calm,dev,joint high|low,RTH 1st hour | RTH 10:30-16,0.0817,1860
+calm,dev,joint high|low,RTH 1st hour | RTH 1st hour,0.0048,1860
+calm,dev,joint high|low,RTH 1st hour | close 16-17,0.0108,1860
+calm,dev,joint high|low,RTH 1st hour | pre-NY 08-09:30,0.0016,1860
+calm,dev,joint high|low,close 16-17 | Asia 18-02,0.0548,1860
+calm,dev,joint high|low,close 16-17 | London 02-08,0.0269,1860
+calm,dev,joint high|low,close 16-17 | RTH 10:30-16,0.0242,1860
+calm,dev,joint high|low,close 16-17 | RTH 1st hour,0.0312,1860
+calm,dev,joint high|low,close 16-17 | close 16-17,0.0022,1860
+calm,dev,joint high|low,close 16-17 | pre-NY 08-09:30,0.0113,1860
+calm,dev,joint high|low,pre-NY 08-09:30 | Asia 18-02,0.0075,1860
+calm,dev,joint high|low,pre-NY 08-09:30 | London 02-08,0.0022,1860
+calm,dev,joint high|low,pre-NY 08-09:30 | RTH 10:30-16,0.0231,1860
+calm,dev,joint high|low,pre-NY 08-09:30 | RTH 1st hour,0.0108,1860
+calm,dev,joint high|low,pre-NY 08-09:30 | close 16-17,0.0048,1860
+calm,dev,joint high|low,pre-NY 08-09:30 | pre-NY 08-09:30,0.0016,1860
+calm,oot,high_part,RTH 10:30-16,0.3716,627
+calm,oot,high_part,Asia 18-02,0.2057,627
+calm,oot,high_part,RTH 1st hour,0.1404,627
+calm,oot,high_part,London 02-08,0.1100,627
+calm,oot,high_part,close 16-17,0.1005,627
+calm,oot,high_part,pre-NY 08-09:30,0.0718,627
+calm,oot,low_part,RTH 10:30-16,0.3525,627
+calm,oot,low_part,Asia 18-02,0.2520,627
+calm,oot,low_part,RTH 1st hour,0.1356,627
+calm,oot,low_part,London 02-08,0.1292,627
+calm,oot,low_part,close 16-17,0.0766,627
+calm,oot,low_part,pre-NY 08-09:30,0.0542,627
+calm,oot,joint high|low,Asia 18-02 | Asia 18-02,0.0096,627
+calm,oot,joint high|low,Asia 18-02 | London 02-08,0.0112,627
+calm,oot,joint high|low,Asia 18-02 | RTH 10:30-16,0.1116,627
+calm,oot,joint high|low,Asia 18-02 | RTH 1st hour,0.0447,627
+calm,oot,joint high|low,Asia 18-02 | close 16-17,0.0255,627
+calm,oot,joint high|low,Asia 18-02 | pre-NY 08-09:30,0.0032,627
+calm,oot,joint high|low,London 02-08 | Asia 18-02,0.0112,627
+calm,oot,joint high|low,London 02-08 | London 02-08,0.0000,627
+calm,oot,joint high|low,London 02-08 | RTH 10:30-16,0.0654,627
+calm,oot,joint high|low,London 02-08 | RTH 1st hour,0.0112,627
+calm,oot,joint high|low,London 02-08 | close 16-17,0.0175,627
+calm,oot,joint high|low,London 02-08 | pre-NY 08-09:30,0.0048,627
+calm,oot,joint high|low,RTH 10:30-16 | Asia 18-02,0.1340,627
+calm,oot,joint high|low,RTH 10:30-16 | London 02-08,0.0877,627
+calm,oot,joint high|low,RTH 10:30-16 | RTH 10:30-16,0.0542,627
+calm,oot,joint high|low,RTH 10:30-16 | RTH 1st hour,0.0478,627
+calm,oot,joint high|low,RTH 10:30-16 | close 16-17,0.0112,627
+calm,oot,joint high|low,RTH 10:30-16 | pre-NY 08-09:30,0.0367,627
+calm,oot,joint high|low,RTH 1st hour | Asia 18-02,0.0447,627
+calm,oot,joint high|low,RTH 1st hour | London 02-08,0.0112,627
+calm,oot,joint high|low,RTH 1st hour | RTH 10:30-16,0.0638,627
+calm,oot,joint high|low,RTH 1st hour | RTH 1st hour,0.0112,627
+calm,oot,joint high|low,RTH 1st hour | close 16-17,0.0080,627
+calm,oot,joint high|low,RTH 1st hour | pre-NY 08-09:30,0.0016,627
+calm,oot,joint high|low,close 16-17 | Asia 18-02,0.0463,627
+calm,oot,joint high|low,close 16-17 | London 02-08,0.0191,627
+calm,oot,joint high|low,close 16-17 | RTH 10:30-16,0.0096,627
+calm,oot,joint high|low,close 16-17 | RTH 1st hour,0.0144,627
+calm,oot,joint high|low,close 16-17 | close 16-17,0.0048,627
+calm,oot,joint high|low,close 16-17 | pre-NY 08-09:30,0.0064,627
+calm,oot,joint high|low,pre-NY 08-09:30 | Asia 18-02,0.0064,627
+calm,oot,joint high|low,pre-NY 08-09:30 | London 02-08,0.0000,627
+calm,oot,joint high|low,pre-NY 08-09:30 | RTH 10:30-16,0.0478,627
+calm,oot,joint high|low,pre-NY 08-09:30 | RTH 1st hour,0.0064,627
+calm,oot,joint high|low,pre-NY 08-09:30 | close 16-17,0.0096,627
+calm,oot,joint high|low,pre-NY 08-09:30 | pre-NY 08-09:30,0.0016,627
+normal,dev,high_part,RTH 10:30-16,0.3771,1050
+normal,dev,high_part,Asia 18-02,0.1705,1050
+normal,dev,high_part,close 16-17,0.1419,1050
+normal,dev,high_part,London 02-08,0.1295,1050
+normal,dev,high_part,RTH 1st hour,0.1267,1050
+normal,dev,high_part,pre-NY 08-09:30,0.0543,1050
+normal,dev,low_part,RTH 10:30-16,0.3295,1050
+normal,dev,low_part,Asia 18-02,0.2714,1050
+normal,dev,low_part,RTH 1st hour,0.1371,1050
+normal,dev,low_part,London 02-08,0.1133,1050
+normal,dev,low_part,close 16-17,0.1010,1050
+normal,dev,low_part,pre-NY 08-09:30,0.0476,1050
+normal,dev,joint high|low,Asia 18-02 | Asia 18-02,0.0057,1050
+normal,dev,joint high|low,Asia 18-02 | London 02-08,0.0067,1050
+normal,dev,joint high|low,Asia 18-02 | RTH 10:30-16,0.0905,1050
+normal,dev,joint high|low,Asia 18-02 | RTH 1st hour,0.0286,1050
+normal,dev,joint high|low,Asia 18-02 | close 16-17,0.0324,1050
+normal,dev,joint high|low,Asia 18-02 | pre-NY 08-09:30,0.0067,1050
+normal,dev,joint high|low,London 02-08 | Asia 18-02,0.0171,1050
+normal,dev,joint high|low,London 02-08 | London 02-08,0.0010,1050
+normal,dev,joint high|low,London 02-08 | RTH 10:30-16,0.0705,1050
+normal,dev,joint high|low,London 02-08 | RTH 1st hour,0.0143,1050
+normal,dev,joint high|low,London 02-08 | close 16-17,0.0248,1050
+normal,dev,joint high|low,London 02-08 | pre-NY 08-09:30,0.0019,1050
+normal,dev,joint high|low,RTH 10:30-16 | Asia 18-02,0.1610,1050
+normal,dev,joint high|low,RTH 10:30-16 | London 02-08,0.0619,1050
+normal,dev,joint high|low,RTH 10:30-16 | RTH 10:30-16,0.0562,1050
+normal,dev,joint high|low,RTH 10:30-16 | RTH 1st hour,0.0552,1050
+normal,dev,joint high|low,RTH 10:30-16 | close 16-17,0.0190,1050
+normal,dev,joint high|low,RTH 10:30-16 | pre-NY 08-09:30,0.0238,1050
+normal,dev,joint high|low,RTH 1st hour | Asia 18-02,0.0276,1050
+normal,dev,joint high|low,RTH 1st hour | London 02-08,0.0086,1050
+normal,dev,joint high|low,RTH 1st hour | RTH 10:30-16,0.0657,1050
+normal,dev,joint high|low,RTH 1st hour | RTH 1st hour,0.0057,1050
+normal,dev,joint high|low,RTH 1st hour | close 16-17,0.0152,1050
+normal,dev,joint high|low,RTH 1st hour | pre-NY 08-09:30,0.0038,1050
+normal,dev,joint high|low,close 16-17 | Asia 18-02,0.0543,1050
+normal,dev,joint high|low,close 16-17 | London 02-08,0.0324,1050
+normal,dev,joint high|low,close 16-17 | RTH 10:30-16,0.0162,1050
+normal,dev,joint high|low,close 16-17 | RTH 1st hour,0.0295,1050
+normal,dev,joint high|low,close 16-17 | close 16-17,0.0000,1050
+normal,dev,joint high|low,close 16-17 | pre-NY 08-09:30,0.0095,1050
+normal,dev,joint high|low,pre-NY 08-09:30 | Asia 18-02,0.0057,1050
+normal,dev,joint high|low,pre-NY 08-09:30 | London 02-08,0.0029,1050
+normal,dev,joint high|low,pre-NY 08-09:30 | RTH 10:30-16,0.0305,1050
+normal,dev,joint high|low,pre-NY 08-09:30 | RTH 1st hour,0.0038,1050
+normal,dev,joint high|low,pre-NY 08-09:30 | close 16-17,0.0095,1050
+normal,dev,joint high|low,pre-NY 08-09:30 | pre-NY 08-09:30,0.0019,1050
+normal,oot,high_part,RTH 10:30-16,0.4431,325
+normal,oot,high_part,Asia 18-02,0.1723,325
+normal,oot,high_part,close 16-17,0.1108,325
+normal,oot,high_part,RTH 1st hour,0.1108,325
+normal,oot,high_part,London 02-08,0.1015,325
+normal,oot,high_part,pre-NY 08-09:30,0.0615,325
+normal,oot,low_part,RTH 10:30-16,0.3138,325
+normal,oot,low_part,Asia 18-02,0.2308,325
+normal,oot,low_part,RTH 1st hour,0.1508,325
+normal,oot,low_part,London 02-08,0.1354,325
+normal,oot,low_part,close 16-17,0.0923,325
+normal,oot,low_part,pre-NY 08-09:30,0.0769,325
+normal,oot,joint high|low,Asia 18-02 | Asia 18-02,0.0031,325
+normal,oot,joint high|low,Asia 18-02 | London 02-08,0.0123,325
+normal,oot,joint high|low,Asia 18-02 | RTH 10:30-16,0.0831,325
+normal,oot,joint high|low,Asia 18-02 | RTH 1st hour,0.0308,325
+normal,oot,joint high|low,Asia 18-02 | close 16-17,0.0369,325
+normal,oot,joint high|low,Asia 18-02 | pre-NY 08-09:30,0.0062,325
+normal,oot,joint high|low,London 02-08 | Asia 18-02,0.0031,325
+normal,oot,joint high|low,London 02-08 | London 02-08,0.0031,325
+normal,oot,joint high|low,London 02-08 | RTH 10:30-16,0.0708,325
+normal,oot,joint high|low,London 02-08 | RTH 1st hour,0.0062,325
+normal,oot,joint high|low,London 02-08 | close 16-17,0.0154,325
+normal,oot,joint high|low,London 02-08 | pre-NY 08-09:30,0.0031,325
+normal,oot,joint high|low,RTH 10:30-16 | Asia 18-02,0.1446,325
+normal,oot,joint high|low,RTH 10:30-16 | London 02-08,0.0954,325
+normal,oot,joint high|low,RTH 10:30-16 | RTH 10:30-16,0.0400,325
+normal,oot,joint high|low,RTH 10:30-16 | RTH 1st hour,0.0954,325
+normal,oot,joint high|low,RTH 10:30-16 | close 16-17,0.0215,325
+normal,oot,joint high|low,RTH 10:30-16 | pre-NY 08-09:30,0.0462,325
+normal,oot,joint high|low,RTH 1st hour | Asia 18-02,0.0277,325
+normal,oot,joint high|low,RTH 1st hour | London 02-08,0.0123,325
+normal,oot,joint high|low,RTH 1st hour | RTH 10:30-16,0.0554,325
+normal,oot,joint high|low,RTH 1st hour | RTH 1st hour,0.0000,325
+normal,oot,joint high|low,RTH 1st hour | close 16-17,0.0123,325
+normal,oot,joint high|low,RTH 1st hour | pre-NY 08-09:30,0.0031,325
+normal,oot,joint high|low,close 16-17 | Asia 18-02,0.0400,325
+normal,oot,joint high|low,close 16-17 | London 02-08,0.0123,325
+normal,oot,joint high|low,close 16-17 | RTH 10:30-16,0.0308,325
+normal,oot,joint high|low,close 16-17 | RTH 1st hour,0.0123,325
+normal,oot,joint high|low,close 16-17 | close 16-17,0.0031,325
+normal,oot,joint high|low,close 16-17 | pre-NY 08-09:30,0.0123,325
+normal,oot,joint high|low,pre-NY 08-09:30 | Asia 18-02,0.0123,325
+normal,oot,joint high|low,pre-NY 08-09:30 | London 02-08,0.0000,325
+normal,oot,joint high|low,pre-NY 08-09:30 | RTH 10:30-16,0.0338,325
+normal,oot,joint high|low,pre-NY 08-09:30 | RTH 1st hour,0.0062,325
+normal,oot,joint high|low,pre-NY 08-09:30 | close 16-17,0.0031,325
+normal,oot,joint high|low,pre-NY 08-09:30 | pre-NY 08-09:30,0.0062,325
+stressed,dev,high_part,RTH 10:30-16,0.4213,254
+stressed,dev,high_part,close 16-17,0.1535,254
+stressed,dev,high_part,Asia 18-02,0.1496,254
+stressed,dev,high_part,RTH 1st hour,0.1220,254
+stressed,dev,high_part,London 02-08,0.1024,254
+stressed,dev,high_part,pre-NY 08-09:30,0.0512,254
+stressed,dev,low_part,RTH 10:30-16,0.3307,254
+stressed,dev,low_part,Asia 18-02,0.3228,254
+stressed,dev,low_part,RTH 1st hour,0.1142,254
+stressed,dev,low_part,London 02-08,0.0945,254
+stressed,dev,low_part,close 16-17,0.0945,254
+stressed,dev,low_part,pre-NY 08-09:30,0.0433,254
+stressed,dev,joint high|low,Asia 18-02 | Asia 18-02,0.0039,254
+stressed,dev,joint high|low,Asia 18-02 | London 02-08,0.0039,254
+stressed,dev,joint high|low,Asia 18-02 | RTH 10:30-16,0.0787,254
+stressed,dev,joint high|low,Asia 18-02 | RTH 1st hour,0.0236,254
+stressed,dev,joint high|low,Asia 18-02 | close 16-17,0.0354,254
+stressed,dev,joint high|low,Asia 18-02 | pre-NY 08-09:30,0.0039,254
+stressed,dev,joint high|low,London 02-08 | Asia 18-02,0.0079,254
+stressed,dev,joint high|low,London 02-08 | London 02-08,0.0000,254
+stressed,dev,joint high|low,London 02-08 | RTH 10:30-16,0.0669,254
+stressed,dev,joint high|low,London 02-08 | RTH 1st hour,0.0118,254
+stressed,dev,joint high|low,London 02-08 | close 16-17,0.0157,254
+stressed,dev,joint high|low,London 02-08 | pre-NY 08-09:30,0.0000,254
+stressed,dev,joint high|low,RTH 10:30-16 | Asia 18-02,0.1811,254
+stressed,dev,joint high|low,RTH 10:30-16 | London 02-08,0.0709,254
+stressed,dev,joint high|low,RTH 10:30-16 | RTH 10:30-16,0.0591,254
+stressed,dev,joint high|low,RTH 10:30-16 | RTH 1st hour,0.0669,254
+stressed,dev,joint high|low,RTH 10:30-16 | close 16-17,0.0197,254
+stressed,dev,joint high|low,RTH 10:30-16 | pre-NY 08-09:30,0.0236,254
+stressed,dev,joint high|low,RTH 1st hour | Asia 18-02,0.0118,254
+stressed,dev,joint high|low,RTH 1st hour | London 02-08,0.0039,254
+stressed,dev,joint high|low,RTH 1st hour | RTH 10:30-16,0.0827,254
+stressed,dev,joint high|low,RTH 1st hour | RTH 1st hour,0.0039,254
+stressed,dev,joint high|low,RTH 1st hour | close 16-17,0.0157,254
+stressed,dev,joint high|low,RTH 1st hour | pre-NY 08-09:30,0.0039,254
+stressed,dev,joint high|low,close 16-17 | Asia 18-02,0.1063,254
+stressed,dev,joint high|low,close 16-17 | London 02-08,0.0118,254
+stressed,dev,joint high|low,close 16-17 | RTH 10:30-16,0.0157,254
+stressed,dev,joint high|low,close 16-17 | RTH 1st hour,0.0079,254
+stressed,dev,joint high|low,close 16-17 | close 16-17,0.0000,254
+stressed,dev,joint high|low,close 16-17 | pre-NY 08-09:30,0.0118,254
+stressed,dev,joint high|low,pre-NY 08-09:30 | Asia 18-02,0.0118,254
+stressed,dev,joint high|low,pre-NY 08-09:30 | London 02-08,0.0039,254
+stressed,dev,joint high|low,pre-NY 08-09:30 | RTH 10:30-16,0.0276,254
+stressed,dev,joint high|low,pre-NY 08-09:30 | RTH 1st hour,0.0000,254
+stressed,dev,joint high|low,pre-NY 08-09:30 | close 16-17,0.0079,254
+stressed,dev,joint high|low,pre-NY 08-09:30 | pre-NY 08-09:30,0.0000,254
+stressed,oot,high_part,RTH 10:30-16,0.3636,55
+stressed,oot,high_part,Asia 18-02,0.2000,55
+stressed,oot,high_part,RTH 1st hour,0.1818,55
+stressed,oot,high_part,close 16-17,0.1091,55
+stressed,oot,high_part,pre-NY 08-09:30,0.0727,55
+stressed,oot,high_part,London 02-08,0.0727,55
+stressed,oot,low_part,Asia 18-02,0.4182,55
+stressed,oot,low_part,RTH 10:30-16,0.2909,55
+stressed,oot,low_part,close 16-17,0.1091,55
+stressed,oot,low_part,London 02-08,0.0909,55
+stressed,oot,low_part,RTH 1st hour,0.0727,55
+stressed,oot,low_part,pre-NY 08-09:30,0.0182,55
+stressed,oot,joint high|low,Asia 18-02 | Asia 18-02,0.0182,55
+stressed,oot,joint high|low,Asia 18-02 | London 02-08,0.0000,55
+stressed,oot,joint high|low,Asia 18-02 | RTH 10:30-16,0.1455,55
+stressed,oot,joint high|low,Asia 18-02 | RTH 1st hour,0.0000,55
+stressed,oot,joint high|low,Asia 18-02 | close 16-17,0.0364,55
+stressed,oot,joint high|low,Asia 18-02 | pre-NY 08-09:30,0.0000,55
+stressed,oot,joint high|low,London 02-08 | Asia 18-02,0.0000,55
+stressed,oot,joint high|low,London 02-08 | London 02-08,0.0000,55
+stressed,oot,joint high|low,London 02-08 | RTH 10:30-16,0.0545,55
+stressed,oot,joint high|low,London 02-08 | RTH 1st hour,0.0000,55
+stressed,oot,joint high|low,London 02-08 | close 16-17,0.0182,55
+stressed,oot,joint high|low,London 02-08 | pre-NY 08-09:30,0.0000,55
+stressed,oot,joint high|low,RTH 10:30-16 | Asia 18-02,0.2182,55
+stressed,oot,joint high|low,RTH 10:30-16 | London 02-08,0.0545,55
+stressed,oot,joint high|low,RTH 10:30-16 | RTH 10:30-16,0.0364,55
+stressed,oot,joint high|low,RTH 10:30-16 | RTH 1st hour,0.0545,55
+stressed,oot,joint high|low,RTH 10:30-16 | close 16-17,0.0000,55
+stressed,oot,joint high|low,RTH 10:30-16 | pre-NY 08-09:30,0.0000,55
+stressed,oot,joint high|low,RTH 1st hour | Asia 18-02,0.1091,55
+stressed,oot,joint high|low,RTH 1st hour | London 02-08,0.0000,55
+stressed,oot,joint high|low,RTH 1st hour | RTH 10:30-16,0.0182,55
+stressed,oot,joint high|low,RTH 1st hour | RTH 1st hour,0.0000,55
+stressed,oot,joint high|low,RTH 1st hour | close 16-17,0.0545,55
+stressed,oot,joint high|low,RTH 1st hour | pre-NY 08-09:30,0.0000,55
+stressed,oot,joint high|low,close 16-17 | Asia 18-02,0.0545,55
+stressed,oot,joint high|low,close 16-17 | London 02-08,0.0182,55
+stressed,oot,joint high|low,close 16-17 | RTH 10:30-16,0.0000,55
+stressed,oot,joint high|low,close 16-17 | RTH 1st hour,0.0182,55
+stressed,oot,joint high|low,close 16-17 | close 16-17,0.0000,55
+stressed,oot,joint high|low,close 16-17 | pre-NY 08-09:30,0.0182,55
+stressed,oot,joint high|low,pre-NY 08-09:30 | Asia 18-02,0.0182,55
+stressed,oot,joint high|low,pre-NY 08-09:30 | London 02-08,0.0182,55
+stressed,oot,joint high|low,pre-NY 08-09:30 | RTH 10:30-16,0.0364,55
+stressed,oot,joint high|low,pre-NY 08-09:30 | RTH 1st hour,0.0000,55
+stressed,oot,joint high|low,pre-NY 08-09:30 | close 16-17,0.0000,55
+stressed,oot,joint high|low,pre-NY 08-09:30 | pre-NY 08-09:30,0.0000,55
+all,dev,high_part,RTH 10:30-16,0.3704,3164
+all,dev,high_part,Asia 18-02,0.1691,3164
+all,dev,high_part,close 16-17,0.1479,3164
+all,dev,high_part,RTH 1st hour,0.1327,3164
+all,dev,high_part,London 02-08,0.1283,3164
+all,dev,high_part,pre-NY 08-09:30,0.0515,3164
+all,dev,low_part,RTH 10:30-16,0.3613,3164
+all,dev,low_part,Asia 18-02,0.2500,3164
+all,dev,low_part,RTH 1st hour,0.1517,3164
+all,dev,low_part,London 02-08,0.1182,3164
+all,dev,low_part,close 16-17,0.0768,3164
+all,dev,low_part,pre-NY 08-09:30,0.0420,3164
+all,dev,joint high|low,Asia 18-02 | Asia 18-02,0.0044,3164
+all,dev,joint high|low,Asia 18-02 | London 02-08,0.0088,3164
+all,dev,joint high|low,Asia 18-02 | RTH 10:30-16,0.0973,3164
+all,dev,joint high|low,Asia 18-02 | RTH 1st hour,0.0307,3164
+all,dev,joint high|low,Asia 18-02 | close 16-17,0.0240,3164
+all,dev,joint high|low,Asia 18-02 | pre-NY 08-09:30,0.0038,3164
+all,dev,joint high|low,London 02-08 | Asia 18-02,0.0104,3164
+all,dev,joint high|low,London 02-08 | London 02-08,0.0013,3164
+all,dev,joint high|low,London 02-08 | RTH 10:30-16,0.0793,3164
+all,dev,joint high|low,London 02-08 | RTH 1st hour,0.0177,3164
+all,dev,joint high|low,London 02-08 | close 16-17,0.0174,3164
+all,dev,joint high|low,London 02-08 | pre-NY 08-09:30,0.0022,3164
+all,dev,joint high|low,RTH 10:30-16 | Asia 18-02,0.1410,3164
+all,dev,joint high|low,RTH 10:30-16 | London 02-08,0.0702,3164
+all,dev,joint high|low,RTH 10:30-16 | RTH 10:30-16,0.0613,3164
+all,dev,joint high|low,RTH 10:30-16 | RTH 1st hour,0.0619,3164
+all,dev,joint high|low,RTH 10:30-16 | close 16-17,0.0149,3164
+all,dev,joint high|low,RTH 10:30-16 | pre-NY 08-09:30,0.0212,3164
+all,dev,joint high|low,RTH 1st hour | Asia 18-02,0.0281,3164
+all,dev,joint high|low,RTH 1st hour | London 02-08,0.0079,3164
+all,dev,joint high|low,RTH 1st hour | RTH 10:30-16,0.0765,3164
+all,dev,joint high|low,RTH 1st hour | RTH 1st hour,0.0051,3164
+all,dev,joint high|low,RTH 1st hour | close 16-17,0.0126,3164
+all,dev,joint high|low,RTH 1st hour | pre-NY 08-09:30,0.0025,3164
+all,dev,joint high|low,close 16-17 | Asia 18-02,0.0588,3164
+all,dev,joint high|low,close 16-17 | London 02-08,0.0275,3164
+all,dev,joint high|low,close 16-17 | RTH 10:30-16,0.0209,3164
+all,dev,joint high|low,close 16-17 | RTH 1st hour,0.0288,3164
+all,dev,joint high|low,close 16-17 | close 16-17,0.0013,3164
+all,dev,joint high|low,close 16-17 | pre-NY 08-09:30,0.0107,3164
+all,dev,joint high|low,pre-NY 08-09:30 | Asia 18-02,0.0073,3164
+all,dev,joint high|low,pre-NY 08-09:30 | London 02-08,0.0025,3164
+all,dev,joint high|low,pre-NY 08-09:30 | RTH 10:30-16,0.0259,3164
+all,dev,joint high|low,pre-NY 08-09:30 | RTH 1st hour,0.0076,3164
+all,dev,joint high|low,pre-NY 08-09:30 | close 16-17,0.0066,3164
+all,dev,joint high|low,pre-NY 08-09:30 | pre-NY 08-09:30,0.0016,3164
+all,oot,high_part,RTH 10:30-16,0.3942,1007
+all,oot,high_part,Asia 18-02,0.1946,1007
+all,oot,high_part,RTH 1st hour,0.1331,1007
+all,oot,high_part,London 02-08,0.1053,1007
+all,oot,high_part,close 16-17,0.1043,1007
+all,oot,high_part,pre-NY 08-09:30,0.0685,1007
+all,oot,low_part,RTH 10:30-16,0.3366,1007
+all,oot,low_part,Asia 18-02,0.2542,1007
+all,oot,low_part,RTH 1st hour,0.1370,1007
+all,oot,low_part,London 02-08,0.1291,1007
+all,oot,low_part,close 16-17,0.0834,1007
+all,oot,low_part,pre-NY 08-09:30,0.0596,1007
+all,oot,joint high|low,Asia 18-02 | Asia 18-02,0.0079,1007
+all,oot,joint high|low,Asia 18-02 | London 02-08,0.0109,1007
+all,oot,joint high|low,Asia 18-02 | RTH 10:30-16,0.1043,1007
+all,oot,joint high|low,Asia 18-02 | RTH 1st hour,0.0377,1007
+all,oot,joint high|low,Asia 18-02 | close 16-17,0.0298,1007
+all,oot,joint high|low,Asia 18-02 | pre-NY 08-09:30,0.0040,1007
+all,oot,joint high|low,London 02-08 | Asia 18-02,0.0079,1007
+all,oot,joint high|low,London 02-08 | London 02-08,0.0010,1007
+all,oot,joint high|low,London 02-08 | RTH 10:30-16,0.0665,1007
+all,oot,joint high|low,London 02-08 | RTH 1st hour,0.0089,1007
+all,oot,joint high|low,London 02-08 | close 16-17,0.0169,1007
+all,oot,joint high|low,London 02-08 | pre-NY 08-09:30,0.0040,1007
+all,oot,joint high|low,RTH 10:30-16 | Asia 18-02,0.1420,1007
+all,oot,joint high|low,RTH 10:30-16 | London 02-08,0.0884,1007
+all,oot,joint high|low,RTH 10:30-16 | RTH 10:30-16,0.0487,1007
+all,oot,joint high|low,RTH 10:30-16 | RTH 1st hour,0.0636,1007
+all,oot,joint high|low,RTH 10:30-16 | close 16-17,0.0139,1007
+all,oot,joint high|low,RTH 10:30-16 | pre-NY 08-09:30,0.0377,1007
+all,oot,joint high|low,RTH 1st hour | Asia 18-02,0.0427,1007
+all,oot,joint high|low,RTH 1st hour | London 02-08,0.0109,1007
+all,oot,joint high|low,RTH 1st hour | RTH 10:30-16,0.0586,1007
+all,oot,joint high|low,RTH 1st hour | RTH 1st hour,0.0070,1007
+all,oot,joint high|low,RTH 1st hour | close 16-17,0.0119,1007
+all,oot,joint high|low,RTH 1st hour | pre-NY 08-09:30,0.0020,1007
+all,oot,joint high|low,close 16-17 | Asia 18-02,0.0447,1007
+all,oot,joint high|low,close 16-17 | London 02-08,0.0169,1007
+all,oot,joint high|low,close 16-17 | RTH 10:30-16,0.0159,1007
+all,oot,joint high|low,close 16-17 | RTH 1st hour,0.0139,1007
+all,oot,joint high|low,close 16-17 | close 16-17,0.0040,1007
+all,oot,joint high|low,close 16-17 | pre-NY 08-09:30,0.0089,1007
+all,oot,joint high|low,pre-NY 08-09:30 | Asia 18-02,0.0089,1007
+all,oot,joint high|low,pre-NY 08-09:30 | London 02-08,0.0010,1007
+all,oot,joint high|low,pre-NY 08-09:30 | RTH 10:30-16,0.0427,1007
+all,oot,joint high|low,pre-NY 08-09:30 | RTH 1st hour,0.0060,1007
+all,oot,joint high|low,pre-NY 08-09:30 | close 16-17,0.0070,1007
+all,oot,joint high|low,pre-NY 08-09:30 | pre-NY 08-09:30,0.0030,1007

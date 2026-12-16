@@ -1,0 +1,62 @@
+
+The most common intraday SHAPES of each session (Asia 19-02, London 02-08, NY AM 08-12, NY PM 12-17). NQ.
+
+    python3 research/stats/session_patterns.py [--k 6] [--symbol nq|es|gc]   (es / gc write files ending _es / _gc)
+
+Path   each session's closes, scaled to its own range: 0 = session low, 1 = session high (so size is removed and only
+       the shape is left), sampled at 24 equal time steps (the opening price is step 0).
+Groups k-means (k = 6, 20 restarts) on dev sessions (to 2022). Holdout sessions (2023 -> 2025-07-09) and 20,000
+       random-walk paths (no direction, the session's real intraday volatility pattern, as in session_timing.py) are
+       each put in the nearest group, so every group has: share in dev, share in holdout, share in a random walk.
+       share / RW share > 1 = the shape is more common than chance.
+Output research/output/session_patterns.json (feeds the pattern page), session_patterns.txt, and
+       session_pattern_labels.csv (the shape of every session, used by session_sequences.py; OOT sessions, after
+       2025-07-09, are labelled with the same dev groups but used only by session_oot_check.py).
+Size   range in % of the session open, (high - low) / open x 100: mean, median and spread per session and per shape;
+       plus the ATR size third (small / normal / big, from session_profiles.py: range / ATR14 against the same
+       session's last 250 values) for each shape.
+
+
+Asia range % of price - dev: mean 0.43 median 0.32 (25-75%: 0.20-0.49); holdout: mean 0.33 median 0.26; ATR thirds (dev median): small 0.20, normal 0.30, big 0.48
+  median by year: 2011:0.41 2012:0.34 2013:0.26 2014:0.21 2015:0.26 2016:0.31 2017:0.17 2018:0.34 2019:0.34 2020:0.66 2021:0.33 2022:0.54 2023:0.25 2024:0.22 2025:0.41
+
+Asia  (dev n=2846, holdout n=651)
+  Early low, rally, hold       : dev 24.1%  hold 24.0%  RW 19.8%  x1.22  bull 97%  range % med 0.36 mean 0.46  big/small 41/24%  high@265m low@24m  path 0.17 0.25 0.43 0.61 0.71 0.76 0.77 0.77 0.77 0.77
+  Early high, sell-off, base   : dev 19.4%  hold 15.5%  RW 20.5%  x0.94  bull 8%  range % med 0.33 mean 0.47  big/small 35/28%  high@26m low@208m  path 0.83 0.77 0.55 0.37 0.29 0.27 0.27 0.31 0.34 0.34
+  Flat start, then late sell-off : dev 15.0%  hold 16.3%  RW 18.3%  x0.82  bull 3%  range % med 0.36 mean 0.52  big/small 41/23%  high@68m low@357m  path 0.79 0.77 0.78 0.71 0.57 0.42 0.33 0.28 0.23 0.23
+  Sell-off, then recover       : dev 14.3%  hold 16.6%  RW 11.1%  x1.29  bull 45%  range % med 0.26 mean 0.34  big/small 18/49%  high@126m low@131m  path 0.67 0.62 0.43 0.37 0.49 0.58 0.64 0.68 0.67 0.67
+  Rally, then fade             : dev 13.7%  hold 14.0%  RW 14.5%  x0.95  bull 58%  range % med 0.25 mean 0.30  big/small 13/49%  high@144m low@66m  path 0.31 0.38 0.55 0.67 0.59 0.53 0.44 0.40 0.39 0.39
+  Flat start, then late rally  : dev 13.5%  hold 13.7%  RW 15.8%  x0.85  bull 96%  range % med 0.32 mean 0.45  big/small 33/31%  high@381m low@62m  path 0.23 0.23 0.25 0.29 0.36 0.46 0.60 0.72 0.83 0.83
+
+London range % of price - dev: mean 0.55 median 0.43 (25-75%: 0.29-0.67); holdout: mean 0.46 median 0.38; ATR thirds (dev median): small 0.28, normal 0.40, big 0.65
+  median by year: 2011:0.85 2012:0.51 2013:0.35 2014:0.33 2015:0.48 2016:0.41 2017:0.22 2018:0.42 2019:0.37 2020:0.77 2021:0.40 2022:0.76 2023:0.39 2024:0.32 2025:0.50
+
+London  (dev n=2845, holdout n=651)
+  Early low, rally, hold       : dev 24.3%  hold 25.0%  RW 19.7%  x1.23  bull 95%  range % med 0.46 mean 0.59  big/small 36/27%  high@256m low@33m  path 0.18 0.22 0.37 0.55 0.70 0.75 0.77 0.77 0.77 0.77
+  Early high, sell-off, base   : dev 18.5%  hold 19.0%  RW 23.3%  x0.79  bull 8%  range % med 0.51 mean 0.62  big/small 40/27%  high@32m low@237m  path 0.85 0.80 0.67 0.50 0.33 0.27 0.26 0.32 0.33 0.33
+  Flat start, then late rally  : dev 16.1%  hold 14.3%  RW 15.8%  x1.02  bull 96%  range % med 0.40 mean 0.51  big/small 31/33%  high@321m low@73m  path 0.25 0.26 0.28 0.30 0.33 0.44 0.57 0.74 0.81 0.81
+  Sell-off, then recover       : dev 14.6%  hold 15.5%  RW 12.9%  x1.13  bull 38%  range % med 0.37 mean 0.43  big/small 15/50%  high@68m low@138m  path 0.72 0.65 0.44 0.34 0.37 0.46 0.56 0.65 0.65 0.65
+  Rally, then fade             : dev 13.8%  hold 13.1%  RW 14.6%  x0.95  bull 55%  range % med 0.35 mean 0.44  big/small 13/51%  high@133m low@134m  path 0.30 0.38 0.58 0.67 0.65 0.58 0.47 0.42 0.39 0.39
+  Flat start, then late sell-off : dev 12.7%  hold 13.1%  RW 13.7%  x0.93  bull 3%  range % med 0.50 mean 0.65  big/small 49/22%  high@80m low@330m  path 0.78 0.77 0.77 0.74 0.69 0.59 0.43 0.31 0.21 0.21
+
+NY AM range % of price - dev: mean 0.81 median 0.66 (25-75%: 0.45-0.99); holdout: mean 0.81 median 0.70; ATR thirds (dev median): small 0.43, normal 0.65, big 0.94
+  median by year: 2011:0.97 2012:0.72 2013:0.59 2014:0.57 2015:0.69 2016:0.58 2017:0.38 2018:0.69 2019:0.59 2020:0.91 2021:0.64 2022:1.22 2023:0.73 2024:0.62 2025:0.90
+
+NY AM  (dev n=2849, holdout n=649)
+  Early low, rally, hold       : dev 21.3%  hold 22.7%  RW 17.7%  x1.21  bull 98%  range % med 0.69 mean 0.85  big/small 36/26%  high@186m low@31m  path 0.15 0.17 0.21 0.26 0.59 0.72 0.79 0.81 0.84 0.84
+  Early high, sell-off, base   : dev 20.1%  hold 21.7%  RW 24.7%  x0.82  bull 2%  range % med 0.79 mean 0.91  big/small 43/20%  high@39m low@179m  path 0.85 0.82 0.80 0.77 0.51 0.34 0.26 0.27 0.29 0.29
+  Sell-off, then recover       : dev 16.4%  hold 14.2%  RW 13.0%  x1.26  bull 46%  range % med 0.56 mean 0.71  big/small 19/45%  high@93m low@125m  path 0.71 0.71 0.63 0.58 0.36 0.41 0.55 0.66 0.71 0.71
+  Flat start, then late rally  : dev 16.3%  hold 16.0%  RW 17.1%  x0.95  bull 98%  range % med 0.64 mean 0.77  big/small 26/37%  high@213m low@94m  path 0.28 0.29 0.30 0.29 0.34 0.45 0.62 0.78 0.86 0.86
+  Rally, then fade             : dev 13.4%  hold 14.9%  RW 16.6%  x0.81  bull 48%  range % med 0.51 mean 0.64  big/small 15/46%  high@126m low@140m  path 0.39 0.38 0.42 0.46 0.68 0.69 0.49 0.40 0.37 0.37
+  Flat start, then late sell-off : dev 12.5%  hold 10.5%  RW 10.9%  x1.14  bull 2%  range % med 0.82 mean 0.97  big/small 49/20%  high@93m low@221m  path 0.78 0.78 0.77 0.78 0.74 0.65 0.46 0.31 0.19 0.19
+
+NY PM range % of price - dev: mean 0.78 median 0.60 (25-75%: 0.39-0.95); holdout: mean 0.80 median 0.66; ATR thirds (dev median): small 0.36, normal 0.57, big 0.97
+  median by year: 2011:0.62 2012:0.62 2013:0.50 2014:0.48 2015:0.62 2016:0.53 2017:0.32 2018:0.68 2019:0.50 2020:0.93 2021:0.53 2022:1.19 2023:0.69 2024:0.59 2025:0.80
+
+NY PM  (dev n=2758, holdout n=624)
+  Early low, rally, hold       : dev 21.6%  hold 27.4%  RW 16.9%  x1.28  bull 97%  range % med 0.60 mean 0.72  big/small 34/28%  high@225m low@14m  path 0.17 0.28 0.40 0.51 0.64 0.71 0.76 0.80 0.81 0.81
+  Flat start, then late rally  : dev 17.6%  hold 13.1%  RW 18.3%  x0.96  bull 98%  range % med 0.60 mean 0.83  big/small 31/34%  high@243m low@64m  path 0.24 0.26 0.26 0.28 0.34 0.46 0.64 0.84 0.89 0.89
+  Rally, then fade             : dev 16.8%  hold 15.1%  RW 15.8%  x1.06  bull 47%  range % med 0.44 mean 0.58  big/small 14/50%  high@165m low@77m  path 0.36 0.39 0.48 0.59 0.66 0.68 0.57 0.36 0.34 0.34
+  Sell-off, then recover       : dev 15.3%  hold 14.6%  RW 12.1%  x1.26  bull 58%  range % med 0.49 mean 0.64  big/small 20/42%  high@90m low@152m  path 0.69 0.67 0.61 0.50 0.40 0.40 0.54 0.73 0.75 0.75
+  Flat start, then late sell-off : dev 15.0%  hold 12.8%  RW 16.2%  x0.93  bull 2%  range % med 0.82 mean 1.04  big/small 51/15%  high@70m low@240m  path 0.79 0.78 0.81 0.80 0.70 0.56 0.35 0.19 0.16 0.16
+  Early high, sell-off, base   : dev 13.7%  hold 17.0%  RW 20.7%  x0.66  bull 3%  range % med 0.74 mean 0.94  big/small 45/20%  high@9m low@206m  path 0.88 0.77 0.65 0.49 0.38 0.34 0.33 0.29 0.30 0.30

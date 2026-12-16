@@ -1,0 +1,51 @@
+section,what,dev n,dev excess,dev 95% CI,hold n,hold excess,OOT n,OOT,ES,ES hold,GC,GC hold,uses shape,trend .50,trend .70,wick .67,wick .80,inside/expansion first,rule4,rule5,rule6,final
+4.2 shape,NY PM -> Asia: prev rotation -> next inside,1137,6.64,"[+3.4, +10.1]",242,12.6,125,-7.62,4.77,14.8,3.82,-0.59,True,6.91,6.03,6.88,6.09,7.22,True,True,True,True
+4.2 size->shape,NY PM -> Asia: prev big -> next inside,997,5.29,"[+1.6, +9.2]",211,10.56,111,-0.09,6.0,16.81,11.89,2.61,True,4.36,6.11,5.29,5.29,8.95,True,True,True,True
+4.2 shape,NY PM -> Asia: prev trend down -> next rotation,422,6.39,"[+1.9, +11.3]",76,3.98,49,3.74,-0.43,-3.11,-3.29,1.61,True,2.15,9.1,5.48,6.8,6.06,True,False,True,False
+4.2 size,NY PM -> Asia: prev small -> next small,995,16.67,"[+12.9, +20.3]",223,17.54,125,3.32,17.38,18.84,11.85,5.26,False,16.67,16.67,16.67,16.67,16.67,True,True,True,True
+4.2 size,NY PM -> Asia: prev big -> next small,997,-13.72,"[-17.1, -10.3]",211,-13.72,111,-20.97,-13.01,-9.29,-8.58,-6.33,False,-13.72,-13.72,-13.72,-13.72,-13.72,True,True,True,True
+4.2 shape->size,NY PM -> Asia: prev trend up -> next small,627,7.35,"[+2.9, +11.7]",119,16.06,67,1.65,8.03,18.73,-0.36,-2.18,True,6.35,8.54,7.35,7.35,7.52,True,True,True,True
+4.2 shape->size,NY PM -> Asia: prev trend down -> next small,408,-8.17,"[-13.6, -2.9]",76,-15.57,49,-22.48,-7.17,-14.56,0.56,-5.98,True,-6.28,-10.29,-8.17,-8.17,-9.1,True,True,True,True
+4.2 size,NY PM -> Asia: prev small -> next big,995,-11.86,"[-14.6, -9.3]",223,-9.39,125,0.64,-11.09,-11.71,-7.34,0.14,False,-11.86,-11.86,-11.86,-11.86,-11.86,True,True,True,True
+4.2 size,NY PM -> Asia: prev big -> next big,997,15.08,"[+10.4, +19.0]",211,14.14,111,21.79,16.77,17.29,11.95,17.33,False,15.08,15.08,15.08,15.08,15.08,True,True,True,True
+4.2 shape->size,NY PM -> Asia: prev trend down -> next big,408,12.51,"[+7.3, +17.5]",76,21.27,49,27.82,15.91,23.6,2.65,12.08,True,8.32,14.97,12.51,12.51,14.01,True,True,True,True
+4.2 shape,Asia -> London: prev trend up -> next trend up,648,-5.16,"[-7.5, -2.8]",121,-6.49,71,-6.21,-4.78,-1.71,1.91,5.04,True,-5.78,-3.96,-5.16,-5.16,-0.73,True,True,True,True
+4.2 size->shape,Asia -> London: prev big -> next inside,1012,7.29,"[+4.4, +10.1]",229,0.0,154,10.34,7.62,-0.58,6.68,7.34,True,6.4,8.16,7.29,7.29,9.1,True,True,True,True
+4.2 shape,Asia -> London: prev trend up -> next expansion,648,-5.96,"[-8.4, -3.1]",121,-3.91,71,-9.26,-7.73,-4.68,-5.53,-6.97,True,-3.16,-7.19,-5.96,-5.96,-9.98,True,True,True,True
+4.2 shape,Asia -> London: prev inside -> next expansion,983,7.3,"[+4.3, +10.0]",229,11.64,60,2.03,6.81,13.23,9.24,9.69,True,6.22,7.26,7.3,7.3,6.83,True,True,True,True
+4.2 size->shape,Asia -> London: prev small -> next expansion,1049,10.58,"[+7.7, +13.7]",212,12.0,78,0.36,8.92,19.82,9.43,8.58,True,9.18,12.12,10.58,10.58,12.58,True,True,True,True
+4.2 size->shape,Asia -> London: prev big -> next expansion,1012,-9.88,"[-11.7, -8.0]",229,-6.7,154,-11.11,-8.06,-6.48,-9.0,-8.61,True,-8.79,-11.45,-9.88,-9.88,-12.16,True,True,True,True
+4.2 shape,Asia -> London: prev trend up -> next rotation,648,5.71,"[+2.3, +9.3]",121,13.22,71,23.38,3.79,5.91,1.62,5.77,True,4.92,5.74,3.87,6.34,5.04,True,True,True,True
+4.2 size->shape,Asia -> London: prev small -> next rotation,1049,-5.16,"[-8.0, -2.1]",212,-7.0,78,-1.29,-5.16,-13.53,-2.88,-3.45,True,-4.47,-6.19,-3.9,-5.75,-5.16,True,True,True,True
+4.2 size,Asia -> London: prev small -> next small,1049,17.03,"[+13.2, +20.7]",212,18.12,78,26.15,18.55,16.08,8.31,13.97,False,17.03,17.03,17.03,17.03,17.03,True,True,True,True
+4.2 size,Asia -> London: prev big -> next small,1012,-13.06,"[-15.5, -10.4]",229,-14.92,154,-19.19,-14.21,-11.89,-5.94,-5.87,False,-13.06,-13.06,-13.06,-13.06,-13.06,True,True,True,True
+4.2 shape->size,Asia -> London: prev trend up -> next small,624,8.84,"[+5.8, +12.5]",121,18.42,71,12.25,8.06,11.21,2.93,5.55,True,7.74,10.11,8.84,8.84,10.72,True,True,True,True
+4.2 shape->size,Asia -> London: prev trend down -> next small,370,-11.74,"[-17.3, -6.5]",82,-9.65,51,-21.06,-7.91,-9.21,-2.78,2.34,True,-9.18,-9.27,-11.74,-11.74,-11.56,True,True,True,True
+4.2 size,Asia -> London: prev small -> next big,1049,-12.91,"[-15.6, -10.0]",212,-14.72,78,-16.78,-12.5,-14.2,-7.35,-7.36,False,-12.91,-12.91,-12.91,-12.91,-12.91,True,True,True,True
+4.2 size,Asia -> London: prev big -> next big,1012,14.17,"[+10.3, +18.2]",229,19.8,154,20.43,16.9,21.1,11.88,9.59,False,14.17,14.17,14.17,14.17,14.17,True,True,True,True
+4.2 shape->size,Asia -> London: prev trend up -> next big,624,-7.97,"[-10.8, -5.1]",121,-9.86,71,-11.04,-4.98,-5.65,2.99,-4.2,True,-6.34,-8.52,-7.97,-7.97,-8.72,True,True,True,True
+4.2 shape->size,Asia -> London: prev trend down -> next big,370,11.88,"[+6.0, +17.3]",82,17.83,51,22.73,9.72,12.21,11.13,5.52,True,10.79,12.27,11.88,11.88,10.82,True,True,True,True
+4.2 shape,London -> NY AM: prev trend down -> next expansion,405,-7.95,"[-13.2, -2.5]",87,-14.32,41,-17.21,-8.17,-8.3,-8.0,6.56,True,-6.25,-8.15,-7.95,-7.95,-8.2,True,True,True,True
+4.2 size->shape,London -> NY AM: prev small -> next expansion,1053,11.22,"[+8.5, +14.1]",228,7.69,102,7.35,7.41,16.03,12.85,16.74,True,9.94,11.83,11.22,11.22,13.19,True,True,True,True
+4.2 size->shape,London -> NY AM: prev big -> next expansion,1031,-12.61,"[-15.0, -9.9]",221,-8.41,131,-13.22,-8.4,-5.6,-13.22,-8.04,True,-11.01,-13.73,-12.61,-12.61,-14.78,True,True,True,True
+4.2 shape,London -> NY AM: prev trend down -> next rotation,405,6.94,"[+1.0, +13.0]",87,8.32,41,19.17,6.39,1.57,2.21,-0.32,True,6.09,12.21,6.06,6.49,7.08,True,True,True,True
+4.2 size->shape,London -> NY AM: prev small -> next rotation,1053,-7.58,"[-10.2, -4.7]",228,-7.24,102,-10.0,-5.54,-10.89,-6.18,-14.18,True,-6.01,-9.47,-6.64,-7.96,-7.58,True,True,True,True
+4.2 size->shape,London -> NY AM: prev big -> next rotation,1031,8.32,"[+5.2, +11.3]",221,4.78,131,13.14,5.59,-0.97,4.32,-0.16,True,7.44,10.72,7.37,8.15,8.32,True,True,True,True
+4.2 size,London -> NY AM: prev small -> next small,1053,18.36,"[+14.9, +22.1]",228,17.93,102,21.85,20.1,22.66,10.15,10.16,False,18.36,18.36,18.36,18.36,18.36,True,True,True,True
+4.2 size,London -> NY AM: prev big -> next small,1031,-14.71,"[-17.7, -11.4]",221,-11.25,131,-15.27,-17.28,-15.58,-6.8,-2.6,False,-14.71,-14.71,-14.71,-14.71,-14.71,True,True,True,True
+4.2 size,London -> NY AM: prev small -> next big,1053,-11.62,"[-14.4, -8.7]",228,-7.19,102,-16.07,-13.55,-10.64,-2.33,-4.87,False,-11.62,-11.62,-11.62,-11.62,-11.62,True,True,True,True
+4.2 size,London -> NY AM: prev big -> next big,1031,15.96,"[+12.0, +19.8]",221,13.49,131,20.92,19.27,16.83,6.64,3.24,False,15.96,15.96,15.96,15.96,15.96,True,True,True,True
+4.2 shape,NY AM -> NY PM: prev trend up -> next inside,622,-5.55,"[-7.7, -3.1]",130,-6.41,71,-5.01,-5.13,-6.62,-8.59,-10.37,True,-4.34,-8.82,-5.55,-5.55,-7.5,True,True,True,True
+4.2 shape,NY AM -> NY PM: prev trend up -> next rotation,622,6.57,"[+3.3, +10.2]",130,10.24,71,6.98,7.64,10.87,6.41,7.08,True,5.32,9.51,6.26,6.61,7.03,True,True,True,True
+4.2 size,NY AM -> NY PM: prev small -> next small,961,19.85,"[+15.8, +23.9]",209,18.16,98,20.99,23.44,20.55,13.63,13.49,False,19.85,19.85,19.85,19.85,19.85,True,True,True,True
+4.2 size,NY AM -> NY PM: prev big -> next small,1014,-14.13,"[-17.2, -11.3]",219,-11.53,123,-6.87,-16.92,-11.23,-10.76,-9.42,False,-14.13,-14.13,-14.13,-14.13,-14.13,True,True,True,True
+4.2 shape->size,NY AM -> NY PM: prev trend up -> next small,604,14.45,"[+10.8, +18.4]",130,11.0,71,22.85,13.91,16.24,-3.57,3.21,True,11.53,18.92,14.45,14.45,16.11,True,True,True,True
+4.2 shape->size,NY AM -> NY PM: prev trend down -> next small,453,-13.53,"[-17.7, -8.9]",92,-1.64,57,-12.78,-13.41,-9.42,-2.86,-5.21,True,-12.14,-15.53,-13.53,-13.53,-13.53,True,True,True,True
+4.2 size,NY AM -> NY PM: prev small -> next big,961,-15.12,"[-17.7, -12.6]",209,-7.1,98,-6.47,-17.28,-8.9,-4.59,-9.55,False,-15.12,-15.12,-15.12,-15.12,-15.12,True,True,True,True
+4.2 size,NY AM -> NY PM: prev big -> next big,1014,18.02,"[+14.4, +21.6]",219,11.4,123,8.67,22.32,16.16,10.5,17.12,False,18.02,18.02,18.02,18.02,18.02,True,True,True,True
+4.2 shape->size,NY AM -> NY PM: prev trend down -> next big,453,17.91,"[+12.9, +23.2]",92,2.8,57,22.41,20.55,11.56,4.04,7.32,True,14.32,17.3,17.91,17.91,16.65,True,True,True,True
+4.2 direction,NY AM -> NY PM: prev trend up -> next closes same direction,622,10.13,"[+5.6, +14.1]",130,6.92,71,4.93,10.55,7.6,-1.57,6.84,True,8.69,13.44,10.13,10.13,9.18,True,True,True,True
+4.4A break,NY PM -> Asia: took prev high from inside -> closes beyond it,794,6.3,"[+3.2, +9.6]",143,10.14,110,-3.64,0.14,0.0,-0.34,0.99,True,6.3,6.3,6.3,6.3,6.3,True,False,True,False
+4.4A break,Asia -> London: took prev low from inside -> closes beyond it,1640,-5.24,"[-7.4, -2.6]",355,-5.77,161,-9.01,-7.54,-5.11,-1.6,-4.82,True,-5.24,-5.24,-5.24,-5.24,-5.24,True,True,True,True
+4.4A break,NY AM -> NY PM: took prev high from inside -> closes beyond it,1523,6.99,"[+4.7, +9.1]",305,2.13,142,3.52,5.79,2.44,-3.96,2.74,True,6.99,6.99,6.99,6.99,6.99,True,True,True,True
+4.4A2 touch,London -> NY AM: prev expansion -> touches prev low,523,5.16,"[+2.6, +8.2]",118,3.81,37,-5.41,-0.12,2.87,0.91,5.0,True,5.78,5.07,5.16,5.16,4.6,True,False,True,False

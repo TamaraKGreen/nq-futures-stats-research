@@ -1,0 +1,189 @@
+
+Session profile study - PHASE 3 (plan sections 4.3, 4.5, 4.6). Asia 19-02, London 02-08, NY AM 08-12, NY PM 12-17 ET.
+
+    python3 research/stats/session_profiles.py --symbol nq      # session table cache (also es, gc)
+    python3 research/stats/session_profiles_p3.py --symbol nq   # and --symbol es, --symbol gc for the cross-checks
+
+Shapes are the phase-1 rule-based ones (trend up/down, inside, expansion, rejection up/down, rotation); size = ATR
+third (small / normal / big). Periods: dev 2010-06 -> 2022 (everything chosen here), holdout 2023 -> 2025-07-09.
+The OOT window (2025-07-10 ->) is NOT used: it was spent on the earlier results (session_oot_check.py).
+
+4.3  TWO STEPS AND THE DAY
+     a. Does the session two back add anything once the last one is known?  P(next | two back, last) against
+        P(next | last) - excess in points, for shapes and for sizes; candidate rule as phase 2 (dev n >= 100,
+        |excess| >= 5, dev 95% block-bootstrap CI excludes 0, holdout n >= 40 same sign).
+     b. Day paths: the Asia -> London -> NY AM -> NY PM sequence of shapes, in 3 groups (T = trend, J = rejection,
+        R = range: rotation / inside / expansion) and in full. Observed against expected if the four sessions were
+        unrelated (each session's labels shuffled across days, 300 times).
+4.5  WHERE THE DAY'S HIGH AND LOW ARE MADE (day = Asia open -> NY PM close)
+     a. Which session holds the day's high, the low, and both (4 x 4).
+     b. At 02:00, 08:00 and 12:00: P(a later session makes a new day high / low), by where price sits in the day's
+        range so far (bottom / middle / top third) and by the last session's direction.
+     Benchmark: a random walk day - each session a driftless walk with that session's real intraday volatility
+     pattern (session_timing.py), scaled to the session's median 2010-22 range, chained Asia -> NY PM. It has the
+     right session sizes but no memory and no drift; only the gap to it is information.
+4.6  SIZE AND DIRECTION LINKS between every pair of sessions (same day, plus prior NY PM -> Asia)
+     a. Correlation of log(range / ATR) - raw, and after removing each session's own 20-session median (so a
+        shared volatility regime is taken out and only same-day clustering is left).
+     b. Direction agreement: P(both close the same way) against 50%, with a block-bootstrap CI.
+Output: research/output/session_profiles_phase3_{symbol}.txt
+
+
+SYMBOL GC: 2884 days, 11374 sessions (dev + holdout)
+
+==================================================================================================================================
+4.3a DOES THE SESSION TWO BACK ADD ANYTHING ONCE THE LAST ONE IS KNOWN?
+
+4.3a shape: 1 of 1358 cells pass (dev n >= 100, |excess over P(next | last)| >= 5, CI excludes 0, holdout same sign)
+                                           what  dev n  dev excess  hold n  hold excess
+London: NY PM rotation, Asia trend up -> inside    101         6.6      40          4.2
+  cells with dev n >= 100: 189; median |excess| 1.5 pts, share with CI excluding 0: 8% (5% expected by chance)
+
+4.3a size: 14 of 108 cells pass (dev n >= 100, |excess over P(next | last)| >= 5, CI excludes 0, holdout same sign)
+                                    what  dev n  dev excess  hold n  hold excess
+ NY PM: London big, NY AM small -> small    172       -13.2      62         -4.8
+    London: NY PM small, Asia big -> big    165       -12.3      70        -12.4
+      London: NY PM big, Asia big -> big    296        10.2     106          4.3
+  London: NY PM small, Asia big -> small    165         9.0      70          3.0
+   NY PM: London small, NY AM big -> big    203        -8.5      62         -1.6
+    London: NY PM big, Asia big -> small    296        -7.7     106         -1.1
+   NY PM: London big, NY AM big -> small    269        -7.5      75         -0.8
+ NY PM: London small, NY AM big -> small    203         7.2      62          8.2
+ London: NY PM big, Asia normal -> small    227        -7.0      56         -6.2
+NY PM: London big, NY AM normal -> small    255        -6.9      77         -7.1
+    Asia: NY AM normal, NY PM big -> big    207        -6.3      66         -4.6
+   London: NY PM big, Asia normal -> big    227         6.2      56          6.7
+    Asia: NY AM big, NY PM big -> normal    291        -5.9      97        -13.1
+  London: NY PM big, Asia small -> small    151        -5.8      53        -10.0
+  cells with dev n >= 100: 108; median |excess| 2.9 pts, share with CI excluding 0: 18% (5% expected by chance)
+
+==================================================================================================================================
+4.3b DAY PATHS  Asia -> London -> NY AM -> NY PM, dev (holdout share alongside)
+
+3 groups: T = trend, J = rejection, R = range (rotation / inside / expansion): 2130 dev days, 71 distinct paths
+Most common:
+               dev n  dev %  expected %  obs / exp  shuffles below obs %  hold %
+R > R > R > R    378  17.75       16.63       1.07                 97.33   12.91
+R > T > R > R    154   7.23        7.78       0.93                  9.33    7.15
+T > R > R > R    154   7.23        7.97       0.91                  5.67    5.75
+R > R > T > R    151   7.09        7.58       0.93                 14.00    8.09
+R > R > R > T    149   7.00        6.35       1.10                 91.00    8.71
+T > T > R > R     91   4.27        3.73       1.15                 89.33    3.89
+T > R > T > R     79   3.71        3.62       1.03                 58.33    3.73
+T > R > R > T     67   3.15        3.10       1.02                 51.00    6.22
+R > T > T > R     63   2.96        3.51       0.84                  6.33    3.27
+R > R > T > T     55   2.58        2.88       0.90                 17.00    2.80
+R > T > R > T     52   2.44        2.95       0.83                  3.00    2.64
+J > R > R > R     51   2.39        2.35       1.02                 52.33    2.18
+R > J > R > R     47   2.21        2.29       0.96                 38.33    2.18
+T > T > T > R     44   2.07        1.67       1.24                 92.00    1.09
+R > R > R > J     34   1.60        1.59       1.00                 49.00    0.78
+
+Paths (dev n >= 30) more or less common than unrelated sessions would give (outside 99% of shuffles): 0
+
+full shapes: 2130 dev days, 741 distinct paths
+Most common:
+                                             dev n  dev %  expected %  obs / exp  shuffles below obs %  hold %
+rotation > rotation > rotation > inside         60   2.82        2.49       1.13                 83.67    2.18
+rotation > rotation > expansion > inside        35   1.64        1.10       1.49                 99.33    1.24
+rotation > expansion > rotation > inside        28   1.31        0.73       1.81                100.00    0.62
+rotation > rotation > rotation > rotation       28   1.31        2.04       0.64                  0.67    0.78
+rotation > rotation > rotation > trend down     24   1.13        0.87       1.30                 90.67    0.78
+rotation > trend down > rotation > inside       22   1.03        0.88       1.17                 77.00    0.93
+rotation > trend up > rotation > inside         22   1.03        0.78       1.33                 87.33    1.09
+rotation > rotation > trend down > rotation     18   0.85        0.72       1.17                 74.67    0.78
+trend up > rotation > rotation > inside         17   0.80        0.98       0.82                 16.67    0.47
+rotation > rotation > trend up > rotation       17   0.80        0.75       1.06                 56.67    1.71
+trend down > rotation > rotation > rotation     17   0.80        0.68       1.18                 71.67    0.31
+trend up > rotation > rotation > rotation       16   0.75        0.78       0.96                 42.67    0.00
+rotation > rotation > expansion > rotation      16   0.75        0.94       0.80                 14.00    0.78
+rotation > rotation > trend up > inside         16   0.75        0.91       0.82                 15.67    0.78
+inside > rotation > rotation > inside           15   0.70        0.74       0.95                 40.33    0.78
+
+Paths (dev n >= 30) more or less common than unrelated sessions would give (outside 99% of shuffles): 0
+
+==================================================================================================================================
+4.5 WHERE THE DAY'S HIGH AND LOW ARE MADE (day = Asia open -> NY PM close)
+
+a. Which session makes the day's high / low:
+        high dev %  high hold %  high RW %  low dev %  low hold %  low RW %
+Asia          28.1         27.1       26.3       27.9        31.9      25.7
+London        18.8         15.7       17.6       18.2        14.8      17.1
+NY AM         31.5         34.4       31.9       33.6        35.1      32.2
+NY PM         21.6         22.9       24.2       20.2        18.2      25.0
+
+High session (rows) x low session (columns), dev, % of days:
+        Asia  London  NY AM  NY PM
+Asia     1.0     3.4   14.3    9.3
+London   4.3     1.4    7.9    5.2
+NY AM   13.2     7.2    6.7    4.4
+NY PM    9.4     6.2    4.7    1.3
+
+High session (rows) x low session (columns), random walk, % of days:
+        Asia  London  NY AM  NY PM
+Asia     0.1     2.1   13.4   10.7
+London   2.2     0.3    7.5    7.6
+NY AM   13.0     7.2    5.0    6.6
+NY PM   10.4     7.4    6.3    0.1
+
+Observed / random walk:
+        Asia  London  NY AM  NY PM
+Asia    8.26    1.66   1.07   0.87
+London  1.94    4.27   1.06   0.68
+NY AM   1.02    1.00   1.32   0.66
+NY PM   0.90    0.83   0.76  13.84
+
+b. At each decision point: P(a later session makes a new day high / low), data vs random walk (pts):
+   at price in day range              last  dev n  dev new high %  RW new high %  high edge dev  high edge hold  dev new low %  RW new low %  low edge dev  low edge hold
+02:00       bottom third   last session up     52            46.2           65.7          -19.5           -20.2           94.2          86.5           7.7           -4.7
+02:00       bottom third last session down    607            51.4           53.3           -1.9            -0.8           90.9          92.0          -1.0           -1.3
+02:00       bottom third               any    659            51.0           54.2           -3.2            -2.1           91.2          91.6          -0.4           -1.3
+02:00             middle   last session up    300            73.0           77.1           -4.1            -3.9           76.0          74.6           1.4           -4.5
+02:00             middle last session down    372            69.4           74.6           -5.3            -6.1           77.7          78.3          -0.6           -2.2
+02:00             middle               any    672            71.0           75.9           -4.9            -5.0           76.9          76.4           0.5           -3.4
+02:00          top third   last session up    729            90.1           91.4           -1.2             1.3           51.3          54.6          -3.3           -9.2
+02:00          top third last session down     70            87.1           87.6           -0.5            12.4           61.4          71.6         -10.2          -38.3
+02:00          top third               any    799            89.9           91.1           -1.2             2.2           52.2          55.9          -3.7          -11.6
+08:00       bottom third   last session up     25            48.0           42.4            5.6            32.6           76.0          78.2          -2.2          -11.5
+08:00       bottom third last session down    702            25.2           28.0           -2.8            -1.1           80.3          84.7          -4.4            0.3
+08:00       bottom third               any    727            26.0           28.7           -2.7             1.5           80.2          84.4          -4.2           -0.6
+08:00             middle   last session up    283            59.7           58.7            1.0           -13.2           49.1          54.5          -5.4            3.5
+08:00             middle last session down    377            49.3           53.4           -4.1             1.9           57.6          60.9          -3.3           -8.2
+08:00             middle               any    660            53.8           56.0           -2.2            -5.0           53.9          57.7          -3.8           -2.7
+08:00          top third   last session up    692            79.3           84.3           -5.0            -3.6           26.6          28.4          -1.8            3.2
+08:00          top third last session down     51            74.5           76.3           -1.8            -1.3           47.1          45.1           2.0          -15.1
+08:00          top third               any    743            79.0           83.9           -4.9            -3.6           28.0          29.2          -1.2            2.2
+12:00       bottom third   last session up     41             7.3            2.0            5.3            -2.0           31.7          35.6          -3.9          -26.5
+12:00       bottom third last session down    656             2.9            1.0            1.9             0.4           47.6          59.2         -11.7          -14.0
+12:00       bottom third               any    697             3.2            1.0            2.1             0.3           46.6          58.0         -11.3          -14.5
+12:00             middle   last session up    313            10.9           13.6           -2.7             0.5           13.1          10.2           2.9            0.0
+12:00             middle last session down    360            10.8            9.7            1.1            -1.2           13.1          13.7          -0.7           -5.1
+12:00             middle               any    673            10.8           11.6           -0.8            -0.7           13.1          12.0           1.1           -2.7
+12:00          top third   last session up    703            49.4           58.4           -9.0            -4.1            2.6           1.3           1.3            0.5
+12:00          top third last session down     57            31.6           38.8           -7.2           -16.6            0.0           2.0          -2.0           -2.0
+12:00          top third               any    760            48.0           57.3           -9.3            -5.4            2.4           1.3           1.1            0.4
+
+==================================================================================================================================
+4.6 SIZE AND DIRECTION LINKS between sessions
+
+a. Size: correlation of log(range / ATR); 'regime removed' = log(range / the session's own last-20 median)
+                     size corr dev  size corr, regime removed dev  size corr holdout  size corr, regime removed holdout
+pair                                                                                                                   
+prior NY PM -> Asia          0.249                          0.275              0.239                              0.268
+Asia -> London               0.266                          0.292              0.286                              0.297
+Asia -> NY AM                0.159                          0.167              0.091                              0.166
+Asia -> NY PM                0.187                          0.192              0.107                              0.131
+London -> NY AM              0.226                          0.201              0.180                              0.150
+London -> NY PM              0.162                          0.185              0.163                              0.143
+NY AM -> NY PM               0.226                          0.238              0.305                              0.300
+
+b. Direction: both sessions close the same way (50% = unrelated)
+                     same direction % dev        dev CI  same direction % holdout
+pair                                                                             
+prior NY PM -> Asia                  48.7  [46.4, 51.0]                      49.8
+Asia -> London                       49.5  [47.3, 51.5]                      49.9
+Asia -> NY AM                        50.6  [48.4, 52.8]                      52.5
+Asia -> NY PM                        50.1  [47.9, 52.1]                      49.0
+London -> NY AM                      49.8  [47.6, 51.6]                      50.3
+London -> NY PM                      49.6  [47.4, 51.7]                      47.0
+NY AM -> NY PM                       48.2  [46.0, 50.1]                      48.9

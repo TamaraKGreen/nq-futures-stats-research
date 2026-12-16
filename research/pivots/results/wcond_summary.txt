@@ -1,0 +1,238 @@
+
+=== 1. weekly floor: % touched Monday; % touched Tue-Fri if touched Monday / if not / all; % touched in the whole week (all years)
+      touched_mon             rest_if_mon               rest_if_not_mon             rest_all             week_all            
+               nq    es    gc          nq     es     gc              nq    es    gc       nq    es    gc       nq    es    gc
+level                                                                                                                        
+R3            0.0   0.0   0.2         NaN    NaN  100.0             3.4   2.9   6.7      3.4   2.9   6.8      3.4   2.9   6.8
+R2            0.8   0.5   1.6        83.3   66.7   88.9            15.7  15.7  17.9     16.3  16.0  19.1     16.5  16.1  19.3
+R1           10.1  10.6  11.4        75.0   73.9   77.8            47.3  45.5  36.2     50.1  48.5  40.9     52.6  51.2  43.4
+PP           44.6  43.9  45.9        79.5   80.1   78.4            50.5  50.3  49.0     63.4  63.3  62.5     72.6  72.1  72.4
+S1           13.2  12.7  10.5        83.0   79.5   72.4            32.1  33.9  35.6     38.8  39.7  39.5     41.1  42.3  42.3
+S2            2.3   2.6   1.6        62.5   82.4   55.6            15.8  15.0  15.6     16.9  16.7  16.2     17.7  17.2  16.9
+S3            0.1   0.2   0.5         0.0  100.0  100.0             6.3   7.1   3.4      6.3   7.2   4.0      6.5   7.2   4.0
+
+=== 1. weekly camarilla: % touched Monday; % touched Tue-Fri if touched Monday / if not / all; % touched in the whole week (all years)
+      touched_mon             rest_if_mon              rest_if_not_mon             rest_all             week_all            
+               nq    es    gc          nq    es     gc              nq    es    gc       nq    es    gc       nq    es    gc
+level                                                                                                                       
+H5            0.3   0.2   1.3       100.0   0.0  100.0            12.0  10.9  15.0     12.2  10.9  16.0     12.2  11.0  16.0
+H4            5.3   5.7   7.7        76.3  73.0   81.4            39.2  38.4  32.6     41.2  40.3  36.4     42.5  41.9  37.8
+H3           31.6  30.8  26.5        78.7  83.1   77.6            58.4  57.0  49.3     64.8  65.0  56.8     71.6  70.2  62.7
+H2           48.2  47.5  42.2        77.0  79.4   78.2            65.2  64.0  53.3     70.9  71.3  63.8     82.0  81.1  73.0
+H1           72.0  71.2  66.5        75.0  78.4   76.7            65.3  68.1  58.6     72.3  75.5  70.6     90.3  90.8  86.1
+C            83.8  82.1  86.8        77.3  77.4   75.7            54.8  59.8  58.9     73.7  74.2  73.5     92.7  92.8  94.6
+L1           64.7  65.6  70.1        76.7  79.7   76.6            55.8  54.0  56.6     69.3  70.9  70.6     84.4  84.2  87.0
+L2           44.4  44.0  49.0        76.6  76.3   78.7            53.9  55.9  55.8     64.0  64.9  67.0     74.4  75.3  77.5
+L3           29.7  28.4  29.7        78.7  78.4   74.5            48.4  48.4  53.3     57.4  56.9  59.6     63.7  63.0  67.2
+L4           10.8  11.3   8.5        81.8  82.4   72.3            31.9  33.2  32.7     37.3  38.8  36.0     39.2  40.8  38.4
+L5            1.5   2.5   2.2        81.8  68.8   83.3            14.1  15.7  14.5     15.2  17.0  16.0     15.5  17.8  16.4
+
+=== 2. Monday-session move (in prior-week ranges) | weekly floor | NQ | % touched Tue-Fri (all years)
+                 weeks  share   R3    R2    R1    PP    S1    S2    S3  rest_close_up
+value                                                                                
+up > 0.10 rng      272   38.3  6.2  29.4  73.5  54.4  24.3   9.6   4.4           55.1
+up < 0.10 rng      145   20.4  1.4   9.7  40.7  63.4  35.2  11.7   4.8           51.7
+down < 0.10 rng    105   14.8  1.9   9.5  46.7  71.4  32.4  11.4   3.8           62.9
+down > 0.10 rng    189   26.6  1.6   6.3  25.4  72.0  66.1  34.4  11.6           66.1
+
+=== 2. Monday-session move (in prior-week ranges) | weekly floor | ES | % touched Tue-Fri (all years)
+                 weeks  share   R3    R2    R1    PP    S1    S2    S3  rest_close_up
+value                                                                                
+up > 0.10 rng      253   38.8  4.7  26.1  68.4  54.9  26.1  10.7   5.5           62.5
+up < 0.10 rng      122   18.7  3.3  11.5  45.1  63.9  36.1  13.1   4.9           54.1
+down < 0.10 rng     99   15.2  2.0  11.1  35.4  66.7  34.3  11.1   5.1           56.6
+down > 0.10 rng    178   27.3  0.6   7.3  29.8  73.0  64.6  30.9  12.4           64.0
+
+=== 2. Monday-session move (in prior-week ranges) | weekly floor | GC | % touched Tue-Fri (all years)
+                 weeks  share    R3    R2    R1    PP    S1    S2   S3  rest_close_up
+value                                                                                
+up > 0.10 rng      180   32.4  17.2  37.8  65.6  58.9  16.1   6.7  1.1           52.8
+up < 0.10 rng       85   15.3   0.0  12.9  36.5  58.8  31.8   9.4  2.4           49.4
+down < 0.10 rng    100   18.0   3.0  12.0  35.0  66.0  41.0  16.0  1.0           52.0
+down > 0.10 rng    190   34.2   2.1   7.9  22.6  65.8  64.2  28.4  8.9           52.1
+
+=== 2. Monday-session move (in prior-week ranges) | weekly camarilla | NQ | % touched Tue-Fri (all years)
+                 weeks  share    H5    H4    H3    H2    H1     C    L1    L2    L3    L4    L5  rest_close_up
+value                                                                                                         
+up > 0.10 rng      272   38.3  22.4  66.2  80.1  76.8  69.1  59.9  50.7  43.4  38.6  22.8   8.8           55.1
+up < 0.10 rng      145   20.4   6.9  26.9  65.5  77.9  89.0  91.0  78.6  66.2  53.8  34.5  11.0           51.7
+down < 0.10 rng    105   14.8   5.7  31.4  68.6  80.0  85.7  97.1  92.4  77.1  61.9  33.3   8.6           62.9
+down > 0.10 rng    189   26.6   5.3  21.7  40.2  51.9  56.6  67.2  76.2  84.7  84.7  62.4  31.2           66.1
+
+=== 2. Monday-session move (in prior-week ranges) | weekly camarilla | ES | % touched Tue-Fri (all years)
+                 weeks  share    H5    H4    H3    H2    H1     C    L1    L2    L3    L4    L5  rest_close_up
+value                                                                                                         
+up > 0.10 rng      253   38.8  18.6  63.6  81.8  80.2  71.5  58.1  50.2  43.1  36.4  23.3  10.3           62.5
+up < 0.10 rng      122   18.7   8.2  32.8  63.9  81.1  93.4  92.6  86.1  72.1  62.3  32.8  13.1           54.1
+down < 0.10 rng     99   15.2   8.1  19.2  59.6  70.7  81.8  90.9  87.9  81.8  60.6  34.3  10.1           56.6
+down > 0.10 rng    178   27.3   3.4  24.2  44.9  52.2  65.2  75.3  80.3  81.5  80.3  67.4  33.1           64.0
+
+=== 2. Monday-session move (in prior-week ranges) | weekly camarilla | GC | % touched Tue-Fri (all years)
+                 weeks  share    H5    H4    H3    H2    H1     C    L1    L2    L3    L4    L5  rest_close_up
+value                                                                                                         
+up > 0.10 rng      180   32.4  33.3  63.3  79.4  81.1  75.0  61.1  51.1  43.9  34.4  15.6   6.7           52.8
+up < 0.10 rng       85   15.3   7.1  30.6  57.6  72.9  88.2  92.9  82.4  69.4  57.6  27.1  10.6           49.4
+down < 0.10 rng    100   18.0   9.0  28.0  53.0  64.0  78.0  91.0  89.0  82.0  68.0  34.0  14.0           52.0
+down > 0.10 rng    190   34.2   7.4  17.9  36.8  43.2  54.7  67.4  74.2  80.0  80.0  60.5  28.4           52.1
+
+=== 3. Tuesday open vs prior month's high / low | weekly floor | NQ | % touched Tue-Fri (all years)
+            weeks  share   R3    R2    R1    PP    S1    S2    S3  rest_close_up
+value                                                                           
+above high    116   30.4  3.4  24.1  59.5  55.2  29.3   7.8   6.0           59.5
+upper half    165   43.3  1.2  11.5  44.2  66.7  38.8  19.4  11.5           55.2
+lower half     61   16.0  1.6  11.5  45.9  62.3  50.8  26.2   3.3           50.8
+below low      39   10.2  0.0   5.1  33.3  61.5  56.4  23.1   5.1           56.4
+
+=== 3. Tuesday open vs prior month's high / low | weekly floor | ES | % touched Tue-Fri (all years)
+            weeks  share   R3    R2    R1    PP    S1    S2    S3  rest_close_up
+value                                                                           
+above high    121   34.8  6.6  18.2  52.9  58.7  27.3   9.9   6.6           56.2
+upper half    146   42.0  2.7  12.3  42.5  69.9  47.3  21.2  10.3           57.5
+lower half     54   15.5  3.7  16.7  50.0  64.8  44.4  22.2   5.6           53.7
+below low      27    7.8  0.0   3.7  33.3  55.6  59.3  33.3  14.8           66.7
+
+=== 3. Tuesday open vs prior month's high / low | weekly floor | GC | % touched Tue-Fri (all years)
+            weeks  share    R3    R2    R1    PP    S1    S2   S3  rest_close_up
+value                                                                           
+above high     58   19.7  12.1  36.2  56.9  56.9  19.0  10.3  1.7           53.4
+upper half     83   28.2   7.2  19.3  39.8  66.3  41.0  16.9  6.0           45.8
+lower half    113   38.4   3.5  15.9  40.7  70.8  41.6  17.7  8.0           54.0
+below low      40   13.6   2.5   7.5  27.5  45.0  42.5  12.5  5.0           60.0
+
+=== 3. Tuesday open vs prior month's high / low | weekly camarilla | NQ | % touched Tue-Fri (all years)
+            weeks  share    H5    H4    H3    H2    H1     C    L1    L2    L3    L4    L5  rest_close_up
+value                                                                                                    
+above high    116   30.4  12.9  43.1  68.1  71.6  75.0  75.0  66.4  56.0  51.7  33.6   8.6           59.5
+upper half    165   43.3   8.5  33.9  59.4  70.3  72.1  73.3  69.7  60.6  56.4  39.4  20.0           55.2
+lower half     61   16.0  13.1  41.0  57.4  67.2  65.6  63.9  60.7  67.2  62.3  37.7  23.0           50.8
+below low      39   10.2   2.6  30.8  48.7  59.0  61.5  71.8  69.2  71.8  69.2  56.4  17.9           56.4
+
+=== 3. Tuesday open vs prior month's high / low | weekly camarilla | ES | % touched Tue-Fri (all years)
+            weeks  share    H5    H4    H3    H2    H1     C    L1    L2    L3    L4    L5  rest_close_up
+value                                                                                                    
+above high    121   34.8   9.1  37.2  70.2  81.0  79.3  79.3  74.4  63.6  53.7  29.8   9.9           56.2
+upper half    146   42.0  10.3  35.6  57.5  65.8  77.4  78.8  76.7  71.2  62.3  45.2  24.0           57.5
+lower half     54   15.5  18.5  46.3  64.8  64.8  66.7  63.0  63.0  59.3  53.7  33.3  20.4           53.7
+below low      27    7.8   3.7  33.3  48.1  48.1  66.7  55.6  51.9  51.9  55.6  55.6  29.6           66.7
+
+=== 3. Tuesday open vs prior month's high / low | weekly camarilla | GC | % touched Tue-Fri (all years)
+            weeks  share    H5    H4    H3    H2    H1     C    L1    L2    L3    L4    L5  rest_close_up
+value                                                                                                    
+above high     58   19.7  25.9  46.6  67.2  72.4  74.1  70.7  63.8  56.9  46.6  19.0   8.6           53.4
+upper half     83   28.2  18.1  36.1  57.8  61.4  68.7  68.7  63.9  65.1  57.8  41.0  15.7           45.8
+lower half    113   38.4  16.8  35.4  57.5  66.4  73.5  74.3  72.6  69.0  62.8  38.9  17.7           54.0
+below low      40   13.6   7.5  27.5  45.0  50.0  62.5  80.0  77.5  70.0  60.0  32.5  12.5           60.0
+
+=== 4. Tuesday open between which weekly levels (zones with >= 2% of weeks) | weekly floor | NQ | % touched Tue-Fri (all years)
+       weeks  share    R3    R2    R1    PP    S1    S2    S3  rest_close_up
+value                                                                       
+R1-R2     32    4.5  28.1  71.9  71.9  18.8  15.6   6.2   6.2           68.8
+PP-R1    429   60.3   2.3  17.9  58.0  61.1  28.0   9.3   4.4           55.5
+S1-PP    201   28.3   2.0   6.0  35.8  80.6  54.7  23.9   7.5           60.7
+S2-S1     39    5.5   0.0   2.6  20.5  48.7  89.7  61.5  17.9           74.4
+
+=== 4. Tuesday open between which weekly levels (zones with >= 2% of weeks) | weekly floor | ES | % touched Tue-Fri (all years)
+       weeks  share    R3    R2    R1    PP    S1    S2    S3  rest_close_up
+value                                                                       
+R1-R2     27    4.1  14.8  59.3  74.1  29.6  18.5   7.4   0.0           63.0
+PP-R1    412   63.2   2.4  17.0  55.1  61.2  28.9   9.0   4.4           59.2
+S1-PP    169   25.9   1.8   8.9  36.7  80.5  57.4  25.4   9.5           60.9
+S2-S1     30    4.6   0.0   3.3  16.7  46.7  96.7  56.7  30.0           70.0
+
+=== 4. Tuesday open between which weekly levels (zones with >= 2% of weeks) | weekly floor | GC | % touched Tue-Fri (all years)
+       weeks  share    R3    R2    R1    PP    S1    S2    S3  rest_close_up
+value                                                                       
+R1-R2     29    5.2  41.4  75.9  86.2  31.0   0.0   0.0   0.0           58.6
+PP-R1    234   42.2   6.4  23.1  55.6  67.5  22.6   6.4   1.3           53.4
+S1-PP    253   45.6   2.4   8.7  24.9  65.6  55.7  23.3   4.3           49.4
+S2-S1     28    5.0   0.0   7.1  14.3  42.9  78.6  42.9  10.7           57.1
+
+=== 4. Tuesday open between which weekly levels (zones with >= 2% of weeks) | weekly camarilla | NQ | % touched Tue-Fri (all years)
+       weeks  share    H5    H4    H3    H2    H1     C     L1    L2    L3    L4    L5  rest_close_up
+value                                                                                                
+H4-H5     20    2.8  70.0  80.0  50.0  50.0  35.0  30.0   30.0  20.0  20.0  20.0  10.0           60.0
+H3-H4    102   14.3  23.5  79.4  83.3  67.6  54.9  46.1   37.3  32.4  30.4  16.7   5.9           58.8
+H2-H3     68    9.6  10.3  67.6  88.2  86.8  76.5  66.2   55.9  51.5  50.0  27.9  10.3           54.4
+H1-H2    106   14.9  17.9  46.2  81.1  93.4  91.5  79.2   67.9  55.7  44.3  31.1  12.3           52.8
+C-H1     122   17.2   4.9  24.6  67.2  77.9  92.6  95.9   82.8  69.7  54.1  27.9   9.0           50.8
+L1-C      94   13.2   7.4  31.9  61.7  70.2  79.8  96.8   90.4  76.6  60.6  38.3  10.6           61.7
+L2-L1     54    7.6   5.6  20.4  48.1  70.4  79.6  87.0  100.0  90.7  77.8  50.0  14.8           53.7
+L3-L2     36    5.1   5.6  19.4  41.7  55.6  61.1  75.0   83.3  91.7  94.4  36.1  19.4           72.2
+L4-L3     76   10.7   5.3  26.3  42.1  53.9  55.3  61.8   71.1  86.8  97.4  72.4  27.6           72.4
+L5-L4     29    4.1   0.0   6.9  20.7  20.7  20.7  41.4   48.3  62.1  62.1  89.7  72.4           62.1
+
+=== 4. Tuesday open between which weekly levels (zones with >= 2% of weeks) | weekly camarilla | ES | % touched Tue-Fri (all years)
+       weeks  share    H5    H4    H3    H2    H1     C    L1    L2    L3     L4    L5  rest_close_up
+value                                                                                                
+H4-H5     15    2.3  66.7  73.3  53.3  46.7  40.0  40.0  40.0  40.0  40.0   26.7   6.7           60.0
+H3-H4     95   14.6  22.1  76.8  86.3  70.5  54.7  40.0  32.6  29.5  25.3   13.7   5.3           65.3
+H2-H3     68   10.4  13.2  54.4  89.7  94.1  79.4  63.2  57.4  51.5  44.1   32.4  16.2           51.5
+H1-H2     76   11.7   6.6  47.4  77.6  93.4  96.1  78.9  64.5  48.7  40.8   30.3  14.5           61.8
+C-H1     120   18.4  10.8  37.5  65.8  81.7  93.3  94.2  86.7  75.8  62.5   30.0  11.7           57.5
+L1-C      92   14.1   5.4  20.7  56.5  66.3  83.7  95.7  92.4  79.3  60.9   41.3  12.0           52.2
+L2-L1     61    9.4   8.2  26.2  57.4  65.6  78.7  83.6  95.1  90.2  73.8   32.8  16.4           62.3
+L3-L2     38    5.8   2.6  18.4  50.0  63.2  73.7  86.8  92.1  97.4  89.5   52.6  21.1           76.3
+L4-L3     56    8.6   1.8  23.2  32.1  37.5  48.2  60.7  64.3  71.4  83.9   87.5  39.3           64.3
+L5-L4     24    3.7   4.2  20.8  41.7  45.8  58.3  66.7  70.8  79.2  83.3  100.0  58.3           66.7
+
+=== 4. Tuesday open between which weekly levels (zones with >= 2% of weeks) | weekly camarilla | GC | % touched Tue-Fri (all years)
+       weeks  share    H5    H4    H3    H2    H1     C    L1    L2    L3    L4    L5  rest_close_up
+value                                                                                               
+H4-H5     24    4.3  83.3  91.7  54.2  45.8  37.5  29.2  20.8  20.8  20.8   4.2   0.0           58.3
+H3-H4     43    7.7  32.6  79.1  88.4  74.4  67.4  48.8  39.5  34.9  30.2  11.6   7.0           55.8
+H2-H3     50    9.0  22.0  56.0  96.0  94.0  76.0  56.0  52.0  48.0  40.0  18.0  12.0           56.0
+H1-H2     77   13.9  16.9  44.2  74.0  93.5  97.4  84.4  68.8  57.1  42.9  22.1   7.8           50.6
+C-H1      74   13.3   8.1  31.1  56.8  71.6  87.8  95.9  85.1  68.9  56.8  28.4   9.5           45.9
+L1-C      91   16.4   6.6  23.1  47.3  59.3  76.9  94.5  91.2  83.5  69.2  31.9  13.2           48.4
+L2-L1     68   12.3   8.8  19.1  47.1  52.9  67.6  82.4  94.1  94.1  80.9  45.6  17.6           50.0
+L3-L2     41    7.4  14.6  22.0  34.1  41.5  56.1  68.3  80.5  92.7  92.7  63.4  26.8           53.7
+L4-L3     56   10.1   7.1  19.6  37.5  46.4  53.6  66.1  67.9  76.8  85.7  73.2  19.6           60.7
+L5-L4     25    4.5   0.0  16.0  20.0  20.0  24.0  32.0  36.0  44.0  52.0  72.0  72.0           52.0
+
+=== 5. Tuesday open vs prior week's high / low | weekly floor | NQ | % touched Tue-Fri (all years)
+            weeks  share   R3    R2    R1    PP    S1    S2    S3  rest_close_up
+value                                                                           
+above high    151   21.2  7.9  37.7  73.5  31.8  14.6   5.3   4.6           62.3
+upper half    320   45.0  2.5  15.3  50.6  70.6  33.8   9.4   4.1           55.6
+lower half    172   24.2  2.3   5.2  39.5  83.7  52.3  26.2   8.1           54.7
+below low      68    9.6  0.0   1.5  22.1  48.5  82.4  54.4  16.2           73.5
+
+=== 5. Tuesday open vs prior week's high / low | weekly floor | ES | % touched Tue-Fri (all years)
+            weeks  share   R3    R2    R1    PP    S1    S2    S3  rest_close_up
+value                                                                           
+above high    120   18.4  5.0  37.5  69.2  27.5  12.5   3.3   1.7           65.8
+upper half    321   49.2  3.1  13.4  48.9  70.7  36.1  11.5   5.6           57.3
+lower half    158   24.2  1.9   9.5  41.1  81.6  53.8  22.8   8.9           59.5
+below low      53    8.1  0.0   1.9  20.8  45.3  81.1  60.4  24.5           69.8
+
+=== 5. Tuesday open vs prior week's high / low | weekly floor | GC | % touched Tue-Fri (all years)
+            weeks  share    R3    R2    R1    PP    S1    S2    S3  rest_close_up
+value                                                                            
+above high     86   15.5  22.1  55.8  79.1  36.0  10.5   3.5   1.2           52.3
+upper half    189   34.1   6.9  18.0  48.1  77.2  27.0   7.9   2.1           52.4
+lower half    222   40.0   2.7   9.9  27.9  68.9  53.2  21.6   2.7           49.1
+below low      58   10.5   0.0   3.4  10.3  29.3  70.7  41.4  19.0           60.3
+
+=== 5. Tuesday open vs prior week's high / low | weekly camarilla | NQ | % touched Tue-Fri (all years)
+            weeks  share    H5    H4    H3    H2    H1     C    L1    L2    L3    L4    L5  rest_close_up
+value                                                                                                    
+above high    151   21.2  19.2  52.3  75.5  74.2  70.9  62.3  50.3  37.7  32.5  18.5   6.6           62.3
+upper half    320   45.0  12.2  39.7  64.4  71.2  75.6  78.4  74.1  67.5  57.8  36.2  10.3           55.6
+lower half    172   24.2   8.1  42.4  66.3  76.7  76.2  77.9  76.7  74.4  69.2  43.6  22.7           54.7
+below low      68    9.6   7.4  20.6  39.7  47.1  50.0  66.2  70.6  79.4  80.9  67.6  38.2           73.5
+
+=== 5. Tuesday open vs prior week's high / low | weekly camarilla | ES | % touched Tue-Fri (all years)
+            weeks  share    H5    H4    H3    H2    H1     C    L1    L2    L3    L4    L5  rest_close_up
+value                                                                                                    
+above high    120   18.4  14.2  52.5  76.7  80.0  70.0  56.7  42.5  35.8  28.3  14.2   5.0           65.8
+upper half    321   49.2   9.0  37.7  63.9  72.0  80.1  81.0  79.4  71.0  60.1  38.3  13.7           57.3
+lower half    158   24.2  14.6  43.0  67.1  72.2  77.2  77.2  75.3  71.5  64.6  43.7  21.5           59.5
+below low      53    8.1   3.8  20.8  39.6  45.3  54.7  64.2  69.8  73.6  79.2  83.0  50.9           69.8
+
+=== 5. Tuesday open vs prior week's high / low | weekly camarilla | GC | % touched Tue-Fri (all years)
+            weeks  share    H5    H4    H3    H2    H1     C    L1    L2    L3    L4    L5  rest_close_up
+value                                                                                                    
+above high     86   15.5  38.4  70.9  79.1  77.9  72.1  57.0  45.3  38.4  30.2  11.6   7.0           52.3
+upper half    189   34.1  15.9  36.5  65.6  71.4  75.1  77.8  75.1  69.3  59.8  30.7   9.5           52.4
+lower half    222   40.0  10.4  29.7  48.6  59.5  72.5  82.4  80.2  76.1  68.0  45.0  19.8           49.1
+below low      58   10.5   5.2  10.3  25.9  34.5  46.6  50.0  56.9  67.2  70.7  55.2  36.2           60.3

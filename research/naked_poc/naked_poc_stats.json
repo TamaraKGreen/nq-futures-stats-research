@@ -1,0 +1,509 @@
+{
+ "definition": "Naked session POCs on NQ: how often a session's point of control gets revisited, how fast, and what price does at\nthe first touch.",
+ "periods": {
+  "dev": {
+   "n": 5484,
+   "by_origin": {
+    "Asia": {
+     "next_sess": {
+      "hit": 1043,
+      "n": 1371
+     },
+     "next_day": {
+      "hit": 1254,
+      "n": 1371
+     },
+     "five_days": {
+      "hit": 1317,
+      "n": 1371
+     },
+     "next_sess_rw": 0.761
+    },
+    "London": {
+     "next_sess": {
+      "hit": 1162,
+      "n": 1371
+     },
+     "next_day": {
+      "hit": 1228,
+      "n": 1371
+     },
+     "five_days": {
+      "hit": 1304,
+      "n": 1371
+     },
+     "next_sess_rw": 0.845
+    },
+    "NY AM": {
+     "next_sess": {
+      "hit": 935,
+      "n": 1371
+     },
+     "next_day": {
+      "hit": 1083,
+      "n": 1371
+     },
+     "five_days": {
+      "hit": 1244,
+      "n": 1371
+     },
+     "next_sess_rw": 0.68
+    },
+    "NY PM": {
+     "next_sess": {
+      "hit": 670,
+      "n": 1371
+     },
+     "next_day": {
+      "hit": 1121,
+      "n": 1371
+     },
+     "five_days": {
+      "hit": 1247,
+      "n": 1371
+     },
+     "next_sess_rw": 0.488
+    },
+    "All": {
+     "next_sess": {
+      "hit": 3810,
+      "n": 5484
+     },
+     "next_day": {
+      "hit": 4686,
+      "n": 5484
+     },
+     "five_days": {
+      "hit": 5112,
+      "n": 5484
+     },
+     "next_sess_rw": 0.694
+    }
+   },
+   "by_distance": {
+    "<0.1%": {
+     "next_sess": {
+      "hit": 2245,
+      "n": 2445
+     },
+     "next_day": {
+      "hit": 2368,
+      "n": 2445
+     },
+     "five_days": {
+      "hit": 2408,
+      "n": 2445
+     },
+     "next_sess_rw": 0.913,
+     "share": 0.446
+    },
+    "0.1-0.25%": {
+     "next_sess": {
+      "hit": 1026,
+      "n": 1541
+     },
+     "next_day": {
+      "hit": 1314,
+      "n": 1541
+     },
+     "five_days": {
+      "hit": 1437,
+      "n": 1541
+     },
+     "next_sess_rw": 0.668,
+     "share": 0.281
+    },
+    "0.25-0.5%": {
+     "next_sess": {
+      "hit": 411,
+      "n": 900
+     },
+     "next_day": {
+      "hit": 669,
+      "n": 900
+     },
+     "five_days": {
+      "hit": 799,
+      "n": 900
+     },
+     "next_sess_rw": 0.456,
+     "share": 0.164
+    },
+    "0.5-1%": {
+     "next_sess": {
+      "hit": 111,
+      "n": 446
+     },
+     "next_day": {
+      "hit": 263,
+      "n": 446
+     },
+     "five_days": {
+      "hit": 359,
+      "n": 446
+     },
+     "next_sess_rw": 0.254,
+     "share": 0.081
+    },
+    ">1%": {
+     "next_sess": {
+      "hit": 17,
+      "n": 152
+     },
+     "next_day": {
+      "hit": 72,
+      "n": 152
+     },
+     "five_days": {
+      "hit": 109,
+      "n": 152
+     },
+     "next_sess_rw": 0.122,
+     "share": 0.028
+    }
+   },
+   "hazard_by_day": {
+    "1": {
+     "hit": 4305,
+     "n": 5103
+    },
+    "2": {
+     "hit": 191,
+     "n": 798
+    },
+    "3": {
+     "hit": 122,
+     "n": 607
+    },
+    "4": {
+     "hit": 62,
+     "n": 485
+    },
+    "5": {
+     "hit": 51,
+     "n": 423
+    },
+    "6": {
+     "hit": 37,
+     "n": 372
+    },
+    "7": {
+     "hit": 17,
+     "n": 335
+    },
+    "8": {
+     "hit": 20,
+     "n": 318
+    },
+    "9": {
+     "hit": 19,
+     "n": 298
+    },
+    "10": {
+     "hit": 11,
+     "n": 279
+    }
+   },
+   "reaction": {
+    "0.001": {
+     "poc_held": 2821,
+     "poc_n": 5057,
+     "mid_held": 2805,
+     "mid_n": 4987,
+     "p_vs_mid": 0.6438683542614532,
+     "Asia": {
+      "held": 679,
+      "n": 1319
+     },
+     "London": {
+      "held": 745,
+      "n": 1255
+     },
+     "NY AM": {
+      "held": 709,
+      "n": 1245
+     },
+     "NY PM": {
+      "held": 688,
+      "n": 1238
+     }
+    },
+    "0.002": {
+     "poc_held": 2670,
+     "poc_n": 5164,
+     "mid_held": 2619,
+     "mid_n": 5097,
+     "p_vs_mid": 0.7519708934593377,
+     "Asia": {
+      "held": 675,
+      "n": 1326
+     },
+     "London": {
+      "held": 693,
+      "n": 1301
+     },
+     "NY AM": {
+      "held": 656,
+      "n": 1273
+     },
+     "NY PM": {
+      "held": 646,
+      "n": 1264
+     }
+    }
+   }
+  },
+  "oot": {
+   "n": 1383,
+   "by_origin": {
+    "Asia": {
+     "next_sess": {
+      "hit": 243,
+      "n": 346
+     },
+     "next_day": {
+      "hit": 301,
+      "n": 345
+     },
+     "five_days": {
+      "hit": 321,
+      "n": 341
+     },
+     "next_sess_rw": 0.699
+    },
+    "London": {
+     "next_sess": {
+      "hit": 286,
+      "n": 346
+     },
+     "next_day": {
+      "hit": 297,
+      "n": 345
+     },
+     "five_days": {
+      "hit": 318,
+      "n": 341
+     },
+     "next_sess_rw": 0.829
+    },
+    "NY AM": {
+     "next_sess": {
+      "hit": 236,
+      "n": 346
+     },
+     "next_day": {
+      "hit": 284,
+      "n": 345
+     },
+     "five_days": {
+      "hit": 318,
+      "n": 341
+     },
+     "next_sess_rw": 0.632
+    },
+    "NY PM": {
+     "next_sess": {
+      "hit": 210,
+      "n": 345
+     },
+     "next_day": {
+      "hit": 286,
+      "n": 345
+     },
+     "five_days": {
+      "hit": 315,
+      "n": 341
+     },
+     "next_sess_rw": 0.57
+    },
+    "All": {
+     "next_sess": {
+      "hit": 975,
+      "n": 1383
+     },
+     "next_day": {
+      "hit": 1168,
+      "n": 1380
+     },
+     "five_days": {
+      "hit": 1272,
+      "n": 1364
+     },
+     "next_sess_rw": 0.683
+    }
+   },
+   "by_distance": {
+    "<0.1%": {
+     "next_sess": {
+      "hit": 531,
+      "n": 571
+     },
+     "next_day": {
+      "hit": 549,
+      "n": 570
+     },
+     "five_days": {
+      "hit": 556,
+      "n": 567
+     },
+     "next_sess_rw": 0.919,
+     "share": 0.413
+    },
+    "0.1-0.25%": {
+     "next_sess": {
+      "hit": 289,
+      "n": 383
+     },
+     "next_day": {
+      "hit": 340,
+      "n": 383
+     },
+     "five_days": {
+      "hit": 361,
+      "n": 382
+     },
+     "next_sess_rw": 0.71,
+     "share": 0.277
+    },
+    "0.25-0.5%": {
+     "next_sess": {
+      "hit": 113,
+      "n": 249
+     },
+     "next_day": {
+      "hit": 181,
+      "n": 248
+     },
+     "five_days": {
+      "hit": 217,
+      "n": 242
+     },
+     "next_sess_rw": 0.444,
+     "share": 0.18
+    },
+    "0.5-1%": {
+     "next_sess": {
+      "hit": 36,
+      "n": 136
+     },
+     "next_day": {
+      "hit": 77,
+      "n": 135
+     },
+     "five_days": {
+      "hit": 106,
+      "n": 132
+     },
+     "next_sess_rw": 0.243,
+     "share": 0.098
+    },
+    ">1%": {
+     "next_sess": {
+      "hit": 6,
+      "n": 44
+     },
+     "next_day": {
+      "hit": 21,
+      "n": 44
+     },
+     "five_days": {
+      "hit": 32,
+      "n": 41
+     },
+     "next_sess_rw": 0.08,
+     "share": 0.032
+    }
+   },
+   "hazard_by_day": {
+    "1": {
+     "hit": 1007,
+     "n": 1215
+    },
+    "2": {
+     "hit": 62,
+     "n": 208
+    },
+    "3": {
+     "hit": 32,
+     "n": 146
+    },
+    "4": {
+     "hit": 15,
+     "n": 114
+    },
+    "5": {
+     "hit": 8,
+     "n": 99
+    },
+    "6": {
+     "hit": 12,
+     "n": 91
+    },
+    "7": {
+     "hit": 10,
+     "n": 79
+    },
+    "8": {
+     "hit": 8,
+     "n": 69
+    },
+    "9": {
+     "hit": 7,
+     "n": 61
+    },
+    "10": {
+     "hit": 3,
+     "n": 54
+    }
+   },
+   "reaction": {
+    "0.001": {
+     "poc_held": 724,
+     "poc_n": 1298,
+     "mid_held": 726,
+     "mid_n": 1267,
+     "p_vs_mid": 0.44923066758730107,
+     "Asia": {
+      "held": 176,
+      "n": 333
+     },
+     "London": {
+      "held": 184,
+      "n": 318
+     },
+     "NY AM": {
+      "held": 179,
+      "n": 326
+     },
+     "NY PM": {
+      "held": 185,
+      "n": 321
+     }
+    },
+    "0.002": {
+     "poc_held": 698,
+     "poc_n": 1323,
+     "mid_held": 687,
+     "mid_n": 1301,
+     "p_vs_mid": 1.0,
+     "Asia": {
+      "held": 184,
+      "n": 334
+     },
+     "London": {
+      "held": 174,
+      "n": 332
+     },
+     "NY AM": {
+      "held": 168,
+      "n": 331
+     },
+     "NY PM": {
+      "held": 172,
+      "n": 326
+     }
+    }
+   }
+  }
+ }
+}
