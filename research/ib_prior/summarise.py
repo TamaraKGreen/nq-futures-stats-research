@@ -1,7 +1,7 @@
 """
 Prior-range study tables. Purely descriptive: % of ranges, median minutes, median distances in range widths.
 
-cells.csv: one row per sym x rtype x slot x group x filter x bucket.
+cells.csv.gz: one row per sym x rtype x slot x group x filter x bucket.
   group   all / open inside prior / inside upper half / inside lower half / open above prior / open below prior
   filter  '-' (no filter) or one of FILTERS; bucket = its value
 report.txt: the headline cells for every range type.
@@ -108,7 +108,7 @@ def main():
                     if len(g):
                         out.append(dict(sym=sym, rtype=rt, slot=sl, group=gname, filter=f, bucket=b, **cell(g)))
     C = pd.DataFrame(out)
-    C.round(2).to_csv(RES / "cells.csv", index=False)
+    C.round(2).to_csv(RES / "cells.csv.gz", index=False)
     report(C)
     print(f"{len(C):,} cells")
 
@@ -130,6 +130,9 @@ def report(C):
         lines.append(g[cols].round(1).to_string())
         if g.brk_up1.notna().any():
             lines.append(g[acols].round(1).to_string())
+        if rt in ("1h", "30m"):            # per-slot filter splits: see cells.csv.gz / the explorer
+            lines.append("")
+            continue
         ins = G[(G.group == "open inside prior") & (G["filter"].isin(["rel", "width"]))]
         lines.append(ins.set_index(["filter", "bucket"])[cols].round(1).to_string())
         lines.append("")

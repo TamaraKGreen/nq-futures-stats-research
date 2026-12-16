@@ -13,6 +13,8 @@ Range types (NY time; 'prior' in brackets; value area = 70% volume profile of th
   day          18:00-17:00 futures day                               [previous day]
   4h           six 4h bars from 18:00 (slot 0 18:00, 1 22:00, 2 02:00, 3 06:00, 4 10:00, 5 14:00-17:00)
                                                                      [the 4h bar before it]
+  1h, 30m      23 hourly / 46 half-hourly bars from 18:00 (slot 0 = 18:00)  [the bar before it; slot 0 vs the
+                                                                     previous day's last bar, 16:00 / 16:30]
   london_asia  London session                                        [same night's Asia session]
   rth_on       RTH                                                   [same day's overnight, 18:00 to the RTH open]
 
@@ -69,6 +71,10 @@ def windows(m, sym):
             "asia_rest": (60, 480), "london_rest": (540, 840), "rth_rest": (r0 + 60, r1)}
     for k in range(6):
         spec[f"4h{k}"] = (240 * k, min(240 * k + 240, 1380))
+    for k in range(23):
+        spec[f"1h{k}"] = (60 * k, 60 * k + 60)
+    for k in range(46):
+        spec[f"30m{k}"] = (30 * k, 30 * k + 30)
     W = {}
     for sess, st, en, n in zip(m.day.index, m.day.start.to_numpy(), m.day.end.to_numpy(), m.day.n.to_numpy()):
         if n < 1000:
@@ -98,6 +104,10 @@ def pairs_spec():
          ("4h", 0, "4h0", "4h5", True, ("4h5", True), None)]
     for k in range(1, 6):
         P.append(("4h", k, f"4h{k}", f"4h{k - 1}", False, (f"4h{k - 1}", False), None))
+    for tf, nb in (("1h", 23), ("30m", 46)):
+        P.append((tf, 0, f"{tf}0", f"{tf}{nb - 1}", True, (f"{tf}{nb - 1}", True), None))
+        for k in range(1, nb):
+            P.append((tf, k, f"{tf}{k}", f"{tf}{k - 1}", False, (f"{tf}{k - 1}", False), None))
     return P
 
 
