@@ -1,0 +1,559 @@
+PRIOR-IB STUDY. Rates in % of days. high_first = IB high printed before IB low. up1 / dn1 = first break
+after the IB; rw_up1 = random walk from the IB close (same distances, direction removed); edge_up1 =
+up1 - rw_up1 with t over days. both / rw_both = both sides broken. ext_* = median extension in IB widths
+on days that broke that side. tag_pH / tag_pL = traded to the prior IB high / low after the IB.
+
+===== NQ  all days
+-- all
+bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   all 3821        49.4 52.3    51.3       1.0    1.8 43.5   4.2  22.4     22.1         34.9          38.3         26.7     0.5     0.6    60.6    49.7
+
+-- Open vs prior IB
+      bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+       above 1567        49.5 52.4    51.7       0.7    0.8 43.0   4.6  22.2     22.0         34.7          38.0         27.3     0.5     0.6    94.0    17.7
+inside upper  647        49.1 51.2    50.0       1.2    0.8 44.0   4.8  21.9     21.3         36.3          36.6         27.0     0.5     0.6    68.8    41.6
+inside lower  501        50.5 50.3    51.4      -1.1   -0.7 44.3   5.4  22.0     22.4         33.9          39.9         26.1     0.4     0.6    40.1    65.7
+       below 1106        48.8 53.7    51.4       2.4    2.2 43.7   2.6  23.0     22.4         34.9          39.1         26.0     0.5     0.6    17.7    92.7
+
+-- Today's IB vs prior IB
+            bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+above (no overlap) 1042        38.1 58.1    57.1       1.0    0.9 38.1   3.8  22.9     22.5         39.3          35.6         25.1     0.5     0.6   100.0     7.2
+            higher  913        45.1 55.3    53.7       1.6    1.4 41.5   3.2  23.2     22.7         36.0          37.7         26.3     0.5     0.6    89.6    27.8
+           outside  172        61.0 40.7    42.4      -1.7   -0.8 44.2  15.1  11.6     10.5         22.1          53.5         24.4     0.3     0.5    61.0    68.0
+            inside  204        53.4 52.0    51.7       0.2    0.1 44.6   3.4  28.4     29.7         39.7          33.3         27.0     0.5     0.7    45.1    38.7
+             lower  802        55.5 48.1    46.9       1.2    1.0 47.1   4.7  19.5     20.0         33.9          38.7         27.4     0.5     0.6    28.4    85.7
+below (no overlap)  688        60.9 47.4    46.5       0.9    0.7 49.9   2.8  24.6     23.6         29.9          40.6         29.5     0.5     0.6     4.4   100.0
+
+-- Today's IB vs prior value area
+      bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+    above VA  809        32.5 59.3    58.2       1.2    0.9 37.0   3.7  21.5     22.9         41.0          35.0         24.0     0.5     0.6    98.1     9.6
+overlaps VAH 1051        44.5 55.2    54.9       0.2    0.2 41.5   3.3  23.9     21.8         36.8          37.8         25.4     0.5     0.6    83.3    27.5
+  engulfs VA  386        63.2 43.8    43.7       0.1    0.1 45.9  10.4  13.0     14.4         27.5          44.8         27.7     0.4     0.5    58.0    57.8
+   inside VA  207        46.9 58.5    52.4       6.0    2.5 40.6   1.0  32.4     31.6         40.1          33.8         26.1     0.6     0.6    59.4    53.6
+overlaps VAL  825        57.6 49.5    47.7       1.8    1.4 46.2   4.4  21.0     21.3         31.5          40.6         27.9     0.5     0.6    31.2    81.0
+    below VA  543        62.6 44.2    44.4      -0.2   -0.1 52.9   2.9  25.6     24.2         30.8          37.9         31.3     0.5     0.6     7.7    97.8
+
+-- Open vs prior value area
+   bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+ above VA 1507        49.8 51.0    50.7       0.3    0.4 43.9   5.1  20.9     21.1         35.5          37.6         26.9     0.5     0.6    87.7    23.2
+inside VA 1293        50.7 52.7    51.4       1.3    1.4 43.5   3.9  23.8     23.4         34.5          38.1         27.4     0.5     0.6    58.2    52.3
+ below VA 1021        47.1 53.7    52.0       1.7    1.5 43.2   3.1  22.6     21.8         34.7          39.7         25.7     0.5     0.6    23.6    85.6
+
+-- Volatility: 14-day range vs last year
+bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   low 1345        49.1 51.3    51.3       0.0    0.0 43.3   5.4  21.3     21.8         34.6          41.2         24.2     0.5     0.6    61.3    49.6
+   mid 1130        50.3 53.3    51.2       2.0    2.0 42.2   4.5  20.1     20.2         34.2          38.2         27.6     0.5     0.6    61.0    49.1
+  high 1229        48.8 52.4    51.5       0.9    0.9 45.2   2.4  26.0     24.6         36.3          34.7         29.0     0.5     0.6    59.5    50.7
+
+-- Volatility: prior VIX close
+bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   <15 1338        50.0 52.2    50.7       1.5    1.6 41.9   5.8  20.0     20.3         32.5          43.9         23.5     0.5     0.6    65.9    44.3
+ 15-20 1409        50.0 52.2    51.3       0.8    0.9 43.6   4.3  21.8     21.5         34.4          37.2         28.5     0.5     0.6    58.5    51.2
+ 20-30  850        48.9 52.2    52.1       0.2    0.2 45.8   2.0  25.2     24.4         39.1          33.5         27.4     0.5     0.6    56.6    54.5
+  >=30  217        44.2 54.4    51.8       2.5    1.1 44.2   1.4  30.4     28.1         37.8          28.6         33.6     0.6     0.6    56.7    54.8
+
+-- IB width vs last 20
+       bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+narrow <0.75x  854        45.4 57.1    55.0       2.2    1.7 42.2   0.7  34.7     34.0         39.1          34.7         26.2     0.6     0.7    77.4    33.7
+       normal 1858        47.5 54.1    53.6       0.5    0.7 42.3   3.6  22.3     22.3         36.8          36.5         26.6     0.5     0.6    62.8    47.2
+ wide >=1.25x 1099        55.7 45.3    44.6       0.7    0.7 46.8   7.9  12.8     12.5         28.6          44.1         27.3     0.4     0.5    43.8    66.4
+
+===== NQ  open inside prior IB
+-- all
+bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   all 1148        49.7 50.8    50.6       0.2    0.2 44.2   5.1  22.0     21.8         35.3          38.1         26.7     0.5     0.6    56.3    52.1
+
+-- Open vs prior IB
+      bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+       above   0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+inside upper 647        49.1 51.2    50.0       1.2    0.8 44.0   4.8  21.9     21.3         36.3          36.6         27.0     0.5     0.6    68.8    41.6
+inside lower 501        50.5 50.3    51.4      -1.1   -0.7 44.3   5.4  22.0     22.4         33.9          39.9         26.1     0.4     0.6    40.1    65.7
+       below   0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+
+-- Today's IB vs prior IB
+            bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+above (no overlap)   0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+            higher 446        20.4 66.1    63.5       2.7    1.6 31.6   2.2  23.8     22.2         44.6          34.1         21.3     0.5     0.6    91.3    23.1
+           outside  78        59.0 47.4    47.4       0.0    0.0 41.0  11.5  12.8     12.2         28.2          50.0         21.8     0.4     0.5    67.9    61.5
+            inside 204        53.4 52.0    51.7       0.2    0.1 44.6   3.4  28.4     29.7         39.7          33.3         27.0     0.5     0.7    45.1    38.7
+             lower 420        77.4 34.5    37.0      -2.5   -1.5 57.9   7.6  18.6     19.3         24.5          42.4         33.1     0.4     0.6    22.4    87.6
+below (no overlap)   0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+
+-- Today's IB vs prior value area
+      bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+    above VA  74        10.8 71.6    69.6       2.0    0.5 27.0   1.4  23.0     23.0         39.2          40.5         20.3     0.5     0.6    82.4    21.6
+overlaps VAH 399        31.3 58.6    57.9       0.8    0.4 38.3   3.0  22.3     20.3         42.1          35.1         22.8     0.5     0.5    73.4    33.3
+  engulfs VA 205        58.5 48.8    47.3       1.5    0.6 43.4   7.8  16.1     18.5         31.2          42.4         26.3     0.4     0.5    55.6    57.1
+   inside VA  54        55.6 48.1    44.4       3.7    0.8 48.1   3.7  37.0     35.2         42.6          29.6         27.8     0.6     0.6    55.6    53.7
+overlaps VAL 368        68.5 41.0    42.4      -1.4   -0.7 53.3   5.7  23.1     23.5         29.3          38.3         32.3     0.5     0.6    38.9    72.0
+    below VA  48        75.0 39.6    44.8      -5.2   -1.0 47.9  12.5  16.7     17.7         27.1          47.9         25.0     0.4     0.5    10.4    79.2
+
+-- Open vs prior value area
+   bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+ above VA 280        47.9 52.5    50.9       1.6    0.8 42.1   5.4  20.7     19.5         35.7          37.5         26.8     0.5     0.5    62.1    44.3
+inside VA 639        52.4 48.7    48.5       0.2    0.1 46.3   5.0  22.4     22.7         34.7          37.2         28.0     0.5     0.6    56.5    53.2
+ below VA 229        44.5 54.6    56.1      -1.5   -0.6 40.6   4.8  22.3     22.1         36.2          41.0         22.7     0.5     0.6    48.5    58.5
+
+-- Volatility: 14-day range vs last year
+bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   low 445        47.6 50.6    52.2      -1.7   -1.0 43.4   6.1  20.2     21.1         34.6          41.8         23.6     0.5     0.6    55.3    52.8
+   mid 346        55.8 50.3    47.8       2.5    1.3 44.5   5.2  17.6     19.1         35.5          35.5         28.9     0.5     0.6    54.9    53.8
+  high 313        44.7 51.8    51.6       0.2    0.1 44.7   3.5  28.4     25.9         36.4          34.8         28.8     0.5     0.6    59.1    50.8
+
+-- Volatility: prior VIX close
+bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   <15 448        49.6 53.3    50.9       2.5    1.5 39.7   6.9  19.4     20.2         34.4          43.5         22.1     0.5     0.6    59.4    49.6
+ 15-20 399        52.6 48.1    50.0      -1.9   -1.0 47.1   4.8  22.1     21.1         32.8          36.6         30.6     0.4     0.6    50.9    55.6
+ 20-30 241        46.9 51.9    52.5      -0.6   -0.3 45.6   2.5  25.3     24.5         40.7          33.2         26.1     0.5     0.5    59.3    50.2
+  >=30  56        44.6 46.4    45.5       0.9    0.2 51.8   1.8  28.6     28.6         37.5          23.2         39.3     0.8     0.8    53.6    57.1
+
+-- IB width vs last 20
+       bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+narrow <0.75x 270        46.7 57.0    54.8       2.2    1.0 42.6   0.4  37.8     37.2         41.9          33.7         24.4     0.6     0.6    67.0    43.3
+       normal 560        47.3 52.3    52.8      -0.4   -0.3 42.9   4.8  21.2     21.0         36.4          36.1         27.5     0.5     0.6    56.2    51.4
+ wide >=1.25x 314        57.0 42.0    42.8      -0.8   -0.4 48.4   9.6   9.2      9.7         27.4          45.5         27.1     0.3     0.5    46.5    61.1
+
+===== NQ  open outside prior IB
+-- all
+bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   all 2673        49.2 52.9    51.6       1.4    2.0 43.3   3.8  22.5     22.2         34.8          38.4         26.8     0.5     0.6    62.4    48.7
+
+-- Open vs prior IB
+      bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+       above 1567        49.5 52.4    51.7       0.7    0.8 43.0   4.6  22.2     22.0         34.7          38.0         27.3     0.5     0.6    94.0    17.7
+inside upper    0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+inside lower    0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+       below 1106        48.8 53.7    51.4       2.4    2.2 43.7   2.6  23.0     22.4         34.9          39.1         26.0     0.5     0.6    17.7    92.7
+
+-- Today's IB vs prior IB
+            bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+above (no overlap) 1042        38.1 58.1    57.1       1.0    0.9 38.1   3.8  22.9     22.5         39.3          35.6         25.1     0.5     0.6   100.0     7.2
+            higher  467        68.7 45.0    44.4       0.5    0.3 51.0   4.1  22.7     23.2         27.8          41.1         31.0     0.4     0.7    88.0    32.3
+           outside   94        62.8 35.1    38.3      -3.2   -1.1 46.8  18.1  10.6      9.0         17.0          56.4         26.6     0.3     0.4    55.3    73.4
+            inside    0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+             lower  382        31.4 63.1    57.7       5.4    2.9 35.3   1.6  20.4     20.8         44.2          34.6         21.2     0.6     0.6    35.1    83.5
+below (no overlap)  688        60.9 47.4    46.5       0.9    0.7 49.9   2.8  24.6     23.6         29.9          40.6         29.5     0.5     0.6     4.4   100.0
+
+-- Today's IB vs prior value area
+      bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+    above VA 735        34.7 58.1    57.0       1.1    0.8 38.0   3.9  21.4     22.9         41.2          34.4         24.4     0.5     0.7    99.7     8.4
+overlaps VAH 652        52.6 53.1    53.1      -0.1   -0.1 43.4   3.5  24.8     22.8         33.6          39.4         27.0     0.5     0.6    89.3    23.9
+  engulfs VA 181        68.5 38.1    39.5      -1.4   -0.6 48.6  13.3   9.4      9.7         23.2          47.5         29.3     0.3     0.5    60.8    58.6
+   inside VA 153        43.8 62.1    55.2       6.9    2.5 37.9   0.0  30.7     30.4         39.2          35.3         25.5     0.6     0.7    60.8    53.6
+overlaps VAL 457        48.8 56.2    52.0       4.3    2.6 40.5   3.3  19.3     19.6         33.3          42.5         24.3     0.5     0.5    24.9    88.2
+    below VA 495        61.4 44.6    44.3       0.3    0.2 53.3   2.0  26.5     24.8         31.1          37.0         31.9     0.5     0.6     7.5    99.6
+
+-- Open vs prior value area
+   bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+ above VA 1227        50.3 50.7    50.7       0.0    0.0 44.3   5.1  20.9     21.5         35.5          37.6         27.0     0.5     0.6    93.5    18.4
+inside VA  654        48.9 56.6    54.2       2.4    1.8 40.7   2.8  25.2     24.0         34.3          39.0         26.8     0.5     0.6    59.9    51.4
+ below VA  792        47.9 53.4    50.8       2.6    2.1 43.9   2.7  22.7     21.8         34.2          39.3         26.5     0.5     0.5    16.4    93.4
+
+-- Volatility: 14-day range vs last year
+bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   low 900        49.8 51.7    50.8       0.8    0.7 43.2   5.1  21.8     22.1         34.7          40.9         24.4     0.5     0.6    64.2    48.0
+   mid 784        47.8 54.6    52.7       1.8    1.5 41.2   4.2  21.2     20.7         33.5          39.4         27.0     0.5     0.6    63.6    47.1
+  high 916        50.2 52.6    51.5       1.1    1.0 45.3   2.1  25.1     24.1         36.2          34.6         29.1     0.5     0.6    59.6    50.7
+
+-- Volatility: prior VIX close
+bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   <15  890        50.2 51.7    50.6       1.1    0.9 43.0   5.3  20.2     20.3         31.6          44.2         24.3     0.5     0.6    69.2    41.7
+ 15-20 1010        48.9 53.8    51.9       1.9    1.7 42.2   4.1  21.7     21.6         35.0          37.4         27.6     0.5     0.6    61.5    49.5
+ 20-30  609        49.8 52.4    51.9       0.5    0.4 45.8   1.8  25.1     24.4         38.4          33.7         27.9     0.5     0.6    55.5    56.2
+  >=30  161        44.1 57.1    54.0       3.1    1.2 41.6   1.2  31.1     28.0         37.9          30.4         31.7     0.6     0.5    57.8    54.0
+
+-- IB width vs last 20
+       bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+narrow <0.75x  584        44.9 57.2    55.1       2.1    1.4 42.0   0.9  33.2     32.4         37.8          35.1         27.1     0.6     0.7    82.2    29.3
+       normal 1298        47.5 54.9    54.0       1.0    1.0 42.1   3.0  22.8     22.8         37.0          36.7         26.3     0.5     0.6    65.6    45.4
+ wide >=1.25x  785        55.2 46.6    45.3       1.3    1.2 46.1   7.3  14.3     13.6         29.0          43.6         27.4     0.4     0.5    42.7    68.5
+
+===== NQ  open inside upper half
+-- Today's IB vs prior IB
+            bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+above (no overlap)   0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+            higher 371        23.5 65.2    62.0       3.2    1.8 32.3   2.4  25.3     23.3         43.9          34.0         22.1     0.5     0.6    91.4    23.2
+           outside  44        88.6 29.5    28.4       1.1    0.2 56.8  13.6   9.1     10.2         25.0          47.7         27.3     0.5     0.5    52.3    81.8
+            inside 114        70.2 43.0    44.3      -1.3   -0.4 52.6   4.4  30.7     28.1         36.8          32.5         30.7     0.5     0.5    48.2    36.0
+             lower 118        94.9 22.9    25.8      -3.0   -1.0 67.8   9.3   7.6     12.7         16.1          44.9         39.0     0.4     0.6    23.7    89.8
+below (no overlap)   0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+
+===== NQ  open inside lower half
+-- Today's IB vs prior IB
+            bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+above (no overlap)   0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+            higher  75         5.3 70.7    70.7       0.0    0.0 28.0   1.3  16.0     16.7         48.0          34.7         17.3     0.4     0.2    90.7    22.7
+           outside  34        20.6 70.6    72.1      -1.5   -0.3 20.6   8.8  17.6     14.7         32.4          52.9         14.7     0.3     0.5    88.2    35.3
+            inside  90        32.2 63.3    61.1       2.2    0.6 34.4   2.2  25.6     31.7         43.3          34.4         22.2     0.6     0.9    41.1    42.2
+             lower 302        70.5 39.1    41.4      -2.3   -1.2 54.0   7.0  22.8     21.9         27.8          41.4         30.8     0.4     0.6    21.9    86.8
+below (no overlap)   0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+
+===== ES  all days
+-- all
+bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   all 3485        49.4 52.6    51.6       1.0    1.7 45.1   2.2  27.7     27.6         36.6          36.2         27.1     0.6     0.7    62.3    51.8
+
+-- Open vs prior IB
+      bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+       above 1466        50.4 53.3    52.5       0.9    1.0 44.1   2.6  25.6     27.0         36.9          36.2         26.9     0.6     0.7    95.4    18.3
+inside upper  516        48.4 52.7    52.7       0.0    0.0 45.2   2.1  27.9     27.2         32.2          39.5         28.3     0.5     0.7    72.3    43.4
+inside lower  444        52.3 49.8    49.0       0.8    0.5 48.0   2.3  30.2     28.8         38.1          33.6         28.4     0.6     0.6    44.4    70.3
+       below 1059        47.1 52.8    50.9       1.9    1.7 45.4   1.8  29.6     28.0         37.9          35.9         26.3     0.6     0.6    19.3    94.4
+
+-- Today's IB vs prior IB
+            bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+above (no overlap) 1011        39.4 59.4    58.1       1.3    1.2 38.5   2.1  26.9     28.3         40.9          34.2         24.8     0.6     0.7   100.0     8.3
+            higher  778        50.3 53.0    52.2       0.7    0.6 45.0   2.1  27.2     26.7         34.4          38.2         27.4     0.5     0.7    90.0    31.7
+           outside  150        60.7 40.0    41.7      -1.7   -0.7 54.0   6.0  14.7     15.7         23.3          43.3         33.3     0.4     0.5    63.3    72.7
+            inside  181        48.1 51.4    50.8       0.6    0.2 47.5   1.1  32.6     34.0         41.4          31.5         27.1     0.8     0.8    56.4    43.6
+             lower  654        52.3 50.2    48.9       1.3    1.0 47.1   2.8  27.1     26.9         36.2          36.2         27.5     0.6     0.6    32.3    87.9
+below (no overlap)  711        57.8 47.8    46.3       1.5    1.1 50.5   1.7  31.5     29.1         34.9          36.7         28.4     0.6     0.6     7.5   100.0
+
+-- Today's IB vs prior value area
+      bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+    above VA 802        34.9 61.6    59.8       1.8    1.4 36.3   2.1  26.1     26.7         43.1          34.2         22.7     0.6     0.8    99.0    10.5
+overlaps VAH 899        48.1 53.3    53.7      -0.4   -0.3 45.2   1.6  26.8     28.3         36.9          35.6         27.5     0.6     0.7    84.0    31.8
+  engulfs VA 265        62.6 41.5    42.1      -0.6   -0.3 52.1   6.4  18.9     17.0         24.2          44.9         30.9     0.3     0.6    61.5    65.3
+   inside VA 218        50.5 53.2    50.7       2.5    1.0 44.0   2.8  40.4     36.7         39.4          33.0         27.5     0.7     0.7    61.5    52.8
+overlaps VAL 743        53.2 51.1    48.9       2.2    1.7 46.7   2.2  26.2     26.4         34.6          37.6         27.9     0.6     0.6    36.3    80.6
+    below VA 558        60.4 45.7    44.8       0.9    0.6 52.9   1.4  32.8     30.7         34.4          35.7         29.9     0.6     0.6    10.0    98.2
+
+-- Open vs prior value area
+   bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+ above VA 1371        50.7 52.6    52.2       0.4    0.4 44.9   2.5  23.6     26.1         37.1          36.3         26.7     0.6     0.7    91.2    23.0
+inside VA 1165        50.0 52.1    51.2       0.9    0.8 45.2   2.7  31.1     29.3         36.2          36.5         27.3     0.6     0.6    59.4    54.8
+ below VA  949        46.6 53.3    51.1       2.2    1.9 45.4   1.3  29.6     27.7         36.6          35.9         27.5     0.6     0.6    24.2    89.6
+
+-- Volatility: 14-day range vs last year
+bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   low 1280        50.1 50.9    50.1       0.9    0.9 46.7   2.3  25.3     26.4         35.4          38.6         26.0     0.6     0.7    60.9    53.3
+   mid 1044        49.2 54.4    53.2       1.2    1.1 43.7   1.9  28.4     27.3         37.2          36.9         26.0     0.6     0.6    63.1    50.9
+  high 1051        48.2 52.7    51.8       1.0    0.9 44.9   2.4  30.4     30.1         37.6          32.8         29.6     0.6     0.7    63.1    51.0
+
+-- Volatility: prior VIX close
+bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   <15 1342        50.4 51.9    51.0       0.9    0.9 45.8   2.3  26.8     26.4         35.1          40.0         24.9     0.5     0.6    65.9    47.6
+ 15-20 1271        49.8 52.2    50.9       1.3    1.3 45.2   2.5  26.4     27.0         36.3          35.6         28.1     0.6     0.7    61.4    53.3
+ 20-30  724        47.1 54.6    53.9       0.6    0.5 43.9   1.5  31.4     30.7         40.2          31.8         28.0     0.6     0.6    58.6    55.5
+  >=30  141        47.5 54.6    51.8       2.8    1.0 43.3   2.1  31.9     29.1         36.2          29.1         34.8     0.5     0.6    56.7    58.2
+
+-- IB width vs last 20
+       bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+narrow <0.75x  877        46.0 56.8    54.8       2.0    1.6 42.5   0.7  39.0     39.3         41.4          30.4         28.2     0.7     0.8    74.7    39.2
+       normal 1519        47.9 53.6    52.4       1.2    1.3 44.8   1.6  27.9     27.7         37.5          35.9         26.6     0.6     0.7    63.9    49.0
+ wide >=1.25x 1079        54.2 48.0    47.8       0.2    0.2 47.5   4.4  18.4     18.0         31.5          41.7         26.8     0.5     0.6    50.1    66.1
+
+===== ES  open inside prior IB
+-- all
+bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   all 960        50.2 51.4    51.0       0.4    0.3 46.5   2.2  29.0     28.0         34.9          36.8         28.3     0.5     0.7    59.4    55.8
+
+-- Open vs prior IB
+      bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+       above   0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+inside upper 516        48.4 52.7    52.7       0.0    0.0 45.2   2.1  27.9     27.2         32.2          39.5         28.3     0.5     0.7    72.3    43.4
+inside lower 444        52.3 49.8    49.0       0.8    0.5 48.0   2.3  30.2     28.8         38.1          33.6         28.4     0.6     0.6    44.4    70.3
+       below   0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+
+-- Today's IB vs prior IB
+            bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+above (no overlap)   0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+            higher 380        28.2 63.7    62.0       1.7    0.9 35.0   1.3  30.0     27.8         38.7          37.9         23.4     0.5     0.7    90.0    29.5
+           outside  58        58.6 37.9    43.1      -5.2   -1.4 58.6   3.4  15.5     17.2         27.6          34.5         37.9     0.6     0.6    55.2    75.9
+            inside 181        48.1 51.4    50.8       0.6    0.2 47.5   1.1  32.6     34.0         41.4          31.5         27.1     0.8     0.8    56.4    43.6
+             lower 341        74.5 39.9    40.2      -0.3   -0.2 56.6   3.5  28.2     26.8         28.4          38.7         32.8     0.5     0.6    27.6    88.3
+below (no overlap)   0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+
+-- Today's IB vs prior value area
+      bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+    above VA  68        17.6 69.1    66.2       2.9    0.6 29.4   1.5  25.0     21.3         39.7          36.8         23.5     0.5     1.0    88.2    27.9
+overlaps VAH 317        37.5 56.8    56.8       0.0    0.0 42.3   0.9  28.7     28.4         39.7          34.7         25.6     0.6     0.8    73.5    40.1
+  engulfs VA 144        52.1 48.6    47.6       1.0    0.4 45.8   5.6  22.2     20.1         29.9          39.6         30.6     0.4     0.6    62.5    61.1
+   inside VA  72        55.6 48.6    50.0      -1.4   -0.3 50.0   1.4  48.6     41.7         45.8          29.2         25.0     0.7     0.7    56.9    55.6
+overlaps VAL 303        64.7 46.5    45.7       0.8    0.4 51.2   2.3  27.1     28.2         29.0          39.9         31.0     0.5     0.6    42.9    69.6
+    below VA  56        71.4 35.7    38.4      -2.7   -0.6 62.5   1.8  37.5     34.8         32.1          33.9         33.9     0.5     0.6    28.6    91.1
+
+-- Open vs prior value area
+   bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+ above VA 214        50.5 53.7    52.8       0.9    0.4 44.9   1.4  22.4     25.2         35.0          35.5         29.4     0.6     0.8    68.2    47.7
+inside VA 568        50.0 50.2    50.2       0.0    0.0 46.8   3.0  31.0     29.0         34.9          36.8         28.3     0.5     0.7    58.6    55.6
+ below VA 178        50.6 52.2    51.4       0.8    0.3 47.2   0.6  30.3     27.8         34.8          38.2         27.0     0.5     0.5    51.1    66.3
+
+-- Volatility: 14-day range vs last year
+bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   low 383        48.3 53.0    52.3       0.7    0.4 45.2   1.8  28.2     26.9         36.3          37.6         26.1     0.5     0.7    58.0    56.4
+   mid 293        53.2 51.5    50.3       1.2    0.6 46.4   2.0  29.0     26.8         32.4          41.0         26.6     0.5     0.6    57.7    56.0
+  high 254        50.8 47.6    49.0      -1.4   -0.6 49.6   2.8  30.3     31.7         33.9          32.7         33.5     0.6     0.8    62.6    55.9
+
+-- Volatility: prior VIX close
+bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   <15 398        52.0 50.3    50.0       0.3    0.1 47.5   2.3  30.9     27.3         31.9          43.2         24.9     0.5     0.5    57.8    55.3
+ 15-20 339        52.2 53.4    51.9       1.5    0.7 44.2   2.4  27.1     27.6         35.7          33.3         31.0     0.5     0.8    58.7    57.2
+ 20-30 188        43.1 52.1    52.4      -0.3   -0.1 47.3   0.5  28.2     30.1         42.0          28.2         29.8     0.6     0.7    63.8    53.2
+  >=30  31        48.4 45.2    50.0      -4.8   -0.8 48.4   6.5  32.3     32.3         25.8          38.7         35.5     0.6     0.4    61.3    61.3
+
+-- IB width vs last 20
+       bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+narrow <0.75x 264        45.1 56.4    53.6       2.8    1.2 42.8   0.8  42.4     40.0         40.2          32.6         27.3     0.7     0.7    64.0    52.3
+       normal 435        52.2 51.0    51.3      -0.2   -0.1 47.1   1.8  28.0     27.7         36.3          35.2         28.5     0.6     0.7    58.2    55.9
+ wide >=1.25x 258        52.3 46.9    47.9      -1.0   -0.5 48.8   4.3  17.1     16.5         27.1          44.2         28.7     0.4     0.6    56.6    59.7
+
+===== ES  open outside prior IB
+-- all
+bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   all 2525        49.0 53.1    51.8       1.3    1.9 44.6   2.3  27.2     27.4         37.3          36.0         26.7     0.6     0.7    63.4    50.3
+
+-- Open vs prior IB
+      bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+       above 1466        50.4 53.3    52.5       0.9    1.0 44.1   2.6  25.6     27.0         36.9          36.2         26.9     0.6     0.7    95.4    18.3
+inside upper    0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+inside lower    0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+       below 1059        47.1 52.8    50.9       1.9    1.7 45.4   1.8  29.6     28.0         37.9          35.9         26.3     0.6     0.6    19.3    94.4
+
+-- Today's IB vs prior IB
+            bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+above (no overlap) 1011        39.4 59.4    58.1       1.3    1.2 38.5   2.1  26.9     28.3         40.9          34.2         24.8     0.6     0.7   100.0     8.3
+            higher  398        71.4 42.7    43.0      -0.3   -0.1 54.5   2.8  24.6     25.6         30.4          38.4         31.2     0.5     0.7    89.9    33.9
+           outside   92        62.0 41.3    40.8       0.5    0.2 51.1   7.6  14.1     14.7         20.7          48.9         30.4     0.4     0.5    68.5    70.7
+            inside    0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+             lower  313        28.1 61.3    58.3       3.0    1.6 36.7   1.9  25.9     27.0         44.7          33.5         21.7     0.7     0.6    37.4    87.5
+below (no overlap)  711        57.8 47.8    46.3       1.5    1.1 50.5   1.7  31.5     29.1         34.9          36.7         28.4     0.6     0.6     7.5   100.0
+
+-- Today's IB vs prior value area
+      bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+    above VA 734        36.5 60.9    59.2       1.7    1.3 36.9   2.2  26.2     27.2         43.5          33.9         22.6     0.6     0.8   100.0     8.9
+overlaps VAH 582        53.8 51.4    52.0      -0.6   -0.4 46.7   1.9  25.8     28.3         35.4          36.1         28.5     0.6     0.7    89.7    27.3
+  engulfs VA 121        75.2 33.1    35.5      -2.5   -0.9 59.5   7.4  14.9     13.2         17.4          51.2         31.4     0.2     0.5    60.3    70.2
+   inside VA 146        47.9 55.5    51.0       4.5    1.5 41.1   3.4  36.3     34.2         36.3          34.9         28.8     0.7     0.7    63.7    51.4
+overlaps VAL 440        45.2 54.3    51.1       3.2    1.9 43.6   2.0  25.7     25.1         38.4          35.9         25.7     0.6     0.6    31.8    88.2
+    below VA 502        59.2 46.8    45.5       1.3    0.8 51.8   1.4  32.3     30.3         34.7          35.9         29.5     0.6     0.6     8.0    99.0
+
+-- Open vs prior value area
+   bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+ above VA 1157        50.7 52.4    52.1       0.3    0.3 44.9   2.7  23.8     26.2         37.4          36.4         26.2     0.6     0.7    95.4    18.5
+inside VA  597        50.1 53.9    52.3       1.7    1.2 43.6   2.5  31.2     29.6         37.5          36.2         26.3     0.6     0.6    60.1    54.1
+ below VA  771        45.7 53.6    51.0       2.5    2.0 45.0   1.4  29.4     27.6         37.0          35.4         27.6     0.6     0.6    18.0    94.9
+
+-- Volatility: 14-day range vs last year
+bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   low 897        50.8 50.1    49.1       0.9    0.8 47.4   2.6  24.1     26.3         35.0          39.0         26.0     0.6     0.7    62.2    52.0
+   mid 751        47.7 55.5    54.3       1.3    1.0 42.6   1.9  28.2     27.4         39.0          35.3         25.7     0.6     0.7    65.2    48.9
+  high 797        47.4 54.3    52.6       1.7    1.4 43.4   2.3  30.4     29.5         38.8          32.9         28.4     0.6     0.6    63.2    49.4
+
+-- Volatility: prior VIX close
+bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   <15 944        49.7 52.5    51.4       1.1    1.0 45.1   2.3  25.0     26.1         36.4          38.7         24.9     0.6     0.7    69.4    44.4
+ 15-20 932        48.9 51.8    50.5       1.3    1.1 45.6   2.6  26.1     26.8         36.6          36.4         27.0     0.6     0.7    62.3    51.8
+ 20-30 536        48.5 55.4    54.5       0.9    0.6 42.7   1.9  32.5     31.0         39.6          33.0         27.4     0.6     0.6    56.7    56.3
+  >=30 110        47.3 57.3    52.3       5.0    1.6 41.8   0.9  31.8     28.2         39.1          26.4         34.5     0.5     0.6    55.5    57.3
+
+-- IB width vs last 20
+       bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+narrow <0.75x  613        46.3 56.9    55.3       1.6    1.1 42.4   0.7  37.5     39.1         41.9          29.5         28.5     0.7     0.9    79.3    33.6
+       normal 1084        46.2 54.6    52.9       1.8    1.6 43.9   1.5  27.9     27.7         37.9          36.3         25.8     0.6     0.6    66.1    46.3
+ wide >=1.25x  821        54.8 48.4    47.8       0.5    0.5 47.1   4.5  18.9     18.5         32.9          40.9         26.2     0.5     0.6    48.1    68.1
+
+===== ES  open inside upper half
+-- Today's IB vs prior IB
+            bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+above (no overlap)   0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+            higher 315        32.1 62.9    61.0       1.9    0.9 35.6   1.6  30.2     27.9         36.2          40.3         23.5     0.5     0.7    89.5    27.0
+           outside  36        80.6 25.0    31.9      -6.9   -1.7 69.4   5.6  19.4     18.1         19.4          44.4         36.1     0.4     0.5    44.4    88.9
+            inside  91        64.8 40.7    45.1      -4.4   -1.1 58.2   1.1  27.5     29.7         27.5          38.5         34.1     0.8     0.8    48.4    49.5
+             lower  74        82.4 37.8    37.2       0.7    0.2 58.1   4.1  23.0     25.7         27.0          35.1         37.8     0.4     0.7    41.9    83.8
+below (no overlap)   0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+
+===== ES  open inside lower half
+-- Today's IB vs prior IB
+            bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+above (no overlap)   0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+            higher  65         9.2 67.7    66.9       0.8    0.2 32.3   0.0  29.2     26.9         50.8          26.2         23.1     0.5     0.8    92.3    41.5
+           outside  22        22.7 59.1    61.4      -2.3   -0.3 40.9   0.0   9.1     15.9         40.9          18.2         40.9     0.6     1.0    72.7    54.5
+            inside  90        31.1 62.2    56.7       5.6    1.3 36.7   1.1  37.8     38.3         55.6          24.4         20.0     0.8     0.8    64.4    37.8
+             lower 267        72.3 40.4    41.0      -0.6   -0.3 56.2   3.4  29.6     27.2         28.8          39.7         31.5     0.5     0.6    23.6    89.5
+below (no overlap)   0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+
+===== GC  all days
+-- all
+bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   all 3061        51.1 47.7    48.6      -0.9   -1.4 47.2   5.1  28.0     28.8         29.0          40.0         31.0     0.6     0.7    55.7    54.3
+
+-- Open vs prior IB
+      bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+       above 1165        52.6 48.0    49.4      -1.4   -1.3 47.6   4.5  27.5     29.1         29.5          38.9         31.6     0.6     0.7    95.7    15.4
+inside upper  408        51.6 45.1    47.7      -2.6   -1.4 49.3   5.6  26.2     28.3         27.0          40.9         32.1     0.5     0.8    64.0    39.2
+inside lower  402        47.8 48.5    50.1      -1.6   -0.9 45.5   6.0  26.4     26.5         31.3          41.3         27.4     0.6     0.7    43.8    68.4
+       below 1086        50.7 48.1    47.7       0.4    0.3 46.7   5.2  29.8     29.5         28.4          40.2         31.4     0.6     0.6    14.1    96.5
+
+-- Today's IB vs prior IB
+            bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+above (no overlap) 845        44.6 52.4    53.7      -1.3   -1.0 45.0   2.6  29.6     31.4         32.3          36.0         31.7     0.6     0.8   100.0     5.8
+            higher 523        49.4 47.0    47.6      -0.6   -0.4 46.1   6.9  24.7     25.1         28.9          43.4         27.7     0.6     0.7    89.9    30.2
+           outside 162        50.6 38.9    40.7      -1.9   -0.7 43.8  17.3   6.2      7.4         14.8          56.8         28.4     0.3     0.5    64.2    66.7
+            inside 224        46.9 47.3    50.9      -3.6   -1.4 52.2   0.4  34.4     37.1         33.9          31.2         34.8     0.8     0.9    38.8    42.0
+             lower 504        54.4 46.4    47.3      -0.9   -0.6 46.2   7.3  28.6     28.9         28.0          43.3         28.8     0.6     0.6    30.8    89.3
+below (no overlap) 803        58.4 45.8    45.8       0.1    0.0 50.2   4.0  30.8     30.4         27.8          38.9         33.4     0.6     0.7     5.5   100.0
+
+-- Today's IB vs prior value area
+      bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+    above VA 773        44.1 51.4    53.1      -1.7   -1.3 46.1   2.6  27.9     30.9         33.6          34.2         32.2     0.6     0.8    97.9     8.9
+overlaps VAH 560        46.5 49.6    51.2      -1.6   -1.0 45.5   4.8  26.8     26.7         30.2          43.2         26.6     0.6     0.6    80.9    33.4
+  engulfs VA 213        53.1 41.3    41.5      -0.2   -0.1 42.7  16.0  12.7     13.6         21.6          51.2         27.2     0.4     0.5    60.6    62.0
+   inside VA 283        49.3 48.1    47.5       0.5    0.2 50.2   1.8  39.2     40.8         29.3          38.5         32.2     0.8     0.9    44.9    55.8
+overlaps VAL 578        53.7 48.6    48.4       0.2    0.1 45.2   6.2  28.7     27.7         25.6          42.9         31.5     0.5     0.7    32.2    82.0
+    below VA 654        61.3 42.8    44.1      -1.3   -0.9 52.0   5.2  28.6     28.8         27.8          38.4         33.8     0.7     0.6     8.1    98.2
+
+-- Open vs prior value area
+   bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+ above VA 1129        53.0 47.3    48.9      -1.6   -1.5 48.7   4.0  26.2     28.6         30.9          37.2         31.9     0.6     0.7    90.8    18.5
+inside VA  952        50.9 48.0    48.4      -0.4   -0.4 46.5   5.5  29.5     30.0         28.2          42.2         29.6     0.6     0.7    52.6    58.1
+ below VA  980        49.3 47.9    48.6      -0.7   -0.6 46.1   6.0  28.6     27.9         27.7          40.9         31.4     0.6     0.6    18.3    91.8
+
+-- Volatility: 14-day range vs last year
+bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   low 1026        51.6 47.5    47.5       0.0    0.0 46.7   5.8  22.9     25.4         29.9          38.8         31.3     0.6     0.7    55.9    54.1
+   mid  936        52.8 46.3    48.1      -1.8   -1.6 49.0   4.7  30.0     29.6         27.9          42.1         30.0     0.6     0.7    54.2    55.1
+  high  986        48.5 50.1    51.5      -1.4   -1.2 45.8   4.1  31.2     31.2         29.5          38.4         32.0     0.6     0.7    57.5    53.7
+
+-- Volatility: prior VIX close
+bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   <15 1148        53.2 46.4    47.2      -0.8   -0.7 47.9   5.7  26.4     28.7         27.2          40.9         32.0     0.6     0.7    53.4    53.4
+ 15-20 1058        52.5 48.0    48.6      -0.6   -0.5 47.3   4.7  28.1     27.9         29.6          38.6         31.9     0.5     0.7    56.3    56.2
+ 20-30  696        45.6 49.1    50.8      -1.7   -1.2 46.4   4.5  30.5     30.5         31.3          40.5         28.2     0.6     0.7    58.3    52.6
+  >=30  151        52.3 48.3    50.7      -2.3   -0.7 45.7   6.0  28.5     26.5         29.1          38.4         32.5     0.6     0.8    55.0    56.3
+
+-- IB width vs last 20
+       bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+narrow <0.75x  784        52.2 46.2    48.9      -2.7   -2.0 53.4   0.4  44.6     45.2         32.9          32.1         34.9     0.8     1.0    54.8    52.8
+       normal 1249        50.0 50.1    51.1      -1.0   -0.9 48.0   1.8  29.1     30.9         30.4          35.9         33.6     0.7     0.7    58.3    53.4
+ wide >=1.25x 1018        51.6 45.9    45.4       0.4    0.4 41.4  12.8  13.8     13.5         24.3          50.8         25.0     0.4     0.5    53.1    56.6
+
+===== GC  open inside prior IB
+-- all
+bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   all 810        49.7 46.8    48.9      -2.1   -1.7 47.4   5.8  26.3     27.4         29.1          41.1         29.8     0.6     0.7    54.0    53.7
+
+-- Open vs prior IB
+      bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+       above   0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+inside upper 408        51.6 45.1    47.7      -2.6   -1.4 49.3   5.6  26.2     28.3         27.0          40.9         32.1     0.5     0.8    64.0    39.2
+inside lower 402        47.8 48.5    50.1      -1.6   -0.9 45.5   6.0  26.4     26.5         31.3          41.3         27.4     0.6     0.7    43.8    68.4
+       below   0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+
+-- Today's IB vs prior IB
+            bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+above (no overlap)   0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+            higher 253        26.1 55.7    55.1       0.6    0.3 37.9   6.3  24.5     24.3         33.2          42.3         24.5     0.5     0.6    90.5    26.9
+           outside  74        46.6 41.9    45.9      -4.1   -1.0 41.9  16.2   4.1      5.4         16.2          60.8         23.0     0.3     0.4    66.2    60.8
+            inside 224        46.9 47.3    50.9      -3.6   -1.4 52.2   0.4  34.4     37.1         33.9          31.2         34.8     0.8     0.9    38.8    42.0
+             lower 259        76.1 39.0    41.9      -2.9   -1.4 54.1   6.9  27.4     28.4         24.7          42.9         32.4     0.6     0.6    27.8    88.0
+below (no overlap)   0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+
+-- Today's IB vs prior value area
+      bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+    above VA  75        28.0 53.3    53.3       0.0    0.0 41.3   5.3  37.3     34.0         34.7          41.3         24.0     0.5     0.6    88.0    21.3
+overlaps VAH 230        37.0 53.5    54.6      -1.1   -0.4 43.5   3.0  26.5     28.0         33.5          39.6         27.0     0.6     0.6    69.1    41.3
+  engulfs VA 123        54.1 42.3    42.7      -0.4   -0.1 44.7  13.0  13.0     14.2         23.6          48.0         28.5     0.4     0.6    58.5    56.9
+   inside VA 104        47.1 45.2    47.6      -2.4   -0.7 53.8   1.0  32.7     38.5         29.8          34.6         35.6     0.8     1.1    38.5    48.1
+overlaps VAL 223        61.4 43.5    47.1      -3.6   -1.5 51.1   5.4  26.5     26.5         26.5          41.3         32.3     0.6     0.7    39.0    70.0
+    below VA  55        80.0 36.4    42.7      -6.4   -1.3 50.9  12.7  27.3     28.2         25.5          43.6         30.9     0.5     1.0    23.6    87.3
+
+-- Open vs prior value area
+   bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+ above VA 184        52.2 43.5    45.9      -2.4   -0.9 51.6   4.9  29.9     29.9         28.3          38.0         33.7     0.6     0.7    63.6    42.9
+inside VA 464        51.0 47.4    48.5      -1.1   -0.6 47.4   5.2  25.2     27.4         29.3          42.5         28.2     0.6     0.7    52.8    54.1
+ below VA 162        43.2 48.8    53.4      -4.6   -1.6 42.6   8.6  25.3     24.7         29.6          40.7         29.6     0.6     0.8    46.3    64.8
+
+-- Volatility: 14-day range vs last year
+bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   low 285        50.2 47.4    47.2       0.2    0.1 48.1   4.6  21.8     25.1         27.7          41.1         31.2     0.6     0.7    53.3    51.2
+   mid 259        51.0 44.8    49.0      -4.2   -2.0 47.5   7.7  26.6     26.6         30.1          41.3         28.6     0.6     0.7    52.1    55.6
+  high 233        47.0 48.9    52.1      -3.2   -1.3 46.8   4.3  31.3     29.8         27.9          42.1         30.0     0.6     0.8    57.5    55.4
+
+-- Volatility: prior VIX close
+bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   <15 314        48.1 49.4    49.7      -0.3   -0.2 44.9   5.7  25.8     27.5         27.4          41.7         30.9     0.5     0.7    52.9    49.0
+ 15-20 289        54.5 48.8    49.5      -0.7   -0.3 45.7   5.5  25.3     27.0         29.8          40.8         29.4     0.6     0.8    52.6    58.5
+ 20-30 178        47.2 39.9    46.9      -7.0   -2.7 55.1   5.1  26.4     27.0         31.5          39.3         29.2     0.7     0.6    56.2    55.6
+  >=30  26        34.6 42.3    50.0      -7.7   -0.9 42.3  15.4  42.3     32.7         30.8          42.3         26.9     0.6     0.8    61.5    46.2
+
+-- IB width vs last 20
+       bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+narrow <0.75x 261        49.8 48.3    49.6      -1.3   -0.6 51.7   0.0  40.6     42.1         35.2          32.6         32.2     0.9     1.0    50.2    50.2
+       normal 307        49.5 47.2    51.6      -4.4   -2.2 50.8   2.0  28.0     28.5         27.4          37.1         35.5     0.6     0.7    54.7    58.3
+ wide >=1.25x 240        49.4 44.6    44.8      -0.2   -0.1 38.3  17.1   8.3     10.0         24.2          55.8         20.0     0.3     0.4    57.1    51.7
+
+===== GC  open outside prior IB
+-- all
+bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   all 2251        51.7 48.0    48.6      -0.5   -0.7 47.1   4.8  28.6     29.3         29.0          39.5         31.5     0.6     0.7    56.3    54.5
+
+-- Open vs prior IB
+      bucket    n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+       above 1165        52.6 48.0    49.4      -1.4   -1.3 47.6   4.5  27.5     29.1         29.5          38.9         31.6     0.6     0.7    95.7    15.4
+inside upper    0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+inside lower    0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+       below 1086        50.7 48.1    47.7       0.4    0.3 46.7   5.2  29.8     29.5         28.4          40.2         31.4     0.6     0.6    14.1    96.5
+
+-- Today's IB vs prior IB
+            bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+above (no overlap) 845        44.6 52.4    53.7      -1.3   -1.0 45.0   2.6  29.6     31.4         32.3          36.0         31.7     0.6     0.8   100.0     5.8
+            higher 270        71.4 38.9    40.6      -1.7   -0.8 53.7   7.4  24.8     25.9         24.8          44.4         30.7     0.7     0.7    89.3    33.3
+           outside  88        54.0 36.4    36.4       0.0    0.0 45.5  18.2   8.0      9.1         13.6          53.4         33.0     0.3     0.5    62.5    71.6
+            inside   0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+             lower 245        31.4 54.3    53.1       1.2    0.5 38.0   7.8  29.8     29.4         31.4          43.7         24.9     0.6     0.6    33.9    90.6
+below (no overlap) 803        58.4 45.8    45.8       0.1    0.0 50.2   4.0  30.8     30.4         27.8          38.9         33.4     0.6     0.7     5.5   100.0
+
+-- Today's IB vs prior value area
+      bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+    above VA 698        45.8 51.1    53.1      -1.9   -1.4 46.6   2.3  26.9     30.5         33.5          33.4         33.1     0.7     0.8    99.0     7.6
+overlaps VAH 330        53.2 47.0    48.9      -2.0   -1.0 47.0   6.1  27.0     25.8         27.9          45.8         26.4     0.5     0.6    89.1    27.9
+  engulfs VA  90        51.7 40.0    40.0       0.0    0.0 40.0  20.0  12.2     12.8         18.9          55.6         25.6     0.3     0.4    63.3    68.9
+   inside VA 179        50.6 49.7    47.5       2.2    0.8 48.0   2.2  43.0     42.2         29.1          40.8         30.2     0.8     0.8    48.6    60.3
+overlaps VAL 355        48.9 51.8    49.3       2.5    1.4 41.4   6.8  30.1     28.5         25.1          43.9         31.0     0.5     0.7    27.9    89.6
+    below VA 599        59.6 43.4    44.2      -0.8   -0.6 52.1   4.5  28.7     28.9         28.0          37.9         34.1     0.7     0.6     6.7    99.2
+
+-- Open vs prior value area
+   bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+ above VA 945        53.1 48.0    49.5      -1.4   -1.2 48.1   3.8  25.5     28.3         31.4          37.0         31.5     0.6     0.7    96.1    13.8
+inside VA 488        50.8 48.6    48.4       0.2    0.1 45.7   5.7  33.6     32.5         27.0          42.0         30.9     0.6     0.7    52.5    61.9
+ below VA 818        50.5 47.7    47.6       0.1    0.0 46.8   5.5  29.2     28.5         27.3          41.0         31.8     0.6     0.6    12.7    97.2
+
+-- Volatility: 14-day range vs last year
+bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   low 741        52.2 47.5    47.6      -0.1   -0.1 46.2   6.3  23.3     25.6         30.8          37.9         31.3     0.7     0.7    57.0    55.2
+   mid 677        53.6 46.8    47.7      -0.9   -0.6 49.6   3.5  31.3     30.7         27.0          42.4         30.6     0.6     0.7    54.9    54.9
+  high 753        49.0 50.5    51.3      -0.9   -0.7 45.6   4.0  31.2     31.6         30.0          37.3         32.7     0.6     0.7    57.5    53.1
+
+-- Volatility: prior VIX close
+bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+   <15 834        55.1 45.3    46.3      -1.0   -0.8 49.0   5.6  26.6     29.2         27.1          40.5         32.4     0.7     0.7    53.6    55.0
+ 15-20 769        51.8 47.7    48.3      -0.6   -0.4 47.9   4.4  29.1     28.3         29.5          37.7         32.8     0.5     0.7    57.7    55.4
+ 20-30 518        45.1 52.3    52.1       0.2    0.1 43.4   4.2  31.9     31.8         31.3          40.9         27.8     0.6     0.7    59.1    51.5
+  >=30 125        56.0 49.6    50.8      -1.2   -0.3 46.4   4.0  25.6     25.2         28.8          37.6         33.6     0.6     0.8    53.6    58.4
+
+-- IB width vs last 20
+       bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+narrow <0.75x 523        53.4 45.1    48.6      -3.4   -2.1 54.3   0.6  46.7     46.7         31.7          31.9         36.3     0.8     0.9    57.2    54.1
+       normal 942        50.2 51.1    50.9       0.2    0.1 47.1   1.8  29.5     31.7         31.4          35.6         33.0     0.7     0.7    59.4    51.8
+ wide >=1.25x 778        52.3 46.3    45.6       0.6    0.5 42.3  11.4  15.4     14.6         24.3          49.2         26.5     0.4     0.5    51.9    58.1
+
+===== GC  open inside upper half
+-- Today's IB vs prior IB
+            bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+above (no overlap)   0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+            higher 201        31.3 54.2    52.5       1.7    0.7 39.3   6.5  25.4     25.9         32.8          42.8         24.4     0.5     0.6    90.5    22.9
+           outside  44        67.4 31.8    40.9      -9.1   -1.8 52.3  15.9   6.8      6.8         13.6          54.5         31.8     0.3     0.4    56.8    70.5
+            inside 113        62.8 39.8    45.6      -5.8   -1.6 59.3   0.9  38.9     41.2         28.3          35.4         36.3     0.7     0.8    34.5    34.5
+             lower  50        94.0 32.0    39.0      -7.0   -1.6 64.0   4.0  18.0     28.0         12.0          34.0         54.0     0.3     0.9    30.0    88.0
+below (no overlap)   0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+
+===== GC  open inside lower half
+-- Today's IB vs prior IB
+            bucket   n  high_first  up1  rw_up1  edge_up1  t_up1  dn1  none  both  rw_both  close_above  close_inside  close_below  ext_up  ext_dn  tag_pH  tag_pL
+above (no overlap)   0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN
+            higher  52         5.8 61.5    65.4      -3.8   -0.7 32.7   5.8  21.2     18.3         34.6          40.4         25.0     0.6     0.7    90.4    42.3
+           outside  30        16.7 56.7    53.3       3.3    0.5 26.7  16.7   0.0      3.3         20.0          70.0         10.0     0.3     0.5    80.0    46.7
+            inside 111        30.6 55.0    56.3      -1.4   -0.4 45.0   0.0  29.7     32.9         39.6          27.0         33.3     0.9     0.9    43.2    49.5
+             lower 209        71.8 40.7    42.6      -1.9   -0.8 51.7   7.7  29.7     28.5         27.8          45.0         27.3     0.6     0.6    27.3    88.0
+below (no overlap)   0         NaN  NaN     NaN       NaN    NaN  NaN   NaN   NaN      NaN          NaN           NaN          NaN     NaN     NaN     NaN     NaN

@@ -92,6 +92,7 @@ no claim of an edge.
 | Naked session POCs | `research/naked_poc/` | **Geometry.** Fill rates equal the random walk at the same distance; no bounce edge. Useful as a distance map. |
 | Hourly stats, 8 AM range, value area / POC / gap opens, first-90-min bias, key levels, StatMap | `research/stats/`, `research/output/*.txt` (main branch) | Mixed. See `research/prior_work/NQ_research_inventory.md` sections 2 and 5: the location → level-reach odds hold; direction and level-touch trades failed. |
 | Value-area re-entry ("open outside, close back inside, traverse"; 16 Dec) | `research/value_area/` (explorer page) | **Geometry.** Far edge reached ~47%, not 90%, and a random walk from the trigger gets the same, on every range 1h to weekly, NQ / ES / GC. 90% only when the close is already near the far edge. One steady extra: ES / NQ RTH opens above the prior value area fill down +4–6 pp over the walk. |
+| Prior IB: open inside yesterday's IB (16 Dec) | `research/ib_prior/` | **Geometry.** High-first and first break ≈ 50/50 and match a random walk under every filter (IB vs prior IB, vs value area, ATR, VIX, IB width). Useful: open in upper half → prior IB high traded ~70%, lower half → prior low ~68%; narrow IB both sides ~40%, wide ~10%. |
 | FVG / iFVG as directional bias | `research/fvg/`, `research/output/fvg_direction.txt` | The FVG → RTH direction figure was **overlap-biased** in the notebook. |
 
 ### 3.2 Volatility (VIX family)
