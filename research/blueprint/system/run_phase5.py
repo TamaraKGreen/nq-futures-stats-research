@@ -39,8 +39,15 @@ def trial_sr_var():
     negative; left out because its table keeps no per-cell t for the filtered rows)."""
     a = pd.read_csv(RES / "phase2b_cells.csv")
     b = pd.read_csv(RES / "phase3_grid.csv")
+    a, b = a[a.n >= 100], b[b.n >= 100]      # small cells' Sharpe estimates are mostly sampling noise (n = 5 -> sd 0.45)
     sr = pd.concat([a.t_net / np.sqrt(a.n), b.t_net / np.sqrt(b.n)]).replace([np.inf, -np.inf], np.nan).dropna()
     return float(sr.var())
+
+
+def max_null_t(n_trials):
+    """Expected best t-stat among n_trials independent no-edge tests (the simple multiple-testing bar)."""
+    em = 0.5772156649
+    return float((1 - em) * norm.ppf(1 - 1 / n_trials) + em * norm.ppf(1 - 1 / (n_trials * np.e)))
 
 
 def meta_filter(c, frozen, ctx_dev_trades):
@@ -112,9 +119,12 @@ def main(split):
             s_ho = K.stats(ho)
             txt.append(f"  hold-out 2023-07-10 -> 2025-07-09: {fmt(s_ho)}")
             dsr, sr, sr0 = deflated_sharpe(tr.net.to_numpy(), N_TRIALS, trial_sr_var())
-            txt.append(f"  deflated Sharpe (full Dev, {N_TRIALS} trials): P = {dsr:.3f} (per-trade SR {sr:.3f} vs "
-                       f"noise max {sr0:.3f}); pass needs > 0.95")
+            txt.append(f"  deflated Sharpe (full Dev, {N_TRIALS} trials, trial variance from cells with n >= 100): "
+                       f"P = {dsr:.3f} (per-trade SR {sr:.3f} vs noise max {sr0:.3f}); pass needs > 0.95")
+            txt.append(f"  simple bar: best t among {N_TRIALS} no-edge tests is about {max_null_t(N_TRIALS):.2f}; "
+                       f"full-Dev t_net {s['t_net']:.2f}, t_edge {s.get('t_edge', np.nan):.2f}")
             ck = checks("dev", s_ho)
+            ck["years + >= 4/6"] = int(s["yrs_pos"].split("/")[0]) >= 4          # §9: full Dev years, not the hold-out
             ck["deflated Sharpe > 0.95"] = dsr > 0.95
         else:
             ck = checks(split, s, s_vs)

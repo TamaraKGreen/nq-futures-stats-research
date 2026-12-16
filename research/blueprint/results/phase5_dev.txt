@@ -1,0 +1,40 @@
+PHASE 5 - FROZEN SYSTEMS ON DEV (PLAN §16). frozen_commit fd7e409
+narrow IB < 0.4478 ATR; costs $6.50 RT + 1 tick per market fill; 5 MNQ ($10 / NQ pt).
+
+C1 ('S1 ORB cont', 'T3 EMA9 reclaim')  exit struct / 1.5R / 30 min
+  actual costs: n 439, per_mo 6.72, win 51.03, net 3.81, t_net 2.95, pf 1.37, tot 1673.93, usd_mo 256.18, yrs_pos 6/6, edge 3.87, t_edge 3.17, max_dd_usd 2780.00, worst_day_usd -578.00, mae_med -14.75, mfe_med 19.75, mins 9.71, risk 19.50
+  hold-out 2023-07-10 -> 2025-07-09: n 150, per_mo 6.27, win 52.00, net 4.40, t_net 1.83, pf 1.39, tot 659.38, usd_mo 275.71, yrs_pos 3/3, edge 3.98, t_edge 1.73, max_dd_usd 1899.00, worst_day_usd -476.50, mae_med -17.00, mfe_med 20.75, mins 9.50, risk 22.50
+  deflated Sharpe (full Dev, 460 trials, trial variance from cells with n >= 100): P = 0.042 (per-trade SR 0.141 vs noise max 0.223); pass needs > 0.95
+  simple bar: best t among 460 no-edge tests is about 3.03; full-Dev t_net 2.95, t_edge 3.17
+  checks: net > 0, t >= 2: fail; PF >= 1.15: PASS; beats control (t >= 2): fail; years + >= 4/6: PASS; >= 4 trades/month: PASS; deflated Sharpe > 0.95: fail
+  => FAILS the dev column
+  by year:
+           n   net     tot
+    sess                  
+    2020  74  1.84  135.90
+    2021  78  3.69  287.46
+    2022  89  4.71  418.78
+    2023  82  3.46  283.45
+    2024  80  3.78  302.75
+    2025  36  6.82  245.60
+  exits: why, stop      205, target    193, time       41
+
+C2 ('S4 IB fade', 'T4 EMA9/21 cross')  exit struct / 2.0R / 20 min
+  actual costs: n 97, per_mo 1.50, win 59.79, net 5.26, t_net 2.34, pf 1.82, tot 510.45, usd_mo 79.15, yrs_pos 5/6, edge 6.13, t_edge 2.92, max_dd_usd 1771.00, worst_day_usd -421.50, mae_med -10.75, mfe_med 18.00, mins 17.97, risk 25.75
+  hold-out 2023-07-10 -> 2025-07-09: n 34, per_mo 1.52, win 50.00, net 0.76, t_net 0.20, pf 1.09, tot 25.90, usd_mo 11.56, yrs_pos 2/3, edge 1.69, t_edge 0.46, max_dd_usd 1462.00, worst_day_usd -409.00, mae_med -11.00, mfe_med 18.88, mins 18.97, risk 27.12
+  deflated Sharpe (full Dev, 460 trials, trial variance from cells with n >= 100): P = 0.557 (per-trade SR 0.237 vs noise max 0.223); pass needs > 0.95
+  simple bar: best t among 460 no-edge tests is about 3.03; full-Dev t_net 2.34, t_edge 2.92
+  checks: net > 0, t >= 2: fail; PF >= 1.15: fail; beats control (t >= 2): fail; years + >= 4/6: PASS; >= 4 trades/month: fail; deflated Sharpe > 0.95: fail
+  => FAILS the dev column
+  by year:
+           n    net     tot
+    sess                   
+    2020  23   3.12   71.80
+    2021  11  11.76  129.35
+    2022  17  12.23  207.95
+    2023  19  -3.45  -65.60
+    2024  21   6.14  128.85
+    2025   6   6.35   38.10
+  exits: why, time      70, stop      14, target    12, eod        1
+
+Descriptive only (not a pre-registered system): C1 and C2 together, n 536, per_mo 8.20, win 52.61, net 4.08, t_net 3.60, pf 1.42, tot 2184.38, usd_mo 334.30, yrs_pos 6/6, edge 4.28, t_edge 4.00, max_dd_usd 3085.50, worst_day_usd -583.00, mae_med -13.88, mfe_med 19.75, mins 11.21, risk 20.25

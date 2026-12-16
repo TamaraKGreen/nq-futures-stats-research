@@ -291,3 +291,4 @@ Running count of cells tested: 216 (phase 2) + 154 (2b) + 90 = **460**.
 | 2026-11-28 | §13 phase 2b setup x trigger grid added (user request: indicators as entry triggers inside ORB / IB / level setups); 30-min rule kept, longer holds as comparison only | Before phase 2b was run |
 | 2026-12-16 | §14-16 phase 3-5 specs added; T2 / T3 exits dropped (reasons in §14) | Before phase 3 was run |
 | 2026-12-16 | Phase 3-4 done (Dev only). Frozen at commit fd7e409: C1 structural / 1.5R / 30 min, no meta filter; C2 structural / 2R / 20 min; narrow IB < 0.4478 ATR | Freeze before OOT |
+| 2026-12-16 | Phase 5 Dev report fixed after its first run (systems unchanged): years-positive check uses full Dev (§9), not the 3-year hold-out; deflated-Sharpe trial variance from cells with ≥ 100 trades (tiny cells inflated it); simple max-t bar added. Both systems fail the Dev column either way | Reporting bugs |
