@@ -1,0 +1,26 @@
+PHASE 4 - META-LABEL FILTER, C1 (PLAN §15). Logistic, walk-forward by year, 5-session embargo.
+Exit (frozen in phase 3): struct / 1.5R / 30 min. Features: ['f_mins', 'f_orb_w', 'f_stop', 'f_wait', 'f_gap', 'f_on', 'f_vwap_rth', 'f_vwap_day', 'f_move5']
+
+ year  train_n   thr  unf_n  unf_net  unf_tot  filt_n  filt_net  filt_tot
+ 2022      150 0.463     89    4.705  418.775      66     3.197   210.975
+ 2023      241 0.478     82    3.457  283.450      56     2.729   152.850
+ 2024      322 0.479     80    3.784  302.750      56    -0.282   -15.775
+ 2025      403 0.476     36    6.822  245.600      29     2.841    82.400
+
+Out-of-fold 2022-2025 H1 together:
+  unfiltered {'n': 287, 'per_mo': 6.81, 'win': np.float64(50.52), 'net': np.float64(4.36), 't_net': np.float64(2.49), 'pf': np.float64(1.38), 'tot': np.float64(1250.58), 'usd_mo': np.float64(296.71), 'yrs_pos': '4/4', 'edge': np.float64(4.06), 't_edge': np.float64(2.44), 'max_dd_usd': 2780.0, 'worst_day_usd': -578.0, 'mae_med': np.float64(-17.5), 'mfe_med': np.float64(21.75), 'mins': np.float64(9.65), 'risk': np.float64(23.0)}
+  filtered   {'n': 207, 'per_mo': 4.94, 'win': np.float64(46.86), 'net': np.float64(2.08), 't_net': np.float64(0.99), 'pf': np.float64(1.16), 'tot': np.float64(430.45), 'usd_mo': np.float64(102.77), 'yrs_pos': '3/4', 'edge': np.float64(2.14), 't_edge': np.float64(1.07), 'max_dd_usd': 2226.5, 'worst_day_usd': -578.0, 'mae_med': np.float64(-20.5), 'mfe_med': np.float64(20.5), 'mins': np.float64(10.32), 'risk': np.float64(23.75)}
+
+Keep filter: False  (needs filtered > unfiltered on net/trade AND total, and >= 4 trades/month)
+
+Standardised coefficients by test year (+ = more likely to win):
+             2022   2023   2024   2025
+f_mins      0.112 -0.021  0.016  0.090
+f_orb_w    -0.335 -0.348 -0.181 -0.057
+f_stop      0.172  0.071  0.139  0.172
+f_wait      0.022 -0.040  0.061 -0.073
+f_gap       0.366  0.214  0.288  0.238
+f_on       -0.107 -0.057 -0.038 -0.062
+f_vwap_rth  0.112  0.112  0.034  0.012
+f_vwap_day  0.126  0.141 -0.165 -0.182
+f_move5     0.206  0.115  0.032  0.054

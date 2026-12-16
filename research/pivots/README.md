@@ -2262,6 +2262,15 @@ which for gold is not its main session):
 | ES, 3,703 days | 7.3 / 3.3 | 16.2 / 7.9 | 34.0 / 18.9 | 54.4 | 37.9 / 25.4 | 14.1 / 8.9 | 4.1 / 2.3 |
 | GC, 3,063 days | 5.7 / 3.9 | 11.8 / 8.5 | 25.1 / 20.2 | 41.6 | 26.6 / 21.0 | 12.8 / 9.7 | 6.1 / 3.9 |
 
+### The indicator's tables, regenerated (`indicator_tables.py`)
+
+`python3 research/pivots/indicator_tables.py "<path to Daily Floor Pivots.txt>"` recomputes every number in the
+indicator's two tables for NQ, ES and GC with the corrected day handling above (results in
+`results/indicator_tables.json`) and rewrites the tables, which then pick the numbers for the chart's symbol. Zones
+follow the indicator's own rules. The "continue / reject", "1st → continue" and "multi-touch" rows are dropped
+(they measure the rest of the day's range). First touches in RTH happen early: the median is 4-24 minutes after
+09:30 for every level, not the 1-3 hours the notebook's averages showed.
+
 ### The Volatility Adjusted Pivots study (`research/volatility/vol_signals/pivots_study.py`)
 
 Formulas, timing (levels and volatility as of the prior close) and the distance-matched placebo are correct.

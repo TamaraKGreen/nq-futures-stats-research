@@ -26,9 +26,9 @@ TradingView.*
   5. **The real conditional effects are small, 3–10 points.** Range size vs normal and the day's range used both
      hold out of sample. Also: IB acceptance on NQ / ES (+4–5 pts vs baseline), NY AM → NY PM continuation after a
      trend up (+10), and NY AM delta agreeing with direction (NY PM takes the NY AM high 72% / 69% vs 45% / 47%).
-  6. **Mechanical entries mostly fail after costs.** The only survivors come from the pre-registered scalping
-     blueprint: ORB continuation + EMA9 reclaim, and narrow-IB fade + EMA9/21 cross. Their OOT / lockbox checks
-     haven't been run yet.
+  6. **Mechanical entries fail after costs.** The last two survivors, from the pre-registered scalping blueprint
+     (ORB continuation + EMA9 reclaim, narrow-IB fade + EMA9/21 cross), failed out of sample on 16 Dec: losses on
+     OOT (Jul 2025 → Nov 2026) and the 2012–19 lockbox, with no edge over a random direction.
 
 ---
 
@@ -113,7 +113,7 @@ no claim of an edge.
 |---|---|---|
 | OOS scorecard (fades / breaks at ONH / ONL, PDH / PDL, hour levels, ORB, fib / ADR, IB breakout / second side, scalps) | `oos/`, `research/prior_work/scorecard.md` | **Failed** after costs in both periods. One order-flow rule: don't fade into strong aggressive delta. |
 | ATR breakout and variants; Kuant Gapline ORB; StatMap reversion | `research/strategies/`, `research/output/atr_*`, `gap_orb_*`, `statmap_reversion.txt` | See the files. Momentum held longer pays (the ATR breakout pattern recurs in the blueprint). |
-| **Scalping blueprint** (pre-registered) | `research/blueprint/` | Phase 1: no directional bias layer; hour-extreme take probabilities are usable. Phase 2: no entry family passes alone; 1m iFVG inside a 5m FVG + "toward nearer level" is borderline. Phase 2b: **two cells pass** (ORB continuation → EMA9 reclaim → 1.5R, +3.8 pts/trade, 6/6 years; narrow-IB fade → EMA9/21 cross → IB mid, +4.7). Above the multiple-testing level, but not by much. **Phases 3–6 not done.** |
+| **Scalping blueprint** (pre-registered) | `research/blueprint/` | Phase 1: no directional bias layer; hour-extreme take probabilities are usable. Phase 2: no entry family passes alone; 1m iFVG inside a 5m FVG + "toward nearer level" is borderline. Phase 2b: **two cells pass** (ORB continuation → EMA9 reclaim → 1.5R, +3.8 pts/trade, 6/6 years; narrow-IB fade → EMA9/21 cross → IB mid, +4.7). Above the multiple-testing level, but not by much. **16 Dec, phases 3–5: both fail OOT and the lockbox** (no edge over a random direction outside Dev); the meta-label filter made it worse; phase 6 not built. |
 
 ### 3.4 Order flow
 
@@ -134,7 +134,7 @@ and `NQ_stat_shortlist.md`. Many indicators' hard-coded tables come from these n
 
 ### 4.1 Pinescript-indicators- (GitHub)
 
-**91 indicators**, one folder per group below (the 5 duplicate copies were deleted on 15 Dec). The full list, with
+**92 indicators**, one folder per group below (the 5 duplicate copies were deleted on 15 Dec). The full list, with
 titles and Pine versions, is in that repo's `README.md`. In outline:
 
 | Group | Count | Examples |
@@ -143,7 +143,7 @@ titles and Pine versions, is in that repo's `README.md`. In outline:
 | Initial balance and opening range | 10 | IB ORB Live Stats, IB/ORB Statistical Mapper, IB Statistical Mapping, IB & Extensions DOW / Z-Scores, NQ Stats IB, NY ORB + LTF, Weekly IB, Session First / Opening Bar Range |
 | Sessions | 13 | Session Odds (generated from the session research), Session Volume Profile (naked POC research), Session Statistical Levels, Session Range Projections, Session Raid Stats, Session Range Candles, Session highs / lows / opens, Session std devs, 6–9 session, NY vs Asia, ALN profiler, Pre-market session stat map, Sessions & VP |
 | StatMap and statistical projections | 10 | NQ Statistical Mapper, OHLC StatMap (MTF), Statistical OHLC Projections, Session Based Statmap, Range Projections, Daily Statistical Range, Statistical Daily Profile, ADR Levels, Range Probability, Price Distributions |
-| Time-based ranges, retracements and hourly | 17 | DTT Time Based Ranges, Time based ranges / retracement (+ DOW), NQ Hourly Retracement Levels, Hour Stats with Levels, Hourly Time Levels, AM TBR, Magic Hours, Historical High/Lows 30-min, HTF Candle Stats by time of day, 4H HOD/LOD Checkpoint, 4H Candle Curves, Noon Curve, RTH Breaks, NQ Stats all-in-one |
+| Time-based ranges, retracements and hourly | 18 | Forming Range Odds (generated from the forming-range study), DTT Time Based Ranges, Time based ranges / retracement (+ DOW), NQ Hourly Retracement Levels, Hour Stats with Levels, Hourly Time Levels, AM TBR, Magic Hours, Historical High/Lows 30-min, HTF Candle Stats by time of day, 4H HOD/LOD Checkpoint, 4H Candle Curves, Noon Curve, RTH Breaks, NQ Stats all-in-one |
 | Levels, pivots and VWAP | 8 | Daily Floor Pivots, Statistical VWAP (Session / RTH), MTF OHLC Lines + retracement stats, Daily close stats, Daily High/Low probability zones, Expected Volatility (original), VP History Widget |
 | ICT and market structure | 8 | Sweep · CISD · FVG · Key Levels, HTF Sweep Model with CISD, HTF Sweeps & Liquidity, CISD with fib extensions, First presented FVG, MTF Swing Highs / Lows (+ key levels), Pivot Order Blocks |
 | Systems, oscillators and regime | 13 | 8020 System, ATR Breakout, Reversal Breakout System, Inside / Outside bar stats, Deviation based reversion, Confluence Suite, Oscillator Suite, TTM Squeeze Divergence, Adaptive Vol-Adjusted Momentum, HMM Regime Probability, Leptokurtic Directional Bias, MTF Bollinger Trend Stop, MTF market analysis toolkit |
@@ -152,6 +152,9 @@ titles and Pine versions, is in that repo's `README.md`. In outline:
 
 - `research/scripts/build_pine_session_odds.py` writes `Session Odds - NQ Stats.txt` from the session research.
   Re-run it after the session studies change.
+- `research/pivots/indicator_tables.py` writes the statistics tables in `Daily Floor Pivots.txt`.
+- `research/ranges/break_context/build_pine_forming.py` writes `Forming Range Odds.txt` from the forming-range
+  CSVs (section 16 of the range breaks study).
 - `research/delta/session_delta_test.pine` is a research tool (footprint counts), not a chart indicator.
 
 ### 4.3 tradovate-indicators
@@ -164,10 +167,10 @@ indicators** (first batch: ATR Breakout, MTF Bollinger Trend Stop, IB ORB Live S
 
 | Indicator | Issue found | Source |
 |---|---|---|
-| Daily Floor Pivots | Tables come from a notebook that left out Mondays and roll days; fixed NQ 2013–25 numbers are shown on every symbol; "continue / reject" figures measure the rest of the day's range, not reactions | `research/pivots/README.md` section 2 |
-| Expected Volatility (original, root folder) | VOLI zones mean different odds on NQ than ES; use VXN for NQ | vol study part 2 |
-| IB / ORB stats indicators showing close-third → first-break or rejection odds | Mostly geometry (a random walk gives about the same) | prior inventory section 5; break_context sections 1 and 13 |
-| NQ Stats Noon Curve | The nqstats figure is conditioned on the outcome; by session it matches a random walk | inventory section 6; session summary section 4 |
+| Daily Floor Pivots | Tables come from a notebook that left out Mondays and roll days; fixed NQ 2013–25 numbers are shown on every symbol; "continue / reject" figures measure the rest of the day's range, not reactions | `research/pivots/README.md` section 2. **Fixed 16 Dec**: tables regenerated per symbol by `research/pivots/indicator_tables.py` |
+| Expected Volatility (original, root folder) | VOLI zones mean different odds on NQ than ES; use VXN for NQ | vol study part 2. **Fixed 16 Dec**: Auto setting uses VXN on NQ |
+| IB / ORB stats indicators showing close-third → first-break or rejection odds | Mostly geometry (a random walk gives about the same) | prior inventory section 5; break_context sections 1 and 13. **Noted 16 Dec** under the NQ Stats IB and IB Statistical Mapping tables |
+| NQ Stats Noon Curve | The nqstats figure is conditioned on the outcome; by session it matches a random walk | inventory section 6; session summary section 4. **Noted 16 Dec** under the table |
 | StatMap-family "magnet" or "reaction" readings | Levels are calibrated distance markers, not barriers | vol study StatMap sections |
 | Session Volume Profile POC labels | Revisits are distance, not attraction | `research/naked_poc/README.md` |
 
@@ -204,17 +207,17 @@ title include the following. These were matched by name from a search capped at 
 
 ## 5. Open threads
 
-1. **Scalping blueprint phases 3–6**: exits, meta-label filter, freeze → OOT → lockbox, then the rulebook +
-   Pine / NinjaScript. Two candidate setups are waiting for their OOT check.
-2. **Indicator corrections from 4.4.** Daily Floor Pivots tables (corrected numbers in the pivots README); VXN
-   default for NQ in Expected Volatility; geometry notes on the IB / ORB tables.
+1. **Scalping blueprint.** Done 16 Dec: phases 3–5 run as pre-registered; both systems fail OOT and the lockbox
+   (`research/blueprint/results/phase3_5_summary.md`). Phase 6 (rulebook, signal indicators) not built.
+2. **Indicator corrections from 4.4.** Done 16 Dec (Daily Floor Pivots, Expected Volatility, IB and Noon Curve
+   notes). StatMap and Session Volume Profile already describe levels as distance markers.
 3. **Tradovate ports**: 3 done, 33 picked.
 4. **YouTube videos** (3 links, 11 Dec): blocked by the network policy; you said you'd sort access later.
 5. **Data**: the 15-year set runs to 24 Nov (NQ) / 31 Jul (ES, GC) in most studies; the top-up to 9 Dec is only
    used by the pivots study. Refresh not wanted for now (16 Dec).
 6. **Range breaks app, next batches.** Done: 15 Dec slots, clock horizons, takes high / low; 16 Dec retest-then-go,
    MFE timing, visits, high / low order, previous-range sweep, candle anatomy, range POC, FOMC / NFP days, ORB → IB
-   (section 15); forming ranges at ¼ / ½ / ¾ (section 16, page `forming.html`). CPI days dropped (16 Dec).
+   (section 15); forming ranges at ¼ / ½ / ¾ (section 16, page `forming.html`; Pine indicator Forming Range Odds, 16 Dec). CPI days dropped (16 Dec).
 7. **Public data.** Done 16 Dec: market data and the price files built from it moved to the private repo
    `nq-research-data` (clone into `research/data/`; see the README). This public repo was restarted with fresh
    history so old commits don't hold the data; the full history is in the private repo
