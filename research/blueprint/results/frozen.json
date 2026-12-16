@@ -1,0 +1,52 @@
+{
+  "narrow_ib_atr": 0.4478079331941545,
+  "dev_median_atr": 225.51923076923077,
+  "exits": {
+    "C1": {
+      "stop": "struct",
+      "target": "1.5R",
+      "hold": 30,
+      "why": "best fit total, hold-out net > 0",
+      "best_fit": "struct/1.5R/30",
+      "best_fit_ho_net": 4.395833333333334
+    },
+    "C2": {
+      "stop": "struct",
+      "target": "2.0R",
+      "hold": 20,
+      "why": "best fit total, hold-out net > 0",
+      "best_fit": "struct/2.0R/20",
+      "best_fit_ho_net": 0.7617647058823541
+    }
+  },
+  "meta_C1": {
+    "keep": false,
+    "features": [
+      "f_mins",
+      "f_orb_w",
+      "f_stop",
+      "f_wait",
+      "f_gap",
+      "f_on",
+      "f_vwap_rth",
+      "f_vwap_day",
+      "f_move5"
+    ],
+    "rule": "skip if P < 33rd pct of training predictions",
+    "oof_unfiltered": {
+      "n": 287,
+      "net": 4.35740418118467,
+      "tot": 1250.5750000000003
+    },
+    "oof_filtered": {
+      "n": 207,
+      "net": 2.079468599033816,
+      "tot": 430.44999999999993,
+      "per_mo": 4.911208106001559
+    }
+  },
+  "meta_C2": {
+    "keep": false,
+    "why": "too few Dev trades to fit a classifier (PLAN \u00a715)"
+  }
+}
