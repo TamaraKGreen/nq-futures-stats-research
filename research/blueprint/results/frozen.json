@@ -48,5 +48,6 @@
   "meta_C2": {
     "keep": false,
     "why": "too few Dev trades to fit a classifier (PLAN \u00a715)"
-  }
+  },
+  "frozen_commit": "fd7e409"
 }
