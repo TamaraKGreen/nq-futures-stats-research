@@ -91,6 +91,7 @@ no claim of an edge.
 | VWAP retest after 10:00 (edgeful claim) | `research/vwap/` → `research/output/vwap_retest/` | **Replicated** (95.4% NQ, last 12 months); **geometry**: a donor baseline gives 94–96%. No magnet. |
 | Naked session POCs | `research/naked_poc/` | **Geometry.** Fill rates equal the random walk at the same distance; no bounce edge. Useful as a distance map. |
 | Hourly stats, 8 AM range, value area / POC / gap opens, first-90-min bias, key levels, StatMap | `research/stats/`, `research/output/*.txt` (main branch) | Mixed. See `research/prior_work/NQ_research_inventory.md` sections 2 and 5: the location → level-reach odds hold; direction and level-touch trades failed. |
+| Value-area re-entry ("open outside, close back inside, traverse"; 16 Dec) | `research/value_area/` (explorer page) | **Geometry.** Far edge reached ~47%, not 90%, and a random walk from the trigger gets the same, on every range 1h to weekly, NQ / ES / GC. 90% only when the close is already near the far edge. One steady extra: ES / NQ RTH opens above the prior value area fill down +4–6 pp over the walk. |
 | FVG / iFVG as directional bias | `research/fvg/`, `research/output/fvg_direction.txt` | The FVG → RTH direction figure was **overlap-biased** in the notebook. |
 
 ### 3.2 Volatility (VIX family)
