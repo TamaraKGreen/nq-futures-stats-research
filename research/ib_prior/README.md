@@ -7,7 +7,7 @@ lower, inside, outside), and where it closed. Opening-hour ranges (IBs) also get
 both sides, how far back in after the first break, how far it ran, where the session closed.
 NQ 2010, ES 2011 and GC 2013 onwards, all to 9 Dec 2026, 1-minute data.
 
-Explorer page: `explorer/index.html` (also a claude.ai artifact). Every cell: `results/cells.csv`; readable headline
+Explorer page: `explorer/index.html` (also a claude.ai artifact). Every cell: `results/cells.csv.gz`; readable headline
 tables: `results/report.txt`.
 
 Run: `python3 research/ib_prior/build.py`, `python3 research/ib_prior/summarise.py`,
@@ -26,6 +26,7 @@ contain prices and are git-ignored.
 | RTH vs overnight | RTH | today's 18:00 to the RTH open |
 | London vs Asia | London | tonight's Asia |
 | 4h | six bars from 18:00 (18, 22, 02, 06, 10, 14:00-17:00) | the bar before it |
+| 1h / 30m | 23 / 46 bars from 18:00 (hourly bars on the hour; 30m includes 09:30-10:00) | the bar before it; the first bar of the day vs yesterday's last (16:00 / 16:30) |
 
 Filters (each split in `cells.csv` and the explorer): open vs prior range; range vs prior (higher / lower / inside /
 outside / above or below with no overlap); range and open vs the prior value area (70% volume; the IBs use the prior
@@ -63,6 +64,13 @@ Clean data only: roll days, the day after, partial sessions and pairs across a c
    on 4-17% of days. London and Asia IBs break both sides 38-55% of the time and run about 1 IB width.
 7. **Volatility regime moves things only a little.** Across ATR thirds and VIX bands, which prior side is taken first
    stays within about 10 points of the unfiltered rate (cells of 100+; a handful reach 12-13), and "both sides" within 7.
+
+8. **1h and 30m bars follow the same pattern.** About 99% open inside the prior bar (they start where it ended),
+   so the upper / lower half split is the one that matters. Upper half → prior high first, lower half → prior low
+   first, median 61-66% across slots for all three symbols, best slots 70-73%. Own high first stays 44-53%. What
+   changes by hour is whether anything gets taken: NQ hourly, the 09:00 bar takes neither prior extreme 2% of the
+   time and both 41%; 03:00 neither 6%, both 24%; the 16:00, 18:00 and 19:00 bars neither 30-41%, both 3-7%; the
+   11:00-12:00 lunch bars neither 21-22%, both 3-4%.
 
 Small cells (under 30 ranges) are shown grey in the explorer; many filter × group cells are small, so read them as
 rough.

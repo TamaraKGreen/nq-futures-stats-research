@@ -58,7 +58,7 @@ a{color:var(--rose)}
 <header class="band">
 <div class="wrap">
 <h1>Where it opens in the prior range sets which side gets taken first</h1>
-<p>Each range against the one before it: the RTH, London and Asia opening hours (initial balance) against yesterday's, sessions against yesterday's session, each 4-hour bar against the bar before, London against Asia and RTH against the overnight. 15 years of NQ, ES and gold, descriptive statistics only.</p>
+<p>Each range against the one before it: the RTH, London and Asia opening hours (initial balance) against yesterday's, sessions against yesterday's session, each 4-hour, 1-hour and 30-minute bar against the bar before, London against Asia and RTH against the overnight. 15 years of NQ, ES and gold, descriptive statistics only.</p>
 <div class="figs">
 <div class="fig"><b>64% · 66%</b><span>NQ RTH opening in the upper half of yesterday's IB takes yesterday's IB high first; opening in the lower half takes the low first</span></div>
 <div class="fig"><b>61% · 70%</b><span>NQ inside-open days: when the IB high forms first, the IB low breaks first afterwards; when the low forms first, the high breaks first</span></div>
@@ -71,12 +71,12 @@ a{color:var(--rose)}
 <div class="wrap">
 <div class="ctl" id="ctl"></div>
 <div class="key"><span><i style="background:var(--rose)"></i>prior high taken first</span><span><i style="background:var(--dusk)"></i>prior low taken first</span><span><i style="background:var(--grey)"></i>neither taken</span><span>Right: the range's own high formed first, and the number of ranges</span></div>
-<div class="rows" id="rows"></div>
+<div class="rows" id="rows"><p>Loading…</p></div>
 <section class="detail" id="detail" aria-live="polite"></section>
 
 <section style="margin-top:34px">
 <h2>How it was measured</h2>
-<p class="note"><b>Ranges</b> (New York time): RTH IB = first RTH hour (NQ and ES 09:30-10:30, gold 08:20-09:20); London IB 02:00-03:00; Asia IB 18:00-19:00. Asia 18:00-02:00, London 02:00-08:00, RTH NQ and ES 09:30-16:00, gold 08:20-13:30, full day 18:00-17:00. 4-hour bars start at 18:00. IBs, sessions and the day are compared with the same range the day before; each 4-hour bar with the bar before it; London with that night's Asia; RTH with that day's overnight (18:00 to the RTH open).</p>
+<p class="note"><b>Ranges</b> (New York time): RTH IB = first RTH hour (NQ and ES 09:30-10:30, gold 08:20-09:20); London IB 02:00-03:00; Asia IB 18:00-19:00. Asia 18:00-02:00, London 02:00-08:00, RTH NQ and ES 09:30-16:00, gold 08:20-13:30, full day 18:00-17:00. 4-hour, 1-hour and 30-minute bars start at 18:00 (so hourly bars run on the hour, 09:00-10:00, while the 30-minute bars include 09:30-10:00). IBs, sessions and the day are compared with the same range the day before; each bar with the bar before it (the first bar of the day with yesterday's last); London with that night's Asia; RTH with that day's overnight (18:00 to the RTH open).</p>
 <p class="note"><b>Open:</b> the range's first price against the prior range; inside is split at the prior midpoint. <b>Taken:</b> traded one tick through the prior high or low while the range was forming. <b>High formed first:</b> the range's own high printed before its low (1-minute bars). <b>Relation:</b> higher = higher high and higher low with overlap; lower the reverse; inside; outside; above or below = no overlap. <b>Value area:</b> 70% of the prior range's volume (prior RTH, London or Asia session for the IBs). <b>ATR regime:</b> 14-day average range as % of price, ranked over the last 250 days, in thirds. <b>VIX:</b> the prior close. <b>Width:</b> range width against the median of the last 20 of the same kind.</p>
 <p class="note"><b>After the IB</b> (IB rows only, to the end of its session): first break one tick past the IB high or low; both sides; after that first break, from the next minute, how far price came back into the IB (25%, midpoint) and how far it ran beyond (in IB widths); where the session closed against the IB; whether the prior IB high or low traded. Roll days, partial sessions and pairs spanning a contract roll are left out. Data: NQ 2010, ES 2011, gold 2013, all to 9 Dec 2026. Grey rows have fewer than 30 ranges.</p>
 <p class="note">Code: <code>research/ib_prior/</code> in nq-futures-stats-research.</p>
@@ -86,25 +86,30 @@ a{color:var(--rose)}
 
 <script>
 {
-const X=/*DATA*/null;
-const WI=Object.fromEntries(X.WC.map((c,i)=>[c,i+1])),AI=Object.fromEntries(X.AC.map((c,i)=>[c,i+1+X.WC.length]));
+let X,WI,AI;
+const hm=m=>{const t=(1080+m)%1440;return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
+const bars=(tf,len,nb)=>Array.from({length:nb},(_,k)=>[tf,k,`${tf} ${hm(k*len)}`,`vs the ${hm(((k+nb-1)%nb)*len)} bar${k?"":" (yesterday)"}`]);
 const RT=[["rth_ib",0,"RTH IB","first RTH hour vs yesterday's"],["london_ib",0,"London IB","02:00-03:00 vs yesterday's"],["asia_ib",0,"Asia IB","18:00-19:00 vs yesterday's"],
 ["rth",0,"RTH","vs yesterday's RTH"],["london",0,"London","vs yesterday's London"],["asia",0,"Asia","vs yesterday's Asia"],["day",0,"Full day","vs yesterday"],
 ["rth_on",0,"RTH vs overnight","vs today's 18:00 to open"],["london_asia",0,"London vs Asia","vs tonight's Asia"],
-["4h",0,"4h 18:00","vs the 14:00 bar"],["4h",1,"4h 22:00","vs the 18:00 bar"],["4h",2,"4h 02:00","vs the 22:00 bar"],["4h",3,"4h 06:00","vs the 02:00 bar"],["4h",4,"4h 10:00","vs the 06:00 bar"],["4h",5,"4h 14:00","vs the 10:00 bar"]];
+["4h",0,"4h 18:00","vs the 14:00 bar (yesterday)"],["4h",1,"4h 22:00","vs the 18:00 bar"],["4h",2,"4h 02:00","vs the 22:00 bar"],["4h",3,"4h 06:00","vs the 02:00 bar"],["4h",4,"4h 10:00","vs the 06:00 bar"],["4h",5,"4h 14:00","vs the 10:00 bar"],
+...bars("1h",60,23),...bars("30m",30,46)];
+const FAM=[["main","sessions & IBs",r=>!["4h","1h","30m"].includes(r[0])],["4h","4h",r=>r[0]=="4h"],["1h","1h",r=>r[0]=="1h"],["30m","30m",r=>r[0]=="30m"]];
+const famOf=k=>FAM.find(F=>F[2](k.split("|")))[0];
 const GR=[["open inside prior","inside"],["inside upper half","upper half"],["inside lower half","lower half"],["open above prior","above"],["open below prior","below"],["all","all"]];
 const FL=[["rel","Range vs prior"],["r_va","Range vs prior value area"],["open_va","Open vs value area"],["atr_reg","ATR regime"],["vix_band","VIX"],["width","Width vs normal"],["high_first","High or low formed first"],["took_first","Prior side taken first"],["close_vs_prior","Close vs prior range"],["first_break","First IB break"],["open_loc","Open vs prior range"]];
-const st={sym:"nq",group:"open inside prior",k:"rth_ib|0",f:"rel"};
+const st={sym:"nq",group:"open inside prior",k:"rth_ib|0",f:"rel",fam:"main"};
 try{Object.assign(st,JSON.parse(localStorage.getItem("ibp-explorer")||"{}"))}catch(e){}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const f=(v,d=0)=>v==null?"–":Number(v).toFixed(d);
 const P=v=>v==null?"–":f(v)+"%";
 const cell=(rt,sl)=>X.D[[st.sym,rt,sl,st.group].join("|")];
 const head=c=>c&&c["-"]&&c["-"][0];
-const opts=[["sym","Symbol",[["nq","NQ"],["es","ES"],["gc","Gold"]]],["group","Opened",GR.map(([g,t])=>[g,t])]];
+const opts=[["fam","Ranges",FAM.map(F=>[F[0],F[1]])],["sym","Symbol",[["nq","NQ"],["es","ES"],["gc","Gold"]]],["group","Opened",GR.map(([g,t])=>[g,t])]];
 function ctl(){document.getElementById("ctl").innerHTML=opts.map(([k,l,o])=>`<div role="group" aria-label="${l}"><label>${l}</label>${o.map(([v,t])=>`<button data-k="${k}" data-v="${esc(v)}" aria-pressed="${st[k]==v}">${t}</button>`).join("")}</div>`).join("")}
 function rows(){
- document.getElementById("rows").innerHTML=RT.map(([rt,sl,name,sub])=>{
+ const ff=FAM.find(F=>F[0]==st.fam);
+ document.getElementById("rows").innerHTML=RT.filter(ff[2]).map(([rt,sl,name,sub])=>{
   const r=head(cell(rt,sl)),k=rt+"|"+sl;
   if(!r)return `<button class="row${st.k==k?" on":""}" data-rk="${k}"><span class="nm">${name}<small>${sub}</small></span><span class="mut" style="font-size:14px">no ranges</span><span></span></button>`;
   const a=r[WI.first_high],b=r[WI.first_low],c=r[WI.took_neither],t=`${name}: prior high first ${P(a)}, prior low first ${P(b)}, neither ${P(c)}`;
@@ -137,10 +142,14 @@ function detail(){
  document.getElementById("detail").innerHTML=s}
 function all(){ctl();rows();detail();try{localStorage.setItem("ibp-explorer",JSON.stringify(st))}catch(e){}}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
- if(b.dataset.k){st[b.dataset.k]=b.dataset.v;all()}
+ if(b.dataset.k){st[b.dataset.k]=b.dataset.v;if(b.dataset.k=="fam"&&famOf(st.k)!=st.fam){const r=RT.find(FAM.find(F=>F[0]==st.fam)[2]);st.k=r[0]+"|"+r[1]}all()}
  else if(b.dataset.rk){st.k=b.dataset.rk;all();document.getElementById("detail").scrollIntoView({block:"nearest"})}
  else if(b.dataset.f){st.f=b.dataset.f;detail()}});
-all();
+const B64="/*DATA*/";
+const u=Uint8Array.from(atob(B64),c=>c.charCodeAt(0));
+new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).json().then(d=>{X=d;
+ WI=Object.fromEntries(X.WC.map((c,i)=>[c,i+1]));AI=Object.fromEntries(X.AC.map((c,i)=>[c,i+1+X.WC.length]));
+ if(!RT.some(r=>r[0]+"|"+r[1]==st.k)){st.k="rth_ib|0";st.fam="main"}st.fam=famOf(st.k);all()});
 }
 </script>
 </body>
