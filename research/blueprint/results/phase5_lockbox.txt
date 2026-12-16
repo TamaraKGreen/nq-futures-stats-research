@@ -1,0 +1,42 @@
+PHASE 5 - FROZEN SYSTEMS ON LOCKBOX (PLAN §16). frozen_commit fd7e409
+narrow IB < 0.4478 ATR; costs $6.50 RT + 1 tick per market fill; 5 MNQ ($10 / NQ pt).
+
+C1 ('S1 ORB cont', 'T3 EMA9 reclaim')  exit struct / 1.5R / 30 min
+  actual costs: n 643, per_mo 6.72, win 39.66, net -1.27, t_net -3.76, pf 0.69, tot -817.32, usd_mo -85.47, yrs_pos 0/8, edge -0.08, t_edge -0.26, max_dd_usd 8453.00, worst_day_usd -535.50, mae_med -4.25, mfe_med 4.50, mins 12.32, risk 5.00
+  vol-scaled:   n 643, per_mo 6.72, win 40.75, net -0.47, t_net -1.41, pf 0.87, tot -304.63, usd_mo -31.85, yrs_pos 4/8, edge -0.08, t_edge -0.26, max_dd_usd 4421.85, worst_day_usd -523.65, mae_med -4.25, mfe_med 4.50, mins 12.32, risk 5.00
+  checks: net > 0 (vol-scaled costs): fail; PF >= 1.05 (vol-scaled): fail; beats control: fail; years + >= 5/8 (vol-scaled): fail
+  => FAILS the lockbox column
+  by year:
+            n   net     tot  net_vs
+    sess                           
+    2012   74 -1.11  -82.35   -0.19
+    2013   68 -0.73  -49.83    0.19
+    2014   65 -0.03   -1.88    0.84
+    2015   73 -1.05  -76.83   -0.25
+    2016  107 -0.77  -82.80    0.04
+    2017   87 -0.47  -41.05    0.39
+    2018   76 -2.46 -187.27   -1.90
+    2019   93 -3.18 -295.33   -2.52
+  exits: why, stop      337, target    195, time      111
+
+C2 ('S4 IB fade', 'T4 EMA9/21 cross')  exit struct / 2.0R / 20 min
+  actual costs: n 165, per_mo 1.74, win 34.55, net -1.23, t_net -2.55, pf 0.58, tot -203.75, usd_mo -21.49, yrs_pos 1/8, edge 0.05, t_edge 0.10, max_dd_usd 2146.50, worst_day_usd -174.00, mae_med -3.75, mfe_med 3.25, mins 17.04, risk 6.75
+  vol-scaled:   n 165, per_mo 1.74, win 44.85, net -0.43, t_net -0.89, pf 0.83, tot -70.43, usd_mo -7.43, yrs_pos 2/8, edge 0.05, t_edge 0.10, max_dd_usd 1049.83, worst_day_usd -167.41, mae_med -3.75, mfe_med 3.25, mins 17.04, risk 6.75
+  checks: net > 0 (vol-scaled costs): fail; PF >= 1.05 (vol-scaled): fail; beats control: PASS; years + >= 5/8 (vol-scaled): fail
+  => FAILS the lockbox column
+  by year:
+           n   net    tot  net_vs
+    sess                         
+    2012  17 -1.03 -17.55   -0.06
+    2013  11 -2.06 -22.65   -1.08
+    2014  18 -0.78 -13.95    0.12
+    2015  24 -1.37 -32.85   -0.53
+    2016  27 -1.76 -47.55   -0.91
+    2017  17 -2.74 -46.55   -1.83
+    2018  26 -1.02 -26.65   -0.46
+    2019  25  0.16   4.00    0.83
+  exits: why, time      119, stop       43, target      3
+
+Descriptive only (not a pre-registered system): C1 and C2 together, n 808, per_mo 8.45, win 38.61, net -1.26, t_net -4.41, pf 0.67, tot -1021.08, usd_mo -106.77, yrs_pos 0/8, edge -0.06, t_edge -0.21, max_dd_usd 10442.50, worst_day_usd -535.50, mae_med -4.25, mfe_med 4.00, mins 13.29, risk 5.50
+
+Descriptive only: C1 + C2 vol-scaled, n 808, per_mo 8.45, win 41.58, net -0.46, t_net -1.63, pf 0.86, tot -375.05, usd_mo -39.22, yrs_pos 3/8, edge -0.06, t_edge -0.21, max_dd_usd 4653.20, worst_day_usd -523.65, mae_med -4.25, mfe_med 4.00, mins 13.29, risk 5.50

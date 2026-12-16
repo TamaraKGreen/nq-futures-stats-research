@@ -292,3 +292,4 @@ Running count of cells tested: 216 (phase 2) + 154 (2b) + 90 = **460**.
 | 2026-12-16 | §14-16 phase 3-5 specs added; T2 / T3 exits dropped (reasons in §14) | Before phase 3 was run |
 | 2026-12-16 | Phase 3-4 done (Dev only). Frozen at commit fd7e409: C1 structural / 1.5R / 30 min, no meta filter; C2 structural / 2R / 20 min; narrow IB < 0.4478 ATR | Freeze before OOT |
 | 2026-12-16 | Phase 5 Dev report fixed after its first run (systems unchanged): years-positive check uses full Dev (§9), not the 3-year hold-out; deflated-Sharpe trial variance from cells with ≥ 100 trades (tiny cells inflated it); simple max-t bar added. Both systems fail the Dev column either way | Reporting bugs |
+| 2026-12-16 | Phase 5 run once each on OOT and the lockbox: both systems fail every column (results/phase3_5_summary.md). Phase 6 not built: no system passed, and signal indicators for a failed system would present untested entries as validated | Result |

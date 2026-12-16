@@ -26,9 +26,9 @@ TradingView.*
   5. **The real conditional effects are small, 3–10 points.** Range size vs normal and the day's range used both
      hold out of sample. Also: IB acceptance on NQ / ES (+4–5 pts vs baseline), NY AM → NY PM continuation after a
      trend up (+10), and NY AM delta agreeing with direction (NY PM takes the NY AM high 72% / 69% vs 45% / 47%).
-  6. **Mechanical entries mostly fail after costs.** The only survivors come from the pre-registered scalping
-     blueprint: ORB continuation + EMA9 reclaim, and narrow-IB fade + EMA9/21 cross. Their OOT / lockbox checks
-     haven't been run yet.
+  6. **Mechanical entries fail after costs.** The last two survivors, from the pre-registered scalping blueprint
+     (ORB continuation + EMA9 reclaim, narrow-IB fade + EMA9/21 cross), failed out of sample on 16 Dec: losses on
+     OOT (Jul 2025 → Nov 2026) and the 2012–19 lockbox, with no edge over a random direction.
 
 ---
 
@@ -113,7 +113,7 @@ no claim of an edge.
 |---|---|---|
 | OOS scorecard (fades / breaks at ONH / ONL, PDH / PDL, hour levels, ORB, fib / ADR, IB breakout / second side, scalps) | `oos/`, `research/prior_work/scorecard.md` | **Failed** after costs in both periods. One order-flow rule: don't fade into strong aggressive delta. |
 | ATR breakout and variants; Kuant Gapline ORB; StatMap reversion | `research/strategies/`, `research/output/atr_*`, `gap_orb_*`, `statmap_reversion.txt` | See the files. Momentum held longer pays (the ATR breakout pattern recurs in the blueprint). |
-| **Scalping blueprint** (pre-registered) | `research/blueprint/` | Phase 1: no directional bias layer; hour-extreme take probabilities are usable. Phase 2: no entry family passes alone; 1m iFVG inside a 5m FVG + "toward nearer level" is borderline. Phase 2b: **two cells pass** (ORB continuation → EMA9 reclaim → 1.5R, +3.8 pts/trade, 6/6 years; narrow-IB fade → EMA9/21 cross → IB mid, +4.7). Above the multiple-testing level, but not by much. **Phases 3–6 not done.** |
+| **Scalping blueprint** (pre-registered) | `research/blueprint/` | Phase 1: no directional bias layer; hour-extreme take probabilities are usable. Phase 2: no entry family passes alone; 1m iFVG inside a 5m FVG + "toward nearer level" is borderline. Phase 2b: **two cells pass** (ORB continuation → EMA9 reclaim → 1.5R, +3.8 pts/trade, 6/6 years; narrow-IB fade → EMA9/21 cross → IB mid, +4.7). Above the multiple-testing level, but not by much. **16 Dec, phases 3–5: both fail OOT and the lockbox** (no edge over a random direction outside Dev); the meta-label filter made it worse; phase 6 not built. |
 
 ### 3.4 Order flow
 
@@ -207,8 +207,8 @@ title include the following. These were matched by name from a search capped at 
 
 ## 5. Open threads
 
-1. **Scalping blueprint phases 3–6**: exits, meta-label filter, freeze → OOT → lockbox, then the rulebook +
-   Pine / NinjaScript. Two candidate setups are waiting for their OOT check.
+1. **Scalping blueprint.** Done 16 Dec: phases 3–5 run as pre-registered; both systems fail OOT and the lockbox
+   (`research/blueprint/results/phase3_5_summary.md`). Phase 6 (rulebook, signal indicators) not built.
 2. **Indicator corrections from 4.4.** Done 16 Dec (Daily Floor Pivots, Expected Volatility, IB and Noon Curve
    notes). StatMap and Session Volume Profile already describe levels as distance markers.
 3. **Tradovate ports**: 3 done, 33 picked.
