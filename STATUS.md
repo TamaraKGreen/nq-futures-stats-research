@@ -164,10 +164,10 @@ indicators** (first batch: ATR Breakout, MTF Bollinger Trend Stop, IB ORB Live S
 
 | Indicator | Issue found | Source |
 |---|---|---|
-| Daily Floor Pivots | Tables come from a notebook that left out Mondays and roll days; fixed NQ 2013–25 numbers are shown on every symbol; "continue / reject" figures measure the rest of the day's range, not reactions | `research/pivots/README.md` section 2 |
-| Expected Volatility (original, root folder) | VOLI zones mean different odds on NQ than ES; use VXN for NQ | vol study part 2 |
-| IB / ORB stats indicators showing close-third → first-break or rejection odds | Mostly geometry (a random walk gives about the same) | prior inventory section 5; break_context sections 1 and 13 |
-| NQ Stats Noon Curve | The nqstats figure is conditioned on the outcome; by session it matches a random walk | inventory section 6; session summary section 4 |
+| Daily Floor Pivots | Tables come from a notebook that left out Mondays and roll days; fixed NQ 2013–25 numbers are shown on every symbol; "continue / reject" figures measure the rest of the day's range, not reactions | `research/pivots/README.md` section 2. **Fixed 16 Dec**: tables regenerated per symbol by `research/pivots/indicator_tables.py` |
+| Expected Volatility (original, root folder) | VOLI zones mean different odds on NQ than ES; use VXN for NQ | vol study part 2. **Fixed 16 Dec**: Auto setting uses VXN on NQ |
+| IB / ORB stats indicators showing close-third → first-break or rejection odds | Mostly geometry (a random walk gives about the same) | prior inventory section 5; break_context sections 1 and 13. **Noted 16 Dec** under the NQ Stats IB and IB Statistical Mapping tables |
+| NQ Stats Noon Curve | The nqstats figure is conditioned on the outcome; by session it matches a random walk | inventory section 6; session summary section 4. **Noted 16 Dec** under the table |
 | StatMap-family "magnet" or "reaction" readings | Levels are calibrated distance markers, not barriers | vol study StatMap sections |
 | Session Volume Profile POC labels | Revisits are distance, not attraction | `research/naked_poc/README.md` |
 
@@ -206,8 +206,8 @@ title include the following. These were matched by name from a search capped at 
 
 1. **Scalping blueprint phases 3–6**: exits, meta-label filter, freeze → OOT → lockbox, then the rulebook +
    Pine / NinjaScript. Two candidate setups are waiting for their OOT check.
-2. **Indicator corrections from 4.4.** Daily Floor Pivots tables (corrected numbers in the pivots README); VXN
-   default for NQ in Expected Volatility; geometry notes on the IB / ORB tables.
+2. **Indicator corrections from 4.4.** Done 16 Dec (Daily Floor Pivots, Expected Volatility, IB and Noon Curve
+   notes). StatMap and Session Volume Profile already describe levels as distance markers.
 3. **Tradovate ports**: 3 done, 33 picked.
 4. **YouTube videos** (3 links, 11 Dec): blocked by the network policy; you said you'd sort access later.
 5. **Data**: the 15-year set runs to 24 Nov (NQ) / 31 Jul (ES, GC) in most studies; the top-up to 9 Dec is only
