@@ -5,7 +5,9 @@
 Writes research/value_area/results/:
     summary.csv     every symbol x range x profile x trigger variant x side (opened above / below)
     context.csv     the same, split by one context at a time (open distance, value-area width vs normal,
-                    trigger timing, distance left to the far edge at the trigger)
+                    trigger timing, distance left to the far edge at the trigger, value-area width quintiles by
+                    width / ATR and by width % of price)
+    quintile_bounds.csv   what each quintile covers (min / median / max of the measure)
     by_year.csv     the main cells by year
     report.txt      readable version of the main tables
 Rates are % of ranges. 'edge' = real minus random walk (same distance, same time left, direction removed), with a
@@ -40,8 +42,19 @@ def load():
     base["norm"] = base.groupby(["sym", "rtype", "slot", "profile"]).wp.transform(
         lambda s: s.shift(1).rolling(20, min_periods=10).median())
     base["w_rel"] = base.wp / base.norm
-    E = E.merge(base[["sym", "rtype", "slot", "profile", "sess", "w_rel"]], on=["sym", "rtype", "slot", "profile", "sess"],
-                how="left")
+    # ATR of this range type: mean high-low of the previous 14 ranges of the same type and slot
+    gk = base.groupby(["sym", "rtype", "slot", "profile"])
+    base = base.merge(E[(E.variant == "open")][["sym", "rtype", "slot", "profile", "sess", "rng"]],
+                      on=["sym", "rtype", "slot", "profile", "sess"], how="left").sort_values("sess")
+    gk = base.groupby(["sym", "rtype", "slot", "profile"])
+    base["atr"] = gk.rng.transform(lambda s: s.shift(1).rolling(14, min_periods=10).mean())
+    base["va_atr"] = base.w / base.atr
+    # quintiles within symbol x range type x slot (full sample), 1 = narrowest value area
+    for c in ("va_atr", "wp"):
+        base[c + "_q"] = base.groupby(["sym", "rtype", "slot", "profile"])[c].transform(
+            lambda s: pd.qcut(s.rank(method="first"), 5, labels=False) + 1 if s.notna().sum() >= 50 else np.nan)
+    E = E.merge(base[["sym", "rtype", "slot", "profile", "sess", "w_rel", "va_atr", "va_atr_q", "wp", "wp_q"]],
+                on=["sym", "rtype", "slot", "profile", "sess"], how="left")
     side = E.side
     E["open_out"] = np.where(side == 1, E.open_px - E.vah, np.where(side == -1, E.val - E.open_px, np.nan)) / E.w
     return E
@@ -93,14 +106,27 @@ def main():
                              labels=["first 10%", "10-25%", "25-50%", "after 50%"]).astype(str)
     X["ctx_d_far"] = pd.cut(X.d_far, [0, 0.5, 0.8, 0.95, np.inf], right=False,
                             labels=["<0.5 VA", "0.5-0.8", "0.8-0.95", ">=0.95 (at the edge)"]).astype(str)
+    QL = {1: "Q1 narrowest", 2: "Q2", 3: "Q3", 4: "Q4", 5: "Q5 widest"}
+    X["ctx_va_atr_q"] = X.va_atr_q.map(QL).astype(str)
+    X["ctx_wp_q"] = X.wp_q.map(QL).astype(str)
     ctx_rows = []
-    for c in ("ctx_open_out", "ctx_w_rel", "ctx_t_trig", "ctx_d_far"):
+    for c in ("ctx_open_out", "ctx_w_rel", "ctx_t_trig", "ctx_d_far", "ctx_va_atr_q", "ctx_wp_q"):
         T = table(X, keys + [c]).rename(columns={c: "bucket"})
         T["context"] = c[4:]
         ctx_rows.append(T)
     C = pd.concat(ctx_rows, ignore_index=True)
     C["side"] = C.side.map({1: "above", -1: "below"})
     C.to_csv(RES / "context.csv", index=False, float_format="%.3f")
+
+    # ---- quintile bounds (what each fifth means, per range type) ------------------------------------------
+    B = X[X.variant == "open"]
+    qb = []
+    for meas, qc in (("va_atr", "va_atr_q"), ("wp", "wp_q")):
+        g = B.dropna(subset=[qc]).groupby(["sym", "rtype", "profile", qc])[meas].agg(["min", "median", "max"]).reset_index()
+        g = g.rename(columns={qc: "q"})
+        g["measure"] = "VA width / ATR" if meas == "va_atr" else "VA width % of price"
+        qb.append(g)
+    pd.concat(qb).to_csv(RES / "quintile_bounds.csv", index=False, float_format="%.4f")
 
     # ---- by year: the headline variants ---------------------------------------------------------------------
     main_var = {"1h": "5m x1", "4h": "15m x1", "asia": "5m x1", "london": "5m x1", "rth": "5m x1", "rth_dayva": "5m x1",

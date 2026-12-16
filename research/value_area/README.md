@@ -20,7 +20,17 @@ Explorer page: `explorer/index.html` (also a claude.ai artifact). Tables: `resul
 3. **90% does occur, but only by geometry.** It happens when the trigger close lands within half a value area of the
    far edge, and the random walk gets the same. Examples: ES 4h 91% vs 90%; 1h 82–88% vs 83–88%. The same goes for
    narrow value areas (62–74%, random walk 61–68%) and for wide ones (15–36%, random walk the same).
-4. **One steady extra: RTH opens ABOVE the value area on ES and NQ.**
+4. **Value-area width in fifths** (16 Dec), cut two ways: width ÷ ATR, where ATR is the mean high–low of the last
+   14 ranges of the same type and slot, and width as % of price.
+   - Both sort the odds steeply. Narrowest fifth 60–75%, widest 15–30%. Example: NQ RTH opening above, by
+     width ÷ ATR, 63 / 59 / 50 / 37 / 21%.
+   - The random walk moves in step. Most fifths land within ±5 percentage points of the real rate, with no pattern
+     from narrow to wide. The bigger gaps (up to ±15–20) are small samples: weekly ranges, or one symbol and side
+     with a few hundred ranges.
+   - The narrowest fifth never reaches 90%. Width tells you the distance, not anything extra.
+   - The ES / NQ "RTH open above" extra appears in most fifths, a little larger in the middle and wider ones.
+   - Splits: `results/context.csv` (contexts `va_atr_q`, `wp_q`); cut points: `results/quintile_bounds.csv`.
+5. **One steady extra: RTH opens ABOVE the value area on ES and NQ.**
 
    | Cell | Reached the far edge | Random walk | Difference (t) | Years ahead |
    |---|---|---|---|---|
@@ -35,13 +45,13 @@ Explorer page: `explorer/index.html` (also a claude.ai artifact). Tables: `resul
      a few points in size.
    - About 400 cells were tested here, so treat t ≈ 3 cells singly with care. The ES cell is consistent across
      years and in both halves of the sample.
-5. **The path is choppy.**
+6. **The path is choppy.**
    - 35–90% of triggered ranges close back outside on the opening side before reaching the far edge, depending on
      the range and trigger. Single 5-minute closes on the full day are at the top (83–91%).
    - The median move against the trigger before the far edge is 0.25–0.7 of a value area.
    - Two closes or a 30-minute close in place of one 5-minute close change the far-edge rate by a few points,
      roughly as the random walk does.
-6. **Prior high / low instead of the value area:** same story. Rates are lower because the distance is wider, and
+7. **Prior high / low instead of the value area:** same story. Rates are lower because the distance is wider, and
    they match the random walk.
 
 ## Definitions
