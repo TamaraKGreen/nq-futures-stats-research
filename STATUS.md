@@ -134,7 +134,7 @@ and `NQ_stat_shortlist.md`. Many indicators' hard-coded tables come from these n
 
 ### 4.1 Pinescript-indicators- (GitHub)
 
-**91 indicators**, one folder per group below (the 5 duplicate copies were deleted on 15 Dec). The full list, with
+**92 indicators**, one folder per group below (the 5 duplicate copies were deleted on 15 Dec). The full list, with
 titles and Pine versions, is in that repo's `README.md`. In outline:
 
 | Group | Count | Examples |
@@ -143,7 +143,7 @@ titles and Pine versions, is in that repo's `README.md`. In outline:
 | Initial balance and opening range | 10 | IB ORB Live Stats, IB/ORB Statistical Mapper, IB Statistical Mapping, IB & Extensions DOW / Z-Scores, NQ Stats IB, NY ORB + LTF, Weekly IB, Session First / Opening Bar Range |
 | Sessions | 13 | Session Odds (generated from the session research), Session Volume Profile (naked POC research), Session Statistical Levels, Session Range Projections, Session Raid Stats, Session Range Candles, Session highs / lows / opens, Session std devs, 6–9 session, NY vs Asia, ALN profiler, Pre-market session stat map, Sessions & VP |
 | StatMap and statistical projections | 10 | NQ Statistical Mapper, OHLC StatMap (MTF), Statistical OHLC Projections, Session Based Statmap, Range Projections, Daily Statistical Range, Statistical Daily Profile, ADR Levels, Range Probability, Price Distributions |
-| Time-based ranges, retracements and hourly | 17 | DTT Time Based Ranges, Time based ranges / retracement (+ DOW), NQ Hourly Retracement Levels, Hour Stats with Levels, Hourly Time Levels, AM TBR, Magic Hours, Historical High/Lows 30-min, HTF Candle Stats by time of day, 4H HOD/LOD Checkpoint, 4H Candle Curves, Noon Curve, RTH Breaks, NQ Stats all-in-one |
+| Time-based ranges, retracements and hourly | 18 | Forming Range Odds (generated from the forming-range study), DTT Time Based Ranges, Time based ranges / retracement (+ DOW), NQ Hourly Retracement Levels, Hour Stats with Levels, Hourly Time Levels, AM TBR, Magic Hours, Historical High/Lows 30-min, HTF Candle Stats by time of day, 4H HOD/LOD Checkpoint, 4H Candle Curves, Noon Curve, RTH Breaks, NQ Stats all-in-one |
 | Levels, pivots and VWAP | 8 | Daily Floor Pivots, Statistical VWAP (Session / RTH), MTF OHLC Lines + retracement stats, Daily close stats, Daily High/Low probability zones, Expected Volatility (original), VP History Widget |
 | ICT and market structure | 8 | Sweep · CISD · FVG · Key Levels, HTF Sweep Model with CISD, HTF Sweeps & Liquidity, CISD with fib extensions, First presented FVG, MTF Swing Highs / Lows (+ key levels), Pivot Order Blocks |
 | Systems, oscillators and regime | 13 | 8020 System, ATR Breakout, Reversal Breakout System, Inside / Outside bar stats, Deviation based reversion, Confluence Suite, Oscillator Suite, TTM Squeeze Divergence, Adaptive Vol-Adjusted Momentum, HMM Regime Probability, Leptokurtic Directional Bias, MTF Bollinger Trend Stop, MTF market analysis toolkit |
@@ -152,6 +152,9 @@ titles and Pine versions, is in that repo's `README.md`. In outline:
 
 - `research/scripts/build_pine_session_odds.py` writes `Session Odds - NQ Stats.txt` from the session research.
   Re-run it after the session studies change.
+- `research/pivots/indicator_tables.py` writes the statistics tables in `Daily Floor Pivots.txt`.
+- `research/ranges/break_context/build_pine_forming.py` writes `Forming Range Odds.txt` from the forming-range
+  CSVs (section 16 of the range breaks study).
 - `research/delta/session_delta_test.pine` is a research tool (footprint counts), not a chart indicator.
 
 ### 4.3 tradovate-indicators
@@ -214,7 +217,7 @@ title include the following. These were matched by name from a search capped at 
    used by the pivots study. Refresh not wanted for now (16 Dec).
 6. **Range breaks app, next batches.** Done: 15 Dec slots, clock horizons, takes high / low; 16 Dec retest-then-go,
    MFE timing, visits, high / low order, previous-range sweep, candle anatomy, range POC, FOMC / NFP days, ORB → IB
-   (section 15); forming ranges at ¼ / ½ / ¾ (section 16, page `forming.html`). CPI days dropped (16 Dec).
+   (section 15); forming ranges at ¼ / ½ / ¾ (section 16, page `forming.html`; Pine indicator Forming Range Odds, 16 Dec). CPI days dropped (16 Dec).
 7. **Public data.** Done 16 Dec: market data and the price files built from it moved to the private repo
    `nq-research-data` (clone into `research/data/`; see the README). This public repo was restarted with fresh
    history so old commits don't hold the data; the full history is in the private repo
