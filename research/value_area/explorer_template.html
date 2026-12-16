@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Value area re-entry odds</title>
+<meta name="claude:search" content="An explorer of value-area re-entry statistics for NQ, ES and gold futures: when a range opens outside the prior range's value area and closes back inside, how often it reaches the far side, next to a random-walk baseline. Pick symbol, side, profile and trigger; paired bars per range type from 1 hour to weekly, with context splits and year-by-year results. Also known as the 80% rule.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--ink:#fff;--soft:#cdbfd8;--line:#3a2a44;--rose:#ff8fa3;--dusk:#8f7aa8;--panel:#241629}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:300 clamp(32px,5vw,52px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 14px;max-width:24ch}
+h2{font:500 24px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 10px}
+h3{font:600 16px/1.3 Inter,sans-serif;margin:18px 0 8px}
+p{max-width:68ch;color:var(--soft);margin:0 0 12px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:22px}
+.fig b{display:block;font:300 clamp(34px,5vw,48px)/1 "Inter Tight",sans-serif;color:var(--rose)}
+.fig span{color:var(--soft);font-size:15px}
+.ctl{display:flex;flex-wrap:wrap;gap:16px 26px;margin:6px 0 20px}
+.ctl div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctl label{color:var(--soft);font-size:14px;margin-right:4px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--rose);color:#1a0f1f;border-color:var(--rose);font-weight:600}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-bottom:10px}
+.key i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.rows{display:grid;gap:4px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) minmax(0,8.5em);gap:12px;align-items:center;padding:8px 10px;border-radius:8px;cursor:pointer;border:1px solid transparent;text-align:left;background:transparent;color:inherit;width:100%;min-height:58px}
+.row:hover{background:var(--panel)}.row.on{background:var(--panel);border-color:var(--line)}
+.nm{font-weight:600;font-size:15px}.nm small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.bars{display:grid;gap:3px}
+.bar{height:14px;border-radius:3px;position:relative;background:#2c1d33}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:3px}
+.bar em{position:absolute;right:6px;top:-2px;font-style:normal;font-size:13px;color:var(--soft)}
+.ed{font-size:14px;text-align:right}.ed b{display:block;font-size:17px}
+.pos{color:var(--rose)}.mut{color:var(--soft)}
+.detail{background:var(--panel);border-radius:12px;padding:clamp(16px,3vw,28px);margin-top:22px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px 20px;margin:8px 0 6px}
+.stats div{border-top:1px solid var(--line);padding-top:6px}
+.stats b{display:block;font:300 28px/1.1 "Inter Tight",sans-serif}
+.stats span{font-size:13px;color:var(--soft)}
+.ctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:8px 30px}
+.crow{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px;margin:4px 0}
+.crow .n{color:var(--soft);font-size:13px;text-align:right}
+.yrs{display:flex;gap:3px;height:140px;margin:6px 0 28px}
+.yrs div{flex:1;display:grid;grid-template-rows:1fr 1fr;position:relative;align-items:stretch;justify-items:center}
+.yrs .up{display:flex;align-items:flex-end;width:100%;max-width:26px;border-bottom:1px solid var(--line)}
+.yrs .dn{display:flex;align-items:flex-start;width:100%;max-width:26px}
+.yrs s{display:block;width:100%;background:var(--rose);text-decoration:none}
+.yrs s.neg{background:var(--dusk)}
+.yrs em{position:absolute;bottom:-22px;font-style:normal;font-size:13px;color:var(--soft)}
+.note{font-size:14px}
+a{color:var(--rose)}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 5.6em}.row .bars{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .25s}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<h1>A close back inside the value area reaches the far side about half the time, the same as a random walk</h1>
+<p>Open outside the previous range's value area, close back inside on a smaller bar, then trade through to the other edge: the "80% rule" and its 90% cousin, tested on 15 years of NQ, ES and gold, every range from 1 hour to a week.</p>
+<div class="figs">
+<div class="fig"><b>48% vs 46%</b><span>NQ RTH opens above the prior RTH value area, then a 5-minute close inside: share that reach VAL by 16:00, against a random walk from the same price</span></div>
+<div class="fig"><b>90%</b><span>only when the close lands within half a value area of the far edge, and a random walk gets there just as often (ES 4h: 91% vs 90%)</span></div>
+<div class="fig"><b>47% vs 41%</b><span>the one steady extra: ES RTH opens above the prior full-day value area, ahead of the random walk in 14 of 16 years. NQ 45% vs 41%, gold none</span></div>
+</div>
+</div>
+</header>
+
+<main class="band" style="padding-top:0">
+<div class="wrap">
+<div class="ctl" id="ctl"></div>
+<div class="key"><span><i style="background:var(--rose)"></i>reached the far edge</span><span><i style="background:var(--dusk)"></i>random walk from the trigger</span><span>Right: difference in percentage points, its t-statistic and the number of triggered ranges</span></div>
+<div class="rows" id="rows"></div>
+<section class="detail" id="detail"></section>
+
+<section style="margin-top:34px">
+<h2>How it was measured</h2>
+<p class="note"><b>Value area:</b> 70% of the previous range's volume from 1-minute bars, grown from the POC. "Prior range" swaps it for the previous range's high and low. <b>Trigger:</b> the first close inside on a bar scaled to the range: 1h 5m, 4h 15m, sessions and day 5m (or 30m), week 1h (or 4h); "2 closes" needs two in a row. <b>Far edge:</b> VAL after an open above, VAH after an open below, before the range ends. <b>Random walk:</b> the real path after the trigger with its direction removed, half up and half down, so it has the same distance, time left and volatility. <b>Re-exit:</b> a trigger-bar close back outside on the opening side before the far edge. MAE, MFE and distances are in value-area widths. RTH: NQ and ES 09:30-16:00, gold 08:20-13:30. Roll days, partial sessions and ranges spanning a contract roll are left out. Data: NQ 2010, ES 2011, gold 2013, all to 9 Dec 2026.</p>
+<p class="note">Code: <code>research/value_area/</code> in nq-futures-stats-research. Descriptive statistics only.</p>
+</section>
+</div>
+</main>
+
+<script>
+{
+const D=/*DATA*/null;
+const RT=[["1h","1 hour","prior hour"],["4h","4 hours","prior 4h block"],["asia","Asia","18:00-02:00"],["london","London","02:00-08:00"],["rth","RTH","prior RTH value area"],["rth_dayva","RTH","prior full-day value area"],["day","Full day","18:00-17:00"],["week","Week","Sun-Fri"]];
+const MAIN={"1h":"5m","4h":"15m",asia:"5m",london:"5m",rth:"5m",rth_dayva:"5m",day:"5m",week:"60m"};
+const LONG={asia:"30m",london:"30m",rth:"30m",rth_dayva:"30m",day:"30m",week:"240m"};
+const st={sym:"nq",profile:"va",side:"above",trig:"main",rt:"rth"};
+try{const s=JSON.parse(localStorage.getItem("va-explorer")||"{}");Object.assign(st,s)}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const variant=rt=>st.trig=="open"?"open":st.trig=="main"?MAIN[rt]+" x1":st.trig=="two"?MAIN[rt]+" x2":LONG[rt]?LONG[rt]+" x1":null;
+const S={};for(const r of D.S)S[r.slice(0,5).join("|")]=r;
+const get=(rt,v)=>v&&S[[st.sym,rt,st.profile,v,st.side].join("|")];
+const f=(v,d=0)=>v==null?"–":Number(v).toFixed(d);
+const opts=[["sym","Symbol",[["nq","NQ"],["es","ES"],["gc","Gold"]]],["side","Opened",[["above","above"],["below","below"]]],["profile","Profile",[["va","value area"],["range","prior high/low"]]],["trig","Trigger",[["main","1 close"],["two","2 closes"],["long","longer bar"],["open","none (from open)"]]]];
+function ctl(){document.getElementById("ctl").innerHTML=opts.map(([k,l,o])=>`<div role="group" aria-label="${l}"><label>${l}</label>${o.map(([v,t])=>`<button id="b-${k}-${v}" data-k="${k}" data-v="${v}" aria-pressed="${st[k]==v}">${t}</button>`).join("")}</div>`).join("")}
+function rows(){
+ document.getElementById("rows").innerHTML=RT.map(([rt,name,sub])=>{
+  const v=variant(rt),r=get(rt,v);
+  const far=r&&r[8],rw=r&&r[9],ok=far!=null;
+  const ed=ok?far-rw:null,t=r&&r[11];
+  return `<button class="row${st.rt==rt?" on":""}" id="r-${rt}" data-rt="${rt}"><span class="nm">${name}<small>${sub}${v&&v!="open"?" · "+esc(v.replace(" x1"," close").replace(" x2"," ×2")):""}</small></span>
+  <span class="bars">${ok?`<span class="bar"><i style="width:${far}%;background:var(--rose)"></i><em>${f(far)}%</em></span><span class="bar"><i style="width:${rw}%;background:var(--dusk)"></i><em>${f(rw)}%</em></span>`:`<span class="mut" style="font-size:14px">${v?"too few triggered ranges":"no longer-bar trigger for this range"}</span>`}</span>
+  <span class="ed">${ok?`<b class="${Math.abs(t)>=3?"pos":""}">${ed>0?"+":""}${f(ed,1)}</b><span class="mut">t ${f(t,1)} · n ${r[7]}</span>`:""}</span></button>`}).join("")}
+function detail(){
+ const rt=st.rt,v=variant(rt),r=get(rt,v),nm=RT.find(x=>x[0]==rt);
+ const h=D.H.find(x=>x[0]==st.sym&&x[1]==rt&&x[2]==st.profile);
+ let s=`<h2>${nm[1]} · ${nm[2]} · ${st.sym.toUpperCase()}, opened ${st.side}</h2>`;
+ if(h)s+=`<p>${Number(h[5]).toLocaleString()} ranges; ${f(h[3])}% opened above, ${f(h[4])}% below.</p>`;
+ if(!r||r[8]==null){document.getElementById("detail").innerHTML=s+`<p>No figures for this choice.</p>`;return}
+ const far=st.side=="above"?"VAL":"VAH",poc=st.profile=="va"?"POC":"the mid";
+ const it=[[f(r[6])+"%","outside opens that got the trigger"],[f(r[8])+"%",`reached ${st.profile=="va"?far:(st.side=="above"?"the prior low":"the prior high")}`],[f(r[9])+"%","random walk, same spot"],[f(r[12])+"%",`reached ${poc} (walk ${f(r[13])}%)`],[r[14]==null?"–":f(r[14])+"%","closed back outside on the open side first"],[f(r[15])+" min","median time to the far edge"],[f(r[16],2),"median move against first (VA widths)"],[f(r[17],2),"median run past the far edge (VA widths)"],[f(r[18],2),"median distance left at the trigger (VA widths)"]];
+ s+=`<div class="stats">${it.map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join("")}</div>`;
+ const C=D.C.filter(x=>x[0]==st.sym&&x[1]==rt&&x[2]==st.profile&&x[3]==v&&x[4]==st.side);
+ const CT=[["d_far","Distance left to the far edge at the trigger"],["w_rel","Value-area width vs its last 20"],["open_out","How far outside it opened"],["t_trig","When the trigger came (share of the range)"]];
+ s+=`<div class="ctx">${CT.map(([k,t])=>{const g=C.filter(x=>x[5]==k);if(!g.length)return"";return `<div><h3>${t}</h3>${g.map(x=>`<div class="crow"><span>${esc(x[6])}</span><span class="bars"><span class="bar"><i style="width:${x[8]}%;background:var(--rose)"></i><em>${f(x[8])}%</em></span><span class="bar"><i style="width:${x[9]}%;background:var(--dusk)"></i><em>${f(x[9])}%</em></span></span><span class="n">n ${x[7]}</span></div>`).join("")}</div>`}).join("")}</div>`;
+ const Y=D.Y.filter(x=>x[0]==st.sym&&x[1]==rt&&x[2]==st.profile&&x[3]==st.side);
+ if(Y.length&&st.trig=="main"){const m=Math.max(10,...Y.map(x=>Math.abs(x[6]-x[7])));
+  s+=`<h3>Year by year: reached minus random walk, percentage points (main trigger)</h3><div class="yrs">${Y.map(x=>{const d=x[6]-x[7],hg=Math.abs(d)/m*100;return `<div title="${x[4]}: ${f(d,1)} (n ${x[5]})"><span class="up">${d>0?`<s style="height:${hg}%"></s>`:""}</span><span class="dn">${d<0?`<s class="neg" style="height:${hg}%"></s>`:""}</span><em>${String(x[4]).slice(2)}</em></div>`}).join("")}</div>`}
+ document.getElementById("detail").innerHTML=s}
+function all(){ctl();rows();detail();try{localStorage.setItem("va-explorer",JSON.stringify(st))}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.k){st[b.dataset.k]=b.dataset.v;all()}else if(b.dataset.rt){st.rt=b.dataset.rt;all();document.getElementById("detail").scrollIntoView({block:"nearest"})}});
+all();
+}
+</script>
+</body>
+</html>

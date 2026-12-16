@@ -22,3 +22,4 @@ research/volatility/vol_signals/results/ib_sessions.parquet
 research/volatility/vol_signals/results/intraday_sessions.parquet
 research/volatility/vol_signals/results/statmap_candles_cond.parquet
 research/volatility/vol_signals/results/statmap_paths.parquet
+research/output/value_area/

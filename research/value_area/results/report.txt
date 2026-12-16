@@ -1,0 +1,582 @@
+VALUE-AREA RE-ENTRY: open outside the prior range's value area, close back inside, trade to the far side.
+far / poc = % of triggered ranges reaching the far edge / POC before the range ends; rw_* = random walk
+from the trigger (same distance and time left, direction removed); edge = far - rw_far (t over ranges).
+trig_pct = % of outside opens that got the close inside; reexit = % with a trigger-bar close back outside
+on the open side before the far edge; t_far in minutes; mae / mfe_far / d_far in value-area widths.
+variant 'open' = no trigger, measured from the open.
+
+NQ  1h  profile=va   ranges 93,142; opened above 21%, below 18%
+variant  side  n_out  trig_pct     n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open above  19230     100.0 19230 30.7    30.9  -0.1    -0.5 49.2    49.0     NaN       22.0      0.7          0.8        1.3
+   open below  17180     100.0 17180 32.6    33.1  -0.5    -1.7 50.5    49.9     NaN       23.0      0.8          0.8        1.3
+  5m x1 above  19230      62.1 11939 46.5    47.5  -1.0    -2.9 72.8    74.1    56.4        9.0      0.5          0.8        0.8
+  5m x1 below  17180      65.4 11239 47.4    47.9  -0.5    -1.3 72.1    72.2    53.8       10.0      0.5          0.7        0.8
+  5m x2 above  19230      47.3  9095 49.1    50.1  -1.0    -2.7 77.0    77.8    45.0        6.0      0.4          0.6        0.7
+  5m x2 below  17180      51.3  8816 49.4    49.8  -0.3    -0.9 75.3    75.7    42.2        7.0      0.4          0.6        0.7
+
+NQ  1h  profile=range   ranges 93,142; opened above 1%, below 1%
+variant  side  n_out  trig_pct   n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open below    555     100.0 555 11.5    15.0  -3.5    -3.2 29.7    34.3     NaN       31.5      0.6          0.3        1.1
+   open above    675     100.0 675 15.1    15.8  -0.7    -0.6 32.9    34.1     NaN       23.0      0.5          0.4        1.1
+  5m x1 below    555      57.7 320 18.3    18.5  -0.2    -0.1 48.3    48.4    56.8       24.0      0.3          0.3        0.9
+  5m x1 above    675      60.7 410 23.0    21.5   1.5     1.0 50.2    49.0    55.0       16.5      0.3          0.3        0.9
+  5m x2 below    555      47.2 262 20.2    19.8   0.4     0.2 56.0    54.3    40.1       20.0      0.2          0.3        0.8
+  5m x2 above    675      50.5 341 26.3    24.4   1.9     1.3 57.2    56.4    41.3       13.0      0.2          0.3        0.8
+
+NQ  4h  profile=va   ranges 24,409; opened above 23%, below 19%
+variant  side  n_out  trig_pct    n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open above   5705     100.0 5705 32.5    32.8  -0.3    -0.7 47.8    48.7     NaN       84.0      0.7          1.0        1.3
+   open below   4692     100.0 4692 33.9    34.4  -0.5    -1.0 49.1    49.2     NaN       85.0      0.8          0.9        1.3
+ 15m x1 above   5705      59.3 3383 51.2    51.6  -0.4    -0.7 74.3    75.1    55.9       30.0      0.5          0.9        0.8
+ 15m x1 below   4692      65.2 3059 49.8    50.0  -0.2    -0.3 71.6    71.3    56.0       37.0      0.5          0.9        0.8
+ 15m x2 above   5705      46.2 2633 52.4    52.5  -0.0    -0.0 78.2    78.2    46.1       22.0      0.4          0.8        0.7
+ 15m x2 below   4692      52.6 2469 52.2    52.9  -0.7    -1.0 75.2    75.6    45.4       28.0      0.4          0.8        0.7
+
+NQ  4h  profile=range   ranges 24,409; opened above 1%, below 1%
+variant  side  n_out  trig_pct   n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open above    226     100.0 226  6.2     7.1  -0.9    -0.7 20.4    22.3     NaN       96.5      0.3          0.7        1.1
+   open below    196     100.0 196  9.2    11.2  -2.0    -1.3 20.9    25.0     NaN      129.0      0.4          0.3        1.2
+ 15m x1 above    226      59.3 134 10.8    11.2  -0.4    -0.2 35.4    31.2    53.8       24.5      0.2          0.7        0.9
+ 15m x1 below    196      55.1 108 15.9    15.9   0.0     0.0 36.4    33.2    62.6       71.0      0.2          0.3        1.0
+ 15m x2 above    226      52.7 119  9.4    11.1  -1.7    -0.9 35.0    32.5    49.6       17.0      0.1          0.7        0.9
+ 15m x2 below    196      48.5  95 17.0    15.4   1.6     0.7 40.4    37.8    48.9      107.5      0.2          0.3        0.9
+
+NQ  Asia  profile=va   ranges 3,992; opened above 51%, below 40%
+variant  side  n_out  trig_pct    n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open below   1586     100.0 1586  8.8    10.3  -1.5    -2.7 14.5    16.0     NaN      188.0      1.1          0.7        3.7
+   open above   2017     100.0 2017  8.7     8.0   0.7     1.7 13.3    13.0     NaN      171.0      0.8          1.0        3.6
+  5m x1 below   1586      21.8  345 39.5    39.5   0.0     0.0 65.1    66.3    72.1       67.5      0.5          0.6        0.9
+  5m x1 above   2017      18.6  375 45.3    45.6  -0.3    -0.1 68.3    70.8    70.4       46.0      0.5          1.0        0.9
+  5m x2 below   1586      20.5  325 40.7    40.9  -0.2    -0.1 67.0    67.1    67.9       62.5      0.4          0.6        0.9
+  5m x2 above   2017      17.0  342 46.9    46.2   0.7     0.4 70.7    72.3    68.0       47.5      0.5          0.9        0.9
+ 30m x1 below   1586      19.9  315 41.6    40.5   1.1     0.6 67.5    67.5    51.1       56.0      0.4          0.6        0.9
+ 30m x1 above   2017      15.9  321 48.7    46.8   1.9     0.9 72.8    74.4    56.7       38.0      0.5          0.9        0.8
+ 30m x2 below   1586      15.8  251 47.1    45.6   1.5     0.7 72.9    73.5    38.3       35.0      0.3          0.5        0.7
+ 30m x2 above   2017      12.0  242 49.8    49.1   0.6     0.3 74.9    77.7    48.9       40.0      0.4          0.7        0.7
+
+NQ  Asia  profile=range   ranges 3,992; opened above 44%, below 35%
+variant  side  n_out  trig_pct    n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open below   1379     100.0 1379  2.6     4.4  -1.8    -4.5  8.9    11.1     NaN      168.5      0.5          0.3        2.3
+   open above   1776     100.0 1776  3.0     2.7   0.3     1.2  7.7     7.3     NaN      192.0      0.4          0.6        2.2
+  5m x1 below   1379      22.5  310 11.3    15.7  -4.4    -2.9 38.8    39.0    79.6      106.0      0.3          0.3        1.0
+  5m x1 above   1776      18.6  331 16.1    14.3   1.8     1.4 40.7    38.4    82.4      110.0      0.3          0.5        1.0
+  5m x2 below   1379      21.2  292 12.0    16.7  -4.6    -3.1 41.2    40.9    73.9       99.0      0.3          0.3        0.9
+  5m x2 above   1776      17.1  303 17.2    15.6   1.7     1.1 44.0    41.9    74.8       79.5      0.3          0.5        0.9
+ 30m x1 below   1379      21.0  290 11.7    16.3  -4.6    -3.0 41.7    41.0    61.8       81.0      0.3          0.3        0.9
+ 30m x1 above   1776      16.5  293 17.4    16.0   1.4     1.0 45.6    45.5    63.1       53.0      0.3          0.5        0.9
+ 30m x2 below   1379      17.5  241 12.8    15.8  -3.0    -1.8 47.4    47.2    45.7       50.5      0.2          0.3        0.9
+ 30m x2 above   1776      13.3  236 17.7    19.3  -1.5    -0.9 48.9    50.0    52.8       72.0      0.3          0.3        0.9
+
+NQ  London  profile=va   ranges 4,006; opened above 49%, below 39%
+variant  side  n_out  trig_pct    n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open below   1546     100.0 1546 10.7    10.9  -0.2    -0.4 17.9    17.4     NaN      145.0      0.9          0.7        3.3
+   open above   1957     100.0 1957  7.9     7.6   0.2     0.5 13.9    13.9     NaN      158.5      0.8          0.9        3.3
+  5m x1 below   1546      25.7  398 41.5    38.6   2.9     1.6 68.1    65.1    75.2       64.5      0.4          0.6        0.9
+  5m x1 above   1957      20.1  394 38.6    40.3  -1.7    -0.9 68.0    70.3    76.5       44.0      0.5          0.9        0.9
+  5m x2 below   1546      24.3  375 43.8    42.0   1.8     0.9 71.1    68.0    65.9       52.5      0.4          0.6        0.9
+  5m x2 above   1957      18.2  357 41.9    43.8  -1.8    -1.0 72.2    75.6    68.6       34.5      0.5          0.9        0.8
+ 30m x1 below   1546      22.9  354 45.3    43.5   1.8     0.9 71.2    69.2    52.6       46.0      0.4          0.6        0.9
+ 30m x1 above   1957      17.3  339 43.5    43.8  -0.3    -0.2 74.4    76.5    53.7       20.0      0.5          0.9        0.8
+ 30m x2 below   1546      16.5  255 47.5    45.2   2.3     1.1 75.2    74.4    40.1       31.0      0.3          0.4        0.7
+ 30m x2 above   1957      11.5  226 44.2    44.7  -0.5    -0.2 75.5    76.7    42.3       21.0      0.4          0.6        0.7
+
+NQ  London  profile=range   ranges 4,006; opened above 43%, below 33%
+variant  side  n_out  trig_pct    n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open below   1303     100.0 1303  3.5     4.6  -1.2    -2.7 10.0    10.9     NaN      177.0      0.5          0.3        2.1
+   open above   1728     100.0 1728  3.1     2.8   0.3     1.2  7.9     8.1     NaN      191.5      0.4          0.5        2.0
+  5m x1 below   1303      25.9  337 13.4    15.2  -1.8    -1.2 38.4    39.4    79.5      111.0      0.3          0.3        1.0
+  5m x1 above   1728      20.3  350 15.5    13.5   2.0     1.5 39.1    38.9    80.5      109.5      0.3          0.5        1.0
+  5m x2 below   1303      23.6  307 14.8    15.6  -0.8    -0.5 42.3    43.1    72.1      105.0      0.3          0.3        0.9
+  5m x2 above   1728      18.2  315 16.9    15.5   1.4     1.0 43.1    42.5    70.6       99.0      0.3          0.5        0.9
+ 30m x1 below   1303      21.9  286 16.2    16.9  -0.7    -0.5 46.0    45.7    56.1       91.0      0.3          0.3        0.9
+ 30m x1 above   1728      17.4  301 18.3    16.4   1.9     1.2 46.2    44.7    59.3       84.0      0.3          0.5        0.9
+ 30m x2 below   1303      18.1  236 19.7    17.0   2.8     1.7 52.3    51.8    45.4       87.0      0.3          0.3        0.8
+ 30m x2 above   1728      13.0  225 23.6    21.2   2.4     1.2 55.8    56.0    43.3       56.0      0.2          0.5        0.8
+
+NQ  RTH (prior RTH VA)  profile=va   ranges 4,010; opened above 40%, below 27%
+variant  side  n_out  trig_pct    n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open below   1082     100.0 1082 26.4    26.9  -0.5    -0.5 42.0    40.3     NaN       86.5      0.9          0.8        1.7
+   open above   1594     100.0 1594 26.4    23.3   3.1     3.9 43.4    40.5     NaN       86.0      0.7          1.0        1.6
+  5m x1 below   1082      58.7  635 45.0    45.0   0.1     0.1 71.0    69.5    71.7       48.0      0.6          0.8        0.9
+  5m x1 above   1594      53.9  859 48.3    46.0   2.3     1.9 77.7    76.9    69.9       37.0      0.5          1.0        0.9
+  5m x2 below   1082      54.6  591 47.9    47.3   0.7     0.5 74.3    73.0    62.5       39.0      0.5          0.8        0.8
+  5m x2 above   1594      48.1  767 52.0    49.2   2.7     2.2 82.9    81.4    61.3       32.0      0.5          0.9        0.8
+ 30m x1 below   1082      51.7  559 48.2    47.3   0.9     0.6 76.0    75.0    49.0       30.0      0.4          0.7        0.8
+ 30m x1 above   1594      44.7  713 52.9    50.2   2.7     2.0 83.0    82.8    48.1       29.0      0.4          0.9        0.8
+ 30m x2 below   1082      37.9  410 47.6    48.9  -1.2    -0.8 76.6    76.2    39.9       41.0      0.4          0.5        0.7
+ 30m x2 above   1594      32.8  523 47.8    48.3  -0.5    -0.3 82.3    84.0    46.4       26.0      0.4          0.7        0.7
+
+NQ  RTH (prior RTH VA)  profile=range   ranges 4,010; opened above 25%, below 15%
+variant  side  n_out  trig_pct    n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open above   1000     100.0 1000 13.2     9.9   3.3     4.9 29.8    26.4     NaN      144.5      0.4          0.4        1.3
+   open below    603     100.0  603 11.4    12.9  -1.5    -1.5 32.3    30.0     NaN      135.0      0.5          0.4        1.3
+  5m x1 above   1000      59.3  593 22.3    17.8   4.5     4.0 50.3    44.9    79.4       89.0      0.3          0.4        0.9
+  5m x1 below    603      60.5  365 19.0    17.7   1.2     0.9 53.6    48.4    73.9      117.0      0.3          0.4        0.9
+  5m x2 above   1000      53.9  539 24.0    19.1   4.8     4.1 55.0    50.3    72.9       86.0      0.3          0.4        0.9
+  5m x2 below    603      57.7  348 19.4    19.7  -0.3    -0.2 55.5    51.6    67.9      113.0      0.3          0.4        0.9
+ 30m x1 above   1000      52.1  521 24.8    20.7   4.1     3.4 56.4    53.0    59.8       75.0      0.3          0.4        0.9
+ 30m x1 below    603      56.4  340 19.9    20.5  -0.6    -0.4 56.6    55.0    52.7      100.0      0.3          0.4        0.8
+ 30m x2 above   1000      42.6  426 26.4    23.2   3.1     2.4 60.8    59.2    47.9       49.0      0.3          0.3        0.8
+ 30m x2 below    603      47.1  284 21.3    21.5  -0.2    -0.1 62.8    60.8    39.7       83.0      0.3          0.4        0.8
+
+NQ  RTH (prior full-day VA)  profile=va   ranges 4,001; opened above 38%, below 25%
+variant  side  n_out  trig_pct    n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open above   1518     100.0 1518 24.7    20.9   3.8     4.9 42.4    39.0     NaN       95.0      0.6          0.9        1.5
+   open below    998     100.0  998 23.5    23.9  -0.4    -0.3 39.7    38.1     NaN       93.0      0.8          0.6        1.6
+  5m x1 above   1518      54.5  828 44.9    40.9   3.9     3.2 75.6    73.6    71.7       45.0      0.5          0.9        0.9
+  5m x1 below    998      57.6  575 40.8    38.9   1.9     1.3 68.8    66.7    72.4       53.5      0.5          0.6        0.9
+  5m x2 above   1518      49.0  744 48.4    44.1   4.2     3.3 80.2    78.0    63.5       40.0      0.4          0.8        0.8
+  5m x2 below    998      53.9  538 43.0    42.6   0.4     0.2 72.3    70.2    64.3       51.0      0.4          0.6        0.8
+ 30m x1 above   1518      46.0  699 49.5    44.4   5.1     3.9 81.3    79.4    49.3       33.0      0.4          0.8        0.8
+ 30m x1 below    998      52.0  519 42.5    41.7   0.8     0.5 72.6    70.7    49.3       46.5      0.4          0.6        0.8
+ 30m x2 above   1518      35.1  533 46.2    44.3   1.9     1.3 80.7    82.0    43.9       25.0      0.3          0.6        0.7
+ 30m x2 below    998      40.6  405 43.1    43.8  -0.6    -0.4 75.0    75.4    40.3       52.0      0.4          0.5        0.7
+
+NQ  RTH (prior full-day VA)  profile=range   ranges 4,001; opened above 20%, below 12%
+variant  side  n_out  trig_pct   n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open above    807     100.0 807  9.5     6.8   2.7     4.3 24.0    21.2     NaN      150.0      0.3          0.4        1.2
+   open below    481     100.0 481  7.5     8.6  -1.1    -1.2 27.0    26.0     NaN      138.5      0.4          0.3        1.2
+  5m x1 above    807      58.7 474 16.3    11.9   4.3     4.1 41.0    34.1    79.1      110.0      0.3          0.4        1.0
+  5m x1 below    481      59.7 287 12.6    12.4   0.2     0.1 45.5    40.6    75.9      129.5      0.3          0.3        0.9
+  5m x2 above    807      55.0 444 16.9    12.2   4.7     4.3 43.6    38.4    73.1      105.0      0.2          0.4        0.9
+  5m x2 below    481      55.7 268 13.4    14.9  -1.5    -1.0 47.8    44.6    69.0      121.0      0.3          0.3        0.9
+ 30m x1 above    807      53.3 430 17.5    13.7   3.8     3.5 44.8    42.1    57.3       95.0      0.2          0.4        0.9
+ 30m x1 below    481      53.6 258 14.2    13.8   0.4     0.3 50.6    46.4    51.8      108.5      0.3          0.3        0.9
+ 30m x2 above    807      44.7 361 18.6    15.9   2.7     2.1 49.6    48.4    46.7       77.0      0.2          0.3        0.8
+ 30m x2 below    481      46.4 223 15.6    16.1  -0.5    -0.3 56.4    54.6    40.8       98.0      0.2          0.3        0.8
+
+NQ  Full day 18:00-17:00  profile=va   ranges 4,002; opened above 24%, below 18%
+variant  side  n_out  trig_pct   n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open below    731     100.0 731 41.3    37.0   4.3     3.1 58.1    53.2     NaN      931.5      0.8          0.8        1.3
+   open above    961     100.0 961 35.8    35.6   0.2     0.2 55.4    56.0     NaN      933.5      0.8          1.0        1.3
+  5m x1 below    731      78.9 577 52.1    47.4   4.7     2.9 73.3    68.5    87.5      485.0      0.6          0.8        1.0
+  5m x1 above    961      74.0 711 48.4    48.3   0.1     0.0 74.0    74.8    83.3      366.0      0.6          1.0        1.0
+  5m x2 below    731      77.3 565 52.8    48.8   4.1     2.5 74.6    70.8    81.4      442.5      0.6          0.8        0.9
+  5m x2 above    961      71.3 685 49.9    50.6  -0.7    -0.5 76.1    76.6    78.0      313.0      0.6          1.0        0.9
+ 30m x1 below    731      76.7 561 53.1    48.4   4.7     2.9 74.2    69.9    68.7      430.0      0.5          0.8        0.9
+ 30m x1 above    961      68.0 653 50.6    50.6   0.0     0.0 76.5    77.1    70.7      318.0      0.6          0.9        0.9
+ 30m x2 below    731      71.4 522 55.7    50.6   5.1     3.1 78.3    74.1    61.6      387.0      0.4          0.8        0.9
+ 30m x2 above    961      59.8 575 52.4    52.7  -0.4    -0.2 79.8    80.5    63.9      298.5      0.5          0.9        0.9
+
+NQ  Full day 18:00-17:00  profile=range   ranges 4,002; opened above 2%, below 2%
+variant  side  n_out  trig_pct  n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open above     86     100.0 86 17.4    14.5   2.9     1.1 36.0    38.4     NaN     1076.0      0.5          0.3        1.0
+   open below     81     100.0 81 16.0    16.7  -0.6    -0.2 50.6    44.4     NaN     1110.0      0.5          0.1        1.1
+  5m x1 above     86      80.2 69 21.7    15.2   6.5     2.1 44.9    42.8    88.4      772.0      0.4          0.3        1.0
+  5m x1 below     81      85.2 69 18.8    17.4   1.4     0.4 59.4    47.1    87.0     1006.0      0.3          0.1        1.0
+  5m x2 above     86      75.6 65 23.1    16.2   6.9     2.3 47.7    46.2    86.2      767.0      0.4          0.3        1.0
+  5m x2 below     81      77.8 63 20.6    16.7   4.0     1.2 63.5    46.8    81.0      907.0      0.3          0.1        1.0
+ 30m x1 above     86      74.4 64 21.9    14.8   7.0     2.3 45.3    46.1    81.2      586.5      0.4          0.3        1.0
+ 30m x1 below     81      77.8 63 21.0    16.9   4.0     1.2 62.9    47.6    66.1      981.0      0.3          0.1        1.0
+ 30m x2 above     86      70.9 61 19.7    18.9   0.8     0.2 42.6    45.9    75.4      755.5      0.4          0.3        0.9
+ 30m x2 below     81      74.1 60 21.7    19.2   2.5     0.7 65.0    52.5    60.0      881.0      0.3          0.1        0.9
+
+NQ  Week  profile=va   ranges 694; opened above 30%, below 19%
+variant  side  n_out  trig_pct   n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open below    135     100.0 135 36.3    33.3   3.0     0.9 45.9    45.2     NaN     3201.0      0.8          0.6        1.4
+   open above    211     100.0 211 26.5    26.5   0.0     0.0 41.7    44.8     NaN     3675.0      0.8          0.8        1.4
+ 60m x1 below    135      71.9  97 49.5    44.8   4.6     1.2 62.9    59.8    73.2     1852.0      0.5          0.6        0.9
+ 60m x1 above    211      57.8 122 45.1    43.0   2.0     0.6 68.0    74.2    82.8     1409.0      0.6          0.7        0.9
+ 60m x2 below    135      71.9  97 49.5    46.4   3.1     0.8 61.9    60.8    63.9     1641.5      0.5          0.6        0.9
+ 60m x2 above    211      55.9 118 46.6    44.9   1.7     0.5 68.6    75.4    74.6     1224.0      0.6          0.7        0.9
+240m x1 below    135      71.9  97 50.0    47.4   2.6     0.7 63.5    59.9    60.4     1822.0      0.5          0.6        0.9
+240m x1 above    211      55.9 118 45.8    44.9   0.8     0.2 70.3    76.3    70.3     1127.0      0.6          0.8        0.9
+240m x2 below    135      65.9  89 52.3    49.4   2.8     0.7 67.0    69.9    47.7     1401.5      0.5          0.6        0.7
+240m x2 above    211      48.8 103 49.0    47.0   2.0     0.6 75.0    79.0    62.0      817.0      0.5          0.6        0.8
+
+NQ  Week  profile=range   ranges 694; opened above 3%, below 3%
+variant  side  n_out  trig_pct  n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open below     20     100.0 20 15.0    15.0   0.0     0.0 50.0    50.0     NaN     5581.0      0.7          0.3        1.1
+   open above     21     100.0 21 19.0    16.7   2.4     0.4 42.9    40.5     NaN     5178.0      0.4          0.6        1.0
+ 60m x1 below     20      80.0 16  NaN     NaN   NaN     NaN  NaN     NaN     NaN        NaN      NaN          NaN        NaN
+ 60m x1 above     21      81.0 17  NaN     NaN   NaN     NaN  NaN     NaN     NaN        NaN      NaN          NaN        NaN
+ 60m x2 below     20      80.0 16  NaN     NaN   NaN     NaN  NaN     NaN     NaN        NaN      NaN          NaN        NaN
+ 60m x2 above     21      71.4 15  NaN     NaN   NaN     NaN  NaN     NaN     NaN        NaN      NaN          NaN        NaN
+240m x1 below     20      80.0 16  NaN     NaN   NaN     NaN  NaN     NaN     NaN        NaN      NaN          NaN        NaN
+240m x1 above     21      76.2 16  NaN     NaN   NaN     NaN  NaN     NaN     NaN        NaN      NaN          NaN        NaN
+240m x2 below     20      70.0 14  NaN     NaN   NaN     NaN  NaN     NaN     NaN        NaN      NaN          NaN        NaN
+240m x2 above     21      71.4 15  NaN     NaN   NaN     NaN  NaN     NaN     NaN        NaN      NaN          NaN        NaN
+
+ES  1h  profile=va   ranges 86,428; opened above 20%, below 17%
+variant  side  n_out  trig_pct     n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open above  16989     100.0 16989 32.4    31.9   0.5     1.9 51.1    50.1     NaN       22.0      0.7          0.8        1.3
+   open below  14967     100.0 14967 34.7    34.4   0.3     1.1 53.7    52.0     NaN       23.0      0.8          0.8        1.4
+  5m x1 above  16989      64.3 10931 48.1    50.3  -2.2    -6.4 73.5    75.6    55.4        9.0      0.5          0.7        0.9
+  5m x1 below  14967      67.8 10153 49.1    50.3  -1.3    -3.5 73.7    74.5    53.5        9.0      0.5          0.7        0.9
+  5m x2 above  16989      49.9  8479 51.5    52.9  -1.4    -3.7 77.9    78.8    43.4        6.0      0.4          0.6        0.7
+  5m x2 below  14967      53.8  8048 52.1    52.4  -0.2    -0.6 77.6    77.6    41.1        6.0      0.4          0.6        0.7
+
+ES  1h  profile=range   ranges 86,428; opened above 1%, below 0%
+variant  side  n_out  trig_pct   n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open below    412     100.0 412 12.6    14.2  -1.6    -1.2 29.6    30.2     NaN       26.0      0.5          0.4        1.2
+   open above    447     100.0 447 11.9    13.2  -1.3    -1.1 28.4    29.1     NaN       19.0      0.5          0.4        1.2
+  5m x1 below    412      52.9 218 21.4    22.3  -0.9    -0.5 52.1    52.3    54.9       23.5      0.3          0.3        0.9
+  5m x1 above    447      55.9 250 18.3    18.9  -0.6    -0.4 45.5    46.5    56.1       13.0      0.3          0.4        0.9
+  5m x2 below    412      43.7 180 22.7    23.6  -0.9    -0.4 58.5    57.4    40.3       20.0      0.2          0.2        0.8
+  5m x2 above    447      48.1 215 18.9    18.6   0.2     0.1 47.6    51.2    44.3        8.5      0.3          0.4        0.8
+
+ES  4h  profile=va   ranges 22,503; opened above 22%, below 18%
+variant  side  n_out  trig_pct    n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open above   4846     100.0 4846 34.4    34.0   0.4     0.8 51.4    51.6     NaN       81.0      0.8          1.0        1.3
+   open below   4001     100.0 4001 34.4    34.8  -0.4    -0.7 51.9    51.0     NaN       86.0      0.8          0.9        1.3
+ 15m x1 above   4846      62.5 3029 52.2    52.7  -0.5    -0.8 76.0    77.0    57.2       31.0      0.5          0.9        0.9
+ 15m x1 below   4001      67.0 2681 49.8    50.4  -0.5    -0.8 73.3    73.7    54.6       34.0      0.5          0.9        0.9
+ 15m x2 above   4846      48.8 2365 54.2    54.8  -0.6    -0.8 78.2    79.6    45.9       19.0      0.4          0.8        0.7
+ 15m x2 below   4001      55.1 2205 52.4    52.6  -0.2    -0.2 76.1    76.2    43.8       22.0      0.4          0.8        0.7
+
+ES  4h  profile=range   ranges 22,503; opened above 1%, below 1%
+variant  side  n_out  trig_pct   n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open below    176     100.0 176  4.5     5.4  -0.9    -0.7 18.8    20.2     NaN      201.0      0.4          0.2        1.2
+   open above    178     100.0 178  6.2     6.2   0.0     0.0 20.2    19.4     NaN      123.0      0.3          0.2        1.1
+ 15m x1 below    176      56.2  99  8.2    10.3  -2.1    -1.1 34.0    32.0    62.9      158.5      0.2          0.2        0.9
+ 15m x1 above    178      56.7 101 10.9    10.4   0.5     0.3 34.7    35.1    62.4       83.0      0.2          0.2        0.9
+ 15m x2 below    176      50.6  89  8.0     8.5  -0.6    -0.3 34.1    40.3    53.4      158.0      0.2          0.1        0.9
+ 15m x2 above    178      50.0  89 11.4    10.2   1.1     0.6 36.4    38.1    54.5       80.5      0.2          0.2        0.9
+
+ES  Asia  profile=va   ranges 3,707; opened above 49%, below 39%
+variant  side  n_out  trig_pct    n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open below   1464     100.0 1464  9.8    11.6  -1.8    -3.1 15.8    17.5     NaN      197.0      1.0          0.8        3.6
+   open above   1799     100.0 1799  8.1     8.0   0.1     0.2 13.3    13.1     NaN      167.5      0.8          0.8        3.7
+  5m x1 below   1464      23.7  347 40.2    41.6  -1.4    -0.8 65.0    67.8    76.0       78.0      0.6          0.8        0.9
+  5m x1 above   1799      18.1  326 42.2    42.5  -0.3    -0.2 69.8    69.8    71.4       41.0      0.5          0.8        0.9
+  5m x2 below   1464      21.7  317 42.0    43.5  -1.6    -0.8 67.2    70.2    67.2       71.0      0.5          0.7        0.8
+  5m x2 above   1799      16.3  293 43.6    46.2  -2.6    -1.2 72.2    73.5    64.6       40.0      0.5          0.7        0.9
+ 30m x1 below   1464      20.4  298 43.2    42.5   0.7     0.3 71.8    71.3    54.4       69.0      0.4          0.6        0.9
+ 30m x1 above   1799      15.0  270 46.2    47.7  -1.5    -0.7 76.5    74.6    50.4       42.0      0.4          0.7        0.8
+ 30m x2 below   1464      15.7  230 45.1    45.3  -0.2    -0.1 75.0    75.9    42.0       48.0      0.4          0.6        0.7
+ 30m x2 above   1799      12.1  217 45.8    46.0  -0.2    -0.1 77.4    77.4    42.9       40.0      0.4          0.4        0.7
+
+ES  Asia  profile=range   ranges 3,707; opened above 43%, below 33%
+variant  side  n_out  trig_pct    n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open below   1223     100.0 1223  3.2     4.7  -1.5    -3.4  8.7    10.5     NaN      230.0      0.5          0.4        2.3
+   open above   1606     100.0 1606  3.9     3.1   0.8     2.5  8.4     7.6     NaN      203.0      0.4          0.4        2.1
+  5m x1 below   1223      24.3  297 13.0    15.2  -2.2    -1.4 35.8    36.9    85.3      133.0      0.3          0.4        1.0
+  5m x1 above   1606      19.2  309 20.1    16.8   3.2     2.2 43.0    41.6    75.7       83.5      0.3          0.4        1.0
+  5m x2 below   1223      22.6  277 13.4    15.7  -2.3    -1.5 37.5    38.3    78.0      119.0      0.3          0.4        1.0
+  5m x2 above   1606      17.6  283 21.4    18.0   3.4     2.2 46.6    44.8    71.5       80.5      0.3          0.4        0.9
+ 30m x1 below   1223      21.5  263 14.2    15.8  -1.6    -1.0 39.9    39.9    64.8      105.5      0.3          0.4        0.9
+ 30m x1 above   1606      17.1  274 21.2    18.4   2.8     1.8 48.0    46.3    56.9       60.0      0.2          0.3        0.9
+ 30m x2 below   1223      17.5  214 16.3    16.6  -0.2    -0.1 46.2    44.0    47.6       67.0      0.2          0.4        0.9
+ 30m x2 above   1606      14.1  227 21.2    20.3   0.9     0.6 50.9    49.3    44.6       73.0      0.2          0.2        0.8
+
+ES  London  profile=va   ranges 3,705; opened above 49%, below 38%
+variant  side  n_out  trig_pct    n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open below   1404     100.0 1404  9.3    11.0  -1.7    -2.9 18.1    18.5     NaN      160.0      1.0          0.8        3.1
+   open above   1797     100.0 1797  8.5     8.2   0.3     0.6 16.2    16.0     NaN      150.0      0.8          1.1        3.1
+  5m x1 below   1404      27.0  379 34.5    37.4  -2.9    -1.6 65.8    67.1    77.2       59.5      0.5          0.8        1.0
+  5m x1 above   1797      23.3  419 36.7    39.9  -3.2    -1.8 68.6    71.1    78.2       45.0      0.6          1.0        0.9
+  5m x2 below   1404      24.6  346 36.3    39.0  -2.6    -1.4 69.8    71.9    68.0       51.0      0.5          0.8        0.9
+  5m x2 above   1797      20.2  363 41.4    42.4  -1.0    -0.5 75.8    76.8    68.3       39.0      0.5          1.0        0.8
+ 30m x1 below   1404      24.3  341 36.5    41.1  -4.6    -2.3 69.6    71.9    55.8       47.0      0.5          0.8        0.9
+ 30m x1 above   1797      19.4  349 42.9    43.5  -0.6    -0.3 74.8    75.5    50.8       31.0      0.5          1.0        0.8
+ 30m x2 below   1404      17.2  242 42.2    43.0  -0.9    -0.4 77.4    77.8    37.0       20.0      0.3          0.8        0.7
+ 30m x2 above   1797      13.4  241 45.0    43.3   1.6     0.7 82.6    81.7    44.5       22.0      0.4          0.8        0.8
+
+ES  London  profile=range   ranges 3,705; opened above 42%, below 32%
+variant  side  n_out  trig_pct    n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open below   1182     100.0 1182  3.0     4.5  -1.5    -3.4  9.9    12.0     NaN      272.5      0.5          0.3        2.0
+   open above   1547     100.0 1547  3.3     2.8   0.5     1.5  9.3     8.2     NaN      172.0      0.4          0.7        1.9
+  5m x1 below   1182      29.4  347 10.4    14.3  -3.9    -2.8 33.9    38.3    86.1      175.5      0.4          0.2        1.0
+  5m x1 above   1547      23.7  366 14.0    14.0   0.0     0.0 39.2    39.2    84.1      107.0      0.4          0.7        1.0
+  5m x2 below   1182      26.3  311 11.0    14.2  -3.2    -2.2 37.1    40.3    77.4      165.5      0.3          0.2        0.9
+  5m x2 above   1547      20.9  323 15.7    15.4   0.3     0.2 44.2    43.3    75.5       87.5      0.3          0.7        0.9
+ 30m x1 below   1182      25.8  305 11.2    14.9  -3.7    -2.5 38.0    41.4    62.7      170.0      0.3          0.3        0.9
+ 30m x1 above   1547      20.2  312 16.8    16.0   0.8     0.6 45.5    45.3    64.6       73.5      0.3          0.7        0.9
+ 30m x2 below   1182      20.1  238 14.1    17.8  -3.7    -2.0 42.7    46.3    46.3      128.0      0.3          0.2        0.8
+ 30m x2 above   1547      15.4  238 18.2    17.5   0.7     0.4 51.4    51.9    50.9       64.0      0.3          0.5        0.9
+
+ES  RTH (prior RTH VA)  profile=va   ranges 3,690; opened above 39%, below 27%
+variant  side  n_out  trig_pct    n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open below   1013     100.0 1013 25.3    25.4  -0.1    -0.1 38.1    38.0     NaN      127.0      0.9          0.8        1.7
+   open above   1454     100.0 1454 26.1    22.5   3.6     4.4 40.3    38.1     NaN      112.0      0.8          1.0        1.7
+  5m x1 below   1013      56.7  574 44.5    44.6  -0.1    -0.1 67.3    68.5    75.6       76.0      0.6          0.8        0.9
+  5m x1 above   1454      50.8  739 50.9    46.3   4.6     3.3 77.6    76.5    69.5       45.5      0.5          1.0        0.9
+  5m x2 below   1013      52.0  527 46.9    46.4   0.6     0.3 71.4    71.9    65.5       62.0      0.5          0.8        0.8
+  5m x2 above   1454      45.6  663 54.2    51.0   3.2     2.3 80.7    80.4    60.4       38.0      0.4          1.0        0.8
+ 30m x1 below   1013      49.7  503 49.0    47.5   1.5     0.9 72.8    73.0    51.0       54.0      0.4          0.7        0.8
+ 30m x1 above   1454      42.1  612 54.3    50.9   3.4     2.4 83.0    81.1    48.7       37.5      0.4          0.9        0.8
+ 30m x2 below   1013      37.0  375 50.8    52.2  -1.4    -0.7 76.1    77.3    42.0       42.0      0.4          0.5        0.7
+ 30m x2 above   1454      30.4  442 56.2    53.2   3.1     1.8 85.2    83.9    39.8       31.0      0.4          0.7        0.6
+
+ES  RTH (prior RTH VA)  profile=range   ranges 3,690; opened above 25%, below 16%
+variant  side  n_out  trig_pct   n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open above    929     100.0 929 12.6     9.0   3.6     5.3 28.3    23.6     NaN      162.0      0.4          0.5        1.2
+   open below    581     100.0 581 11.0    12.1  -1.1    -1.1 29.3    28.4     NaN      143.0      0.5          0.4        1.3
+  5m x1 above    929      57.5 534 22.0    17.8   4.2     3.5 49.4    44.9    80.3      118.0      0.3          0.5        1.0
+  5m x1 below    581      62.1 361 17.8    19.6  -1.8    -1.2 47.2    46.9    80.3      120.5      0.4          0.4        0.9
+  5m x2 above    929      53.1 493 23.4    19.3   4.1     3.3 53.0    48.4    74.1      113.0      0.3          0.5        0.9
+  5m x2 below    581      58.0 337 19.1    19.3  -0.1    -0.1 50.1    47.9    72.5      102.5      0.3          0.4        0.9
+ 30m x1 above    929      49.9 464 25.2    20.9   4.3     3.2 55.5    53.3    58.8       98.0      0.3          0.5        0.9
+ 30m x1 below    581      55.9 325 19.2    19.9  -0.6    -0.4 51.4    50.6    56.8       93.0      0.3          0.4        0.9
+ 30m x2 above    929      40.4 375 26.8    22.7   4.1     2.8 60.4    59.2    47.8       76.5      0.3          0.4        0.8
+ 30m x2 below    581      47.7 277 20.8    21.4  -0.6    -0.3 56.9    54.6    45.0       81.0      0.3          0.4        0.8
+
+ES  RTH (prior full-day VA)  profile=va   ranges 3,692; opened above 38%, below 26%
+variant  side  n_out  trig_pct    n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open below    961     100.0  961 21.7    22.9  -1.1    -1.1 39.2    38.8     NaN      131.0      0.8          0.6        1.6
+   open above   1386     100.0 1386 24.9    20.6   4.3     5.3 41.1    38.5     NaN      127.0      0.7          1.0        1.6
+  5m x1 below    961      58.7  564 37.3    38.1  -0.7    -0.5 67.1    67.2    76.1       91.5      0.5          0.6        0.9
+  5m x1 above   1386      52.8  732 47.1    40.8   6.3     4.5 76.5    74.7    72.2       58.5      0.5          0.9        0.9
+  5m x2 below    961      54.3  522 39.3    39.8  -0.5    -0.3 70.9    69.7    68.6       79.0      0.4          0.7        0.8
+  5m x2 above   1386      48.3  670 50.1    45.8   4.3     3.1 79.6    79.2    64.5       48.0      0.4          0.9        0.8
+ 30m x1 below    961      52.2  502 40.4    40.4   0.0     0.0 72.6    71.3    52.1       72.0      0.4          0.6        0.8
+ 30m x1 above   1386      44.2  612 51.3    47.0   4.3     2.9 82.4    80.3    51.1       47.0      0.4          0.8        0.8
+ 30m x2 below    961      40.7  391 42.8    43.5  -0.7    -0.4 76.1    76.2    41.5       47.0      0.4          0.5        0.7
+ 30m x2 above   1386      33.1  459 52.2    48.4   3.7     2.2 83.2    82.7    42.9       41.0      0.4          0.7        0.7
+
+ES  RTH (prior full-day VA)  profile=range   ranges 3,692; opened above 20%, below 12%
+variant  side  n_out  trig_pct   n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open above    751     100.0 751  9.5     6.3   3.1     4.9 22.5    18.6     NaN      175.0      0.3          0.3        1.2
+   open below    457     100.0 457  6.6     7.9  -1.3    -1.4 23.6    24.3     NaN      201.0      0.4          0.3        1.3
+  5m x1 above    751      57.4 431 16.6    11.8   4.8     4.3 39.5    32.4    79.2      134.0      0.2          0.3        1.0
+  5m x1 below    457      61.3 280 10.8    11.3  -0.5    -0.4 38.8    37.6    86.0      156.5      0.3          0.3        1.0
+  5m x2 above    751      52.5 394 17.8    12.9   4.8     4.1 42.9    35.4    72.3      126.5      0.2          0.3        0.9
+  5m x2 below    457      56.0 256 11.8    11.0   0.8     0.5 42.0    37.3    77.3      151.5      0.3          0.3        0.9
+ 30m x1 above    751      50.2 377 18.9    13.4   5.5     4.5 45.4    39.2    57.3      109.0      0.2          0.3        0.9
+ 30m x1 below    457      55.4 253 12.2    12.4  -0.2    -0.1 43.1    38.0    59.3      146.5      0.3          0.3        0.9
+ 30m x2 above    751      41.7 313 21.1    17.0   4.1     3.1 49.5    45.7    46.2       91.0      0.2          0.2        0.8
+ 30m x2 below    457      47.9 219 13.1    13.1   0.0     0.0 46.9    45.1    47.4      129.5      0.2          0.3        0.8
+
+ES  Full day 18:00-17:00  profile=va   ranges 3,703; opened above 22%, below 18%
+variant  side  n_out  trig_pct   n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open below    652     100.0 652 40.5    37.8   2.7     1.8 59.4    55.0     NaN      923.0      0.8          0.9        1.3
+   open above    822     100.0 822 35.5    34.9   0.6     0.5 54.1    56.3     NaN      935.0      0.8          1.0        1.3
+  5m x1 below    652      81.1 529 49.5    45.9   3.6     2.2 72.6    71.0    84.3      464.0      0.6          0.9        1.0
+  5m x1 above    822      74.3 611 47.8    48.9  -1.1    -0.7 72.5    74.1    85.6      390.5      0.7          1.0        1.0
+  5m x2 below    652      79.3 517 50.3    47.6   2.7     1.6 74.1    73.2    79.7      439.0      0.6          0.9        0.9
+  5m x2 above    822      71.9 591 48.9    50.8  -1.9    -1.2 73.6    75.2    81.2      352.0      0.7          1.0        0.9
+ 30m x1 below    652      78.4 511 50.2    47.3   2.9     1.7 73.7    73.0    68.8      438.0      0.6          0.9        0.9
+ 30m x1 above    822      70.0 575 49.8    51.0  -1.2    -0.7 74.4    76.0    73.3      343.5      0.7          1.0        0.9
+ 30m x2 below    652      72.7 474 52.8    50.4   2.3     1.4 77.2    76.1    58.7      363.0      0.5          0.8        0.9
+ 30m x2 above    822      63.1 519 53.7    54.5  -0.8    -0.5 78.0    79.9    65.4      278.5      0.6          1.0        0.9
+
+ES  Full day 18:00-17:00  profile=range   ranges 3,703; opened above 2%, below 2%
+variant  side  n_out  trig_pct  n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open above     81     100.0 81  8.6     9.3  -0.6    -0.3 29.6    33.3     NaN     1066.0      0.4          0.6        1.1
+   open below     83     100.0 83 15.7    18.7  -3.0    -0.9 47.0    41.0     NaN      976.0      0.4          0.5        1.1
+  5m x1 above     81      70.4 57 12.3     9.6   2.6     0.9 42.1    40.4    86.0      585.0      0.4          0.6        1.0
+  5m x1 below     83      78.3 65 20.0    17.7   2.3     0.6 60.0    46.9    87.7      871.0      0.3          0.5        1.0
+  5m x2 above     81      65.4 53 13.2     9.4   3.8     1.3 45.3    40.6    83.0      580.0      0.4          0.6        1.0
+  5m x2 below     83      73.5 61 21.3    18.0   3.3     0.9 62.3    47.5    83.6      866.0      0.3          0.5        1.0
+ 30m x1 above     81      64.2 52 13.7    10.8   2.9     1.0 47.1    42.2    78.4      312.0      0.4          0.6        1.0
+ 30m x1 below     83      72.3 60 21.7    20.0   1.7     0.4 61.7    48.3    80.0      846.0      0.3          0.5        1.0
+ 30m x2 above     81      54.3 44 15.9    13.6   2.3     0.6 54.5    51.1    72.7      282.0      0.3          0.6        0.9
+ 30m x2 below     83      72.3 60 21.7    19.2   2.5     0.6 61.7    48.3    71.7      744.0      0.2          0.5        0.9
+
+ES  Week  profile=va   ranges 650; opened above 32%, below 20%
+variant  side  n_out  trig_pct   n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open above    208     100.0 208 30.3    28.4   1.9     0.8 47.1    46.9     NaN     3719.0      0.7          0.6        1.4
+   open below    129     100.0 129 38.0    34.9   3.1     1.0 50.4    48.4     NaN     3630.0      0.7          0.6        1.4
+ 60m x1 above    208      67.8 141 45.0    47.1  -2.1    -0.7 70.0    73.6    78.6     1551.0      0.7          0.6        1.0
+ 60m x1 below    129      76.0  98 50.0    44.9   5.1     1.3 66.3    62.2    75.5     1835.0      0.5          0.6        0.9
+ 60m x2 above    208      60.6 126 48.4    50.0  -1.6    -0.5 75.4    79.8    73.0     1483.0      0.6          0.6        0.9
+ 60m x2 below    129      74.4  96 51.0    46.4   4.7     1.2 67.7    66.1    71.9     1759.0      0.5          0.6        0.9
+240m x1 above    208      61.1 127 49.2    50.0  -0.8    -0.3 75.4    77.8    68.3     1138.5      0.6          0.6        0.9
+240m x1 below    129      73.6  95 52.1    45.7   6.4     1.6 69.1    66.5    63.8     1759.0      0.5          0.6        0.9
+240m x2 above    208      50.5 105 52.9    53.4  -0.5    -0.1 79.8    82.7    62.5      957.0      0.6          0.6        0.8
+240m x2 below    129      69.8  90 52.2    50.6   1.7     0.4 70.0    72.8    55.6     1444.0      0.5          0.6        0.8
+
+ES  Week  profile=range   ranges 650; opened above 4%, below 4%
+variant  side  n_out  trig_pct  n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open above     26     100.0 26 15.4    17.3  -1.9    -0.3 26.9    32.7     NaN     4968.5      0.4          0.5        1.1
+   open below     24     100.0 24 16.7    14.6   2.1     0.4 54.2    45.8     NaN     5158.5      0.4          0.3        1.1
+ 60m x1 above     26      73.1 19  NaN     NaN   NaN     NaN  NaN     NaN     NaN        NaN      NaN          NaN        NaN
+ 60m x1 below     24      91.7 22 18.2    18.2   0.0     0.0 59.1    54.5    81.8     4618.5      0.5          0.3        1.0
+ 60m x2 above     26      61.5 16  NaN     NaN   NaN     NaN  NaN     NaN     NaN        NaN      NaN          NaN        NaN
+ 60m x2 below     24      91.7 22 18.2    20.5  -2.3    -0.3 59.1    50.0    81.8     4386.0      0.4          0.3        0.9
+240m x1 above     26      61.5 16  NaN     NaN   NaN     NaN  NaN     NaN     NaN        NaN      NaN          NaN        NaN
+240m x1 below     24      91.7 22 18.2    18.2   0.0     0.0 59.1    54.5    72.7     4356.0      0.4          0.3        0.9
+240m x2 above     26      57.7 15  NaN     NaN   NaN     NaN  NaN     NaN     NaN        NaN      NaN          NaN        NaN
+240m x2 below     24      91.7 22 18.2    25.0  -6.8    -0.9 59.1    54.5    54.5     3876.0      0.3          0.3        0.9
+
+GC  1h  profile=va   ranges 71,696; opened above 19%, below 19%
+variant  side  n_out  trig_pct     n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open below  13554     100.0 13554 33.4    33.9  -0.5    -1.5 52.4    51.5     NaN       22.0      0.8          0.7        1.3
+   open above  13364     100.0 13364 33.8    32.8   0.9     3.0 52.3    50.5     NaN       23.0      0.7          0.8        1.3
+  5m x1 below  13554      67.2  9107 46.6    47.7  -1.1    -2.9 71.9    72.8    54.9       10.0      0.5          0.7        0.8
+  5m x1 above  13364      66.2  8841 47.7    47.3   0.4     0.9 72.6    72.3    54.6        9.0      0.5          0.7        0.8
+  5m x2 below  13554      52.8  7155 49.1    49.5  -0.4    -1.1 75.5    75.9    43.8        7.0      0.4          0.6        0.7
+  5m x2 above  13364      52.2  6981 49.6    49.1   0.5     1.1 76.5    76.2    43.5        7.0      0.4          0.6        0.7
+
+GC  1h  profile=range   ranges 71,696; opened above 1%, below 0%
+variant  side  n_out  trig_pct   n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open below    337     100.0 337 24.0    23.1   0.9     0.5 56.1    47.0     NaN       19.0      0.5          0.4        1.1
+   open above    514     100.0 514 22.8    22.3   0.5     0.4 50.0    44.9     NaN       14.0      0.5          0.4        1.2
+  5m x1 below    337      73.0 246 30.5    32.1  -1.6    -0.8 70.8    68.5    53.1       12.5      0.4          0.4        0.8
+  5m x1 above    514      66.3 341 27.6    28.8  -1.2    -0.7 66.8    66.3    52.4       13.0      0.3          0.3        0.8
+  5m x2 below    337      65.9 222 28.2    30.5  -2.3    -1.1 70.9    71.4    47.3       10.5      0.3          0.3        0.8
+  5m x2 above    514      58.6 301 28.6    30.6  -2.0    -1.2 68.4    67.3    41.8       12.0      0.3          0.3        0.7
+
+GC  4h  profile=va   ranges 18,621; opened above 20%, below 19%
+variant  side  n_out  trig_pct    n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open below   3470     100.0 3470 34.1    35.0  -0.9    -1.4 51.9    51.4     NaN       97.0      0.8          0.8        1.3
+   open above   3675     100.0 3675 35.5    35.1   0.4     0.7 51.5    51.3     NaN       91.0      0.7          1.0        1.3
+ 15m x1 below   3470      67.5 2341 48.2    48.9  -0.6    -0.9 72.3    72.4    60.0       41.0      0.5          0.8        0.9
+ 15m x1 above   3675      65.2 2396 51.3    49.8   1.5     2.1 73.2    73.1    56.4       40.0      0.5          0.9        0.9
+ 15m x2 below   3470      55.4 1922 49.8    50.3  -0.5    -0.7 75.5    75.3    50.7       30.0      0.4          0.8        0.7
+ 15m x2 above   3675      53.0 1949 53.4    52.3   1.1     1.4 76.7    76.6    45.0       28.0      0.4          0.8        0.7
+
+GC  4h  profile=range   ranges 18,621; opened above 1%, below 1%
+variant  side  n_out  trig_pct   n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open above    195     100.0 195 26.7    29.0  -2.3    -0.9 50.3    50.3     NaN      133.0      0.8          0.7        1.2
+   open below    109     100.0 109 24.8    26.1  -1.4    -0.4 54.1    53.7     NaN      130.0      0.8          0.7        1.1
+ 15m x1 above    195      68.2 133 37.9    38.6  -0.8    -0.2 68.9    72.0    64.4       82.0      0.5          0.5        0.9
+ 15m x1 below    109      75.2  82 30.9    35.8  -4.9    -1.1 69.1    70.4    72.8       65.0      0.5          0.7        0.9
+ 15m x2 above    195      62.6 122 39.5    38.7   0.8     0.3 69.7    74.4    59.7       70.0      0.4          0.5        0.8
+ 15m x2 below    109      67.9  74 32.9    41.1  -8.2    -1.9 69.9    72.6    64.4       50.0      0.6          0.7        0.8
+
+GC  Asia  profile=va   ranges 3,061; opened above 42%, below 41%
+variant  side  n_out  trig_pct    n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open above   1287     100.0 1287  7.8    10.3  -2.5    -4.2 16.3    17.9     NaN      221.0      0.9          0.6        2.8
+   open below   1255     100.0 1255  9.2    11.2  -2.0    -3.2 17.5    18.9     NaN      214.0      1.0          0.6        2.8
+  5m x1 above   1287      25.6  329 29.5    35.1  -5.6    -2.9 61.4    65.5    80.2       83.0      0.6          0.6        0.9
+  5m x1 below   1255      26.9  338 32.9    36.2  -3.3    -1.7 64.4    64.2    78.7       90.0      0.5          0.6        0.9
+  5m x2 above   1287      23.3  300 31.4    37.3  -5.9    -2.9 65.6    69.1    75.3       68.5      0.5          0.6        0.9
+  5m x2 below   1255      24.0  301 35.7    38.8  -3.2    -1.5 69.0    68.7    73.7       83.0      0.4          0.6        0.9
+ 30m x1 above   1287      22.4  288 32.1    37.5  -5.4    -2.5 66.1    68.6    62.8       65.0      0.5          0.6        0.9
+ 30m x1 below   1255      23.6  296 35.5    36.9  -1.4    -0.7 70.2    69.0    59.2       66.0      0.4          0.6        0.9
+ 30m x2 above   1287      17.8  229 33.6    39.1  -5.5    -2.3 70.9    73.9    54.5       54.5      0.5          0.6        0.8
+ 30m x2 below   1255      18.0  226 38.2    40.0  -1.8    -0.8 75.1    72.9    48.9       42.0      0.4          0.5        0.8
+
+GC  Asia  profile=range   ranges 3,061; opened above 36%, below 33%
+variant  side  n_out  trig_pct    n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open above   1099     100.0 1099  2.6     4.4  -1.7    -3.9  9.3    10.9     NaN      264.0      0.4          0.5        1.8
+   open below   1016     100.0 1016  2.6     3.6  -1.1    -2.6  9.3    11.5     NaN      233.0      0.5          0.3        1.8
+  5m x1 above   1099      26.4  290 10.0    11.9  -1.9    -1.4 34.5    36.4    84.5      173.0      0.3          0.5        1.0
+  5m x1 below   1016      28.0  284  9.2    11.3  -2.1    -1.6 32.6    35.6    82.6      153.5      0.3          0.3        1.0
+  5m x2 above   1099      24.3  267 10.9    10.2   0.8     0.5 37.7    39.6    75.8       84.0      0.3          0.5        0.9
+  5m x2 below   1016      25.8  262  9.2    11.7  -2.5    -1.8 34.9    37.5    75.5      148.5      0.3          0.3        0.9
+ 30m x1 above   1099      23.5  258 11.6    11.4   0.2     0.1 38.6    40.8    65.5       80.0      0.3          0.5        0.9
+ 30m x1 below   1016      24.7  251  9.1    13.5  -4.4    -2.7 36.5    38.2    63.5      156.0      0.3          0.3        0.9
+ 30m x2 above   1099      19.2  211 12.7    12.7   0.0     0.0 43.6    45.6    54.4       97.5      0.2          0.4        0.9
+ 30m x2 below   1016      20.7  210  9.8    12.0  -2.2    -1.4 39.7    41.7    52.0      128.5      0.3          0.3        0.9
+
+GC  London  profile=va   ranges 3,064; opened above 42%, below 40%
+variant  side  n_out  trig_pct    n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open above   1273     100.0 1273 11.5    11.0   0.5     0.8 20.1    19.0     NaN      183.0      0.9          0.8        2.7
+   open below   1212     100.0 1212 10.2    12.9  -2.6    -3.8 18.8    20.9     NaN      182.0      1.0          0.6        2.7
+  5m x1 above   1273      27.0  344 41.7    39.8   1.9     1.0 71.7    70.1    73.5       56.0      0.5          0.7        0.9
+  5m x1 below   1212      27.5  333 37.2    37.7  -0.5    -0.2 65.5    66.2    72.1       64.0      0.5          0.6        0.9
+  5m x2 above   1273      24.0  306 45.5    43.1   2.5     1.2 75.9    72.6    59.1       47.0      0.4          0.8        0.9
+  5m x2 below   1212      24.5  297 40.7    41.9  -1.2    -0.6 70.5    71.9    60.7       50.5      0.5          0.6        0.8
+ 30m x1 above   1273      22.5  286 46.5    44.2   2.4     1.1 78.2    74.9    49.8       45.0      0.4          0.8        0.8
+ 30m x1 below   1212      23.7  287 43.2    43.5  -0.4    -0.2 70.5    72.9    52.0       45.0      0.5          0.6        0.8
+ 30m x2 above   1273      18.2  232 47.5    46.4   1.1     0.5 80.1    79.2    40.3       34.0      0.4          0.6        0.7
+ 30m x2 below   1212      16.9  205 47.3    48.1  -0.8    -0.3 73.9    75.3    43.1       34.0      0.4          0.6        0.7
+
+GC  London  profile=range   ranges 3,064; opened above 34%, below 32%
+variant  side  n_out  trig_pct    n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open above   1046     100.0 1046  3.5     4.2  -0.7    -1.5 11.7    11.6     NaN      202.0      0.5          0.5        1.8
+   open below    987     100.0  987  3.4     5.3  -1.8    -3.6 12.9    14.0     NaN      247.5      0.5          0.2        1.7
+  5m x1 above   1046      27.2  285 12.7    13.8  -1.1    -0.7 41.7    38.3    80.9      108.0      0.3          0.5        1.0
+  5m x1 below    987      30.2  298 11.6    12.8  -1.2    -0.8 42.5    40.1    78.2      155.5      0.3          0.2        1.0
+  5m x2 above   1046      25.1  263 13.8    15.2  -1.3    -0.8 43.8    41.2    75.0       89.0      0.3          0.5        0.9
+  5m x2 below    987      28.1  277 12.5    13.2  -0.7    -0.5 45.6    42.6    72.4      148.5      0.3          0.2        0.9
+ 30m x1 above   1046      23.7  248 15.3    16.8  -1.5    -0.8 48.9    45.3    60.9       86.5      0.3          0.5        0.9
+ 30m x1 below    987      27.5  271 13.3    14.1  -0.8    -0.5 47.3    44.9    60.9      120.0      0.3          0.2        0.9
+ 30m x2 above   1046      18.2  190 17.2    16.4   0.8     0.4 57.2    53.1    46.1       73.0      0.2          0.5        0.8
+ 30m x2 below    987      22.1  218 14.6    15.8  -1.2    -0.7 53.4    51.7    47.1      120.0      0.2          0.3        0.8
+
+GC  RTH (prior RTH VA)  profile=va   ranges 3,064; opened above 37%, below 32%
+variant  side  n_out  trig_pct    n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open below    980     100.0  980 18.9    21.5  -2.6    -2.7 32.7    35.1     NaN       96.0      1.0          0.7        2.0
+   open above   1131     100.0 1131 19.8    19.7   0.1     0.2 34.7    33.4     NaN       95.0      0.8          0.9        1.9
+  5m x1 below    980      44.8  439 40.6    44.7  -4.1    -2.5 70.8    74.1    73.7       33.5      0.6          0.7        0.9
+  5m x1 above   1131      44.2  500 42.4    41.9   0.5     0.3 73.1    72.0    67.9       31.0      0.5          0.8        0.9
+  5m x2 below    980      40.9  401 41.2    45.8  -4.5    -2.6 72.5    74.8    65.5       26.0      0.5          0.7        0.8
+  5m x2 above   1131      39.5  447 45.2    43.0   2.2     1.4 76.3    76.1    58.2       26.0      0.4          0.8        0.8
+ 30m x1 below    980      39.0  382 41.1    45.0  -3.9    -2.2 72.3    76.7    53.5       26.0      0.5          0.6        0.8
+ 30m x1 above   1131      38.5  435 44.3    43.5   0.8     0.5 76.1    74.4    48.6       25.0      0.4          0.8        0.8
+ 30m x2 below    980      27.2  267 36.4    41.5  -5.1    -2.5 74.7    77.9    41.9       21.0      0.4          0.5        0.7
+ 30m x2 above   1131      27.5  311 45.0    43.0   2.0     1.1 77.5    78.5    36.4       19.0      0.3          0.7        0.7
+
+GC  RTH (prior RTH VA)  profile=range   ranges 3,064; opened above 26%, below 22%
+variant  side  n_out  trig_pct   n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open above    785     100.0 785  6.8     7.1  -0.3    -0.5 21.0    20.7     NaN      104.0      0.4          0.4        1.4
+   open below    661     100.0 661  7.0     9.8  -2.8    -3.4 22.1    23.2     NaN      111.0      0.5          0.7        1.5
+  5m x1 above    785      47.0 369 14.1    15.0  -0.9    -0.7 41.2    41.9    79.1       63.5      0.3          0.4        0.9
+  5m x1 below    661      45.2 299 15.1    18.6  -3.5    -2.2 48.0    47.7    82.2       71.0      0.3          0.6        0.9
+  5m x2 above    785      43.1 338 14.2    16.0  -1.8    -1.3 43.3    44.4    72.1       61.5      0.3          0.3        0.9
+  5m x2 below    661      40.8 270 15.7    18.7  -3.0    -1.7 50.4    49.8    76.5       77.5      0.3          0.5        0.9
+ 30m x1 above    785      41.1 323 14.8    16.1  -1.3    -0.9 45.4    45.3    57.1       56.0      0.3          0.3        0.9
+ 30m x1 below    661      39.6 262 15.8    20.8  -4.9    -2.8 51.4    53.2    60.5       73.0      0.4          0.5        0.9
+ 30m x2 above    785      32.6 256 16.7    17.7  -1.0    -0.7 49.6    51.6    39.8       31.0      0.2          0.3        0.8
+ 30m x2 below    661      30.7 203 15.6    19.6  -4.0    -2.0 49.7    52.5    43.2       61.0      0.3          0.5        0.8
+
+GC  RTH (prior full-day VA)  profile=va   ranges 3,063; opened above 31%, below 28%
+variant  side  n_out  trig_pct   n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open above    958     100.0 958 12.1    12.8  -0.7    -0.9 27.9    27.5     NaN      105.5      0.6          0.5        1.6
+   open below    859     100.0 859 12.0    14.0  -2.0    -2.4 27.6    28.5     NaN      101.0      0.6          0.5        1.6
+  5m x1 above    958      43.9 421 26.2    26.3  -0.1    -0.1 60.0    59.3    74.3       44.0      0.4          0.5        0.9
+  5m x1 below    859      44.5 382 26.2    30.1  -3.8    -2.4 60.4    62.1    74.3       48.5      0.4          0.5        0.9
+  5m x2 above    958      40.2 385 27.5    27.3   0.3     0.2 61.0    61.3    66.2       41.5      0.3          0.5        0.9
+  5m x2 below    859      41.0 352 25.5    30.2  -4.7    -2.8 62.8    65.0    70.2       44.0      0.5          0.6        0.9
+ 30m x1 above    958      37.8 362 28.0    29.0  -1.0    -0.6 63.2    62.0    52.7       38.0      0.3          0.4        0.9
+ 30m x1 below    859      39.3 338 24.5    29.1  -4.5    -2.8 61.8    65.6    58.2       41.0      0.4          0.4        0.9
+ 30m x2 above    958      28.5 273 29.3    27.8   1.5     0.8 68.1    65.6    35.2       29.0      0.2          0.4        0.8
+ 30m x2 below    859      29.6 254 24.8    29.5  -4.7    -2.4 65.9    65.7    43.9       31.0      0.3          0.4        0.7
+
+GC  RTH (prior full-day VA)  profile=range   ranges 3,063; opened above 18%, below 15%
+variant  side  n_out  trig_pct   n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open above    564     100.0 564  2.7     3.7  -1.1    -2.0 13.5    13.5     NaN      171.0      0.3          0.2        1.3
+   open below    447     100.0 447  2.7     4.7  -2.0    -2.8 14.5    15.9     NaN       95.5      0.4          1.0        1.3
+  5m x1 above    564      47.9 270  5.2     5.8  -0.6    -0.6 27.2    26.3    79.1       88.0      0.2          0.2        1.0
+  5m x1 below    447      46.8 209  5.3     6.3  -1.0    -0.9 30.9    29.5    79.7       50.0      0.2          0.8        1.0
+  5m x2 above    564      44.9 253  5.5     6.3  -0.8    -0.8 27.7    27.3    71.1       83.0      0.2          0.2        0.9
+  5m x2 below    447      43.8 196  5.6     6.6  -1.0    -0.9 31.6    31.4    73.0       45.0      0.2          0.6        0.9
+ 30m x1 above    564      43.3 244  5.4     6.7  -1.3    -1.2 28.9    28.0    56.1       76.0      0.2          0.2        0.9
+ 30m x1 below    447      42.3 189  6.0     8.2  -2.2    -1.7 32.4    31.3    57.1       30.0      0.2          0.6        0.9
+ 30m x2 above    564      34.2 193  6.3     6.3   0.0     0.0 29.6    29.1    37.6       54.0      0.2          0.2        0.9
+ 30m x2 below    447      33.8 151  4.7     6.4  -1.7    -1.4 34.5    38.5    44.6       40.0      0.2          0.4        0.8
+
+GC  Full day 18:00-17:00  profile=va   ranges 3,063; opened above 19%, below 18%
+variant  side  n_out  trig_pct   n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open above    590     100.0 590 32.2    32.5  -0.3    -0.2 54.1    51.9     NaN      787.5      0.7          1.0        1.3
+   open below    539     100.0 539 32.5    32.1   0.4     0.2 51.0    51.1     NaN      812.0      0.8          1.0        1.3
+  5m x1 above    590      73.6 434 43.5    42.1   1.5     0.8 71.2    68.0    86.6      471.0      0.5          1.0        1.0
+  5m x1 below    539      77.6 418 41.6    41.7  -0.1    -0.1 65.6    63.2    91.1      444.0      0.6          1.0        1.0
+  5m x2 above    590      71.2 420 45.0    43.2   1.8     1.0 72.4    70.2    81.9      436.0      0.5          1.0        0.9
+  5m x2 below    539      75.0 404 42.8    42.2   0.6     0.4 67.3    65.1    85.6      404.0      0.5          1.0        0.9
+ 30m x1 above    590      69.7 411 46.0    43.8   2.2     1.2 73.2    70.7    73.2      407.0      0.5          1.0        0.9
+ 30m x1 below    539      74.0 399 43.0    42.2   0.8     0.4 67.3    64.1    75.6      382.0      0.5          1.0        0.9
+ 30m x2 above    590      63.2 373 48.8    46.0   2.8     1.6 76.7    73.2    63.5      352.5      0.4          1.0        0.9
+ 30m x2 below    539      69.0 372 44.9    43.0   1.9     1.0 69.1    67.2    65.3      343.0      0.4          1.0        0.9
+
+GC  Full day 18:00-17:00  profile=range   ranges 3,063; opened above 2%, below 1%
+variant  side  n_out  trig_pct  n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open above     55     100.0 55 10.9    14.5  -3.6    -1.0 23.6    33.6     NaN      862.0      0.6          0.2        1.1
+   open below     21     100.0 21 14.3    11.9   2.4     0.4 28.6    38.1     NaN      733.0      0.6          1.1        1.1
+  5m x1 above     55      72.7 40 15.0    13.8   1.2     0.3 32.5    42.5    87.5      664.0      0.4          0.2        1.0
+  5m x1 below     21      81.0 17  NaN     NaN   NaN     NaN  NaN     NaN     NaN        NaN      NaN          NaN        NaN
+  5m x2 above     55      69.1 38 15.8    14.5   1.3     0.3 34.2    43.4    86.8      659.0      0.4          0.2        0.9
+  5m x2 below     21      81.0 17  NaN     NaN   NaN     NaN  NaN     NaN     NaN        NaN      NaN          NaN        NaN
+ 30m x1 above     55      67.3 37 16.2    16.2   0.0     0.0 35.1    41.9    75.7      619.0      0.3          0.2        1.0
+ 30m x1 below     21      76.2 16  NaN     NaN   NaN     NaN  NaN     NaN     NaN        NaN      NaN          NaN        NaN
+ 30m x2 above     55      65.5 36 16.7    16.7   0.0     0.0 36.1    45.8    72.2      589.0      0.4          0.2        0.9
+ 30m x2 below     21      76.2 16  NaN     NaN   NaN     NaN  NaN     NaN     NaN        NaN      NaN          NaN        NaN
+
+GC  Week  profile=va   ranges 518; opened above 28%, below 20%
+variant  side  n_out  trig_pct   n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open below    105     100.0 105 29.5    30.0  -0.5    -0.1 41.9    43.3     NaN     3578.0      0.9          0.9        1.4
+   open above    143     100.0 143 26.6    30.1  -3.5    -1.2 39.9    43.4     NaN     2348.5      0.8          0.6        1.4
+ 60m x1 below    105      65.7  69 44.9    42.8   2.2     0.5 63.8    61.6    75.4     1980.0      0.5          0.9        1.0
+ 60m x1 above    143      62.9  90 42.2    43.3  -1.1    -0.3 62.2    62.2    74.4     1474.5      0.5          0.6        0.9
+ 60m x2 below    105      61.9  65 46.2    43.1   3.1     0.6 66.2    63.1    73.8     1652.0      0.4          0.9        0.9
+ 60m x2 above    143      60.1  86 44.2    44.2   0.0     0.0 65.1    66.9    69.8     1414.5      0.5          0.6        0.9
+240m x1 below    105      61.9  65 47.7    43.1   4.6     1.0 67.7    62.3    61.5     1564.0      0.4          0.9        0.9
+240m x1 above    143      59.4  85 44.7    46.5  -1.8    -0.4 65.9    65.3    64.7     1465.5      0.5          0.6        0.9
+240m x2 below    105      52.4  55 52.7    48.2   4.5     1.0 72.7    68.2    56.4     1440.0      0.4          0.8        0.8
+240m x2 above    143      52.4  75 47.3    47.3   0.0     0.0 67.6    70.3    56.8     1222.0      0.4          0.6        0.8
+
+GC  Week  profile=range   ranges 518; opened above 3%, below 1%
+variant  side  n_out  trig_pct  n  far  rw_far  edge  t_edge  poc  rw_poc  reexit  t_far_med  mae_med  mfe_far_med  d_far_med
+   open above     16     100.0 16  NaN     NaN   NaN     NaN  NaN     NaN     NaN        NaN      NaN          NaN        NaN
+   open below      4     100.0  4  NaN     NaN   NaN     NaN  NaN     NaN     NaN        NaN      NaN          NaN        NaN
+ 60m x1 above     16      81.2 13  NaN     NaN   NaN     NaN  NaN     NaN     NaN        NaN      NaN          NaN        NaN
+ 60m x1 below      4     100.0  4  NaN     NaN   NaN     NaN  NaN     NaN     NaN        NaN      NaN          NaN        NaN
+ 60m x2 above     16      75.0 12  NaN     NaN   NaN     NaN  NaN     NaN     NaN        NaN      NaN          NaN        NaN
+ 60m x2 below      4     100.0  4  NaN     NaN   NaN     NaN  NaN     NaN     NaN        NaN      NaN          NaN        NaN
+240m x1 above     16      75.0 12  NaN     NaN   NaN     NaN  NaN     NaN     NaN        NaN      NaN          NaN        NaN
+240m x1 below      4     100.0  4  NaN     NaN   NaN     NaN  NaN     NaN     NaN        NaN      NaN          NaN        NaN
+240m x2 above     16      62.5 10  NaN     NaN   NaN     NaN  NaN     NaN     NaN        NaN      NaN          NaN        NaN
+240m x2 below      4     100.0  4  NaN     NaN   NaN     NaN  NaN     NaN     NaN        NaN      NaN          NaN        NaN
