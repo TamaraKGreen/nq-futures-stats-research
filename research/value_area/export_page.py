@@ -28,7 +28,8 @@ Y = pd.read_csv(RES / "by_year.csv")
 SH = pd.read_csv(RES / "open_share.csv")
 C = C[C.n >= 20].copy()
 ORDER = ["<0.5 VA", "0.5-0.8", "0.8-0.95", ">=0.95 (at the edge)", "narrow <0.75x", "normal", "wide >=1.25x",
-         "<0.25 VA", "0.25-0.5", "0.5-1", ">=1 VA", "first 10%", "10-25%", "25-50%", "after 50%"]
+         "<0.25 VA", "0.25-0.5", "0.5-1", ">=1 VA", "first 10%", "10-25%", "25-50%", "after 50%",
+         "Q1 narrowest", "Q2", "Q3", "Q4", "Q5 widest"]
 C["o"] = C.bucket.map({b: i for i, b in enumerate(ORDER)})
 C = C.sort_values(["sym", "rtype", "profile", "variant", "side", "context", "o"])
 data = dict(

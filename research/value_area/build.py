@@ -291,6 +291,7 @@ def build(sym):
     parts = []
     for rt, g in P.groupby("rtype", sort=False):
         args = [g[k].to_numpy(np.int64) for k in ("ps", "pe", "s", "e")]
+        rng = np.array([m.h[a:b].max() - m.l[a:b].min() for a, b in zip(g.s.to_numpy(), g.e.to_numpy())])
         for kind, kname in ((0, "va"), (1, "range")):
             variants = [("open", 1, 0)] + [(f"{tf}m x{need}", tf, need) for tf in TRIGGERS[rt] for need in (1, 2)]
             for vname, tf, need in variants:
@@ -299,6 +300,7 @@ def build(sym):
                 df["rtype"], df["slot"], df["sess"], df["profile"], df["variant"] = rt, g.slot.to_numpy(), g.sess.to_numpy(), kname, vname
                 df["open_px"] = m.o[g.s.to_numpy()]
                 df["dur"] = g.nb.to_numpy()
+                df["rng"] = rng                                     # this range's own high - low
                 parts.append(df)
     E = pd.concat(parts, ignore_index=True)
     E["sym"] = sym
