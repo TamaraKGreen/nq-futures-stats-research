@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hourly level retracements</title>
+<meta name="claude:search" content="An explorer of hourly level retracement statistics for NQ, ES and gold futures: after each hour ends, how often price trades back to that hour's high, 75%, midpoint, 25%, low, open or close within the next hour, by 11:00, by the RTH close, by 17:00 or during RTH only, how long it takes and how far price moves the other way first (MAE). Split by start position, distance, hour direction, width, ATR, VIX and weekday.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--ink:#fff;--soft:#cdbfd8;--line:#3a2a44;--rose:#ff8fa3;--dusk:#8f7aa8;--grey:#5a4a63;--panel:#241629}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:300 clamp(32px,5vw,52px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 14px;max-width:24ch}
+h2{font:500 24px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 10px}
+h3{font:600 16px/1.3 Inter,sans-serif;margin:22px 0 8px}
+p{max-width:68ch;color:var(--soft);margin:0 0 12px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:22px}
+.fig b{display:block;font:300 clamp(34px,5vw,48px)/1 "Inter Tight",sans-serif;color:var(--rose)}
+.fig span{color:var(--soft);font-size:15px}
+.ctl{display:flex;flex-wrap:wrap;gap:16px 26px;margin:6px 0 20px}
+.ctl div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctl label{color:var(--soft);font-size:14px;margin-right:4px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--rose);color:#1a0f1f;border-color:var(--rose);font-weight:600}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-bottom:10px}
+.key i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.rows{display:grid;gap:4px}
+.row{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) minmax(0,8.5em);gap:12px;align-items:center;padding:8px 10px;border-radius:8px;cursor:pointer;border:1px solid transparent;text-align:left;background:transparent;color:inherit;width:100%;min-height:54px}
+.row:hover{background:var(--panel)}.row.on{background:var(--panel);border-color:var(--line)}
+.nm{font-weight:600;font-size:15px}.nm small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.stack{display:flex;height:18px;border-radius:3px;overflow:hidden;background:#2c1d33}
+.stack i{display:block;height:100%;font-style:normal;font-size:12px;line-height:18px;color:#1a0f1f;font-weight:600;padding-left:4px;white-space:nowrap;overflow:hidden}
+.ed{font-size:14px;text-align:right}.ed b{display:block;font-size:17px}
+.mut{color:var(--soft)}
+.detail{background:var(--panel);border-radius:12px;padding:clamp(16px,3vw,28px);margin-top:22px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px 20px;margin:8px 0 6px}
+.stats div{border-top:1px solid var(--line);padding-top:6px}
+.stats b{display:block;font:300 28px/1.1 "Inter Tight",sans-serif}
+.stats span{font-size:13px;color:var(--soft)}
+.tw{overflow-x:auto;margin:6px 0 4px}
+table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;width:100%}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--soft);font-size:13px;vertical-align:bottom;white-space:normal;min-width:5.5em}
+th:first-child,td:first-child{text-align:left}
+tr.small td{color:#8c7d96}
+td.hi{color:var(--rose);font-weight:600}
+.note{font-size:14px}
+a{color:var(--rose)}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 6em}.row .stack{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<h1>How often price comes back to the last hour's levels</h1>
+<p>After every hour of the futures day, does price trade back to that hour's high, quarter levels, midpoint, low, open or close, how long does it take, and how far does it go the other way first? 15 years of NQ, ES and gold, descriptive statistics only.</p>
+<div class="figs">
+<div class="fig"><b>94%</b><span>of NQ days trade back to the 07:00 hour's midpoint before the RTH close (ES 94%, gold 91%); counting only after the 09:30 open, 81%</span></div>
+<div class="fig"><b>84% · 57%</b><span>NQ: the 08:00 hour's midpoint is revisited within the next hour 84% of the time; the 10:00 hour's only 57%</span></div>
+<div class="fig"><b>78% · 58%</b><span>NQ next-hour return to the midpoint, median over all hours: narrow hours (under 0.75× normal) against wide ones (over 1.25×)</span></div>
+</div>
+</div>
+</header>
+
+<main class="band" style="padding-top:0">
+<div class="wrap">
+<div class="ctl" id="ctl"></div>
+<div class="key"><span><i style="background:var(--rose)"></i>traded back to the level inside the window</span><span>Right: median minutes to get there and median move the other way first (in widths of the hour), then the number of hours</span></div>
+<div class="rows" id="rows"><p>Loading…</p></div>
+<section class="detail" id="detail" aria-live="polite"></section>
+
+<section style="margin-top:34px">
+<h2>How it was measured</h2>
+<p class="note"><b>Hours:</b> the 22 one-hour bars from 18:00 to 15:00, New York time, on the 18:00 futures day. <b>Levels:</b> the hour's high, low, open and close, and 25%, 50% (midpoint) and 75% of its range measured up from the low. <b>Start:</b> the first price after the hour ends. <b>Windows:</b> the next hour; to 11:00; to the RTH close (NQ and ES 16:00, gold 13:30); to 17:00; and "RTH only" for hours that end by the RTH open, which starts at the RTH open (NQ and ES 09:30, gold 08:20) and counts only RTH. The hour's close is the starting price, so it appears only in the RTH-only window.</p>
+<p class="note"><b>Reached:</b> a 1-minute high at or above a level above the start, or a low at or below a level below it. <b>Move the other way (MAE):</b> the furthest price went from the start away from the level, up to and including the minute that reached it, in widths of the hour (1 = the hour's full range) and in points. <b>Start position:</b> where the start sits against the hour (above, upper half, lower half, below; for RTH only, the RTH open). <b>Distance:</b> level to start in hour widths. <b>Hour direction:</b> close above or below its open. <b>Width:</b> the hour against the median of the same hour over the last 20 days. <b>ATR regime:</b> 14-day range % ranked over 250 days, in thirds. <b>VIX:</b> prior close.</p>
+<p class="note">Roll days, the day after and partial sessions are left out. Data: NQ 2010, ES 2011, gold 2013, all to 9 Dec 2026. Grey rows have fewer than 30 hours. Code: <code>research/hourly_levels/</code> in nq-futures-stats-research.</p>
+</section>
+</div>
+</main>
+
+<script>
+{
+let X;
+const hm=s=>String((18+s)%24).padStart(2,"0")+":00";
+const WIN=[["next","next hour"],["to11","by 11:00"],["rth","by RTH close"],["day","by 17:00"],["rth_only","RTH only"]];
+const LV=[["high","high"],["75%","75%"],["mid","mid"],["25%","25%"],["low","low"],["open","open"],["close","close"]];
+const LOC=[["-","all"],["upper half","upper half"],["lower half","lower half"],["above","above"],["below","below"]];
+const FL=[["dist_b","Distance to the level"],["side","Level above or below the start"],["loc","Start vs the hour"],["hour_dir","Hour closed up or down"],["width","Hour width vs normal"],["atr_reg","ATR regime"],["vix_band","VIX"],["dow","Weekday"]];
+const ORD={dist_b:["<0.25 w","0.25-0.5 w","0.5-1 w","1-2 w",">=2 w"],loc:["above","upper half","lower half","below"],hour_dir:["up","down","flat"],width:["narrow <0.75x","normal","wide >=1.25x"],atr_reg:["low","mid","high"],vix_band:["<15","15-20","20-30",">=30"],dow:["Sun","Mon","Tue","Wed","Thu","Fri"]};
+const st={sym:"nq",win:"next",lv:"mid",loc:"-",slot:"14",f:"dist_b"};
+try{Object.assign(st,JSON.parse(localStorage.getItem("hl-explorer")||"{}"))}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f=(v,d=0)=>v==null?"–":Number(v).toFixed(d);
+const P=v=>v==null?"–":f(v)+"%";
+const get=(slot,lv,win)=>X[[st.sym,slot,lv,win].join("|")];
+const pick=c=>{if(!c)return null;if(st.loc=="-")return c["-"]&&c["-"][0];return (c.loc||[]).find(r=>r[0]==st.loc)||null};
+const opts=[["sym","Symbol",[["nq","NQ"],["es","ES"],["gc","Gold"]]],["win","Window",WIN],["lv","Level",LV],["loc","Start",LOC]];
+function ctl(){document.getElementById("ctl").innerHTML=opts.map(([k,l,o])=>`<div role="group" aria-label="${l}"><label>${l}</label>${o.map(([v,t])=>`<button data-k="${k}" data-v="${esc(v)}" aria-pressed="${st[k]==v}">${t}</button>`).join("")}</div>`).join("")}
+function rows(){
+ let h="";
+ for(let s=0;s<22;s++){const r=pick(get(s,st.lv,st.win));if(!r)continue;
+  const sm=r[1]<30;
+  h+=`<button class="row${st.slot==s?" on":""}" data-slot="${s}" aria-label="${hm(s)} hour: ${P(r[2])} reached, n ${r[1]}"><span class="nm">${hm(s)} hour<small>${hm(s)}-${hm(s+1)}</small></span>
+  <span class="stack" aria-hidden="true"${sm?' style="opacity:.5"':""}><i style="width:${r[2]}%;background:var(--rose)">${r[2]>=9?f(r[2])+"%":""}</i></span>
+  <span class="ed"><b>${f(r[3])} min · ${f(r[4],2)} w</b><span class="mut">n ${r[1].toLocaleString()}</span></span></button>`}
+ document.getElementById("rows").innerHTML=h||`<p>No hours for this choice${st.lv=="close"&&st.win!="rth_only"?": the hour's close is the starting price, so it is shown only for RTH only":""}.</p>`}
+function detail(){
+ const s=+st.slot,c=get(s,st.lv,st.win),r=pick(c),lt=LV.find(x=>x[0]==st.lv)[1],wt=WIN.find(x=>x[0]==st.win)[1];
+ let h=`<h2>${hm(s)} hour · ${lt} · ${wt} · ${st.sym.toUpperCase()}${st.loc!="-"?" · start "+st.loc:""}</h2>`;
+ if(!r){document.getElementById("detail").innerHTML=h+"<p>Pick an hour above.</p>";return}
+ const it=[[r[1].toLocaleString(),"hours"],[P(r[2]),"traded back to the level"],[f(r[3])+" min","median time to get there"],[f(r[4],2)+" / "+f(r[5],2)+" w","move the other way first, median / 75th pct (hour widths)"],[f(r[6],1)+" / "+f(r[7],1),"the same in points"]];
+ h+=`<div class="stats">${it.map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join("")}</div>`;
+ h+=`<h3>Every level and window for this hour${st.loc!="-"?" (start "+st.loc+")":""}</h3><div class="tw"><table><thead><tr><th scope="col">Level</th>${WIN.map(w=>`<th scope="col">${w[1]}</th>`).join("")}</tr></thead><tbody>${LV.map(([l,t])=>`<tr><td>${t}</td>${WIN.map(([w])=>{const x=pick(get(s,l,w));return `<td class="${l==st.lv&&w==st.win?"hi":""}">${x?P(x[2]):"–"}</td>`}).join("")}</tr>`).join("")}</tbody></table></div>`;
+ h+=`<h3>Split by</h3><div class="ctl" role="group" aria-label="Split by" style="margin-bottom:8px">${FL.map(([k,t])=>`<button data-f="${k}" aria-pressed="${st.f==k}">${t}</button>`).join("")}</div>`;
+ let L=(c[st.f]||[]).slice();if(st.loc!="-"&&st.f!="loc")h+=`<p class="note">Splits use every start position.</p>`;
+ const o=ORD[st.f]||[];L.sort((a,b)=>o.indexOf(a[0])-o.indexOf(b[0]));
+ h+=`<div class="tw"><table><thead><tr><th scope="col">Split</th><th scope="col">Hours</th><th scope="col">Traded back</th><th scope="col">Median minutes</th><th scope="col">Move the other way, median (w)</th><th scope="col">75th pct (w)</th><th scope="col">Median (points)</th><th scope="col">75th pct (points)</th></tr></thead><tbody>${L.map(x=>`<tr class="${x[1]<30?"small":""}"><td>${esc(x[0])}</td><td>${x[1].toLocaleString()}</td><td>${P(x[2])}</td><td>${f(x[3])}</td><td>${f(x[4],2)}</td><td>${f(x[5],2)}</td><td>${f(x[6],1)}</td><td>${f(x[7],1)}</td></tr>`).join("")}</tbody></table></div>`;
+ document.getElementById("detail").innerHTML=h}
+function all(){ctl();rows();detail();try{localStorage.setItem("hl-explorer",JSON.stringify(st))}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.k){st[b.dataset.k]=b.dataset.v;all()}
+ else if(b.dataset.slot){st.slot=b.dataset.slot;all();document.getElementById("detail").scrollIntoView({block:"nearest"})}
+ else if(b.dataset.f){st.f=b.dataset.f;detail()}});
+const u=Uint8Array.from(atob("/*DATA*/"),c=>c.charCodeAt(0));
+new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).json().then(d=>{X=d;all()});
+}
+</script>
+</body>
+</html>
