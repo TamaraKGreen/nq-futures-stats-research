@@ -41,3 +41,4 @@
 5min: 1/372 sets, 38s
 5min: 21/372 sets, 257s
 5min: 41/372 sets, 497s
+5min: 61/372 sets, 769s
