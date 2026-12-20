@@ -1,0 +1,5 @@
+tf,pick,settings,sel_usd,conf_usd,oot_trades,oot_usd,oot_pf,oot_null_median,oot_beats_null
+5min,A optimiser pick,"ADX20+ADX14, k=32, vol=True, regime=off, adx=off, ema200=True, kernel=smooth, exit=strict, stop/tp=none",114885.0,-10320.0,1128.0,70.0,1.0001337549799845,-17690.0,0.56
+5min,B default,"RSI14+RSI9+WT10_11+CCI20+ADX20, k=8, vol=True, regime=-0.1, adx=off, ema200=False, kernel=rate, exit=strict, stop/tp=none",-178975.0,-75990.0,2833.0,12520.0,1.0144402666605152,-39110.0,0.76
+5min,C best Select+Confirm,"ADX20+ADX14, k=4, vol=False, regime=0.1, adx=20, ema200=False, kernel=smooth, exit=strict, stop/tp=none",79235.0,106825.0,647.0,39625.0,1.1417837015833259,-6077.5,0.76
+5min,D top-100 basket,,61102.335632588874,2406.414289582086,1221.77,-8009.247873219538,0.9967440922687923,-15719.557501158437,0.6
