@@ -1,5 +1,6 @@
 # market data lives in the private repo TamaraKGreen/nq-research-data, cloned into research/data/
 research/data/
+research/data
 __pycache__/
 research/output/*.parquet
 oos/cache/
