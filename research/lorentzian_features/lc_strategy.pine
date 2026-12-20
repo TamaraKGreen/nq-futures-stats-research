@@ -1,0 +1,182 @@
+// Strategy wrapper around jdehorty's free "Machine Learning: Lorentzian Classification" v6
+// (PUB;21f5ec5277b24ce6bc8dfc3fdb3eda10), for backtesting only. Signal logic copied unchanged except:
+//   - display code (labels, colours, table) removed;
+//   - "Search Mode": "As shipped" keeps the original gate (model only runs on the last Max Bars Back bars of the
+//     chart); "Rolling window" searches the Max Bars Back bars before every bar, so long periods can be tested.
+//   - orders: 1 contract, entry on startLong/ShortTrade, exit on endLong/ShortTrade, fills at next bar open.
+// @version=6
+strategy("LC strategy test", overlay=true, initial_capital=100000, default_qty_type=strategy.fixed,
+     default_qty_value=1, commission_type=strategy.commission.cash_per_contract, commission_value=0, slippage=0,
+     max_bars_back=5000, calc_on_every_tick=false)
+
+import jdehorty/MLExtensions/2 as ml
+import jdehorty/KernelFunctions/2 as kernels
+
+string searchMode = input.string("As shipped", "Search Mode", options=["As shipped", "Rolling window"])
+
+float src0 = input.source(close, "Source")
+int neighborsCount = input.int(8, "Neighbors Count", minval=1, maxval=100)
+int maxBarsBack = input.int(2000, "Max Bars Back")
+int featureCount = input.int(5, "Feature Count", minval=2, maxval=5)
+bool useDynamicExits = input.bool(false, "Use Dynamic Exits")
+bool includeFullHistory = input.bool(false, "Include Full History")
+bool useVolatilityFilter = input.bool(true, "Use Volatility Filter")
+bool useRegimeFilter = input.bool(true, "Use Regime Filter")
+bool useAdxFilter = input.bool(false, "Use ADX Filter")
+float regimeThreshold = input.float(-0.1, "Regime Threshold", minval=-10, maxval=10, step=0.1)
+int adxThreshold = input.int(20, "ADX Threshold", minval=0, maxval=100)
+bool useEmaFilter = input.bool(false, "Use EMA Filter")
+int emaPeriod = input.int(200, "EMA Period", minval=1)
+bool useSmaFilter = input.bool(false, "Use SMA Filter")
+int smaPeriod = input.int(200, "SMA Period", minval=1)
+bool useKernelFilter = input.bool(true, "Trade with Kernel")
+bool useKernelSmoothing = input.bool(false, "Enhance Kernel Smoothing")
+int h = input.int(8, "Lookback Window", minval=3)
+float r = input.float(8., "Relative Weighting", step=0.25)
+int x = input.int(25, "Regression Level")
+int lag = input.int(2, "Lag")
+
+series_from(string s, float _close, float _high, float _low, float _hlc3, int a, int b) =>
+    switch s
+        "RSI" => ml.n_rsi(_close, a, b)
+        "WT"  => ml.n_wt(_hlc3, a, b)
+        "CCI" => ml.n_cci(_close, a, b)
+        "ADX" => ml.n_adx(_high, _low, _close, a)
+
+f1 = series_from("RSI", close, high, low, hlc3, 14, 1)
+f2 = series_from("WT",  close, high, low, hlc3, 10, 11)
+f3 = series_from("CCI", close, high, low, hlc3, 20, 1)
+f4 = series_from("ADX", close, high, low, hlc3, 20, 2)
+f5 = series_from("RSI", close, high, low, hlc3, 9, 1)
+
+var f1a = array.new_float()
+var f2a = array.new_float()
+var f3a = array.new_float()
+var f4a = array.new_float()
+var f5a = array.new_float()
+array.push(f1a, f1)
+array.push(f2a, f2)
+array.push(f3a, f3)
+array.push(f4a, f4)
+array.push(f5a, f5)
+
+dist(int i) =>
+    float d = math.log(1 + math.abs(f1 - array.get(f1a, i))) + math.log(1 + math.abs(f2 - array.get(f2a, i)))
+    if featureCount >= 3
+        d += math.log(1 + math.abs(f3 - array.get(f3a, i)))
+    if featureCount >= 4
+        d += math.log(1 + math.abs(f4 - array.get(f4a, i)))
+    if featureCount >= 5
+        d += math.log(1 + math.abs(f5 - array.get(f5a, i)))
+    d
+
+volOk = ml.filter_volatility(1, 10, useVolatilityFilter)
+regOk = ml.regime_filter(ohlc4, regimeThreshold, useRegimeFilter)
+adxOk = ml.filter_adx(src0, 14, adxThreshold, useAdxFilter)
+
+maxBarsBackIndex = last_bar_index >= maxBarsBack ? last_bar_index - maxBarsBack : 0
+isEmaUptrend = useEmaFilter ? close > ta.ema(close, emaPeriod) : true
+isEmaDowntrend = useEmaFilter ? close < ta.ema(close, emaPeriod) : true
+isSmaUptrend = useSmaFilter ? close > ta.sma(close, smaPeriod) : true
+isSmaDowntrend = useSmaFilter ? close < ta.sma(close, smaPeriod) : true
+
+y_train_series = src0[4] < src0[0] ? -1 : src0[4] > src0[0] ? 1 : 0
+var y_train_array = array.new_int(0)
+var predictions = array.new_float(0)
+var prediction = 0.
+var signal = 0
+var distances = array.new_float(0)
+array.push(y_train_array, y_train_series)
+
+lastDistance = -1.0
+if searchMode == "As shipped"
+    size = math.min(maxBarsBack - 1, array.size(y_train_array) - 1)
+    sizeLoop = math.min(maxBarsBack - 1, size)
+    startIndex = includeFullHistory ? 0 : maxBarsBackIndex
+    if bar_index >= maxBarsBackIndex
+        for i = startIndex to sizeLoop
+            d = dist(i)
+            if d >= lastDistance and i % 4 != 0
+                lastDistance := d
+                array.push(distances, d)
+                array.push(predictions, math.round(array.get(y_train_array, i)))
+                if array.size(predictions) > neighborsCount
+                    lastDistance := array.get(distances, math.round(neighborsCount * 3 / 4))
+                    array.shift(distances)
+                    array.shift(predictions)
+        prediction := array.sum(predictions)
+else
+    // Same neighbour rule, searching the maxBarsBack bars before this one (oldest first, as in the original).
+    int n = array.size(y_train_array)
+    if n > maxBarsBack
+        for i = n - maxBarsBack to n - 1
+            d = dist(i)
+            if d >= lastDistance and i % 4 != 0
+                lastDistance := d
+                array.push(distances, d)
+                array.push(predictions, math.round(array.get(y_train_array, i)))
+                if array.size(predictions) > neighborsCount
+                    lastDistance := array.get(distances, math.round(neighborsCount * 3 / 4))
+                    array.shift(distances)
+                    array.shift(predictions)
+        prediction := array.sum(predictions)
+
+filter_all = volOk and regOk and adxOk
+signal := bool(prediction > 0 and filter_all) ? 1 : bool(prediction < 0 and filter_all) ? -1 : nz(signal[1])
+
+var int barsHeld = 0
+barsHeld := bool(ta.change(signal)) ? 0 : barsHeld + 1
+bool isHeldFourBars = barsHeld == 4
+bool isHeldLessThanFourBars = 0 < barsHeld and barsHeld < 4
+isDifferentSignalType = ta.change(signal)
+isBuySignal = signal == 1 and isEmaUptrend and isSmaUptrend
+isSellSignal = signal == -1 and isEmaDowntrend and isSmaDowntrend
+isLastSignalBuy = signal[4] == 1 and isEmaUptrend[4] and isSmaUptrend[4]
+isLastSignalSell = signal[4] == -1 and isEmaDowntrend[4] and isSmaDowntrend[4]
+isNewBuySignal = isBuySignal and bool(isDifferentSignalType)
+isNewSellSignal = isSellSignal and bool(isDifferentSignalType)
+
+yhat1 = kernels.rationalQuadratic(src0, h, r, x)
+yhat2 = kernels.gaussian(src0, h - lag, x)
+bool wasBearishRate = yhat1[2] > yhat1[1]
+bool wasBullishRate = yhat1[2] < yhat1[1]
+bool isBearishRate = yhat1[1] > yhat1
+bool isBullishRate = yhat1[1] < yhat1
+bool isBearishChange = isBearishRate and wasBullishRate
+bool isBullishChange = isBullishRate and wasBearishRate
+bool isBullishCrossAlert = ta.crossover(yhat2, yhat1)
+bool isBearishCrossAlert = ta.crossunder(yhat2, yhat1)
+bool isBullishSmooth = yhat2 >= yhat1
+bool isBearishSmooth = yhat2 <= yhat1
+bool alertBullish = useKernelSmoothing ? isBullishCrossAlert : isBullishChange
+bool alertBearish = useKernelSmoothing ? isBearishCrossAlert : isBearishChange
+bool isBullish = useKernelFilter ? (useKernelSmoothing ? isBullishSmooth : isBullishRate) : true
+bool isBearish = useKernelFilter ? (useKernelSmoothing ? isBearishSmooth : isBearishRate) : true
+
+bool startLongTrade = isNewBuySignal and isBullish and isEmaUptrend and isSmaUptrend
+bool startShortTrade = isNewSellSignal and isBearish and isEmaDowntrend and isSmaDowntrend
+
+int barsSinceRedEntry = ta.barssince(startShortTrade)
+int barsSinceRedExit = ta.barssince(alertBullish)
+int barsSinceGreenEntry = ta.barssince(startLongTrade)
+int barsSinceGreenExit = ta.barssince(alertBearish)
+bool isValidShortExit = barsSinceRedExit > barsSinceRedEntry
+bool isValidLongExit = barsSinceGreenExit > barsSinceGreenEntry
+bool endLongTradeDynamic = isBearishChange and isValidLongExit[1]
+bool endShortTradeDynamic = isBullishChange and isValidShortExit[1]
+bool endLongTradeStrict = ((isHeldFourBars and isLastSignalBuy) or (isHeldLessThanFourBars and isNewSellSignal and isLastSignalBuy)) and startLongTrade[4]
+bool endShortTradeStrict = ((isHeldFourBars and isLastSignalSell) or (isHeldLessThanFourBars and isNewBuySignal and isLastSignalSell)) and startShortTrade[4]
+bool isDynamicExitValid = not useEmaFilter and not useSmaFilter and not useKernelSmoothing
+bool endLongTrade = useDynamicExits and isDynamicExitValid ? endLongTradeDynamic : endLongTradeStrict
+bool endShortTrade = useDynamicExits and isDynamicExitValid ? endShortTradeDynamic : endShortTradeStrict
+
+if startLongTrade
+    strategy.entry("L", strategy.long)
+if startShortTrade
+    strategy.entry("S", strategy.short)
+if endLongTrade
+    strategy.close("L")
+if endShortTrade
+    strategy.close("S")
+
+plot(prediction, "Prediction", display=display.none)

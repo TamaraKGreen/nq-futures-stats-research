@@ -1,0 +1,23 @@
+[
+ "wt",
+ "range_ratio",
+ "mfi14",
+ "sess_phase",
+ "macd_hist",
+ "vwap_dist",
+ "adx14",
+ "ema50_slope",
+ "atr_ratio",
+ "obv_slope",
+ "willr14",
+ "rv20",
+ "relvol_hod",
+ "aroon25",
+ "roc10",
+ "bbw20",
+ "atr_pct",
+ "delta24",
+ "cmf20",
+ "range_used",
+ "pos120"
+]

@@ -1,2 +1,49 @@
 == 1min Sun Dec 20 14:14:39 UTC 2026
 (2363210, 10)
+                 features     family  select_n  select_mean_r  select_gross_r  select_edge  select_hit  select_p_long
+                       wt   momentum     69205         -0.122           0.002        0.007       0.501          0.515
+              range_ratio volatility     67336         -0.123           0.001        0.006       0.501          0.515
+                    mfi14     volume     68848         -0.124          -0.000        0.005       0.500          0.512
+rsi14+wt+cci20+adx14+rsi9    DEFAULT     78830         -0.126          -0.002        0.004       0.499          0.513
+               sess_phase   location     86917         -0.126          -0.002        0.003       0.499          0.502
+                macd_hist   momentum     69556         -0.126          -0.003        0.003       0.499          0.515
+                  stoch14   momentum     68639         -0.127          -0.002        0.002       0.499          0.516
+                vwap_dist     volume     70711         -0.127          -0.002        0.003       0.499          0.516
+                    adx14      trend     70030         -0.127          -0.002        0.003       0.499          0.519
+              ema50_slope      trend     69792         -0.127          -0.003        0.002       0.498          0.511
+                atr_ratio volatility     68881         -0.127          -0.004        0.002       0.498          0.512
+                obv_slope     volume     68664         -0.128          -0.004        0.002       0.498          0.514
+                  willr14   momentum     69957         -0.128          -0.004        0.002       0.498          0.517
+                     rv20 volatility     73163         -0.128          -0.004        0.002       0.498          0.511
+                dist_open   location     70530         -0.129          -0.005        0.001       0.498          0.517
+               relvol_hod     volume     67140         -0.129          -0.006        0.000       0.497          0.515
+                    cci20   momentum     68583         -0.129          -0.005        0.000       0.497          0.514
+                  aroon25      trend     74834         -0.130          -0.006        0.001       0.497          0.509
+                    roc10   momentum     69685         -0.130          -0.006       -0.000       0.497          0.517
+                    bbw20 volatility     70650         -0.130          -0.006       -0.001       0.497          0.519
+                  atr_pct volatility     69410         -0.130          -0.006       -0.001       0.497          0.513
+                  delta24     volume     69119         -0.131          -0.006       -0.001       0.497          0.512
+                     rsi9   momentum     70543         -0.131          -0.007       -0.001       0.497          0.512
+                 ema20_50      trend     71389         -0.131          -0.007       -0.002       0.496          0.518
+                    cmf20     volume     68973         -0.132          -0.008       -0.002       0.496          0.515
+               range_used   location     80608         -0.133          -0.009       -0.002       0.495          0.505
+                    pos24   location     71114         -0.133          -0.008       -0.003       0.496          0.512
+                   pos120   location     73054         -0.134          -0.009       -0.004       0.495          0.514
+              dist_ema200      trend     70834         -0.134          -0.010       -0.005       0.495          0.517
+                    rsi14   momentum     71678         -0.136          -0.012       -0.007       0.494          0.513
+pairs above 0.85
+   ('wt', 'stoch14', np.float64(0.894), 'stoch14')
+   ('vwap_dist', 'dist_open', np.float64(0.894), 'dist_open')
+   ('wt', 'cci20', np.float64(0.852), 'cci20')
+   ('wt', 'rsi9', np.float64(0.854), 'rsi9')
+   ('ema50_slope', 'ema20_50', np.float64(0.9), 'ema20_50')
+   ('wt', 'pos24', np.float64(0.87), 'pos24')
+   ('vwap_dist', 'dist_ema200', np.float64(0.872), 'dist_ema200')
+   ('wt', 'rsi14', np.float64(0.861), 'rsi14')
+survivors: 21
+  momentum   ['wt', 'roc10', 'willr14', 'macd_hist']
+  trend      ['adx14', 'ema50_slope', 'aroon25']
+  volatility ['atr_pct', 'bbw20', 'rv20', 'range_ratio', 'atr_ratio']
+  volume     ['relvol_hod', 'mfi14', 'cmf20', 'obv_slope', 'delta24', 'vwap_dist']
+  location   ['pos120', 'range_used', 'sess_phase']
+representatives: {'momentum': ['wt', 'macd_hist'], 'trend': ['adx14', 'ema50_slope'], 'volatility': ['range_ratio', 'atr_ratio'], 'volume': ['mfi14', 'vwap_dist'], 'location': ['sess_phase', 'range_used']} | sets: 242

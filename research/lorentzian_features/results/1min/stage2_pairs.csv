@@ -1,0 +1,9 @@
+a,b,spearman,dropped
+wt,stoch14,0.894,stoch14
+vwap_dist,dist_open,0.894,dist_open
+wt,cci20,0.852,cci20
+wt,rsi9,0.854,rsi9
+ema50_slope,ema20_50,0.9,ema20_50
+wt,pos24,0.87,pos24
+vwap_dist,dist_ema200,0.872,dist_ema200
+wt,rsi14,0.861,rsi14
