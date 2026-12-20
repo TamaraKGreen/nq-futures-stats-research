@@ -119,3 +119,20 @@ the default set is reported against the same standard.
 - **Exploratory, 1h (outside the plan):** the top 5 sets by Select edge over drift were scored on Confirm (all
   negative, edge negative), and Lorentzian / Manhattan / Euclidean were compared on two sets (differences under
   0.01 R on Select). Results: `results/explore_confirm_top_edge.csv`, `results/explore_distance.csv`.
+
+## Change log: optimiser grid (2026-12-20, written before any OOT run of these settings)
+The user asked for an optimiser-style test of the indicator's own settings. New files: lc_replica.py (Python copy of
+the free script in rolling-window mode, checked against TradingView: 555 vs 556 and 557 vs 558 trades on 1h
+2021-05..2024-06 from the same start date), lc_grid.py, lc_grid_report.py, lc_null.py.
+Grid per timeframe (1h, 15min, 5min): 372 feature sets (2-5 of RSI14, RSI9, RSI21, WT10_11, WT6_8, CCI20, CCI14,
+ADX20, ADX14) x k in {4, 8, 16, 32} x 288 rule settings (volatility filter on/off; regime off/-0.1/0.1; ADX filter
+off/20; EMA200 filter off/on; kernel off/rate/smooth; strict/dynamic exit; stop/target none, 1.5/3 ATR, 2/2 ATR).
+Window 2000, kernel 8/8/25/2 fixed. Costs $15 per round trip. Ranked on Select; reported on Confirm.
+Null: circularly shift the prediction series (50 random offsets), everything else aligned.
+
+Frozen for a single OOT run (2025-07-10 -> 2026-11-24), per timeframe:
+  A. Optimiser pick: highest Select net $ (>= 100 Select trades, >= 30 Confirm trades).
+  B. Default settings.
+  C. Highest Select + Confirm net $ under the same trade minimums.
+  D. The top 100 by Select net $, as a basket (average OOT net $).
+Each is reported with its 50-shift null on OOT and against buy-and-hold over OOT. No setting is changed after this.
