@@ -1,0 +1,79 @@
+== 2min Sun Dec 20 13:55:38 UTC 2026
+(1181934, 10)
+                 features     family  select_n  select_mean_r  select_gross_r  select_edge  select_hit  select_p_long
+                  atr_pct volatility     34502         -0.080           0.007        0.014       0.504          0.515
+                atr_ratio volatility     34855         -0.082           0.004        0.011       0.502          0.522
+                  willr14   momentum     34740         -0.084           0.002        0.009       0.501          0.528
+              range_ratio volatility     33376         -0.086           0.000        0.007       0.500          0.528
+                    roc10   momentum     34347         -0.087          -0.001        0.006       0.500          0.520
+                  delta24     volume     34409         -0.087          -0.001        0.006       0.500          0.523
+                    bbw20 volatility     35214         -0.088          -0.001        0.006       0.500          0.523
+                    rsi14   momentum     35202         -0.088          -0.001        0.006       0.500          0.520
+                    mfi14     volume     34131         -0.089          -0.002        0.004       0.499          0.528
+                   pos120   location     36390         -0.089          -0.003        0.004       0.499          0.524
+                  stoch14   momentum     33802         -0.090          -0.004        0.004       0.498          0.526
+                 ema20_50      trend     35786         -0.090          -0.005        0.003       0.498          0.513
+                obv_slope     volume     33875         -0.091          -0.005        0.003       0.497          0.527
+                dist_open   location     35754         -0.092          -0.006        0.001       0.497          0.531
+                macd_hist   momentum     34572         -0.093          -0.006        0.002       0.497          0.524
+                    cci20   momentum     34016         -0.093          -0.007       -0.001       0.496          0.526
+                     rv20 volatility     36405         -0.095          -0.008       -0.000       0.496          0.519
+               sess_phase   location     38947         -0.095          -0.009       -0.003       0.496          0.514
+               range_used   location     43413         -0.095          -0.009        0.001       0.495          0.512
+               relvol_hod     volume     33117         -0.095          -0.010       -0.003       0.495          0.529
+              ema50_slope      trend     34857         -0.096          -0.010       -0.002       0.495          0.524
+                    adx14      trend     34964         -0.096          -0.010       -0.003       0.495          0.522
+                     rsi9   momentum     35152         -0.097          -0.010       -0.004       0.495          0.522
+                       wt   momentum     34134         -0.097          -0.011       -0.005       0.494          0.524
+                    cmf20     volume     34309         -0.097          -0.011       -0.004       0.495          0.524
+                    pos24   location     35018         -0.099          -0.012       -0.005       0.494          0.529
+rsi14+wt+cci20+adx14+rsi9    DEFAULT     39612         -0.102          -0.015       -0.008       0.492          0.520
+                  aroon25      trend     37829         -0.102          -0.016       -0.007       0.492          0.520
+              dist_ema200      trend     35627         -0.102          -0.016       -0.008       0.492          0.524
+                vwap_dist     volume     35670         -0.105          -0.018       -0.011       0.491          0.523
+pairs above 0.85
+   ('atr_pct', 'atr_ratio', np.float64(0.859), 'atr_ratio')
+   ('willr14', 'rsi14', np.float64(0.861), 'rsi14')
+   ('willr14', 'stoch14', np.float64(0.913), 'stoch14')
+   ('atr_pct', 'rv20', np.float64(0.874), 'rv20')
+   ('ema20_50', 'ema50_slope', np.float64(0.9), 'ema50_slope')
+   ('willr14', 'rsi9', np.float64(0.935), 'rsi9')
+   ('willr14', 'pos24', np.float64(0.901), 'pos24')
+   ('dist_open', 'vwap_dist', np.float64(0.878), 'vwap_dist')
+survivors: 21
+  momentum   ['cci20', 'wt', 'roc10', 'willr14', 'macd_hist']
+  trend      ['adx14', 'dist_ema200', 'aroon25', 'ema20_50']
+  volatility ['atr_pct', 'bbw20', 'range_ratio']
+  volume     ['relvol_hod', 'mfi14', 'cmf20', 'obv_slope', 'delta24']
+  location   ['pos120', 'dist_open', 'range_used', 'sess_phase']
+representatives: {'momentum': ['willr14', 'roc10'], 'trend': ['ema20_50', 'adx14'], 'volatility': ['atr_pct', 'range_ratio'], 'volume': ['delta24', 'mfi14'], 'location': ['pos120', 'dist_open']} | sets: 242
+                              features  k_feats  select_n  select_mean_r  select_gross_r  select_edge  select_hit  select_p_long
+                               atr_pct        1     34502         -0.080           0.007        0.014       0.504          0.515
+       roc10+adx14+range_ratio+delta24        4     37901         -0.080           0.005        0.011       0.503          0.519
+           roc10+range_ratio+dist_open        3     36580         -0.083           0.003        0.009       0.501          0.518
+             willr14+atr_pct+dist_open        3     39830         -0.084           0.003        0.011       0.501          0.507
+                               willr14        1     34740         -0.084           0.002        0.009       0.501          0.528
+      willr14+adx14+range_ratio+pos120        4     38335         -0.084           0.001        0.007       0.501          0.520
+                   roc10+adx14+delta24        3     39720         -0.084           0.002        0.010       0.501          0.518
+willr14+adx14+range_ratio+mfi14+pos120        5     38934         -0.085           0.001        0.008       0.501          0.521
+      roc10+range_ratio+delta24+pos120        4     37955         -0.085           0.001        0.008       0.500          0.510
+     roc10+adx14+range_ratio+dist_open        4     38461         -0.085           0.001        0.007       0.501          0.519
+             roc10+range_ratio+delta24        3     35788         -0.085           0.001        0.008       0.500          0.518
+                 range_ratio+dist_open        2     34845         -0.085           0.001        0.007       0.500          0.520
+                           range_ratio        1     33376         -0.086           0.000        0.007       0.500          0.528
+                           roc10+adx14        2     37212         -0.086           0.000        0.007       0.500          0.520
+                willr14+delta24+pos120        3     39701         -0.086           0.001        0.008       0.500          0.517
+                     willr14+dist_open        2     37284         -0.086           0.000        0.008       0.500          0.521
+ roc10+adx14+atr_pct+delta24+dist_open        5     41485         -0.086           0.000        0.009       0.500          0.514
+             willr14+adx14+range_ratio        3     36078         -0.086          -0.000        0.006       0.500          0.520
+         roc10+atr_pct+mfi14+dist_open        4     40091         -0.086           0.000        0.009       0.500          0.510
+   roc10+adx14+atr_pct+mfi14+dist_open        5     41446         -0.086           0.000        0.008       0.500          0.514
+                   range_ratio+delta24        2     34539         -0.087          -0.000        0.007       0.500          0.515
+                         willr14+mfi14        2     35112         -0.087          -0.000        0.007       0.500          0.528
+                                 roc10        1     34347         -0.087          -0.001        0.006       0.500          0.520
+       willr14+atr_pct+mfi14+dist_open        4     40200         -0.087          -0.001        0.007       0.499          0.510
+                  roc10+delta24+pos120        3     39842         -0.087          -0.001        0.006       0.499          0.514
+...
+sets with mean_r > 0 and edge > 0: 0 of 243
+default rank: 231
+== done 2min Sun Dec 20 14:14:39 UTC 2026

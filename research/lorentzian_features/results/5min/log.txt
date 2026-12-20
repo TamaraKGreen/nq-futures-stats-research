@@ -1,0 +1,81 @@
+== 5min Sun Dec 20 13:48:34 UTC 2026
+(472721, 10)
+                 features     family  select_n  select_mean_r  select_gross_r  select_edge  select_hit  select_p_long
+                    roc10   momentum     13470         -0.036           0.018        0.028       0.509          0.522
+                    pos24   location     13662         -0.046           0.008        0.017       0.504          0.529
+                obv_slope     volume     13591         -0.047           0.006        0.017       0.503          0.529
+                    bbw20 volatility     13824         -0.052           0.002        0.014       0.501          0.527
+                  stoch14   momentum     13374         -0.052           0.001        0.011       0.500          0.532
+               sess_phase   location     13036         -0.053           0.001        0.009       0.501          0.532
+                  willr14   momentum     13457         -0.053           0.001        0.010       0.500          0.532
+                     rsi9   momentum     13711         -0.056          -0.002        0.008       0.499          0.533
+              ema50_slope      trend     13925         -0.056          -0.002        0.010       0.499          0.526
+                 ema20_50      trend     14190         -0.057          -0.003        0.007       0.498          0.523
+              range_ratio volatility     13156         -0.058          -0.005        0.006       0.498          0.529
+                    rsi14   momentum     13836         -0.059          -0.005        0.006       0.497          0.525
+               range_used   location     17456         -0.059          -0.005        0.009       0.498          0.510
+                    cmf20     volume     13553         -0.059          -0.006        0.006       0.497          0.518
+                macd_hist   momentum     13877         -0.060          -0.006        0.004       0.497          0.525
+                atr_ratio volatility     13993         -0.063          -0.009        0.002       0.495          0.527
+                  atr_pct volatility     13330         -0.064          -0.010       -0.000       0.495          0.526
+               relvol_hod     volume     13064         -0.065          -0.012       -0.001       0.494          0.524
+rsi14+wt+cci20+adx14+rsi9    DEFAULT     15654         -0.068          -0.014       -0.003       0.493          0.525
+                    cci20   momentum     13270         -0.068          -0.015       -0.004       0.493          0.526
+                  aroon25      trend     15389         -0.068          -0.014       -0.000       0.493          0.522
+                vwap_dist     volume     13981         -0.068          -0.014       -0.004       0.493          0.531
+                   pos120   location     14353         -0.069          -0.015       -0.004       0.493          0.536
+                  delta24     volume     13592         -0.069          -0.016       -0.005       0.492          0.533
+                    mfi14     volume     13535         -0.072          -0.018       -0.007       0.491          0.532
+                dist_open   location     14191         -0.072          -0.018       -0.006       0.491          0.533
+                    adx14      trend     13814         -0.072          -0.018       -0.006       0.491          0.520
+                     rv20 volatility     14501         -0.074          -0.020       -0.009       0.490          0.533
+              dist_ema200      trend     13882         -0.074          -0.020       -0.010       0.490          0.533
+                       wt   momentum     13507         -0.081          -0.028       -0.015       0.487          0.533
+pairs above 0.85
+   ('pos24', 'stoch14', np.float64(0.88), 'stoch14')
+   ('pos24', 'willr14', np.float64(0.904), 'willr14')
+   ('pos24', 'rsi9', np.float64(0.945), 'rsi9')
+   ('ema50_slope', 'ema20_50', np.float64(0.906), 'ema20_50')
+   ('pos24', 'rsi14', np.float64(0.944), 'rsi14')
+   ('roc10', 'macd_hist', np.float64(0.876), 'macd_hist')
+   ('atr_ratio', 'atr_pct', np.float64(0.962), 'atr_pct')
+   ('ema50_slope', 'vwap_dist', np.float64(0.865), 'vwap_dist')
+   ('atr_ratio', 'rv20', np.float64(0.889), 'rv20')
+   ('dist_open', 'dist_ema200', np.float64(0.889), 'dist_ema200')
+survivors: 19
+  momentum   ['cci20', 'wt', 'roc10']
+  trend      ['adx14', 'ema50_slope', 'aroon25']
+  volatility ['bbw20', 'range_ratio', 'atr_ratio']
+  volume     ['relvol_hod', 'mfi14', 'cmf20', 'obv_slope', 'delta24']
+  location   ['pos24', 'pos120', 'dist_open', 'range_used', 'sess_phase']
+representatives: {'momentum': ['roc10', 'cci20'], 'trend': ['ema50_slope', 'aroon25'], 'volatility': ['bbw20', 'range_ratio'], 'volume': ['obv_slope', 'cmf20'], 'location': ['pos24', 'sess_phase']} | sets: 242
+                                     features  k_feats  select_n  select_mean_r  select_gross_r  select_edge  select_hit  select_p_long
+                                        roc10        1     13470         -0.036           0.018        0.028       0.509          0.522
+                roc10+aroon25+obv_slope+pos24        4     15672         -0.036           0.017        0.028       0.509          0.518
+                        roc10+obv_slope+pos24        3     14885         -0.040           0.013        0.025       0.507          0.523
+                                  roc10+cmf20        2     14385         -0.040           0.013        0.025       0.507          0.509
+                  range_ratio+obv_slope+pos24        3     14001         -0.042           0.012        0.021       0.506          0.532
+                      roc10+ema50_slope+cmf20        3     15426         -0.043           0.011        0.023       0.505          0.511
+                      roc10+aroon25+obv_slope        3     15531         -0.045           0.008        0.021       0.504          0.521
+                                        pos24        1     13662         -0.046           0.008        0.017       0.504          0.529
+                                roc10+aroon25        2     15303         -0.046           0.007        0.018       0.504          0.518
+              cci20+aroon25+range_ratio+cmf20        4     14859         -0.047           0.007        0.015       0.503          0.518
+                          roc10+aroon25+pos24        3     15685         -0.047           0.006        0.018       0.503          0.516
+                                    obv_slope        1     13591         -0.047           0.006        0.017       0.503          0.529
+                  roc10+ema50_slope+obv_slope        3     15401         -0.047           0.006        0.018       0.503          0.522
+                          cci20+aroon25+pos24        3     15537         -0.047           0.006        0.016       0.503          0.527
+roc10+ema50_slope+range_ratio+obv_slope+pos24        5     15300         -0.049           0.005        0.014       0.503          0.530
+                    roc10+aroon25+range_ratio        3     14722         -0.049           0.004        0.014       0.502          0.519
+                            range_ratio+pos24        2     13674         -0.049           0.004        0.012       0.502          0.535
+              roc10+aroon25+range_ratio+cmf20        4     14885         -0.050           0.003        0.013       0.501          0.512
+                          roc10+aroon25+cmf20        3     15693         -0.050           0.004        0.015       0.502          0.513
+                roc10+ema50_slope+bbw20+cmf20        4     15751         -0.050           0.004        0.016       0.502          0.514
+       roc10+ema50_slope+obv_slope+sess_phase        4     15984         -0.051           0.003        0.014       0.502          0.537
+      roc10+ema50_slope+range_ratio+obv_slope        4     14895         -0.051           0.002        0.011       0.501          0.526
+                          aroon25+cmf20+pos24        3     15654         -0.052           0.002        0.013       0.501          0.512
+                                        bbw20        1     13824         -0.052           0.002        0.014       0.501          0.527
+                    roc10+aroon25+bbw20+cmf20        4     15875         -0.052           0.001        0.015       0.501          0.515
+...
+sets with mean_r > 0 and edge > 0: 0 of 243
+default rank: 174
+== done 5min Sun Dec 20 13:55:38 UTC 2026

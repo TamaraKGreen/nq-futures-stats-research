@@ -1,0 +1,9 @@
+a,b,spearman,dropped
+atr_pct,atr_ratio,0.859,atr_ratio
+willr14,rsi14,0.861,rsi14
+willr14,stoch14,0.913,stoch14
+atr_pct,rv20,0.874,rv20
+ema20_50,ema50_slope,0.9,ema50_slope
+willr14,rsi9,0.935,rsi9
+willr14,pos24,0.901,pos24
+dist_open,vwap_dist,0.878,vwap_dist

@@ -1,0 +1,7 @@
+a,b,spearman,dropped
+rsi14,rsi9,0.972,rsi9
+rsi14,pos24,0.931,pos24
+ema20_50,ema50_slope,0.918,ema50_slope
+atr_ratio,atr_pct,0.923,atr_pct
+ema20_50,dist_ema200,0.853,dist_ema200
+wt,stoch14,0.868,stoch14

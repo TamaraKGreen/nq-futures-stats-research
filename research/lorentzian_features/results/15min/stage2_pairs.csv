@@ -1,0 +1,10 @@
+a,b,spearman,dropped
+pos24,rsi14,0.949,rsi14
+pos24,willr14,0.935,willr14
+pos24,stoch14,0.897,stoch14
+pos24,rsi9,0.947,rsi9
+ema20_50,ema50_slope,0.909,ema50_slope
+roc10,macd_hist,0.88,macd_hist
+atr_ratio,atr_pct,0.889,atr_pct
+dist_open,dist_ema200,0.869,dist_ema200
+pos24,vwap_dist,0.868,vwap_dist
