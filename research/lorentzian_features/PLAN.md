@@ -136,3 +136,16 @@ Frozen for a single OOT run (2025-07-10 -> 2026-11-24), per timeframe:
   C. Highest Select + Confirm net $ under the same trade minimums.
   D. The top 100 by Select net $, as a basket (average OOT net $).
 Each is reported with its 50-shift null on OOT and against buy-and-hold over OOT. No setting is changed after this.
+
+## Change log: lockbox test of 5min pick C (2026-12-20, written before the lockbox data was loaded)
+The user asked for a single run of 5min pick C on the lockbox (NQ 2012-01-01 -> 2019-12-31), which no test has
+touched. Frozen setting: ADX20+ADX14, k=4, window 2000, vol filter off, regime 0.1, ADX filter 20, EMA200 off,
+kernel smooth (8/8/25/2), strict exit, no stop/target, $15 per round trip, $20 per point, fills at next bar open.
+Data: 15-year NQ 1-minute file (raw front-month, not back-adjusted; build_15y.load_15y), sessions with >= 1,200
+bars, resampled to 5min inside 18:00-ET sessions. 2011 is included only to warm up indicators and the neighbour
+pool; trades are scored on bars from 2012-01-01 to 2019-12-31. Default settings (pick B) are run alongside for
+reference only. Null: 100 circular shifts of the prediction series.
+Pass = net $ after costs > 0 AND the real result beats >= 95% of the shifted copies. Also reported: profit
+factor, trades, net per year, points per trade, and NQ buy-and-hold over the same bars. Caveat known in advance:
+raw prices jump at each quarterly roll (~32 rolls); a position held across a roll books that gap. Run once; no
+setting is changed afterwards.
