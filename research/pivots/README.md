@@ -14,6 +14,8 @@ python3 research/pivots/weekly_tf_timing.py  # when the furthest Tue-Fri weekly 
 python3 research/pivots/pdhl_sweeps.py       # prior day high / low: taken, swept, overnight vs RTH, how many times -> results/pdhl_*.csv
 python3 research/pivots/pwhl_sweeps.py       # prior week high / low -> results/pwhl_*.csv
 python3 research/pivots/levels_playbook.py   # if this, then that, for every level -> results/play_*.csv
+python3 research/pivots/overnight_range.py   # overnight range size and the RTH pivots -> results/onr_*.csv
+node research/pivots/cards/make_cards.js     # share cards -> cards/<symbol>/*.png
 python3 research/pivots/events.py            # one row per period x level (~1 min, not committed)
 python3 research/pivots/analysis.py          # tables -> results/*.csv and results/summary.txt
 ```
@@ -22,7 +24,7 @@ Data: 1-minute NQ 2010-06 / ES 2011-12 / GC 2013-08 to 2026-12-09 (topped up fro
 `DATA.md`). Day = futures day 18:00-17:00 ET; week = Sunday 18:00 - Friday 17:00. Levels come from the prior
 day / week, as TradingView draws them. Periods that straddle a contract roll are dropped (levels from the old
 contract, prices from the new), as are holiday sessions (< 1,000 bars). Fit period (dev) = to 2022, check period
-(oot) = 2023-01 to 2026-12. Code: `core.py` (periods, rolls, formulas), `descriptive.py`, `conditional.py`, `rth_paths.py`, `rth_timing.py`, `weekly_timing.py`, `weekly_conditional.py`, `weekly_paths.py`, `weekly_tf_timing.py`, `pdhl_sweeps.py`, `pwhl_sweeps.py`, `levels_playbook.py`, `events.py`, `analysis.py`.
+(oot) = 2023-01 to 2026-12. Code: `core.py` (periods, rolls, formulas), `descriptive.py`, `conditional.py`, `rth_paths.py`, `rth_timing.py`, `weekly_timing.py`, `weekly_conditional.py`, `weekly_paths.py`, `weekly_tf_timing.py`, `pdhl_sweeps.py`, `pwhl_sweeps.py`, `levels_playbook.py`, `overnight_range.py`, `events.py`, `analysis.py`.
 
 ## 1. Descriptive statistics
 
@@ -30,7 +32,7 @@ Plain frequencies: how often each level trades, where the period closes relative
 touch happens, RTH touch rates by condition (1.7), the furthest level
 reached in RTH (1.8) where price went after an RTH touch (1.9) the time of day the furthest level is reached (1.10) and the
 same for weekly levels (1.11), weekly touch rates by condition (1.12), and the weekly furthest level and
-after-touch moves by condition (1.13), when that furthest level is reached (1.14), the prior day's high / low (1.15), the prior week's high / low (1.16), and an if-then playbook for every level (1.17). Whole futures day (18:00-17:00 ET) or week, not just RTH. Definitions:
+after-touch moves by condition (1.13), when that furthest level is reached (1.14), the prior day's high / low (1.15), the prior week's high / low (1.16), and an if-then playbook for every level (1.17), and overnight range size vs the pivots RTH reaches (1.18). Whole futures day (18:00-17:00 ET) or week, not just RTH. Definitions:
 
 - **touched**: the period's high reaches a level above the open, or its low reaches a level below the open.
 - **closed beyond**: the period's close (17:00 ET; Friday 17:00 for weeks) is on the far side of the level from the open.
@@ -2431,6 +2433,54 @@ interactive version (`page/build_data.py` makes its data).
 | GC | PWH | above it | 165 | 35 | 40 | 25 | 44 |
 | GC | PWL | below it | 142 | 42 | 37 | 21 | 51 |
 | GC | PWL | above it | 195 | 45 | 32 | 24 | 56 |
+
+### 1.18 Overnight range size, and which pivots RTH reaches
+
+`overnight_range.py`. Overnight range (18:00-09:30) against the median of the previous 20 usable days: small < 0.75x,
+normal 0.75-1.25x, big 1.25-1.75x, very big > 1.75x. Up / down = the 09:30 open above / below the 18:00 open. A hit means
+RTH trades at the level; a session that opens past a pivot and never returns has not hit it. Camarilla levels, 2023+,
+"any direction" rows and the highest / lowest pivot for every level: `results/onr_hits.csv`, `onr_groups.csv`.
+
+`cards/make_cards.js` draws the share cards in `cards/<symbol>/` from these files and those of 1.16-1.17.
+
+**NQ, floor pivots: % of days RTH hits each level, the most common highest / lowest pivot hit, and the overnight high / low**
+
+| overnight | days | S3 | S2 | S1 | PP | R1 | R2 | R3 | highest pivot hit | lowest pivot hit | RTH above ON high | RTH below ON low |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| small, up | 600 | 2.0 | 6.0 | 22 | 56 | 52 | 19 | 4.7 | R1 (34) | PP (35) | 79 | 60 |
+| normal, up | 966 | 2.5 | 8.2 | 21 | 52 | 57 | 24 | 7.3 | R1 (37) | PP (34) | 77 | 46 |
+| big, up | 392 | 2.8 | 7.9 | 20 | 53 | 56 | 26 | 7.6 | R1 (38) | PP (35) | 74 | 40 |
+| very big, up | 228 | 1.8 | 5.7 | 14 | 47 | 51 | 32 | 11 | R1 (33) | PP (36) | 77 | 24 |
+| small, down | 384 | 6.0 | 13 | 43 | 76 | 24 | 5.7 | 1.0 | PP (57) | PP (43) | 65 | 78 |
+| normal, down | 706 | 13 | 26 | 54 | 65 | 20 | 4.2 | 0.7 | PP (49) | PP (33) | 51 | 74 |
+| big, down | 354 | 15 | 33 | 60 | 54 | 16 | 5.1 | 1.1 | PP (39) | S1 (35) | 36 | 73 |
+| very big, down | 239 | 27 | 48 | 59 | 40 | 7.5 | 2.1 | 0.4 | PP (33) | S1 (32) | 30 | 71 |
+
+**ES, floor pivots: % of days RTH hits each level, the most common highest / lowest pivot hit, and the overnight high / low**
+
+| overnight | days | S3 | S2 | S1 | PP | R1 | R2 | R3 | highest pivot hit | lowest pivot hit | RTH above ON high | RTH below ON low |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| small, up | 517 | 2.5 | 6.0 | 20 | 53 | 51 | 15 | 3.5 | R1 (37) | PP (35) | 77 | 52 |
+| normal, up | 894 | 3.1 | 7.3 | 20 | 53 | 60 | 23 | 6.3 | R1 (42) | PP (35) | 73 | 44 |
+| big, up | 339 | 2.6 | 6.5 | 18 | 52 | 58 | 27 | 10 | R1 (40) | PP (35) | 77 | 33 |
+| very big, up | 201 | 1.5 | 5.5 | 15 | 44 | 54 | 28 | 13 | R1 (39) | PP (34) | 81 | 23 |
+| small, down | 388 | 5.1 | 17 | 42 | 71 | 26 | 8.5 | 2.1 | PP (51) | PP (42) | 56 | 74 |
+| normal, down | 643 | 12 | 27 | 56 | 64 | 17 | 4.7 | 0.3 | PP (50) | S1 (32) | 44 | 72 |
+| big, down | 293 | 13 | 33 | 62 | 52 | 11 | 1.7 | 0.3 | PP (42) | S1 (38) | 37 | 69 |
+| very big, down | 254 | 28 | 46 | 56 | 36 | 7.5 | 3.1 | 0.8 | S1 (35) | S1 (28) | 26 | 67 |
+
+**GC, floor pivots: % of days RTH hits each level, the most common highest / lowest pivot hit, and the overnight high / low**
+
+| overnight | days | S3 | S2 | S1 | PP | R1 | R2 | R3 | highest pivot hit | lowest pivot hit | RTH above ON high | RTH below ON low |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| small, up | 368 | 1.1 | 3.8 | 12 | 56 | 35 | 11 | 3.0 | PP (43) | PP (45) | 61 | 38 |
+| normal, up | 723 | 0.3 | 1.8 | 7.3 | 44 | 50 | 19 | 6.6 | R1 (38) | PP (37) | 61 | 19 |
+| big, up | 320 | 0.0 | 1.6 | 7.8 | 29 | 46 | 39 | 21 | R1 (27) | R1 (33) | 58 | 12 |
+| very big, up | 130 | 0.0 | 2.3 | 5.4 | 22 | 35 | 35 | 32 | R3 (28) | R1 (23) | 57 | 12 |
+| small, down | 316 | 3.5 | 10 | 40 | 61 | 13 | 3.2 | 1.9 | PP (51) | PP (41) | 38 | 61 |
+| normal, down | 649 | 8.5 | 22 | 49 | 48 | 7.9 | 3.1 | 0.8 | PP (42) | S1 (34) | 19 | 59 |
+| big, down | 277 | 20 | 36 | 50 | 26 | 7.6 | 2.9 | 1.1 | S1 (37) | S1 (33) | 12 | 53 |
+| very big, down | 163 | 27 | 30 | 26 | 15 | 2.5 | 0.0 | 0.0 | S2 (20) | S3 (23) | 1.8 | 58 |
 
 ## 2. Checks of the earlier work
 
