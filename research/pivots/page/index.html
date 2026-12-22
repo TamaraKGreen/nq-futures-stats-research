@@ -1,0 +1,236 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.pb{display:grid;gap:var(--cds-gap-xl);color:var(--color-fg);font-family:var(--font-anthropic-sans)}
+.pb>*,.pb-two>*{min-width:0}
+.pb h1{font-size:var(--cds-font-size-title);margin:0 0 8px;line-height:1.15}
+.pb h2{font-size:var(--cds-font-size-heading);margin:0 0 4px}
+.pb p{margin:0 0 10px;max-width:72ch}
+.pb .pb-mute{color:var(--color-fg-muted)}
+.pb b,.pb td{font-variant-numeric:tabular-nums}
+.pb-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.pb-bar label{display:grid;gap:4px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.pb-bar select{min-height:40px}
+.pb-card{background-color:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.pb-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:var(--cds-gap-lg)}
+.pb-scroll{overflow-x:auto}
+.pb table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-body)}
+.pb th{font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);text-align:right;vertical-align:bottom;padding:6px 8px;font-size:var(--cds-font-size-caption);min-width:64px}
+.pb td{text-align:right;padding:6px 8px;border-top:1px solid var(--color-border-line);white-space:nowrap}
+.pb th:first-child,.pb td:first-child{text-align:left}
+.pb-pick tbody tr{cursor:pointer}
+.pb tr.pb-sel td{font-weight:700}
+.pb-pick button{font:inherit;color:inherit;background:none;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pb-if{border-top:1px solid var(--color-border-line);padding:12px 0}
+.pb-if:first-of-type{border-top:0}
+.pb-if>strong{display:block;margin-bottom:6px}
+.pb-then{display:grid;grid-template-columns:minmax(0,1fr) 3.4em;gap:2px 10px;margin:0 0 8px}
+.pb-then b{text-align:right}
+.pb-track{grid-column:1/-1;height:8px;background-color:var(--cds-chart-grid);border-radius:4px;overflow:hidden}
+.pb-track span{display:block;height:100%}
+.pb-hist{display:grid;gap:3px;min-height:330px}
+.pb-row{display:grid;grid-template-columns:var(--lab,3.4em) minmax(0,1fr) 3em;gap:8px;align-items:center;min-height:23px}
+.pb-row i{font-style:normal;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.pb-row u{display:block;height:15px;border-radius:0 3px 3px 0;text-decoration:none}
+.pb-row b{text-align:right;font-weight:400}
+</style>
+<div class="pb">
+<header>
+  <h1>Levels playbook: if this, then that</h1>
+  <p>On the days counted, <span data-draw="market">—</span> traded at <b data-draw="name">—</b> during RTH on <b data-draw="num" data-source="picked" data-row="0" data-field="rth">—</b> of days. If it had already been hit overnight, RTH hit it again <b data-draw="num" data-source="picked" data-row="0" data-field="rth_on">—</b> of the time; if not, <b data-draw="num" data-source="picked" data-row="0" data-field="rth_no_on">—</b>.</p>
+  <div class="pb-bar">
+    <label>Market<select id="pb-symbol" class="dash-select" data-p="symbol"><option value="nq">NQ</option><option value="es">ES</option><option value="gc">GC</option></select></label>
+    <label>Level<select id="pb-level" class="dash-select" data-p="level"><option value="PWH">Prior week high</option><option value="PWL">Prior week low</option><option value="PDH">Prior day high</option><option value="PDL">Prior day low</option><option value="PP">Floor PP</option><option value="R1">Floor R1</option><option value="S1">Floor S1</option><option value="R2">Floor R2</option><option value="S2">Floor S2</option><option value="H3">Camarilla H3</option><option value="L3">Camarilla L3</option><option value="H4">Camarilla H4</option><option value="L4">Camarilla L4</option></select></label>
+    <label>Years<select id="pb-years" class="dash-select" data-p="years"><option value="all">All years</option><option value="2023+">2023 onward</option></select></label>
+  </div>
+</header>
+
+<section class="pb-card" id="glance">
+  <h2>Every level at a glance</h2>
+  <p class="pb-mute">Percent of days. A hit means price traded at the level itself. Overnight is 18:00–09:30 ET and RTH is 09:30–16:00. Pick a level to see its full branch below.</p>
+  <div class="pb-scroll"><table class="pb-pick" data-source="glance" data-row-key="level">
+    <thead><tr><th data-field="level">Level</th><th data-field="on">Hit overnight</th><th data-field="rth">Hit in RTH</th><th data-field="rth_on">RTH hit, if hit overnight</th><th data-field="rth_no_on">RTH hit, if not hit overnight</th><th data-field="median_time">Median time of first RTH hit</th><th data-field="by1000">Of RTH hits, by 10:00</th><th data-field="by1200">By 12:00</th></tr></thead>
+    <tbody data-draw="glance"></tbody></table></div>
+</section>
+
+<section class="pb-card" id="branch">
+  <h2>If this, then that: <span data-draw="name">—</span></h2>
+  <p class="pb-mute">0.25 range is a quarter of the prior day’s high-to-low range, recently about <b data-draw="quarter">—</b> points.</p>
+  <div class="pb-two">
+    <div>
+      <div class="pb-if"><strong>If it was hit overnight (<span data-draw="num" data-source="picked" data-row="0" data-field="on">—</span> of days)</strong>
+        <div class="pb-then"><span>RTH hits it again</span><b data-draw="num" data-source="picked" data-row="0" data-field="rth_on">—</b><div class="pb-track" data-draw="track" data-f="rth_on"></div></div></div>
+      <div class="pb-if"><strong>If it was not hit overnight (<span data-draw="num" data-source="picked" data-row="0" data-field="no_on">—</span> of days)</strong>
+        <div class="pb-then"><span>RTH hits it</span><b data-draw="num" data-source="picked" data-row="0" data-field="rth_no_on">—</b><div class="pb-track" data-draw="track" data-f="rth_no_on"></div></div></div>
+      <div class="pb-if" id="earlier"><strong>If it already traded earlier this week (weekly levels)</strong>
+        <div class="pb-then"><span>RTH hits it today</span><b data-draw="num" data-source="picked" data-row="0" data-field="rth_earlier">—</b><div class="pb-track" data-draw="track" data-f="rth_earlier"></div>
+        <span>RTH hits it today, if it has not traded yet this week</span><b data-draw="num" data-source="picked" data-row="0" data-field="rth_fresh">—</b><div class="pb-track" data-draw="track" data-f="rth_fresh"></div></div></div>
+    </div>
+    <div>
+      <div class="pb-if"><strong>If RTH opens below it and trades up to it (<span data-draw="count" data-source="picked" data-row="0" data-field="b_n">—</span> days)</strong>
+        <div class="pb-then"><span>Goes 0.25 range above it first</span><b data-draw="num" data-source="picked" data-row="0" data-field="b_on">—</b><div class="pb-track" data-draw="track" data-f="b_on"></div>
+        <span>Goes 0.25 range back below it first</span><b data-draw="num" data-source="picked" data-row="0" data-field="b_back">—</b><div class="pb-track" data-draw="track" data-f="b_back"></div>
+        <span>Neither by 16:00</span><b data-draw="num" data-source="picked" data-row="0" data-field="b_neither">—</b><div class="pb-track" data-draw="track" data-f="b_neither"></div>
+        <span>RTH closes above it</span><b data-draw="num" data-source="picked" data-row="0" data-field="b_close_on">—</b><div class="pb-track" data-draw="track" data-f="b_close_on"></div></div></div>
+      <div class="pb-if"><strong>If RTH opens above it and trades down to it (<span data-draw="count" data-source="picked" data-row="0" data-field="a_n">—</span> days)</strong>
+        <div class="pb-then"><span>Goes 0.25 range below it first</span><b data-draw="num" data-source="picked" data-row="0" data-field="a_on">—</b><div class="pb-track" data-draw="track" data-f="a_on"></div>
+        <span>Goes 0.25 range back above it first</span><b data-draw="num" data-source="picked" data-row="0" data-field="a_back">—</b><div class="pb-track" data-draw="track" data-f="a_back"></div>
+        <span>Neither by 16:00</span><b data-draw="num" data-source="picked" data-row="0" data-field="a_neither">—</b><div class="pb-track" data-draw="track" data-f="a_neither"></div>
+        <span>RTH closes below it</span><b data-draw="num" data-source="picked" data-row="0" data-field="a_close_on">—</b><div class="pb-track" data-draw="track" data-f="a_close_on"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pb-card" id="distance">
+  <h2>Likelihood, by how far away the level is at the 09:30 open</h2>
+  <p class="pb-mute">Percent of days RTH hits it. Points use the median range of the last 60 days counted. A dash means fewer than 20 days.</p>
+  <div class="pb-scroll"><table data-source="dist" data-row-key="distance">
+    <thead><tr><th data-field="distance">Distance, prior-day ranges</th><th data-field="points">About, in points</th><th data-field="days">Days</th><th data-field="rth">RTH hits it</th><th data-field="rth_on">If hit overnight</th><th data-field="rth_no_on">If not hit overnight</th></tr></thead>
+    <tbody data-draw="dist"></tbody></table></div>
+</section>
+
+<div class="pb-two">
+<section class="pb-card" id="time" >
+  <h2>When RTH first hits it</h2>
+  <p class="pb-mute">Share of RTH first hits in each half hour, ET.</p>
+  <div class="pb-hist" data-draw="hist" data-source="clock" role="img" aria-label="Share of first RTH hits in each half hour from 09:30"></div>
+</section>
+<section class="pb-card" id="later">
+  <h2>If it hasn’t been hit by then, will it be?</h2>
+  <p class="pb-mute">Percent of the remaining days on which it is hit later, before 16:00.</p>
+  <div class="pb-scroll"><table data-source="cuts" data-row-key="slot">
+    <thead><tr><th data-field="slot">Not hit by</th><th data-field="left">Days</th><th data-field="later">Hit later</th></tr></thead>
+    <tbody data-draw="cuts"></tbody></table></div>
+</section>
+</div>
+
+<section class="pb-card" id="next">
+  <h2>What happens after the first RTH hit</h2>
+  <p class="pb-mute">“On through” is further in the direction price was travelling when it arrived; “back” is where it came from. Distances are in prior-day ranges.</p>
+  <div class="pb-bar"><label>How price arrived<select id="pb-arrives" class="dash-select" data-p="arrives"><option value="below">Up from below</option><option value="above">Down from above</option><option value="both">Either way</option></select></label></div>
+  <div class="pb-scroll"><table data-source="after" data-row-key="when">
+    <thead><tr><th data-field="when">First RTH hit</th><th data-field="n">Days</th><th data-field="on_first">0.25 on through first</th><th data-field="back_first">0.25 back first</th><th data-field="close_on">16:00 close on through</th><th data-field="on10">Reaches 0.1 through</th><th data-field="on50">0.5 through</th><th data-field="back10">Reaches 0.1 back</th><th data-field="back50">0.5 back</th><th data-field="on_med">Median furthest through</th><th data-field="back_med">Median furthest back</th></tr></thead>
+    <tbody data-draw="after"></tbody></table></div>
+</section>
+
+<section class="pb-card" id="week">
+  <h2>Prior week high and low, over the whole week</h2>
+  <p class="pb-mute">Taken means price traded beyond the level. Weeks run Sunday 18:00 to Friday 17:00 ET.</p>
+  <div class="pb-scroll"><table data-source="weekly" data-row-key="level">
+    <thead><tr><th data-field="level">Level</th><th data-field="weeks">Weeks</th><th data-field="taken">Taken</th><th data-field="closed_beyond">If taken, week closes beyond</th><th data-field="if_day_beyond">If the day it is first taken closes beyond, so does the week</th><th data-field="if_day_back">If that day closes back inside, week closes beyond</th><th data-field="next_day">Hit again the next day</th><th data-field="more_than_one">More than one separate visit</th></tr></thead>
+    <tbody data-draw="weekly"></tbody></table></div>
+  <div class="pb-two" style="margin-top:20px">
+    <div class="pb-scroll"><strong>Prior week high, by weekday</strong><table data-source="pwh" data-row-key="day"><thead><tr><th data-field="day">Day</th><th data-field="first">First taken</th><th data-field="later">If not taken by its close, taken later</th><th data-field="week_beyond">If first taken that day, week closes beyond</th></tr></thead><tbody data-draw="wd" data-c="pwh"></tbody></table></div>
+    <div class="pb-scroll"><strong>Prior week low, by weekday</strong><table data-source="pwl" data-row-key="day"><thead><tr><th data-field="day">Day</th><th data-field="first">First taken</th><th data-field="later">If not taken by its close, taken later</th><th data-field="week_beyond">If first taken that day, week closes beyond</th></tr></thead><tbody data-draw="wd" data-c="pwl"></tbody></table></div>
+  </div>
+</section>
+</div>
+<script>
+const NAMES = {PWH: 'prior week high', PWL: 'prior week low', PDH: 'prior day high', PDL: 'prior day low', PP: 'floor PP', R1: 'floor R1', S1: 'floor S1', R2: 'floor R2', S2: 'floor S2', H3: 'Camarilla H3', L3: 'Camarilla L3', H4: 'Camarilla H4', L4: 'Camarilla L4'};
+
+dash.calc('glance', {title: 'Every level, chosen market and years', inputs: ['levels'], fn: (levels) => {
+  const p = dash.params();
+  return levels.filter((r) => r.symbol === p.symbol && r.years === p.years).sort((a, b) => a.rank - b.rank);
+}});
+dash.calc('picked', {title: 'The chosen level', inputs: ['levels'], fn: (levels) => {
+  const p = dash.params();
+  return levels.filter((r) => r.symbol === p.symbol && r.years === p.years && r.level === p.level);
+}});
+dash.calc('dist', {title: 'The chosen level by distance', inputs: ['distance', 'levels'], fn: (distance, levels) => {
+  const p = dash.params(), same = (r) => r.symbol === p.symbol && r.years === p.years && r.level === p.level;
+  const range = levels.filter(same)[0]?.range_pts, dp = range < 200 ? 0 : -1, edge = [0, 0.1, 0.25, 0.5, 1];
+  const pts = (x) => dp ? Math.round(range * x / 10) * 10 : Math.round(range * x);
+  return distance.filter(same).sort((a, b) => a.i - b.i).map((r) => ({...r, points: r.i === 4 ? `${pts(1)}+` : `${pts(edge[r.i])} to ${pts(edge[r.i + 1])}`}));
+}});
+dash.calc('clock', {title: 'First RTH hit by half hour', inputs: ['time'], fn: (time) => {
+  const p = dash.params();
+  return time.filter((r) => r.symbol === p.symbol && r.years === p.years && r.level === p.level);
+}});
+dash.calc('cuts', {title: 'Hit later, if not hit yet', inputs: ['time'], fn: (time) => {
+  const p = dash.params();
+  return time.filter((r) => r.symbol === p.symbol && r.years === p.years && r.level === p.level && r.left != null);
+}});
+dash.calc('after', {title: 'After the first RTH hit', inputs: ['next'], fn: (next) => {
+  const p = dash.params();
+  return next.filter((r) => r.symbol === p.symbol && r.years === p.years && r.level === p.level && r.arrives === p.arrives)
+    .map((r) => ({...r, when: r.when === 'all' ? 'any time' : r.when}));
+}});
+dash.calc('weekly', {title: 'Prior week levels over the week', inputs: ['week'], fn: (week) => {
+  const p = dash.params();
+  return week.filter((r) => r.symbol === p.symbol && r.years === p.years && r.i === 0);
+}});
+dash.calc('pwh', {title: 'Prior week high by weekday', inputs: ['week'], fn: (week) => {
+  const p = dash.params();
+  return week.filter((r) => r.symbol === p.symbol && r.years === p.years && r.level === 'PWH');
+}});
+dash.calc('pwl', {title: 'Prior week low by weekday', inputs: ['week'], fn: (week) => {
+  const p = dash.params();
+  return week.filter((r) => r.symbol === p.symbol && r.years === p.years && r.level === 'PWL');
+}});
+
+const pc = (x) => x == null ? '—' : (x > 0 && x < 0.095 ? (100 * x).toFixed(1) : Math.round(100 * x)) + '%';
+const num = (x) => x == null ? '—' : Math.round(x).toLocaleString('en-US');
+const rows = (id) => { const d = dash.data(id); return d.status === 'ok' && d.data ? d.data : []; };
+
+document.querySelectorAll('[data-p]').forEach((s) => s.addEventListener('change', () => dash.setParams({[s.dataset.p]: s.value})));
+dash.onData(() => {
+  const p = dash.params();
+  document.querySelectorAll('[data-p]').forEach((s) => { s.value = p[s.dataset.p]; });
+  document.querySelectorAll('#earlier').forEach((e) => { e.hidden = !/^PW/.test(p.level); });
+});
+
+dash.draw('market', (el) => { el.textContent = dash.params().symbol.toUpperCase(); });
+dash.draw('name', (el) => { el.textContent = 'the ' .repeat(el.tagName === 'B' && /^P[DW]/.test(dash.params().level)) + NAMES[dash.params().level]; });
+dash.draw('num', (el) => { el.textContent = pc(rows('picked')[0]?.[el.dataset.field]); });
+dash.draw('count', (el) => { el.textContent = num(rows('picked')[0]?.[el.dataset.field]); });
+dash.draw('quarter', (el) => { const r = rows('picked')[0]; el.textContent = r ? num(r.range_pts / 4) : '—'; });
+dash.draw('track', (el) => {
+  const v = rows('picked')[0]?.[el.dataset.f] ?? 0, s = document.createElement('span');
+  s.style.width = 100 * v + '%'; s.style.backgroundColor = dash.colors[0];
+  el.replaceChildren(s);
+});
+
+// cells: [column, 'pc' shaded percent | 'pl' plain percent | 'n' count | 't' text | 'r' range]
+function table(el, id, cells, key, each) {
+  const data = rows(id), st = dash.data(id).status;
+  if (!data.length) {
+    const tr = document.createElement('tr'), td = document.createElement('td');
+    td.colSpan = cells.length; td.textContent = st === 'error' ? 'This table did not load.' : '—';
+    tr.append(td); el.replaceChildren(tr); return;
+  }
+  el.replaceChildren(...data.map((r) => {
+    const tr = document.createElement('tr');
+    tr.dataset.key = r[key];
+    for (const [c, f] of cells) {
+      const td = document.createElement('td'), v = r[c];
+      td.textContent = f === 'n' ? num(v) : f === 't' ? v ?? '—' : f === 'r' ? (v == null ? '—' : v.toFixed(2)) : pc(v);
+      if (f === 'pc' && v != null) td.style.backgroundColor = `color-mix(in srgb, ${dash.colors[0]} ${Math.round(45 * v)}%, transparent)`;
+      tr.append(td);
+    }
+    each?.(tr, r);
+    return tr;
+  }));
+}
+dash.draw('glance', (el) => table(el, 'glance', [['level', 't'], ['on', 'pc'], ['rth', 'pc'], ['rth_on', 'pc'], ['rth_no_on', 'pc'], ['median_time', 't'], ['by1000', 'pc'], ['by1200', 'pc']], 'level', (tr, r) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = r.level; b.setAttribute('aria-pressed', r.level === dash.params().level);
+  tr.cells[0].replaceChildren(b);
+  tr.classList.toggle('pb-sel', r.level === dash.params().level);
+  tr.onclick = () => dash.setParams({level: r.level});
+}));
+dash.draw('dist', (el) => table(el, 'dist', [['distance', 't'], ['points', 't'], ['days', 'n'], ['rth', 'pc'], ['rth_on', 'pc'], ['rth_no_on', 'pc']], 'distance'));
+dash.draw('cuts', (el) => table(el, 'cuts', [['slot', 't'], ['left', 'n'], ['later', 'pc']], 'slot'));
+dash.draw('after', (el) => table(el, 'after', [['when', 't'], ['n', 'n'], ['on_first', 'pc'], ['back_first', 'pc'], ['close_on', 'pc'], ['on10', 'pl'], ['on50', 'pl'], ['back10', 'pl'], ['back50', 'pl'], ['on_med', 'r'], ['back_med', 'r']], 'when'));
+dash.draw('weekly', (el) => table(el, 'weekly', [['level', 't'], ['weeks', 'n'], ['taken', 'pc'], ['closed_beyond', 'pc'], ['if_day_beyond', 'pc'], ['if_day_back', 'pc'], ['next_day', 'pc'], ['more_than_one', 'pc']], 'level'));
+dash.draw('wd', (el) => table(el, el.dataset.c, [['day', 't'], ['first', 'pc'], ['later', 'pc'], ['week_beyond', 'pc']], 'day'));
+dash.draw('hist', (el) => {
+  const d = rows('clock'), top = Math.max(0.01, ...d.map((r) => r.first_hit ?? 0));
+  if (!d.length) { el.textContent = dash.data('clock').status === 'error' ? 'This chart did not load.' : '—'; return; }
+  el.replaceChildren(...d.map((r) => {
+    const row = document.createElement('div'), a = document.createElement('i'), t = document.createElement('div'), u = document.createElement('u'), b = document.createElement('b');
+    row.className = 'pb-row'; a.textContent = r.slot; b.textContent = pc(r.first_hit);
+    u.style.width = 100 * (r.first_hit ?? 0) / top + '%'; u.style.backgroundColor = dash.colors[0];
+    t.append(u); row.append(a, t, b); return row;
+  }));
+});
+</script>

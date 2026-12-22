@@ -12,6 +12,8 @@ python3 research/pivots/weekly_conditional.py  # weekly touch rates by condition
 python3 research/pivots/weekly_paths.py      # weekly furthest level and moves after a touch, Tue-Fri -> results/weekly_tf_*.csv
 python3 research/pivots/weekly_tf_timing.py  # when the furthest Tue-Fri weekly level is reached -> results/weekly_tf_time.csv
 python3 research/pivots/pdhl_sweeps.py       # prior day high / low: taken, swept, overnight vs RTH, how many times -> results/pdhl_*.csv
+python3 research/pivots/pwhl_sweeps.py       # prior week high / low -> results/pwhl_*.csv
+python3 research/pivots/levels_playbook.py   # if this, then that, for every level -> results/play_*.csv
 python3 research/pivots/events.py            # one row per period x level (~1 min, not committed)
 python3 research/pivots/analysis.py          # tables -> results/*.csv and results/summary.txt
 ```
@@ -20,7 +22,7 @@ Data: 1-minute NQ 2010-06 / ES 2011-12 / GC 2013-08 to 2026-12-09 (topped up fro
 `DATA.md`). Day = futures day 18:00-17:00 ET; week = Sunday 18:00 - Friday 17:00. Levels come from the prior
 day / week, as TradingView draws them. Periods that straddle a contract roll are dropped (levels from the old
 contract, prices from the new), as are holiday sessions (< 1,000 bars). Fit period (dev) = to 2022, check period
-(oot) = 2023-01 to 2026-12. Code: `core.py` (periods, rolls, formulas), `descriptive.py`, `conditional.py`, `rth_paths.py`, `rth_timing.py`, `weekly_timing.py`, `weekly_conditional.py`, `weekly_paths.py`, `weekly_tf_timing.py`, `pdhl_sweeps.py`, `events.py`, `analysis.py`.
+(oot) = 2023-01 to 2026-12. Code: `core.py` (periods, rolls, formulas), `descriptive.py`, `conditional.py`, `rth_paths.py`, `rth_timing.py`, `weekly_timing.py`, `weekly_conditional.py`, `weekly_paths.py`, `weekly_tf_timing.py`, `pdhl_sweeps.py`, `pwhl_sweeps.py`, `levels_playbook.py`, `events.py`, `analysis.py`.
 
 ## 1. Descriptive statistics
 
@@ -28,7 +30,7 @@ Plain frequencies: how often each level trades, where the period closes relative
 touch happens, RTH touch rates by condition (1.7), the furthest level
 reached in RTH (1.8) where price went after an RTH touch (1.9) the time of day the furthest level is reached (1.10) and the
 same for weekly levels (1.11), weekly touch rates by condition (1.12), and the weekly furthest level and
-after-touch moves by condition (1.13), when that furthest level is reached (1.14), and the prior day's high / low (1.15). Whole futures day (18:00-17:00 ET) or week, not just RTH. Definitions:
+after-touch moves by condition (1.13), when that furthest level is reached (1.14), the prior day's high / low (1.15), the prior week's high / low (1.16), and an if-then playbook for every level (1.17). Whole futures day (18:00-17:00 ET) or week, not just RTH. Definitions:
 
 - **touched**: the period's high reaches a level above the open, or its low reaches a level below the open.
 - **closed beyond**: the period's close (17:00 ET; Friday 17:00 for weeks) is on the far side of the level from the open.
@@ -2230,6 +2232,205 @@ Splits by weekday and opening position, and 2023+: `results/pdhl_summary.csv`, `
 | GC PDH | RTH | 595 | 70 | 85 | 9.4 | 2 / 5 | 0.046 / 0.136 |
 | GC PDL | overnight | 1,460 | 67 | 82 | 4.9 | 2 / 9 | 0.059 / 0.167 |
 | GC PDL | RTH | 657 | 74 | 86 | 8.4 | 2 / 4 | 0.047 / 0.141 |
+
+### 1.16 Prior week's high / low: taken, when, how many times, and how the week closed
+
+`pwhl_sweeps.py`. The weekly version of 1.15: the futures week (Sunday 18:00 - Friday 17:00 ET) against the prior
+futures week's high / low (PWH / PWL). Same definitions of taken, closed beyond and visit; the visit reset is 0.25 x the
+prior **week's** range, and moves are in prior-week ranges. Weeks that open beyond the level (1-4%) are left out of that
+side. Roll weeks and the week after them are dropped. 2023+ and splits by where the week opened: `results/pwhl_*.csv`.
+
+**How often taken, and how the week closed (% of weeks)**
+
+|  | weeks | taken | taken, closed back inside | closed beyond | closed beyond, of weeks taken | both PWH and PWL taken | taken first, of those |
+|---|---|---|---|---|---|---|---|
+| NQ PWH | 704 | 62 | 25 | 37 | 60 | 11 | 58 |
+| NQ PWL | 707 | 40 | 22 | 18 | 45 | 11 | 42 |
+| ES PWH | 636 | 63 | 25 | 38 | 60 | 12 | 62 |
+| ES PWL | 638 | 38 | 21 | 17 | 44 | 12 | 38 |
+| GC PWH | 545 | 50 | 23 | 28 | 55 | 9.4 | 57 |
+| GC PWL | 558 | 45 | 22 | 23 | 51 | 9.1 | 43 |
+
+**Weekday it is first taken (% of weeks taken) / if not taken by that day's close, % taken later in the week**
+
+|  | Mon | Tue | Wed | Thu | Fri |
+|---|---|---|---|---|---|
+| NQ PWH | 55 / 42 | 18 / 30 | 12 / 19 | 7.8 / 10 | 6.9 / - |
+| NQ PWL | 46 / 26 | 18 / 19 | 15 / 12 | 9.3 / 7.2 | 12 / - |
+| ES PWH | 50 / 46 | 20 / 34 | 14 / 21 | 10 / 8.9 | 5.8 / - |
+| ES PWL | 41 / 27 | 20 / 20 | 17 / 12 | 13 / 5.5 | 9.5 / - |
+| GC PWH | 47 / 35 | 18 / 26 | 15 / 17 | 11 / 8.8 | 9.4 / - |
+| GC PWL | 45 / 31 | 25 / 20 | 14 / 12 | 8.8 / 6.1 | 8.0 / - |
+
+**Time of day it is first taken (% of weeks taken)**
+
+|  | weeks taken | 18-03 Asia | 03-08 London | 08-09:30 | 09:30-12 | 12-16 | 16-17 | overnight | RTH |
+|---|---|---|---|---|---|---|---|---|---|
+| NQ PWH | 434 | 33 | 12 | 6.2 | 29 | 16 | 3.0 | 52 | 45 |
+| NQ PWL | 280 | 29 | 14 | 3.2 | 33 | 20 | 1.4 | 46 | 53 |
+| ES PWH | 400 | 31 | 14 | 7.2 | 26 | 20 | 2.0 | 52 | 46 |
+| ES PWL | 243 | 22 | 18 | 6.2 | 31 | 21 | 1.7 | 46 | 52 |
+| GC PWH | 275 | 44 | 11 | 12 | 23 | 10 | 0.0 | 67 | 33 |
+| GC PWL | 251 | 34 | 18 | 20 | 19 | 7.6 | 1.2 | 72 | 27 |
+
+**After it is first taken (%)**
+
+|  | that day closes beyond | week closes beyond, if that day closed beyond | week closes beyond, if that day closed back inside | level trades again the next day | 1 / 2 / 3+ visits |
+|---|---|---|---|---|---|
+| NQ PWH | 58 | 71 | 45 | 57 | 66 / 24 / 10 |
+| NQ PWL | 46 | 56 | 33 | 59 | 59 / 27 / 14 |
+| ES PWH | 51 | 74 | 45 | 59 | 66 / 23 / 12 |
+| ES PWL | 46 | 56 | 33 | 62 | 57 / 28 / 14 |
+| GC PWH | 58 | 68 | 34 | 54 | 71 / 18 / 12 |
+| GC PWL | 51 | 58 | 43 | 59 | 62 / 27 / 10 |
+
+The two "week closes beyond" columns leave out weeks first taken on the last day.
+
+**Each visit, by where it starts**
+
+|  | starts | visits | back inside within 5 min | within 30 min | still beyond at the week's close | furthest beyond, prior-week ranges: median / p75 |
+|---|---|---|---|---|---|---|
+| NQ PWH | overnight | 286 | 65 | 79 | 2.1 | 0.011 / 0.033 |
+| NQ PWH | RTH | 336 | 70 | 84 | 3.3 | 0.014 / 0.035 |
+| NQ PWL | overnight | 169 | 67 | 83 | 2.4 | 0.020 / 0.044 |
+| NQ PWL | RTH | 275 | 73 | 86 | 2.9 | 0.021 / 0.063 |
+| ES PWH | overnight | 270 | 59 | 76 | 2.2 | 0.017 / 0.050 |
+| ES PWH | RTH | 313 | 66 | 78 | 5.4 | 0.019 / 0.050 |
+| ES PWL | overnight | 164 | 63 | 76 | 3.7 | 0.022 / 0.084 |
+| ES PWL | RTH | 225 | 66 | 86 | 1.8 | 0.030 / 0.086 |
+| GC PWH | overnight | 247 | 62 | 77 | 4.5 | 0.027 / 0.111 |
+| GC PWH | RTH | 144 | 54 | 74 | 8.3 | 0.034 / 0.108 |
+| GC PWL | overnight | 265 | 68 | 78 | 4.9 | 0.031 / 0.124 |
+| GC PWL | RTH | 111 | 71 | 86 | 1.8 | 0.032 / 0.085 |
+
+### 1.17 Playbook: if this, then that, for every level
+
+`levels_playbook.py`; every table for every level, market and 2023+ is in `results/play_*.csv`, and `page/` holds the
+interactive version (`page/build_data.py` makes its data).
+
+- **hit**: the window trades **at** the level (its low <= level <= its high). A session that opens beyond the level and
+  stays there has not hit it. This is why "RTH hits it again" here (69% for NQ PDH) is lower than "RTH trades beyond it, if
+  taken overnight" in 1.15 (86%): that column also counts days RTH opened beyond PDH and never came back to it.
+- Overnight = 18:00-09:30, RTH = 09:30-16:00. PWH / PWL use only days with no contract roll since the prior week began.
+- **through / back**: after the first RTH hit, further in the direction price was travelling / back where it came from,
+  measured from the level on later bars up to 16:00, in prior-day ranges.
+
+**NQ: likelihood, and RTH given the overnight (% of days)**
+
+| level | days | hit overnight | hit in RTH | hit in the whole day | RTH, if hit overnight | RTH, if not hit overnight | median first RTH hit | of RTH hits: by 10:00 / 12:00 |
+|---|---|---|---|---|---|---|---|---|
+| PDH | 3,906 | 39 | 44 | 57 | 69 (1,513) | 28 (2,393) | 09:53 | 54 / 82 |
+| PDL | 3,906 | 27 | 35 | 44 | 67 (1,059) | 23 (2,847) | 10:02 | 48 / 79 |
+| PWH | 3,465 | 17 | 23 | 28 | 73 (586) | 13 (2,879) | 10:01 | 48 / 78 |
+| PWL | 3,465 | 11 | 16 | 19 | 71 (364) | 9.4 (3,101) | 10:11 | 42 / 75 |
+| PP | 3,906 | 57 | 56 | 75 | 69 (2,233) | 40 (1,673) | 09:54 | 53 / 85 |
+| R1 | 3,906 | 22 | 39 | 47 | 70 (849) | 30 (3,057) | 10:06 | 46 / 77 |
+| S1 | 3,906 | 20 | 35 | 42 | 67 (780) | 26 (3,126) | 10:16 | 40 / 75 |
+| R2 | 3,906 | 3.8 | 15 | 17 | 72 (150) | 13 (3,756) | 11:00 | 28 / 65 |
+| S2 | 3,906 | 5.5 | 16 | 18 | 72 (215) | 13 (3,691) | 10:46 | 31 / 68 |
+| H3 | 3,906 | 45 | 53 | 68 | 69 (1,766) | 40 (2,140) | 09:51 | 55 / 84 |
+| H4 | 3,906 | 16 | 34 | 39 | 73 (610) | 27 (3,296) | 10:12 | 42 / 75 |
+| L3 | 3,906 | 41 | 51 | 64 | 69 (1,585) | 39 (2,321) | 10:00 | 49 / 81 |
+| L4 | 3,906 | 16 | 33 | 39 | 68 (639) | 26 (3,267) | 10:20 | 39 / 75 |
+
+**ES: likelihood, and RTH given the overnight (% of days)**
+
+| level | days | hit overnight | hit in RTH | hit in the whole day | RTH, if hit overnight | RTH, if not hit overnight | median first RTH hit | of RTH hits: by 10:00 / 12:00 |
+|---|---|---|---|---|---|---|---|---|
+| PDH | 3,585 | 39 | 43 | 56 | 68 (1,408) | 27 (2,177) | 10:02 | 48 / 77 |
+| PDL | 3,585 | 28 | 34 | 44 | 65 (1,020) | 22 (2,565) | 10:18 | 39 / 75 |
+| PWH | 3,175 | 19 | 24 | 31 | 68 (616) | 14 (2,559) | 10:12 | 42 / 74 |
+| PWL | 3,175 | 11 | 16 | 19 | 70 (352) | 8.9 (2,823) | 10:18 | 40 / 75 |
+| PP | 3,585 | 61 | 55 | 76 | 67 (2,171) | 38 (1,414) | 10:01 | 48 / 81 |
+| R1 | 3,585 | 23 | 38 | 46 | 69 (839) | 29 (2,746) | 10:14 | 42 / 73 |
+| S1 | 3,585 | 22 | 35 | 42 | 68 (781) | 25 (2,804) | 10:32 | 36 / 71 |
+| R2 | 3,585 | 4.5 | 14 | 16 | 67 (163) | 12 (3,422) | 11:11 | 26 / 58 |
+| S2 | 3,585 | 6.2 | 17 | 19 | 72 (221) | 13 (3,364) | 11:01 | 31 / 61 |
+| H3 | 3,585 | 47 | 51 | 67 | 68 (1,686) | 37 (1,899) | 10:00 | 49 / 80 |
+| H4 | 3,585 | 17 | 33 | 40 | 68 (616) | 26 (2,969) | 10:28 | 38 / 69 |
+| L3 | 3,585 | 45 | 49 | 65 | 67 (1,602) | 35 (1,983) | 10:10 | 42 / 77 |
+| L4 | 3,585 | 19 | 33 | 40 | 66 (687) | 25 (2,898) | 10:30 | 35 / 71 |
+
+**GC: likelihood, and RTH given the overnight (% of days)**
+
+| level | days | hit overnight | hit in RTH | hit in the whole day | RTH, if hit overnight | RTH, if not hit overnight | median first RTH hit | of RTH hits: by 10:00 / 12:00 |
+|---|---|---|---|---|---|---|---|---|
+| PDH | 2,977 | 41 | 27 | 49 | 48 (1,207) | 14 (1,770) | 10:04 | 45 / 80 |
+| PDL | 2,977 | 37 | 26 | 47 | 47 (1,115) | 14 (1,862) | 10:09 | 41 / 82 |
+| PWH | 2,679 | 18 | 14 | 24 | 49 (485) | 6.6 (2,194) | 10:14 | 41 / 79 |
+| PWL | 2,679 | 17 | 13 | 22 | 48 (452) | 5.3 (2,227) | 10:04 | 45 / 82 |
+| PP | 2,977 | 71 | 42 | 77 | 51 (2,107) | 22 (870) | 10:00 | 49 / 83 |
+| R1 | 2,977 | 32 | 27 | 42 | 52 (945) | 15 (2,032) | 10:03 | 44 / 81 |
+| S1 | 2,977 | 31 | 26 | 42 | 49 (933) | 15 (2,044) | 10:13 | 38 / 80 |
+| R2 | 2,977 | 12 | 13 | 18 | 54 (343) | 7.6 (2,634) | 10:13 | 39 / 77 |
+| S2 | 2,977 | 11 | 12 | 18 | 51 (332) | 7.1 (2,645) | 10:20 | 39 / 78 |
+| H3 | 2,977 | 56 | 38 | 65 | 52 (1,653) | 21 (1,324) | 10:01 | 47 / 82 |
+| H4 | 2,977 | 27 | 25 | 38 | 52 (800) | 15 (2,177) | 10:06 | 41 / 80 |
+| L3 | 2,977 | 54 | 36 | 64 | 49 (1,621) | 20 (1,356) | 10:05 | 46 / 82 |
+| L4 | 2,977 | 28 | 24 | 38 | 50 (830) | 14 (2,147) | 10:14 | 38 / 79 |
+
+**RTH hit rate by distance from the 09:30 open, prior-day ranges (%, days in brackets)**
+
+|  | level | 0-0.1 | 0.1-0.25 | 0.25-0.5 | 0.5-1 | 1+ |
+|---|---|---|---|---|---|---|
+| NQ | PDH | 92 (588) | 66 (729) | 46 (940) | 20 (1,164) | 8.0 (485) |
+| NQ | PDL | 92 (297) | 76 (453) | 49 (681) | 20 (1,656) | 10 (819) |
+| NQ | PWH | 89 (218) | 67 (313) | 45 (502) | 17 (869) | 2.6 (1,563) |
+| NQ | PWL | 93 (139) | 72 (186) | 42 (294) | 21 (526) | 2.5 (2,320) |
+| ES | PDH | 93 (492) | 68 (707) | 45 (853) | 19 (1,059) | 6.5 (474) |
+| ES | PDL | 94 (269) | 76 (376) | 49 (653) | 19 (1,508) | 11 (779) |
+| ES | PWH | 90 (210) | 71 (309) | 43 (467) | 15 (863) | 2.6 (1,326) |
+| ES | PWL | 93 (126) | 69 (174) | 49 (256) | 19 (513) | 1.7 (2,106) |
+| GC | PDH | 90 (273) | 57 (389) | 34 (663) | 10 (1,061) | 3.9 (591) |
+| GC | PDL | 86 (222) | 58 (378) | 37 (656) | 11 (1,012) | 3.4 (709) |
+| GC | PWH | 88 (113) | 58 (168) | 34 (319) | 10 (572) | 1.2 (1,507) |
+| GC | PWL | 85 (96) | 60 (176) | 28 (268) | 10 (562) | 1.2 (1,577) |
+
+**Not hit in RTH by a given time: % hit later, before 16:00**
+
+|  | level | 10:00 | 10:30 | 12:00 | 14:00 | 15:00 |
+|---|---|---|---|---|---|---|
+| NQ | PDH | 27 | 21 | 12 | 6.2 | 2.8 |
+| NQ | PDL | 22 | 17 | 10 | 5.5 | 2.6 |
+| NQ | PWH | 14 | 11 | 6.4 | 2.9 | 1.3 |
+| NQ | PWL | 10 | 7.6 | 4.5 | 2.3 | 1.3 |
+| ES | PDH | 29 | 23 | 15 | 8.8 | 5.3 |
+| ES | PDL | 24 | 19 | 11 | 5.8 | 2.8 |
+| ES | PWH | 16 | 13 | 7.8 | 4.6 | 2.7 |
+| ES | PWL | 10 | 7.8 | 4.5 | 2.4 | 1.1 |
+| GC | PDH | 17 | 12 | 7.1 | 3.7 | 1.0 |
+| GC | PDL | 18 | 13 | 6.2 | 2.9 | 0.9 |
+| GC | PWH | 9.0 | 7.0 | 3.4 | 1.8 | 0.6 |
+| GC | PWL | 7.4 | 5.3 | 2.5 | 1.6 | 0.5 |
+
+**After the first RTH hit (%)**
+
+|  | level | RTH opened | days | 0.25 through first | 0.25 back first | neither | RTH closes through |
+|---|---|---|---|---|---|---|---|
+| NQ | PDH | below it | 1198 | 39 | 41 | 20 | 55 |
+| NQ | PDH | above it | 521 | 53 | 37 | 10 | 50 |
+| NQ | PDL | below it | 319 | 53 | 41 | 5.6 | 57 |
+| NQ | PDL | above it | 1046 | 48 | 44 | 8.4 | 48 |
+| NQ | PWH | below it | 501 | 39 | 41 | 20 | 56 |
+| NQ | PWH | above it | 311 | 45 | 48 | 7.1 | 46 |
+| NQ | PWL | below it | 192 | 42 | 39 | 19 | 51 |
+| NQ | PWL | above it | 359 | 47 | 38 | 15 | 48 |
+| ES | PDH | below it | 1060 | 41 | 38 | 22 | 53 |
+| ES | PDH | above it | 492 | 51 | 37 | 12 | 47 |
+| ES | PDL | below it | 290 | 54 | 40 | 5.9 | 56 |
+| ES | PDL | above it | 933 | 48 | 45 | 6.6 | 46 |
+| ES | PWH | below it | 481 | 41 | 36 | 23 | 57 |
+| ES | PWH | above it | 295 | 45 | 44 | 12 | 46 |
+| ES | PWL | below it | 196 | 45 | 38 | 16 | 51 |
+| ES | PWL | above it | 300 | 52 | 40 | 7.7 | 52 |
+| GC | PDH | below it | 508 | 41 | 36 | 23 | 48 |
+| GC | PDH | above it | 310 | 45 | 32 | 24 | 46 |
+| GC | PDL | below it | 232 | 43 | 36 | 21 | 49 |
+| GC | PDL | above it | 556 | 40 | 40 | 20 | 51 |
+| GC | PWH | below it | 217 | 43 | 34 | 23 | 49 |
+| GC | PWH | above it | 165 | 35 | 40 | 25 | 44 |
+| GC | PWL | below it | 142 | 42 | 37 | 21 | 51 |
+| GC | PWL | above it | 195 | 45 | 32 | 24 | 56 |
 
 ## 2. Checks of the earlier work
 
