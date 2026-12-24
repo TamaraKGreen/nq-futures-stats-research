@@ -135,3 +135,59 @@ straddling windows are wide and rarely traversed, which pulls the "other" averag
 (non-1/3/7 starts within 5 minutes), the strict starts differ by -0.1 to +0.1 traverse points and -0.0 to +0.5 edge
 points. The edge (traverse vs continuation) never differs from the other minutes in any period. A start minute ending
 in 1, 3 or 7 behaves like any other minute.
+
+## How far beyond the range, and how deep back in (all ranges)
+
+`tbr_retrace.py` covers every one-hour range starting 00:00-03:30 and 06:00-10:30 in 5-minute steps, plus 01:12 and
+08:12. After the break it measures:
+- **extension:** how far price runs beyond the broken edge, in range widths (R);
+- **depth:** how far back into the range it gets: 0% = the edge, 25 / 50 / 75%, 100% = the opposite end.
+
+Time allowed is 2h48m after the window (+168 min). The second horizon, to 16:00, is in `tbr_retrace.json`.
+
+**Share of breaks reaching each depth, +168 min, 2010-22** (holdout and OOT within about 3 points of these):
+
+| ranges | median range (pts) | edge 0% | 25% | 50% | 75% | 100% |
+|---|---|---|---|---|---|---|
+| All London (00:00-03:30) | 10 | 96 | 79 | 63 | 48 | 37 |
+| London 00:00-01:55 | 9.5 | 97 | 84 | 72 | 59 | 49 |
+| London 02:00-03:30 | 10.5 | 95 | 73 | 54 | 37 | 26 |
+| London 01:12 | 9.8 | 97 | 85 | 71 | 58 | 47 |
+| All NY (06:00-10:30) | 15.5 | 97 | 80 | 66 | 54 | 45 |
+| NY 06:00-07:55 | 9.5 | 98 | 89 | 80 | 71 | 63 |
+| NY 08:00-08:55 | 15 | 97 | 84 | 71 | 60 | 51 |
+| NY 08:12 | 11.8 | 98 | 89 | 79 | 69 | 61 |
+| NY 09:00-10:30 (holds the open) | 25 | 95 | 64 | 42 | 25 | 15 |
+
+**Extension beyond the edge before price reaches 50% into the range**, among breaks that get there, in R (median /
+80th / 90th percentile):
+- All London 0.29 / 0.68 / 1.00.
+- All NY 0.32 / 0.84 / 1.34.
+- NY 08:12 0.36 / 0.92 / 1.41.
+- NY ranges that hold the open 0.19 / 0.43 / 0.60.
+
+Before the full traverse it is about 0.35-0.5 / 0.8-1.1 / 1.2-1.7. Breaks that never come back to the edge run a
+median of about 2R.
+
+**Once price is already x R beyond the edge**, the share that then gets 25 / 50 / 100% into the range (+168 min,
+2010-22):
+
+| ranges | 0.5R beyond (share getting there) | then 25% | 50% | 100% | 1R beyond (share) | then 25% | 50% | 100% |
+|---|---|---|---|---|---|---|---|---|
+| All London | 66% | 48 | 38 | 23 | 41% | 30 | 24 | 15 |
+| All NY | 69% | 57 | 49 | 36 | 47% | 44 | 38 | 29 |
+| London 01:12 | 73% | 56 | 46 | 29 | 49% | 36 | 28 | 18 |
+| NY 08:12 | 80% | 69 | 60 | 46 | 61% | 50 | 44 | 33 |
+| NY 06:00-07:55 | 83% | 70 | 62 | 48 | 66% | 53 | 47 | 36 |
+| NY 09:00-10:30 | 47% | 23 | 14 | 5 | 19% | 9 | 5 | 2 |
+
+Results:
+- **Coming back to the edge is near-certain.** 95-98% of breaks trade back to the broken edge.
+- **Each step deeper costs about 10-15 points of probability.**
+- **The further price runs beyond the range, the less likely a retrace becomes.** There is no "stretched, so it
+  snaps back": the odds fall steadily with extension.
+- **Where the range sits decides the ladder.** Narrow pre-market ranges (NY 06:00-08:55, London to 02:00) retrace
+  deepest. Ranges that hold the 09:30 open or London's 02:00-03:30 rarely get past 50%. 08:12 sits with the other
+  06:00-08:55 NY ranges, not above them.
+- **The numbers are stable across periods.** Dev, holdout and OOT agree within a few points, so these are usable as
+  descriptive odds.
