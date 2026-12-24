@@ -65,3 +65,45 @@ just as much, so it is the size, not an edge.
 
 Whatever extra rules the paid course adds (confirmation, entry model, filters) would need their own test. The window
 itself, as outlined, carries no edge over a random walk on NQ.
+
+## Placebo windows: is the timing special?
+
+`tbr_placebo.py` runs the same test for every one-hour window starting in 5-minute steps around each session, plus
+every minute near :12:
+- London band: 00:00-03:30, 67 windows.
+- New York band: 06:00-10:30, 79 windows.
+
+Each window gets the same time after it ends (+168 min, which matches 05:00 / 12:00 for the real windows, and
++408 min). All windows in a band are scored on the same days. The test is where the real window ranks among its band
+(percentile). Any bias in the mirror benchmark applies to every window equally, so it cancels in this comparison.
+
+| window, time after end | period | traverse % (band median) | percentile | edge pts (band median) | percentile |
+|---|---|---|---|---|---|
+| London 01:12, +168 | dev | 44.4 (42.8) | 58 | -3.9 (-4.7) | 72 |
+| | hold | 44.0 (43.9) | 54 | -9.8 (-6.6) | 6 |
+| | OOT | 44.2 (40.8) | 90 | +0.8 (-2.3) | 91 |
+| London 01:12, +408 | dev | 62.8 (63.3) | 42 | -1.4 (-1.4) | 52 |
+| | hold | 65.6 (67.1) | 31 | -7.4 (-4.6) | 12 |
+| | OOT | 61.7 (60.8) | 57 | -0.3 (-2.5) | 79 |
+| New York 08:12, +168 | dev | 61.4 (61.1) | 68 | +0.4 (-1.9) | 90 |
+| | hold | 55.2 (55.9) | 37 | -0.6 (+0.3) | 46 |
+| | OOT | 60.8 (60.1) | 67 | +4.7 (+1.9) | 98 |
+| New York 08:12, +408 | dev | 69.4 (69.3) | 54 | -0.3 (-1.4) | 84 |
+| | hold | 63.4 (64.4) | 22 | -1.8 (-1.3) | 43 |
+| | OOT | 64.8 (65.1) | 38 | +2.9 (+0.3) | 97 |
+
+Results:
+- **The traverse rate is not about the timing.** The real windows sit in the middle of their bands (22nd-68th
+  percentile, one 90th). Ranges starting at other times reach the opposite end just as often. The band's spread is
+  mostly range size: windows that take in the 09:30 open are much wider and traverse far less (as low as 8-12%).
+- **London 01:12 is not special.** Its edge ranks 72nd, 6th and 91st percentile across the three periods, with no
+  consistent direction.
+- **New York 08:12 is a bit "less bad" than its neighbours, in two of three periods.** Its edge ranks 84th-98th
+  percentile in dev and OOT, but 43rd-46th in the holdout. Its absolute edge stays near zero (-0.3 to +4.7 points),
+  and most nearby windows lean slightly toward continuation instead. In dev the best-ranked starts are 07:35-07:55,
+  not 08:12. The OOT top five cluster at 08:12-08:18, but minute-apart windows share almost the same range, so that
+  cluster is one result counted five times, and the holdout doesn't back it.
+
+Conclusion: the 01:12 and 08:12 starts don't produce reversals through the range any more than other one-hour ranges
+do. The NY window's slight relative edge in 2 of 3 periods is worth watching, but it is near zero in absolute terms
+and failed the holdout.
