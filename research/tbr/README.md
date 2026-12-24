@@ -107,3 +107,31 @@ Results:
 Conclusion: the 01:12 and 08:12 starts don't produce reversals through the range any more than other one-hour ranges
 do. The NY window's slight relative edge in 2 of 3 periods is worth watching, but it is near zero in absolute terms
 and failed the holdout.
+
+## Start minutes ending in 1, 3 or 7 (07:00-10:00)
+
+`tbr_minutes.py` runs every one-hour window starting each minute from 07:00 to 10:00 (181 windows) and compares:
+- **ends in 1/3/7:** 07:01, 07:03, 07:07, 07:11, ... 09:57 (54 windows);
+- **strict :01/:03/:07:** 07:01 07:03 07:07 08:01 08:03 08:07 09:01 09:03 09:07 (9 windows);
+- against every other start minute.
+
+The comparison is paired by day (group average minus other-minutes average on the same day), with a 95% block
+bootstrap over days.
+
+| group, time after window | period | traverse diff pts (CI) | edge diff pts (CI) |
+|---|---|---|---|
+| ends 1/3/7, +168 | dev | +0.53 (0.48, 0.58) | +0.06 (-0.02, 0.15) |
+| | hold | +0.47 (0.36, 0.56) | +0.11 (-0.09, 0.28) |
+| | OOT | +0.49 (0.33, 0.62) | -0.03 (-0.28, 0.25) |
+| strict :01/:03/:07, +168 | dev | +6.44 (6.01, 6.87) | -0.33 (-1.05, 0.34) |
+| | hold | +6.40 (5.34, 7.29) | -0.60 (-2.42, 0.77) |
+| | OOT | +6.21 (4.82, 7.56) | -0.18 (-2.86, 2.24) |
+| ends 1/3/7, +408 | dev / hold / OOT | +0.23 / +0.25 / +0.25 | +0.03 / +0.10 / +0.15 (all CIs span 0) |
+| strict :01/:03/:07, +408 | dev / hold / OOT | -2.73 / -2.19 / -2.94 | +0.10 / -0.56 / +0.37 (all CIs span 0) |
+
+The traverse differences are *where in the hour* the windows sit, not the minute itself. The strict starts are all in
+the first 7 minutes of each hour, so none of their windows straddle the 09:30 open the way 08:31-09:29 starts do. Those
+straddling windows are wide and rarely traversed, which pulls the "other" average down. Against their own neighbours
+(non-1/3/7 starts within 5 minutes), the strict starts differ by -0.1 to +0.1 traverse points and -0.0 to +0.5 edge
+points. The edge (traverse vs continuation) never differs from the other minutes in any period. A start minute ending
+in 1, 3 or 7 behaves like any other minute.

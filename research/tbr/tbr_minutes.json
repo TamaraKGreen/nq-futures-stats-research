@@ -1,0 +1,258 @@
+{
+ "h168": {
+  "dev": {
+   "days": 3133,
+   "starts": {
+    "137": 45,
+    "strict": 9,
+    "other": 127
+   },
+   "137": {
+    "days": 3133,
+    "traverse": 43.9,
+    "traverse_other": 43.36,
+    "traverse_diff": 0.53,
+    "traverse_diff_ci": [
+     0.48,
+     0.58
+    ],
+    "edge": -1.66,
+    "edge_other": -1.72,
+    "edge_diff": 0.06,
+    "edge_diff_ci": [
+     -0.02,
+     0.15
+    ]
+   },
+   "strict": {
+    "days": 3133,
+    "traverse": 49.8,
+    "traverse_other": 43.36,
+    "traverse_diff": 6.44,
+    "traverse_diff_ci": [
+     6.01,
+     6.87
+    ],
+    "edge": -2.05,
+    "edge_other": -1.72,
+    "edge_diff": -0.33,
+    "edge_diff_ci": [
+     -1.05,
+     0.34
+    ]
+   }
+  },
+  "hold": {
+   "days": 630,
+   "starts": {
+    "137": 45,
+    "strict": 9,
+    "other": 127
+   },
+   "137": {
+    "days": 630,
+    "traverse": 41.75,
+    "traverse_other": 41.28,
+    "traverse_diff": 0.47,
+    "traverse_diff_ci": [
+     0.36,
+     0.56
+    ],
+    "edge": -1.29,
+    "edge_other": -1.41,
+    "edge_diff": 0.11,
+    "edge_diff_ci": [
+     -0.09,
+     0.28
+    ]
+   },
+   "strict": {
+    "days": 630,
+    "traverse": 47.68,
+    "traverse_other": 41.28,
+    "traverse_diff": 6.4,
+    "traverse_diff_ci": [
+     5.34,
+     7.29
+    ],
+    "edge": -2.01,
+    "edge_other": -1.41,
+    "edge_diff": -0.6,
+    "edge_diff_ci": [
+     -2.42,
+     0.77
+    ]
+   }
+  },
+  "oot": {
+   "days": 347,
+   "starts": {
+    "137": 45,
+    "strict": 9,
+    "other": 127
+   },
+   "137": {
+    "days": 347,
+    "traverse": 42.27,
+    "traverse_other": 41.78,
+    "traverse_diff": 0.49,
+    "traverse_diff_ci": [
+     0.33,
+     0.62
+    ],
+    "edge": -0.03,
+    "edge_other": 0.0,
+    "edge_diff": -0.03,
+    "edge_diff_ci": [
+     -0.28,
+     0.25
+    ]
+   },
+   "strict": {
+    "days": 347,
+    "traverse": 48.0,
+    "traverse_other": 41.78,
+    "traverse_diff": 6.21,
+    "traverse_diff_ci": [
+     4.82,
+     7.56
+    ],
+    "edge": -0.18,
+    "edge_other": 0.0,
+    "edge_diff": -0.18,
+    "edge_diff_ci": [
+     -2.86,
+     2.24
+    ]
+   }
+  }
+ },
+ "h408": {
+  "dev": {
+   "days": 3108,
+   "starts": {
+    "137": 31,
+    "strict": 9,
+    "other": 93
+   },
+   "137": {
+    "days": 3108,
+    "traverse": 63.38,
+    "traverse_other": 63.15,
+    "traverse_diff": 0.23,
+    "traverse_diff_ci": [
+     0.19,
+     0.27
+    ],
+    "edge": -1.28,
+    "edge_other": -1.31,
+    "edge_diff": 0.03,
+    "edge_diff_ci": [
+     -0.06,
+     0.12
+    ]
+   },
+   "strict": {
+    "days": 3108,
+    "traverse": 60.43,
+    "traverse_other": 63.15,
+    "traverse_diff": -2.73,
+    "traverse_diff_ci": [
+     -3.09,
+     -2.35
+    ],
+    "edge": -1.2,
+    "edge_other": -1.31,
+    "edge_diff": 0.1,
+    "edge_diff_ci": [
+     -0.63,
+     0.82
+    ]
+   }
+  },
+  "hold": {
+   "days": 624,
+   "starts": {
+    "137": 31,
+    "strict": 9,
+    "other": 93
+   },
+   "137": {
+    "days": 624,
+    "traverse": 60.85,
+    "traverse_other": 60.6,
+    "traverse_diff": 0.25,
+    "traverse_diff_ci": [
+     0.15,
+     0.32
+    ],
+    "edge": -2.0,
+    "edge_other": -2.1,
+    "edge_diff": 0.1,
+    "edge_diff_ci": [
+     -0.14,
+     0.26
+    ]
+   },
+   "strict": {
+    "days": 624,
+    "traverse": 58.41,
+    "traverse_other": 60.6,
+    "traverse_diff": -2.19,
+    "traverse_diff_ci": [
+     -3.1,
+     -1.42
+    ],
+    "edge": -2.66,
+    "edge_other": -2.1,
+    "edge_diff": -0.56,
+    "edge_diff_ci": [
+     -2.53,
+     0.93
+    ]
+   }
+  },
+  "oot": {
+   "days": 345,
+   "starts": {
+    "137": 31,
+    "strict": 9,
+    "other": 93
+   },
+   "137": {
+    "days": 345,
+    "traverse": 58.8,
+    "traverse_other": 58.55,
+    "traverse_diff": 0.25,
+    "traverse_diff_ci": [
+     0.07,
+     0.4
+    ],
+    "edge": -0.95,
+    "edge_other": -1.1,
+    "edge_diff": 0.15,
+    "edge_diff_ci": [
+     -0.13,
+     0.44
+    ]
+   },
+   "strict": {
+    "days": 345,
+    "traverse": 55.61,
+    "traverse_other": 58.55,
+    "traverse_diff": -2.94,
+    "traverse_diff_ci": [
+     -3.91,
+     -1.62
+    ],
+    "edge": -0.73,
+    "edge_other": -1.1,
+    "edge_diff": 0.37,
+    "edge_diff_ci": [
+     -1.63,
+     3.04
+    ]
+   }
+  }
+ }
+}
