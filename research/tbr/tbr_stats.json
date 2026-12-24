@@ -1,0 +1,1289 @@
+{
+ "definition": "Time Based Ranges (TBR Academy's free-course outline) tested on NQ against a random walk.\n\nSetup as the course page describes it (New York time):\n    1  Mark   the high / low of a fixed one-hour window: London 01:12-02:12, New York 08:12-09:12\n              (1-min bars stamped 01:12 .. 02:11, and 08:12 .. 09:11)\n    2  Wait   for price to take one side of the range (first bar after the window with high > range high or\n              low < range low; a bar taking both sides at once is dropped as ambiguous)\n    3  Plan   it trades to the opposite end of the range\n\nMeasured\n    break     share of days the range is taken on either side before the horizon\n    traverse  given a break, share of days price then trades to the opposite end before the horizon (from the bar after\n              the break bar)\n    RW        direction-free benchmark for the traverse, from the same break point and over the same remaining time:\n              the share of days price instead reached one range-width BEYOND the broken side (continuation by the same\n              distance). Under a driftless random walk the two are equally likely, so  edge = traverse - continuation.\n              A plain random walk with the same volatility and time left gives the same traverse odds as the\n              continuation; traverse above it = price really does come back through the range.\n    first     which came first after the break: opposite end (traverse) or one range beyond (continuation).\n              Under a random walk 50 / 50 among days where one of them happened.\n    re-entry  given a break, share of days price comes back inside the range (crosses the broken edge again)\n    excursion how far price ran beyond the broken edge before the traverse, in range widths (stop sizing)\nHorizons   London: to 05:00 and to 08:12 (start of the New York window). New York: to 12:00 and to 16:00.\nSplit      by window size: range / median of the same window's prior 20 ranges, cut into dev thirds.\nPeriods    dev 2010-06 -> 2022 (anything chosen is chosen here), holdout 2023 -> 2025-07-09,\n           OOT 2025-07-10 -> 2026-11-24 (looked at once). CIs: 95% block bootstrap over days (20-day blocks).\nData       NQ 1-min, 15-year dataset (raw front month; everything here is inside one trading day). Days with fewer\n           than 50 bars in the window or a gap in the horizon are dropped.\n\nRun:  python3 research/tbr/tbr_windows.py     writes research/tbr/tbr_stats.json and tbr_rows.csv.gz",
+ "windows": {
+  "London": {
+   "05:00": {
+    "dev": {
+     "all": {
+      "days": 2376,
+      "break": 99.2,
+      "breaks": 2358,
+      "traverse": 46.6,
+      "rw_continuation": 49.4,
+      "edge_pts": -2.8,
+      "edge_ci": [
+       -6.0,
+       0.3
+      ],
+      "traverse_first": 47.1,
+      "first_n": 1935,
+      "reentry": 96.5,
+      "exc_q": [
+       0.4,
+       0.89,
+       1.22
+      ],
+      "break_min_median": 12.0,
+      "up_breaks": 51.8,
+      "traverse_after_up": 45.4,
+      "traverse_after_down": 48.0,
+      "cont_after_up": 50.0,
+      "cont_after_down": 48.8
+     },
+     "small": {
+      "days": 787,
+      "break": 99.9,
+      "breaks": 786,
+      "traverse": 57.6,
+      "rw_continuation": 60.1,
+      "edge_pts": -2.4,
+      "edge_ci": [
+       -8.0,
+       3.3
+      ],
+      "traverse_first": 47.1,
+      "first_n": 739,
+      "reentry": 96.6,
+      "exc_q": [
+       0.45,
+       1.03,
+       1.42
+      ],
+      "break_min_median": 11.0,
+      "up_breaks": 48.9,
+      "traverse_after_up": 58.9,
+      "traverse_after_down": 56.5,
+      "cont_after_up": 62.0,
+      "cont_after_down": 58.2
+     },
+     "normal": {
+      "days": 786,
+      "break": 99.7,
+      "breaks": 784,
+      "traverse": 47.1,
+      "rw_continuation": 50.0,
+      "edge_pts": -2.9,
+      "edge_ci": [
+       -9.4,
+       3.4
+      ],
+      "traverse_first": 47.7,
+      "first_n": 662,
+      "reentry": 96.6,
+      "exc_q": [
+       0.39,
+       0.82,
+       1.13
+      ],
+      "break_min_median": 12.0,
+      "up_breaks": 50.4,
+      "traverse_after_up": 44.6,
+      "traverse_after_down": 49.6,
+      "cont_after_up": 52.7,
+      "cont_after_down": 47.3
+     },
+     "big": {
+      "days": 788,
+      "break": 98.1,
+      "breaks": 773,
+      "traverse": 34.9,
+      "rw_continuation": 38.6,
+      "edge_pts": -3.6,
+      "edge_ci": [
+       -8.3,
+       2.2
+      ],
+      "traverse_first": 45.9,
+      "first_n": 523,
+      "reentry": 96.4,
+      "exc_q": [
+       0.35,
+       0.7,
+       1.02
+      ],
+      "break_min_median": 12.0,
+      "up_breaks": 56.3,
+      "traverse_after_up": 34.3,
+      "traverse_after_down": 35.8,
+      "cont_after_up": 37.7,
+      "cont_after_down": 39.6
+     }
+    },
+    "hold": {
+     "all": {
+      "days": 651,
+      "break": 99.2,
+      "breaks": 646,
+      "traverse": 44.1,
+      "rw_continuation": 53.7,
+      "edge_pts": -9.6,
+      "edge_ci": [
+       -15.2,
+       -2.6
+      ],
+      "traverse_first": 44.3,
+      "first_n": 540,
+      "reentry": 97.4,
+      "exc_q": [
+       0.37,
+       0.85,
+       1.37
+      ],
+      "break_min_median": 10.0,
+      "up_breaks": 53.6,
+      "traverse_after_up": 39.6,
+      "traverse_after_down": 49.3,
+      "cont_after_up": 53.5,
+      "cont_after_down": 54.0
+     },
+     "small": {
+      "days": 188,
+      "break": 100.0,
+      "breaks": 188,
+      "traverse": 51.6,
+      "rw_continuation": 66.5,
+      "edge_pts": -14.9,
+      "edge_ci": [
+       -20.7,
+       -5.9
+      ],
+      "traverse_first": 41.7,
+      "first_n": 175,
+      "reentry": 98.4,
+      "exc_q": [
+       0.46,
+       1.07,
+       1.49
+      ],
+      "break_min_median": 8.5,
+      "up_breaks": 53.7,
+      "traverse_after_up": 46.5,
+      "traverse_after_down": 57.5,
+      "cont_after_up": 68.3,
+      "cont_after_down": 64.4
+     },
+     "normal": {
+      "days": 261,
+      "break": 100.0,
+      "breaks": 261,
+      "traverse": 43.7,
+      "rw_continuation": 57.5,
+      "edge_pts": -13.8,
+      "edge_ci": [
+       -21.1,
+       -7.3
+      ],
+      "traverse_first": 42.4,
+      "first_n": 229,
+      "reentry": 98.1,
+      "exc_q": [
+       0.43,
+       0.83,
+       1.42
+      ],
+      "break_min_median": 8.0,
+      "up_breaks": 55.2,
+      "traverse_after_up": 38.9,
+      "traverse_after_down": 49.6,
+      "cont_after_up": 54.9,
+      "cont_after_down": 60.7
+     },
+     "big": {
+      "days": 202,
+      "break": 97.5,
+      "breaks": 197,
+      "traverse": 37.6,
+      "rw_continuation": 36.5,
+      "edge_pts": 1.0,
+      "edge_ci": [
+       -10.7,
+       14.7
+      ],
+      "traverse_first": 50.7,
+      "first_n": 136,
+      "reentry": 95.4,
+      "exc_q": [
+       0.26,
+       0.47,
+       0.69
+      ],
+      "break_min_median": 14.0,
+      "up_breaks": 51.3,
+      "traverse_after_up": 33.7,
+      "traverse_after_down": 41.7,
+      "cont_after_up": 36.6,
+      "cont_after_down": 36.5
+     }
+    },
+    "oot": {
+     "all": {
+      "days": 356,
+      "break": 99.2,
+      "breaks": 353,
+      "traverse": 44.2,
+      "rw_continuation": 43.3,
+      "edge_pts": 0.8,
+      "edge_ci": [
+       -9.6,
+       10.5
+      ],
+      "traverse_first": 49.8,
+      "first_n": 279,
+      "reentry": 98.0,
+      "exc_q": [
+       0.3,
+       0.74,
+       1.06
+      ],
+      "break_min_median": 9.0,
+      "up_breaks": 53.3,
+      "traverse_after_up": 41.0,
+      "traverse_after_down": 47.9,
+      "cont_after_up": 40.4,
+      "cont_after_down": 46.7
+     },
+     "small": {
+      "days": 92,
+      "break": 100.0,
+      "breaks": 92,
+      "traverse": 51.1,
+      "rw_continuation": 55.4,
+      "edge_pts": -4.3,
+      "edge_ci": [
+       -19.6,
+       13.0
+      ],
+      "traverse_first": 43.5,
+      "first_n": 85,
+      "reentry": 98.9,
+      "exc_q": [
+       0.41,
+       1.02,
+       1.4
+      ],
+      "break_min_median": 7.5,
+      "up_breaks": 52.2,
+      "traverse_after_up": 56.2,
+      "traverse_after_down": 45.5,
+      "cont_after_up": 52.1,
+      "cont_after_down": 59.1
+     },
+     "normal": {
+      "days": 142,
+      "break": 100.0,
+      "breaks": 142,
+      "traverse": 50.0,
+      "rw_continuation": 43.0,
+      "edge_pts": 7.0,
+      "edge_ci": [
+       -2.1,
+       20.4
+      ],
+      "traverse_first": 55.1,
+      "first_n": 118,
+      "reentry": 97.9,
+      "exc_q": [
+       0.26,
+       0.6,
+       0.86
+      ],
+      "break_min_median": 8.0,
+      "up_breaks": 54.9,
+      "traverse_after_up": 42.3,
+      "traverse_after_down": 59.4,
+      "cont_after_up": 41.0,
+      "cont_after_down": 45.3
+     },
+     "big": {
+      "days": 122,
+      "break": 97.5,
+      "breaks": 119,
+      "traverse": 31.9,
+      "rw_continuation": 34.5,
+      "edge_pts": -2.5,
+      "edge_ci": [
+       -18.5,
+       10.1
+      ],
+      "traverse_first": 48.7,
+      "first_n": 76,
+      "reentry": 97.5,
+      "exc_q": [
+       0.24,
+       0.49,
+       0.71
+      ],
+      "break_min_median": 14.0,
+      "up_breaks": 52.1,
+      "traverse_after_up": 27.4,
+      "traverse_after_down": 36.8,
+      "cont_after_up": 30.6,
+      "cont_after_down": 38.6
+     }
+    }
+   },
+   "08:12": {
+    "dev": {
+     "all": {
+      "days": 2377,
+      "break": 99.8,
+      "breaks": 2372,
+      "traverse": 60.6,
+      "rw_continuation": 61.3,
+      "edge_pts": -0.6,
+      "edge_ci": [
+       -3.7,
+       2.2
+      ],
+      "traverse_first": 48.4,
+      "first_n": 2218,
+      "reentry": 97.6,
+      "exc_q": [
+       0.5,
+       1.14,
+       1.66
+      ],
+      "break_min_median": 12.0,
+      "up_breaks": 51.9,
+      "traverse_after_up": 58.2,
+      "traverse_after_down": 63.3,
+      "cont_after_up": 62.9,
+      "cont_after_down": 59.5
+     },
+     "small": {
+      "days": 788,
+      "break": 100.0,
+      "breaks": 788,
+      "traverse": 69.9,
+      "rw_continuation": 70.8,
+      "edge_pts": -0.9,
+      "edge_ci": [
+       -6.3,
+       4.3
+      ],
+      "traverse_first": 47.7,
+      "first_n": 778,
+      "reentry": 97.6,
+      "exc_q": [
+       0.6,
+       1.34,
+       2.0
+      ],
+      "break_min_median": 11.0,
+      "up_breaks": 48.9,
+      "traverse_after_up": 69.6,
+      "traverse_after_down": 70.2,
+      "cont_after_up": 73.2,
+      "cont_after_down": 68.5
+     },
+     "normal": {
+      "days": 786,
+      "break": 99.9,
+      "breaks": 785,
+      "traverse": 61.7,
+      "rw_continuation": 63.4,
+      "edge_pts": -1.8,
+      "edge_ci": [
+       -7.9,
+       3.7
+      ],
+      "traverse_first": 48.5,
+      "first_n": 754,
+      "reentry": 97.8,
+      "exc_q": [
+       0.5,
+       1.11,
+       1.59
+      ],
+      "break_min_median": 12.0,
+      "up_breaks": 50.4,
+      "traverse_after_up": 58.8,
+      "traverse_after_down": 64.5,
+      "cont_after_up": 68.2,
+      "cont_after_down": 58.6
+     },
+     "big": {
+      "days": 788,
+      "break": 99.5,
+      "breaks": 784,
+      "traverse": 50.0,
+      "rw_continuation": 50.0,
+      "edge_pts": 0.0,
+      "edge_ci": [
+       -5.1,
+       4.7
+      ],
+      "traverse_first": 48.4,
+      "first_n": 672,
+      "reentry": 97.3,
+      "exc_q": [
+       0.42,
+       0.91,
+       1.22
+      ],
+      "break_min_median": 12.0,
+      "up_breaks": 56.4,
+      "traverse_after_up": 47.1,
+      "traverse_after_down": 53.8,
+      "cont_after_up": 49.5,
+      "cont_after_down": 50.6
+     }
+    },
+    "hold": {
+     "all": {
+      "days": 651,
+      "break": 99.7,
+      "breaks": 649,
+      "traverse": 59.9,
+      "rw_continuation": 67.2,
+      "edge_pts": -7.2,
+      "edge_ci": [
+       -13.3,
+       -0.8
+      ],
+      "traverse_first": 45.2,
+      "first_n": 621,
+      "reentry": 98.0,
+      "exc_q": [
+       0.53,
+       1.24,
+       1.92
+      ],
+      "break_min_median": 10.0,
+      "up_breaks": 53.5,
+      "traverse_after_up": 55.6,
+      "traverse_after_down": 64.9,
+      "cont_after_up": 65.1,
+      "cont_after_down": 69.5
+     },
+     "small": {
+      "days": 188,
+      "break": 100.0,
+      "breaks": 188,
+      "traverse": 67.6,
+      "rw_continuation": 77.7,
+      "edge_pts": -10.1,
+      "edge_ci": [
+       -17.0,
+       -1.6
+      ],
+      "traverse_first": 43.6,
+      "first_n": 188,
+      "reentry": 98.9,
+      "exc_q": [
+       0.67,
+       1.45,
+       2.4
+      ],
+      "break_min_median": 8.5,
+      "up_breaks": 53.7,
+      "traverse_after_up": 60.4,
+      "traverse_after_down": 75.9,
+      "cont_after_up": 78.2,
+      "cont_after_down": 77.0
+     },
+     "normal": {
+      "days": 261,
+      "break": 100.0,
+      "breaks": 261,
+      "traverse": 59.4,
+      "rw_continuation": 70.5,
+      "edge_pts": -11.1,
+      "edge_ci": [
+       -19.5,
+       -2.3
+      ],
+      "traverse_first": 42.7,
+      "first_n": 253,
+      "reentry": 98.9,
+      "exc_q": [
+       0.62,
+       1.42,
+       1.94
+      ],
+      "break_min_median": 8.0,
+      "up_breaks": 55.2,
+      "traverse_after_up": 55.6,
+      "traverse_after_down": 64.1,
+      "cont_after_up": 66.0,
+      "cont_after_down": 76.1
+     },
+     "big": {
+      "days": 202,
+      "break": 99.0,
+      "breaks": 200,
+      "traverse": 53.5,
+      "rw_continuation": 53.0,
+      "edge_pts": 0.5,
+      "edge_ci": [
+       -9.5,
+       11.0
+      ],
+      "traverse_first": 50.6,
+      "first_n": 180,
+      "reentry": 96.0,
+      "exc_q": [
+       0.35,
+       0.81,
+       1.16
+      ],
+      "break_min_median": 14.5,
+      "up_breaks": 51.0,
+      "traverse_after_up": 51.0,
+      "traverse_after_down": 56.1,
+      "cont_after_up": 51.0,
+      "cont_after_down": 55.1
+     }
+    },
+    "oot": {
+     "all": {
+      "days": 356,
+      "break": 100.0,
+      "breaks": 356,
+      "traverse": 58.1,
+      "rw_continuation": 56.2,
+      "edge_pts": 2.0,
+      "edge_ci": [
+       -8.4,
+       11.0
+      ],
+      "traverse_first": 49.5,
+      "first_n": 319,
+      "reentry": 98.6,
+      "exc_q": [
+       0.42,
+       1.09,
+       1.72
+      ],
+      "break_min_median": 9.0,
+      "up_breaks": 53.7,
+      "traverse_after_up": 53.9,
+      "traverse_after_down": 63.0,
+      "cont_after_up": 54.5,
+      "cont_after_down": 58.2
+     },
+     "small": {
+      "days": 92,
+      "break": 100.0,
+      "breaks": 92,
+      "traverse": 66.3,
+      "rw_continuation": 67.4,
+      "edge_pts": -1.1,
+      "edge_ci": [
+       -17.4,
+       17.4
+      ],
+      "traverse_first": 45.1,
+      "first_n": 91,
+      "reentry": 98.9,
+      "exc_q": [
+       0.65,
+       1.35,
+       1.9
+      ],
+      "break_min_median": 7.5,
+      "up_breaks": 52.2,
+      "traverse_after_up": 66.7,
+      "traverse_after_down": 65.9,
+      "cont_after_up": 68.8,
+      "cont_after_down": 65.9
+     },
+     "normal": {
+      "days": 142,
+      "break": 100.0,
+      "breaks": 142,
+      "traverse": 66.2,
+      "rw_continuation": 60.6,
+      "edge_pts": 5.6,
+      "edge_ci": [
+       -8.5,
+       19.0
+      ],
+      "traverse_first": 52.9,
+      "first_n": 136,
+      "reentry": 98.6,
+      "exc_q": [
+       0.41,
+       1.09,
+       1.7
+      ],
+      "break_min_median": 8.0,
+      "up_breaks": 54.9,
+      "traverse_after_up": 61.5,
+      "traverse_after_down": 71.9,
+      "cont_after_up": 59.0,
+      "cont_after_down": 62.5
+     },
+     "big": {
+      "days": 122,
+      "break": 100.0,
+      "breaks": 122,
+      "traverse": 42.6,
+      "rw_continuation": 42.6,
+      "edge_pts": 0.0,
+      "edge_ci": [
+       -15.6,
+       12.3
+      ],
+      "traverse_first": 48.9,
+      "first_n": 92,
+      "reentry": 98.4,
+      "exc_q": [
+       0.35,
+       0.74,
+       1.08
+      ],
+      "break_min_median": 14.5,
+      "up_breaks": 53.3,
+      "traverse_after_up": 35.4,
+      "traverse_after_down": 50.9,
+      "cont_after_up": 38.5,
+      "cont_after_down": 47.4
+     }
+    }
+   }
+  },
+  "New York": {
+   "12:00": {
+    "dev": {
+     "all": {
+      "days": 3203,
+      "break": 99.5,
+      "breaks": 3183,
+      "traverse": 61.1,
+      "rw_continuation": 60.7,
+      "edge_pts": 0.4,
+      "edge_ci": [
+       -1.9,
+       3.3
+      ],
+      "traverse_first": 50.0,
+      "first_n": 2932,
+      "reentry": 97.2,
+      "exc_q": [
+       0.5,
+       1.14,
+       1.71
+      ],
+      "break_min_median": 16.0,
+      "up_breaks": 51.5,
+      "traverse_after_up": 60.5,
+      "traverse_after_down": 61.8,
+      "cont_after_up": 60.9,
+      "cont_after_down": 60.5
+     },
+     "small": {
+      "days": 1064,
+      "break": 99.9,
+      "breaks": 1062,
+      "traverse": 70.2,
+      "rw_continuation": 73.9,
+      "edge_pts": -3.8,
+      "edge_ci": [
+       -8.1,
+       0.8
+      ],
+      "traverse_first": 46.6,
+      "first_n": 1051,
+      "reentry": 97.9,
+      "exc_q": [
+       0.62,
+       1.46,
+       2.05
+      ],
+      "break_min_median": 14.0,
+      "up_breaks": 52.8,
+      "traverse_after_up": 68.8,
+      "traverse_after_down": 71.7,
+      "cont_after_up": 75.9,
+      "cont_after_down": 71.7
+     },
+     "normal": {
+      "days": 1063,
+      "break": 100.0,
+      "breaks": 1061,
+      "traverse": 64.6,
+      "rw_continuation": 62.2,
+      "edge_pts": 2.4,
+      "edge_ci": [
+       -2.0,
+       7.7
+      ],
+      "traverse_first": 51.8,
+      "first_n": 1028,
+      "reentry": 97.5,
+      "exc_q": [
+       0.5,
+       1.05,
+       1.63
+      ],
+      "break_min_median": 17.0,
+      "up_breaks": 52.1,
+      "traverse_after_up": 64.2,
+      "traverse_after_down": 65.0,
+      "cont_after_up": 61.1,
+      "cont_after_down": 63.4
+     },
+     "big": {
+      "days": 1061,
+      "break": 98.6,
+      "breaks": 1045,
+      "traverse": 48.7,
+      "rw_continuation": 45.6,
+      "edge_pts": 3.1,
+      "edge_ci": [
+       -1.5,
+       7.2
+      ],
+      "traverse_first": 52.1,
+      "first_n": 839,
+      "reentry": 96.1,
+      "exc_q": [
+       0.34,
+       0.79,
+       1.12
+      ],
+      "break_min_median": 18.0,
+      "up_breaks": 49.3,
+      "traverse_after_up": 47.8,
+      "traverse_after_down": 49.6,
+      "cont_after_up": 44.3,
+      "cont_after_down": 47.0
+     }
+    },
+    "hold": {
+     "all": {
+      "days": 649,
+      "break": 99.2,
+      "breaks": 644,
+      "traverse": 55.3,
+      "rw_continuation": 55.7,
+      "edge_pts": -0.5,
+      "edge_ci": [
+       -7.1,
+       6.2
+      ],
+      "traverse_first": 50.2,
+      "first_n": 558,
+      "reentry": 97.4,
+      "exc_q": [
+       0.42,
+       1.04,
+       1.48
+      ],
+      "break_min_median": 16.0,
+      "up_breaks": 53.0,
+      "traverse_after_up": 53.1,
+      "traverse_after_down": 57.8,
+      "cont_after_up": 56.6,
+      "cont_after_down": 54.8
+     },
+     "small": {
+      "days": 218,
+      "break": 99.5,
+      "breaks": 217,
+      "traverse": 67.3,
+      "rw_continuation": 69.1,
+      "edge_pts": -1.8,
+      "edge_ci": [
+       -10.6,
+       7.4
+      ],
+      "traverse_first": 51.2,
+      "first_n": 215,
+      "reentry": 97.2,
+      "exc_q": [
+       0.51,
+       1.19,
+       1.8
+      ],
+      "break_min_median": 13.0,
+      "up_breaks": 52.5,
+      "traverse_after_up": 63.2,
+      "traverse_after_down": 71.8,
+      "cont_after_up": 72.8,
+      "cont_after_down": 65.0
+     },
+     "normal": {
+      "days": 206,
+      "break": 100.0,
+      "breaks": 206,
+      "traverse": 66.0,
+      "rw_continuation": 62.1,
+      "edge_pts": 3.9,
+      "edge_ci": [
+       -11.2,
+       13.1
+      ],
+      "traverse_first": 50.8,
+      "first_n": 199,
+      "reentry": 97.1,
+      "exc_q": [
+       0.49,
+       1.07,
+       1.45
+      ],
+      "break_min_median": 15.0,
+      "up_breaks": 51.9,
+      "traverse_after_up": 67.3,
+      "traverse_after_down": 64.6,
+      "cont_after_up": 62.6,
+      "cont_after_down": 61.6
+     },
+     "big": {
+      "days": 225,
+      "break": 98.2,
+      "breaks": 221,
+      "traverse": 33.5,
+      "rw_continuation": 36.7,
+      "edge_pts": -3.2,
+      "edge_ci": [
+       -14.5,
+       7.7
+      ],
+      "traverse_first": 47.9,
+      "first_n": 144,
+      "reentry": 97.7,
+      "exc_q": [
+       0.28,
+       0.59,
+       0.84
+      ],
+      "break_min_median": 18.0,
+      "up_breaks": 54.3,
+      "traverse_after_up": 30.8,
+      "traverse_after_down": 36.6,
+      "cont_after_up": 35.8,
+      "cont_after_down": 37.6
+     }
+    },
+    "oot": {
+     "all": {
+      "days": 355,
+      "break": 99.7,
+      "breaks": 351,
+      "traverse": 60.7,
+      "rw_continuation": 55.3,
+      "edge_pts": 5.4,
+      "edge_ci": [
+       -3.4,
+       13.1
+      ],
+      "traverse_first": 55.4,
+      "first_n": 314,
+      "reentry": 96.6,
+      "exc_q": [
+       0.46,
+       0.97,
+       1.3
+      ],
+      "break_min_median": 16.0,
+      "up_breaks": 49.3,
+      "traverse_after_up": 61.3,
+      "traverse_after_down": 60.1,
+      "cont_after_up": 55.5,
+      "cont_after_down": 55.1
+     },
+     "small": {
+      "days": 119,
+      "break": 100.0,
+      "breaks": 116,
+      "traverse": 70.7,
+      "rw_continuation": 72.4,
+      "edge_pts": -1.7,
+      "edge_ci": [
+       -18.1,
+       7.8
+      ],
+      "traverse_first": 50.9,
+      "first_n": 114,
+      "reentry": 94.8,
+      "exc_q": [
+       0.57,
+       1.28,
+       1.99
+      ],
+      "break_min_median": 14.0,
+      "up_breaks": 57.8,
+      "traverse_after_up": 73.1,
+      "traverse_after_down": 67.3,
+      "cont_after_up": 67.2,
+      "cont_after_down": 79.6
+     },
+     "normal": {
+      "days": 108,
+      "break": 100.0,
+      "breaks": 108,
+      "traverse": 63.9,
+      "rw_continuation": 54.6,
+      "edge_pts": 9.3,
+      "edge_ci": [
+       0.9,
+       18.5
+      ],
+      "traverse_first": 59.8,
+      "first_n": 102,
+      "reentry": 96.3,
+      "exc_q": [
+       0.32,
+       0.83,
+       1.05
+      ],
+      "break_min_median": 16.5,
+      "up_breaks": 47.2,
+      "traverse_after_up": 60.8,
+      "traverse_after_down": 66.7,
+      "cont_after_up": 60.8,
+      "cont_after_down": 49.1
+     },
+     "big": {
+      "days": 128,
+      "break": 99.2,
+      "breaks": 127,
+      "traverse": 48.8,
+      "rw_continuation": 40.2,
+      "edge_pts": 8.7,
+      "edge_ci": [
+       -10.3,
+       28.3
+      ],
+      "traverse_first": 56.1,
+      "first_n": 98,
+      "reentry": 98.4,
+      "exc_q": [
+       0.4,
+       0.7,
+       1.05
+      ],
+      "break_min_median": 18.0,
+      "up_breaks": 43.3,
+      "traverse_after_up": 47.3,
+      "traverse_after_down": 50.0,
+      "cont_after_up": 36.4,
+      "cont_after_down": 43.1
+     }
+    }
+   },
+   "16:00": {
+    "dev": {
+     "all": {
+      "days": 3120,
+      "break": 99.8,
+      "breaks": 3112,
+      "traverse": 69.4,
+      "rw_continuation": 69.6,
+      "edge_pts": -0.2,
+      "edge_ci": [
+       -2.3,
+       2.6
+      ],
+      "traverse_first": 49.9,
+      "first_n": 3003,
+      "reentry": 97.9,
+      "exc_q": [
+       0.57,
+       1.41,
+       2.11
+      ],
+      "break_min_median": 16.0,
+      "up_breaks": 51.5,
+      "traverse_after_up": 68.6,
+      "traverse_after_down": 70.3,
+      "cont_after_up": 70.8,
+      "cont_after_down": 68.4
+     },
+     "small": {
+      "days": 1002,
+      "break": 100.0,
+      "breaks": 1002,
+      "traverse": 77.3,
+      "rw_continuation": 80.4,
+      "edge_pts": -3.1,
+      "edge_ci": [
+       -7.0,
+       1.0
+      ],
+      "traverse_first": 46.5,
+      "first_n": 1002,
+      "reentry": 98.6,
+      "exc_q": [
+       0.71,
+       1.76,
+       2.64
+      ],
+      "break_min_median": 14.0,
+      "up_breaks": 53.6,
+      "traverse_after_up": 76.2,
+      "traverse_after_down": 78.7,
+      "cont_after_up": 81.9,
+      "cont_after_down": 78.7
+     },
+     "normal": {
+      "days": 1053,
+      "break": 100.0,
+      "breaks": 1051,
+      "traverse": 73.2,
+      "rw_continuation": 72.0,
+      "edge_pts": 1.1,
+      "edge_ci": [
+       -2.7,
+       6.2
+      ],
+      "traverse_first": 52.0,
+      "first_n": 1044,
+      "reentry": 98.1,
+      "exc_q": [
+       0.58,
+       1.38,
+       2.0
+      ],
+      "break_min_median": 17.0,
+      "up_breaks": 52.0,
+      "traverse_after_up": 72.6,
+      "traverse_after_down": 73.8,
+      "cont_after_up": 72.4,
+      "cont_after_down": 71.6
+     },
+     "big": {
+      "days": 1050,
+      "break": 99.5,
+      "breaks": 1044,
+      "traverse": 58.4,
+      "rw_continuation": 56.6,
+      "edge_pts": 1.8,
+      "edge_ci": [
+       -2.8,
+       5.9
+      ],
+      "traverse_first": 51.3,
+      "first_n": 942,
+      "reentry": 97.0,
+      "exc_q": [
+       0.41,
+       1.01,
+       1.54
+      ],
+      "break_min_median": 18.0,
+      "up_breaks": 48.9,
+      "traverse_after_up": 56.9,
+      "traverse_after_down": 59.9,
+      "cont_after_up": 57.3,
+      "cont_after_down": 56.0
+     }
+    },
+    "hold": {
+     "all": {
+      "days": 624,
+      "break": 99.5,
+      "breaks": 621,
+      "traverse": 63.4,
+      "rw_continuation": 65.2,
+      "edge_pts": -1.8,
+      "edge_ci": [
+       -7.6,
+       4.5
+      ],
+      "traverse_first": 50.5,
+      "first_n": 578,
+      "reentry": 98.6,
+      "exc_q": [
+       0.47,
+       1.19,
+       1.77
+      ],
+      "break_min_median": 16.0,
+      "up_breaks": 52.5,
+      "traverse_after_up": 59.5,
+      "traverse_after_down": 67.8,
+      "cont_after_up": 66.3,
+      "cont_after_down": 64.1
+     },
+     "small": {
+      "days": 198,
+      "break": 100.0,
+      "breaks": 198,
+      "traverse": 76.3,
+      "rw_continuation": 77.3,
+      "edge_pts": -1.0,
+      "edge_ci": [
+       -11.1,
+       8.1
+      ],
+      "traverse_first": 51.0,
+      "first_n": 198,
+      "reentry": 98.5,
+      "exc_q": [
+       0.57,
+       1.71,
+       3.0
+      ],
+      "break_min_median": 12.5,
+      "up_breaks": 51.5,
+      "traverse_after_up": 71.6,
+      "traverse_after_down": 81.2,
+      "cont_after_up": 79.4,
+      "cont_after_down": 75.0
+     },
+     "normal": {
+      "days": 204,
+      "break": 100.0,
+      "breaks": 204,
+      "traverse": 70.1,
+      "rw_continuation": 70.6,
+      "edge_pts": -0.5,
+      "edge_ci": [
+       -13.7,
+       11.3
+      ],
+      "traverse_first": 50.5,
+      "first_n": 204,
+      "reentry": 98.0,
+      "exc_q": [
+       0.54,
+       1.16,
+       1.59
+      ],
+      "break_min_median": 15.5,
+      "up_breaks": 51.5,
+      "traverse_after_up": 70.5,
+      "traverse_after_down": 69.7,
+      "cont_after_up": 70.5,
+      "cont_after_down": 70.7
+     },
+     "big": {
+      "days": 222,
+      "break": 98.6,
+      "breaks": 219,
+      "traverse": 45.7,
+      "rw_continuation": 49.3,
+      "edge_pts": -3.7,
+      "edge_ci": [
+       -12.8,
+       6.4
+      ],
+      "traverse_first": 50.0,
+      "first_n": 176,
+      "reentry": 99.1,
+      "exc_q": [
+       0.32,
+       0.78,
+       1.15
+      ],
+      "break_min_median": 18.0,
+      "up_breaks": 54.3,
+      "traverse_after_up": 39.5,
+      "traverse_after_down": 53.0,
+      "cont_after_up": 51.3,
+      "cont_after_down": 47.0
+     }
+    },
+    "oot": {
+     "all": {
+      "days": 346,
+      "break": 99.7,
+      "breaks": 342,
+      "traverse": 64.9,
+      "rw_continuation": 61.7,
+      "edge_pts": 3.2,
+      "edge_ci": [
+       -5.3,
+       10.5
+      ],
+      "traverse_first": 54.4,
+      "first_n": 320,
+      "reentry": 97.4,
+      "exc_q": [
+       0.47,
+       1.04,
+       1.62
+      ],
+      "break_min_median": 17.0,
+      "up_breaks": 48.8,
+      "traverse_after_up": 64.7,
+      "traverse_after_down": 65.1,
+      "cont_after_up": 59.3,
+      "cont_after_down": 64.0
+     },
+     "small": {
+      "days": 113,
+      "break": 100.0,
+      "breaks": 110,
+      "traverse": 73.6,
+      "rw_continuation": 78.2,
+      "edge_pts": -4.5,
+      "edge_ci": [
+       -19.1,
+       2.7
+      ],
+      "traverse_first": 49.1,
+      "first_n": 110,
+      "reentry": 95.5,
+      "exc_q": [
+       0.62,
+       1.41,
+       2.17
+      ],
+      "break_min_median": 14.0,
+      "up_breaks": 56.4,
+      "traverse_after_up": 75.8,
+      "traverse_after_down": 70.8,
+      "cont_after_up": 74.2,
+      "cont_after_down": 83.3
+     },
+     "normal": {
+      "days": 105,
+      "break": 100.0,
+      "breaks": 105,
+      "traverse": 68.6,
+      "rw_continuation": 61.9,
+      "edge_pts": 6.7,
+      "edge_ci": [
+       -2.9,
+       18.1
+      ],
+      "traverse_first": 59.2,
+      "first_n": 103,
+      "reentry": 98.1,
+      "exc_q": [
+       0.35,
+       0.88,
+       1.21
+      ],
+      "break_min_median": 17.0,
+      "up_breaks": 47.6,
+      "traverse_after_up": 62.0,
+      "traverse_after_down": 74.5,
+      "cont_after_up": 64.0,
+      "cont_after_down": 60.0
+     },
+     "big": {
+      "days": 128,
+      "break": 99.2,
+      "breaks": 127,
+      "traverse": 54.3,
+      "rw_continuation": 47.2,
+      "edge_pts": 7.1,
+      "edge_ci": [
+       -12.6,
+       26.0
+      ],
+      "traverse_first": 55.1,
+      "first_n": 107,
+      "reentry": 98.4,
+      "exc_q": [
+       0.43,
+       0.77,
+       1.13
+      ],
+      "break_min_median": 18.0,
+      "up_breaks": 43.3,
+      "traverse_after_up": 54.5,
+      "traverse_after_down": 54.2,
+      "cont_after_up": 38.2,
+      "cont_after_down": 54.2
+     }
+    }
+   }
+  }
+ }
+}
