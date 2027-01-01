@@ -140,7 +140,7 @@ Row = the level just hit, column = % of those days the other level then trades b
 | Window | Pair | Either | Both | Only high | Only low | Neither |
 |---|---|---|---|---|---|---|
 | RTH | PDH / PDL | 72% | 7% | 37% | 28% | 28% |
-| full day | PDH / PDL | 89% | 13% | 44% | 32% | 11% |
+| full day | PDH / PDL | 88% | 13% | 44% | 31% | 12% |
 | RTH | PWH / PWL | 39% | 0.4% | 23% | 16% | 61% |
 | full day | PWH / PWL | 47% | 0.6% | 28% | 19% | 53% |
 | full week | PWH / PWL | 91% | 12% | 51% | 29% | 9% |

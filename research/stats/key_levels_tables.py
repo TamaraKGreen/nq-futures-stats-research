@@ -47,6 +47,10 @@ def main():
     more = [("full day", k) for k in ("PDH", "PDL", "PWH", "PWL")] + [("full week", k) for k in ("PWH", "PWL")]
     f("h_hit", [a[k] for k in LEVELS] + [p.hit[k] for k in more])
     f("h_cls", [c[k] for k in LEVELS] + [p.hit_close_above[k] for k in more])
+    q = pd.read_csv(lh.OUT / "prior_hl_pairs.csv").set_index(["scope", "pair"])
+    pairs = [("RTH", "PDH / PDL"), ("full day", "PDH / PDL"), ("full week", "PWH / PWL")]
+    f("h_eth", [q.either[k] for k in pairs])
+    f("h_bth", [q.both[k] for k in pairs])
     b = pd.read_csv(lh.OUT / "by_side.csv").set_index(["level", "from"])
     f("h_aft", [b.sym_out["PDH", "above"], b.sym_out["Asia H", "below"], b.rejected["Midnight Open", "below"]])
     f("h_aft_rnd", [b.sym_out_base["PDH", "above"], b.sym_out_base["Asia H", "below"], b.rejected_base["Midnight Open", "below"]])

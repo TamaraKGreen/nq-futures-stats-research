@@ -47,10 +47,14 @@ def main():
     o[pc] = (o[pc] * 100).round(1)
     o.to_csv(OUT / "prior_hl_closes.csv", index=False)
     print(o.to_string())
+    pairs = []
     for s, a, b in (("RTH", "PDH", "PDL"), ("full day", "PDH", "PDL"), ("RTH", "PWH", "PWL"), ("full day", "PWH", "PWL"), ("full week", "PWH", "PWL")):
-        z = t[t.scope == s].pivot(index="date", columns="level", values="hit").dropna()
+        z = t[t.scope == s].pivot(index="date", columns="level", values="hit")[[a, b]].dropna()
         u, v = z[a].astype(bool), z[b].astype(bool)
-        print(s, a, b, {k: round(q.mean() * 100, 1) for k, q in dict(either=u | v, both=u & v, only_high=u & ~v, only_low=v & ~u, neither=~u & ~v).items()})
+        pairs.append(dict(scope=s, pair=f"{a} / {b}", n=len(z), **{k: round(q.mean() * 100, 1) for k, q in dict(either=u | v, both=u & v, only_high=u & ~v, only_low=v & ~u, neither=~u & ~v).items()}))
+    pairs = pd.DataFrame(pairs)
+    pairs.to_csv(OUT / "prior_hl_pairs.csv", index=False)
+    print(pairs.to_string())
 
 
 if __name__ == "__main__":
