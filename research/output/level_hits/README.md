@@ -120,6 +120,31 @@ Row = the level just hit, column = % of those days the other level then trades b
 | NY AM H | 27% | 8% | 14% | 6% | 22% | 32% | 18% | 40% | 12% | 26% |
 | NY AM L | 13% | 29% | 10% | 12% | 26% | 23% | 37% | 16% | 44% | 30% |
 
+## 5. Previous day / week high and low: hits and closes
+
+`python3 research/stats/prior_hl_closes.py`. Close = RTH 16:00, full day 17:00, full week Friday. Hit = traded at the level inside that window.
+
+| Window | Level | Hit | If hit: closes above | If hit: closes below | All: closes above | All: closes below | n |
+|---|---|---|---|---|---|---|---|
+| RTH | PDH | 44% | 54% | 46% | 31% | 69% | 3893 |
+| RTH | PDL | 35% | 53% | 47% | 80% | 20% | 3893 |
+| full day | PDH | 57% | 54% | 45% | 31% | 68% | 3893 |
+| full day | PDL | 44% | 55% | 45% | 80% | 20% | 3893 |
+| RTH | PWH | 24% | 56% | 43% | 30% | 69% | 3452 |
+| RTH | PWL | 16% | 52% | 48% | 86% | 14% | 3452 |
+| full day | PWH | 29% | 57% | 43% | 31% | 69% | 3452 |
+| full day | PWL | 19% | 54% | 46% | 86% | 14% | 3452 |
+| full week | PWH | 62% | 60% | 40% | 38% | 62% | 727 |
+| full week | PWL | 41% | 55% | 45% | 81% | 19% | 727 |
+
+| Window | Pair | Either | Both | Only high | Only low | Neither |
+|---|---|---|---|---|---|---|
+| RTH | PDH / PDL | 72% | 7% | 37% | 28% | 28% |
+| full day | PDH / PDL | 89% | 13% | 44% | 32% | 11% |
+| RTH | PWH / PWL | 39% | 0.4% | 23% | 16% | 61% |
+| full day | PWH / PWL | 47% | 0.6% | 28% | 19% | 53% |
+| full week | PWH / PWL | 91% | 12% | 51% | 29% | 9% |
+
 ## Reading it
 
 - **Hit odds are mostly distance.** They are close to the baseline for most levels. Price opening *below* PWL, PDL, the golden pockets or Midnight Open gets back to them more often than the baseline (PWL 45% vs 36%; ES 51% vs 39%). Days that open low tend to have bigger ranges than the last 14 days, which is a likelier cause than attraction, but this was not tested.
