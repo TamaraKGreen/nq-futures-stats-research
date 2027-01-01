@@ -92,6 +92,8 @@ no claim of an edge.
 | Naked session POCs | `research/naked_poc/` | **Geometry.** Fill rates equal the random walk at the same distance; no bounce edge. Useful as a distance map. |
 | Hourly stats, 8 AM range, value area / POC / gap opens, first-90-min bias, key levels, StatMap | `research/stats/`, `research/output/*.txt` (main branch) | Mixed. See `research/prior_work/NQ_research_inventory.md` sections 2 and 5: the location → level-reach odds hold; direction and level-touch trades failed. |
 | Value-area re-entry ("open outside, close back inside, traverse"; 16 Dec) | `research/value_area/` (explorer page) | **Geometry.** Far edge reached ~47%, not 90%, and a random walk from the trigger gets the same, on every range 1h to weekly, NQ / ES / GC. 90% only when the close is already near the far edge. One steady extra: ES / NQ RTH opens above the prior value area fill down +4–6 pp over the walk. |
+| Session direction (IB / NY AM / RTH close vs open) by golden pocket, London vs Asia, open vs Asia / London (1 Jan 2027) | `research/stats/session_direction.py` -> `research/output/session_direction/README.md` | **Mostly a coin flip with drift.** One survivor: opens below both the Asia and London lows give a bullish IB 61% vs 50% (n 450); ES weaker. Golden pockets and the London / Asia pattern add nothing. |
+| RTH hits of the Key Levels indicator's levels and what follows (1 Jan 2027) | `research/stats/level_hits.py` -> `research/output/level_hits/README.md` | **Mostly distance.** Leads: PDH retested from above breaks 60% vs 49%; Asia high from below breaks 46% vs 52%; ES leans the same way. 5-minute accept / reject works the same at arbitrary levels. |
 | Prior range: open vs the prior range (IB, sessions, day, 4h, 1h, 30m, RTH vs overnight, London vs Asia; 16 Dec) | `research/ib_prior/` (explorer page) | Descriptive. Opening in the upper half of the prior range takes the prior high first ~64-75%, lower half the prior low first, on every range type. 4h 02:00-10:00 bars almost always take a prior extreme, quiet bars often neither. RTH IB: the extreme formed last breaks first 61-70%. |
 | Hourly level retracements (each hour's high / 75% / mid / 25% / low / open / close; next hour, 11:00, RTH close, 17:00, RTH only; 17 Dec) | `research/hourly_levels/` (explorer page) | Descriptive. Overnight hour mids come back by the RTH close 91-97%, but only 64-87% counting from the RTH open. Next hour: mid 68% median, fast (4-6 min) and shallow (~0.1 hour width against). Narrow hours 78-81% vs wide 57-59%; up hours retake the high ~70%. Reproduces the earlier notebook (07:00 mid 94.1%). |
 | FVG / iFVG as directional bias | `research/fvg/`, `research/output/fvg_direction.txt` | The FVG → RTH direction figure was **overlap-biased** in the notebook. |
@@ -137,7 +139,7 @@ and `NQ_stat_shortlist.md`. Many indicators' hard-coded tables come from these n
 
 ### 4.1 Pinescript-indicators- (GitHub)
 
-**93 indicators**, one folder per group below (the 5 duplicate copies were deleted on 15 Dec). The full list, with
+**95 indicators**, one folder per group below (the 5 duplicate copies were deleted on 15 Dec). The full list, with
 titles and Pine versions, is in that repo's `README.md`. In outline:
 
 | Group | Count | Examples |
@@ -147,15 +149,17 @@ titles and Pine versions, is in that repo's `README.md`. In outline:
 | Sessions | 13 | Session Odds (generated from the session research), Session Volume Profile (naked POC research), Session Statistical Levels, Session Range Projections, Session Raid Stats, Session Range Candles, Session highs / lows / opens, Session std devs, 6–9 session, NY vs Asia, ALN profiler, Pre-market session stat map, Sessions & VP |
 | StatMap and statistical projections | 10 | NQ Statistical Mapper, OHLC StatMap (MTF), Statistical OHLC Projections, Session Based Statmap, Range Projections, Daily Statistical Range, Statistical Daily Profile, ADR Levels, Range Probability, Price Distributions |
 | Time-based ranges, retracements and hourly | 18 | Forming Range Odds (generated from the forming-range study), DTT Time Based Ranges, Time based ranges / retracement (+ DOW), NQ Hourly Retracement Levels, Hour Stats with Levels, Hourly Time Levels, AM TBR, Magic Hours, Historical High/Lows 30-min, HTF Candle Stats by time of day, 4H HOD/LOD Checkpoint, 4H Candle Curves, Noon Curve, RTH Breaks, NQ Stats all-in-one |
-| Levels, pivots and VWAP | 9 | Key Levels (daily profile + options, 17 Dec), Daily Floor Pivots, Statistical VWAP (Session / RTH), MTF OHLC Lines + retracement stats, Daily close stats, Daily High/Low probability zones, Expected Volatility (original), VP History Widget |
+| Levels, pivots and VWAP | 10 | Session & HTF Key Levels (levels, historic and live stats tables, 1 Jan 2027), Key Levels (daily profile + options, 17 Dec), Daily Floor Pivots, Statistical VWAP (Session / RTH), MTF OHLC Lines + retracement stats, Daily close stats, Daily High/Low probability zones, Expected Volatility (original), VP History Widget |
 | ICT and market structure | 8 | Sweep · CISD · FVG · Key Levels, HTF Sweep Model with CISD, HTF Sweeps & Liquidity, CISD with fib extensions, First presented FVG, MTF Swing Highs / Lows (+ key levels), Pivot Order Blocks |
-| Systems, oscillators and regime | 13 | 8020 System, ATR Breakout, Reversal Breakout System, Inside / Outside bar stats, Deviation based reversion, Confluence Suite, Oscillator Suite, TTM Squeeze Divergence, Adaptive Vol-Adjusted Momentum, HMM Regime Probability, Leptokurtic Directional Bias, MTF Bollinger Trend Stop, MTF market analysis toolkit |
+| Systems, oscillators and regime | 14 | Momentum & Squeeze (with publishing guide, 1 Jan 2027), 8020 System, ATR Breakout, Reversal Breakout System, Inside / Outside bar stats, Deviation based reversion, Confluence Suite, Oscillator Suite, TTM Squeeze Divergence, Adaptive Vol-Adjusted Momentum, HMM Regime Probability, Leptokurtic Directional Bias, MTF Bollinger Trend Stop, MTF market analysis toolkit |
 
 ### 4.2 Research-repo Pine and generators
 
 - `research/scripts/build_pine_session_odds.py` writes `Session Odds - NQ Stats.txt` from the session research.
   Re-run it after the session studies change.
 - `research/pivots/indicator_tables.py` writes the statistics tables in `Daily Floor Pivots.txt`.
+- `research/stats/key_levels_tables.py` prints the historic arrays in `Session and HTF Key Levels.txt` from the session
+  direction and level hits studies; paste them over the `h_...` arrays there.
 - `research/ranges/break_context/build_pine_forming.py` writes `Forming Range Odds.txt` from the forming-range
   CSVs (section 16 of the range breaks study).
 - `research/delta/session_delta_test.pine` is a research tool (footprint counts), not a chart indicator.

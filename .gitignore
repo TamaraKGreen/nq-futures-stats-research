@@ -25,3 +25,4 @@ research/volatility/vol_signals/results/statmap_paths.parquet
 research/output/value_area/
 research/output/ib_prior/
 research/output/hourly_levels/
+research/output/session_direction/days.csv.gz
