@@ -139,7 +139,7 @@ and `NQ_stat_shortlist.md`. Many indicators' hard-coded tables come from these n
 
 ### 4.1 Pinescript-indicators- (GitHub)
 
-**94 indicators**, one folder per group below (the 5 duplicate copies were deleted on 15 Dec). The full list, with
+**95 indicators**, one folder per group below (the 5 duplicate copies were deleted on 15 Dec). The full list, with
 titles and Pine versions, is in that repo's `README.md`. In outline:
 
 | Group | Count | Examples |
@@ -151,7 +151,7 @@ titles and Pine versions, is in that repo's `README.md`. In outline:
 | Time-based ranges, retracements and hourly | 18 | Forming Range Odds (generated from the forming-range study), DTT Time Based Ranges, Time based ranges / retracement (+ DOW), NQ Hourly Retracement Levels, Hour Stats with Levels, Hourly Time Levels, AM TBR, Magic Hours, Historical High/Lows 30-min, HTF Candle Stats by time of day, 4H HOD/LOD Checkpoint, 4H Candle Curves, Noon Curve, RTH Breaks, NQ Stats all-in-one |
 | Levels, pivots and VWAP | 10 | Session & HTF Key Levels (levels, historic and live stats tables, 1 Jan 2027), Key Levels (daily profile + options, 17 Dec), Daily Floor Pivots, Statistical VWAP (Session / RTH), MTF OHLC Lines + retracement stats, Daily close stats, Daily High/Low probability zones, Expected Volatility (original), VP History Widget |
 | ICT and market structure | 8 | Sweep · CISD · FVG · Key Levels, HTF Sweep Model with CISD, HTF Sweeps & Liquidity, CISD with fib extensions, First presented FVG, MTF Swing Highs / Lows (+ key levels), Pivot Order Blocks |
-| Systems, oscillators and regime | 13 | 8020 System, ATR Breakout, Reversal Breakout System, Inside / Outside bar stats, Deviation based reversion, Confluence Suite, Oscillator Suite, TTM Squeeze Divergence, Adaptive Vol-Adjusted Momentum, HMM Regime Probability, Leptokurtic Directional Bias, MTF Bollinger Trend Stop, MTF market analysis toolkit |
+| Systems, oscillators and regime | 14 | Momentum & Squeeze (with publishing guide, 1 Jan 2027), 8020 System, ATR Breakout, Reversal Breakout System, Inside / Outside bar stats, Deviation based reversion, Confluence Suite, Oscillator Suite, TTM Squeeze Divergence, Adaptive Vol-Adjusted Momentum, HMM Regime Probability, Leptokurtic Directional Bias, MTF Bollinger Trend Stop, MTF market analysis toolkit |
 
 ### 4.2 Research-repo Pine and generators
 
