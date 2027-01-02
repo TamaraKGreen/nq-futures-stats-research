@@ -119,6 +119,7 @@ no claim of an edge.
 | OOS scorecard (fades / breaks at ONH / ONL, PDH / PDL, hour levels, ORB, fib / ADR, IB breakout / second side, scalps) | `oos/`, `research/prior_work/scorecard.md` | **Failed** after costs in both periods. One order-flow rule: don't fade into strong aggressive delta. |
 | ATR breakout and variants; Kuant Gapline ORB; StatMap reversion | `research/strategies/`, `research/output/atr_*`, `gap_orb_*`, `statmap_reversion.txt` | See the files. Momentum held longer pays (the ATR breakout pattern recurs in the blueprint). |
 | **Scalping blueprint** (pre-registered) | `research/blueprint/` | Phase 1: no directional bias layer; hour-extreme take probabilities are usable. Phase 2: no entry family passes alone; 1m iFVG inside a 5m FVG + "toward nearer level" is borderline. Phase 2b: **two cells pass** (ORB continuation → EMA9 reclaim → 1.5R, +3.8 pts/trade, 6/6 years; narrow-IB fade → EMA9/21 cross → IB mid, +4.7). Above the multiple-testing level, but not by much. **16 Dec, phases 3–5: both fail OOT and the lockbox** (no edge over a random direction outside Dev); the meta-label filter made it worse; phase 6 not built. |
+| "AI Trading Playbook" 5-min ORB and VWAP trend, NQ / ES / GC (2 Jan 2027) | `research/strategies/playbook_orb_vwap.py` → `research/output/playbook_orb_vwap/` | VWAP trend **replicates gross** on NQ (Sharpe 2.33 in the study years) but **fails after costs** on all three. ORB: weak on NQ (0.45 net, t 1.8), nothing on ES, gold lost to costs. |
 
 ### 3.4 Order flow
 
